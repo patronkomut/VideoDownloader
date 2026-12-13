@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.2.0"
+#define APP_VERSION L"6.2.1"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -319,6 +319,10 @@ void ShrinkStopForExit(void);
 void ShrinkOnMsg(WPARAM w, LPARAM l);
 void MetaReprobe(const wchar_t *path);
 // ---------- program içi giriş (login.c) ----------
+void SessionInit(void);
+BOOL SessionImport(const wchar_t *source);
+BOOL SessionTemp(wchar_t *result);
+BOOL SessionForget(void);
 void LoginPaths(wchar_t *dataDir, wchar_t *cookieFile);
 int LoginWindow(const wchar_t *startUrl);
 void DlResume(int i);

@@ -393,10 +393,14 @@ static BOOL KfKey(int ty, int key) {
     if (ty == 4) return key == K_OX || key == K_OY || key == K_OSCALE || key == K_OOP || key == K_OVOL;
     return FALSE;
 }
-static void WriteProject(const wchar_t *path) {
-    HANDLE f = CreateFileW(path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) return;
-    char *line = (char *)malloc(8192); DWORD wr; int n;
+static BOOL WriteProjectLine(HANDLE f, const char *line, int n) {
+    DWORD written;
+    return n > 0 && n < 8192 && WriteFile(f, line, (DWORD)n, &written, NULL) && written == (DWORD)n;
+}
+
+static BOOL SerializeProject(HANDLE f) {
+    char line[8192];
+    int n;
     // kullanılan medyaları yeniden numarala
     int map[MAXM]; int used = 0;
     for (int i = 0; i < nM; i++) map[i] = -1;
@@ -404,35 +408,53 @@ static void WriteProject(const wchar_t *path) {
     for (int i = 0; i < T.nv; i++) USE(T.v[i].m);
     for (int i = 0; i < T.na; i++) USE(T.a[i].m);
     for (int i = 0; i < T.no; i++) USE(T.o[i].m);
-    n = snprintf(line, 8192, "VDPROJE\t4\nP\t%d\t%d\t%d\n", T.aspect, T.loud, T.duck); WriteFile(f, line, n, &wr, NULL);
+    n = snprintf(line, 8192, "VDPROJE\t4\nP\t%d\t%d\t%d\n", T.aspect, T.loud, T.duck); if (!WriteProjectLine(f, line, n)) return FALSE;
     for (int u = 0; u < used; u++) for (int i = 0; i < nM; i++) if (map[i] == u) {
-        char *p = ToUtf8(M[i].path);
+        char *p = ToUtf8(M[i].path); if (!p) return FALSE;
         n = snprintf(line, 8192, "M\t%s\t%.3f\t%d\t%d\t%.3f\t%d\t%d\n", p, M[i].dur, M[i].w, M[i].h, M[i].fps, M[i].hasAudio, M[i].isImage);
-        WriteFile(f, line, n, &wr, NULL); free(p);
+        free(p); if (!WriteProjectLine(f, line, n)) return FALSE;
     }
     for (int i = 0; i < T.nv; i++) { VClip *c = &T.v[i];
         n = snprintf(line, 8192, "V\t%d\t%.3f\t%.3f\t%.3f\t%d\t%.3f\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%.3f\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\n",
                      map[c->m], c->in, c->out, c->vol, c->mute, c->speed, c->rot, c->flip, c->bri, c->con, c->sat, c->fin, c->fout, c->trans, c->tdur,
                      c->fit, c->filter, c->sharp, c->blur, c->vign, c->temp, c->zoom, c->panx, c->pany, c->kb, c->rev, c->denoise, c->zoom2, c->panx2, c->pany2, c->ease);
-        WriteFile(f, line, n, &wr, NULL); }
+        if (!WriteProjectLine(f, line, n)) return FALSE; }
     for (int i = 0; i < T.na; i++) { AClip *c = &T.a[i];
         n = snprintf(line, 8192, "A\t%d\t%.3f\t%.3f\t%.3f\t%.3f\t%d\t%d\n", map[c->m], c->in, c->out, c->start, c->vol, c->fin, c->fout);
-        WriteFile(f, line, n, &wr, NULL); }
+        if (!WriteProjectLine(f, line, n)) return FALSE; }
     for (int i = 0; i < T.no; i++) { OClip *c = &T.o[i];
         n = snprintf(line, 8192, "O\t%d\t%.3f\t%.3f\t%.3f\t%.3f\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\n", map[c->m], c->in, c->out, c->start, c->vol, c->x, c->y, c->scale, c->op, c->fin, c->fout, c->key, c->ksim);
-        WriteFile(f, line, n, &wr, NULL); }
+        if (!WriteProjectLine(f, line, n)) return FALSE; }
     for (int i = 0; i < T.nt; i++) { TClip *c = &T.t[i];
         wchar_t esc[600]; EscText(c->text, esc, 600);
-        char *u = ToUtf8(esc);
+        char *u = ToUtf8(esc); if (!u) return FALSE;
         n = snprintf(line, 8192, "T\t%.3f\t%.3f\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n", c->start, c->dur, c->size, c->color, c->pos, c->box, c->font, c->anim, u);
-        WriteFile(f, line, n, &wr, NULL); free(u); }
-    for (int i = 0; i < T.nmk; i++) { n = snprintf(line, 8192, "K\t%.3f\n", T.mk[i]); WriteFile(f, line, n, &wr, NULL); }
-    for (int i = 0; i < T.nv; i++) for (int q = 0; q < 4; q++) if (T.v[i].fx[q]) { n = snprintf(line, 8192, "X\t%d\t%d\t%d\t%d\n", i, q, T.v[i].fx[q], T.v[i].fxa[q]); WriteFile(f, line, n, &wr, NULL); }
-    for (int i = 0; i < T.nv; i++) for (int k = 0; k < T.v[i].nkf; k++) { n = snprintf(line, 8192, "F\t1\t%d\t%d\t%.3f\t%.3f\n", i, T.v[i].kf[k].key, T.v[i].kf[k].t, T.v[i].kf[k].v); WriteFile(f, line, n, &wr, NULL); }
-    for (int i = 0; i < T.no; i++) for (int k = 0; k < T.o[i].nkf; k++) { n = snprintf(line, 8192, "F\t4\t%d\t%d\t%.3f\t%.3f\n", i, T.o[i].kf[k].key, T.o[i].kf[k].t, T.o[i].kf[k].v); WriteFile(f, line, n, &wr, NULL); }
-    for (int t = 2; t <= 4; t++) for (int j = 0; j < SpN(t); j++) if (*SpTrk(t, j)) { n = snprintf(line, 8192, "R\t%d\t%d\t%d\n", t, j, *SpTrk(t, j)); WriteFile(f, line, n, &wr, NULL); }   // iz numaraları (eski sürümler bu satırı yok sayar)
-    free(line);
-    CloseHandle(f);
+        free(u); if (!WriteProjectLine(f, line, n)) return FALSE; }
+    for (int i = 0; i < T.nmk; i++) { n = snprintf(line, 8192, "K\t%.3f\n", T.mk[i]); if (!WriteProjectLine(f, line, n)) return FALSE; }
+    for (int i = 0; i < T.nv; i++) for (int q = 0; q < 4; q++) if (T.v[i].fx[q]) { n = snprintf(line, 8192, "X\t%d\t%d\t%d\t%d\n", i, q, T.v[i].fx[q], T.v[i].fxa[q]); if (!WriteProjectLine(f, line, n)) return FALSE; }
+    for (int i = 0; i < T.nv; i++) for (int k = 0; k < T.v[i].nkf; k++) { n = snprintf(line, 8192, "F\t1\t%d\t%d\t%.3f\t%.3f\n", i, T.v[i].kf[k].key, T.v[i].kf[k].t, T.v[i].kf[k].v); if (!WriteProjectLine(f, line, n)) return FALSE; }
+    for (int i = 0; i < T.no; i++) for (int k = 0; k < T.o[i].nkf; k++) { n = snprintf(line, 8192, "F\t4\t%d\t%d\t%.3f\t%.3f\n", i, T.o[i].kf[k].key, T.o[i].kf[k].t, T.o[i].kf[k].v); if (!WriteProjectLine(f, line, n)) return FALSE; }
+    for (int t = 2; t <= 4; t++) for (int j = 0; j < SpN(t); j++) if (*SpTrk(t, j)) { n = snprintf(line, 8192, "R\t%d\t%d\t%d\n", t, j, *SpTrk(t, j)); if (!WriteProjectLine(f, line, n)) return FALSE; }   // iz numaraları (eski sürümler bu satırı yok sayar)
+    return TRUE;
+}
+
+// Aynı klasörde tamamlanan dosyayı tek işlemde eski projenin yerine geçir.
+static BOOL WriteProject(const wchar_t *path) {
+    wchar_t dir[MAX_PATH], tmp[MAX_PATH], *name = NULL;
+    if (!path || !*path) return FALSE;
+    DWORD len = GetFullPathNameW(path, MAX_PATH, dir, &name);
+    if (!len || len >= MAX_PATH || !name) return FALSE;
+    *name = 0;
+    if (!GetTempFileNameW(dir, L"vdp", 0, tmp)) return FALSE;
+    HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, TRUNCATE_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    BOOL ok = FALSE;
+    if (f != INVALID_HANDLE_VALUE) {
+        ok = SerializeProject(f) && FlushFileBuffers(f);
+        if (!CloseHandle(f)) ok = FALSE;
+    }
+    if (ok) ok = MoveFileExW(tmp, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+    if (!ok) DeleteFileW(tmp);
+    return ok;
 }
 static BOOL ReadProject(const wchar_t *path) {
     HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
@@ -513,7 +535,9 @@ static BOOL ReadProject(const wchar_t *path) {
     NormTracks();
     return TRUE;
 }
-static void AutoSave(void) { WriteProject(E_proj); }
+static void AutoSave(void) {
+    if (!WriteProject(E_proj)) SetStatusText(TR(L"Proje dosyası yazılamadı."));
+}
 
 // ---------- geri al / yinele ----------
 static int TLTotalH(void);
@@ -2566,13 +2590,21 @@ BOOL EdBusy(void) { return E_exporting; }
 
 // ---------- proje menüsü ----------
 static void SaveProjectAs(BOOL ask) {
-    if (!ask && E_projFile[0]) { WriteProject(E_projFile); SetStatusText(TR(L"Proje kaydedildi.")); return; }
+    if (!ask && E_projFile[0]) {
+        if (WriteProject(E_projFile)) SetStatusText(TR(L"Proje kaydedildi."));
+        else Msg(NULL, TR(L"Proje dosyası yazılamadı."), MB_ICONWARNING);
+        return;
+    }
     OPENFILENAMEW of; wchar_t file[MAX_PATH]; memset(&of, 0, sizeof(of));
     lstrcpynW(file, E_projFile[0] ? E_projFile : TR(L"Projem.vdproje"), MAX_PATH);
     of.lStructSize = sizeof(of); of.hwndOwner = g_hwnd; of.lpstrFilter = TR(L"VideoDownloader projesi\0*.vdproje\0\0");
     of.lpstrFile = file; of.nMaxFile = MAX_PATH; of.lpstrInitialDir = g_dirE; of.lpstrDefExt = L"vdproje";
     of.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST; of.lpstrTitle = TR(L"Projeyi kaydet");
-    if (GetSaveFileNameW(&of)) { WriteProject(file); lstrcpynW(E_projFile, file, MAX_PATH); SetStatusText(TR(L"Proje kaydedildi.")); }
+    if (GetSaveFileNameW(&of)) {
+        if (!WriteProject(file)) { Msg(NULL, TR(L"Proje dosyası yazılamadı."), MB_ICONWARNING); return; }
+        lstrcpynW(E_projFile, file, MAX_PATH);
+        SetStatusText(TR(L"Proje kaydedildi."));
+    }
 }
 static volatile LONG S_busy; static void EdAutoSubs(int big); static int SubLang(void); static const wchar_t *SubLangName(int i);
 static void ProjectMenu(void) {

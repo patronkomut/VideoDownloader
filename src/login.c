@@ -1,6 +1,6 @@
 // VideoDownloader - program içi giriş penceresi (Microsoft Edge WebView2)
 // Kullanıcı siteye bu pencerede kendi hesabıyla giriş yapar; "Girişi tamamladım"a basınca bu pencerenin
-// çerezleri Netscape biçiminde <LOCALAPPDATA>\VideoDownloader\oturum\cookies.txt dosyasına yazılır ve
+// çerezleri DPAPI ile korunur ve
 // indirici (yt-dlp) giriş isteyen videolarda bu dosyayı kullanır. Oturum bilgileri yalnızca bu bilgisayarda kalır.
 #define COBJMACROS
 #include "common.h"
@@ -18,9 +18,93 @@ static wchar_t L_dataDir[MAX_PATH];
 void LoginPaths(wchar_t *dataDir, wchar_t *cookieFile) {
     wchar_t base[MAX_PATH] = L"";
     wchar_t *la = NULL;
-    if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, NULL, &la))) { PathJoin(base, la, L"VideoDownloader\\oturum"); CoTaskMemFree(la); }
+    if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, NULL, &la))) {
+        if (wcslen(la) + 48 < MAX_PATH) PathJoin(base, la, L"VideoDownloader\\oturum");
+        CoTaskMemFree(la);
+    }
     if (dataDir) lstrcpynW(dataDir, base, MAX_PATH);
-    if (cookieFile) PathJoin(cookieFile, base, L"cookies.txt");
+    if (cookieFile) {
+        cookieFile[0] = 0;
+        if (base[0]) PathJoin(cookieFile, base, L"cookies.dat");
+    }
+}
+
+// Kalıcı kopyayı yalnızca geçerli Windows kullanıcısı açabilir.
+// yt-dlp için her iş ayrı bir geçici Netscape dosyası kullanır.
+#include <wincrypt.h>
+static BOOL SessionWrite(const wchar_t *file, const DATA_BLOB *data) {
+    HANDLE h = CreateFileW(file, GENERIC_WRITE, 0, NULL, TRUNCATE_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (h == INVALID_HANDLE_VALUE) return FALSE;
+    DWORD n;
+    BOOL ok = WriteFile(h, data->pbData, data->cbData, &n, NULL) && n == data->cbData && FlushFileBuffers(h);
+    return CloseHandle(h) && ok;
+}
+
+static BOOL SessionConvert(const wchar_t *source, BOOL protect, wchar_t *result) {
+    wchar_t dir[MAX_PATH], saved[MAX_PATH], temp[MAX_PATH];
+    LoginPaths(dir, saved);
+    if (!dir[0]) return FALSE;
+    SHCreateDirectoryExW(NULL, dir, NULL);
+    HANDLE h = CreateFileW(source, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+    if (h == INVALID_HANDLE_VALUE) return FALSE;
+    LARGE_INTEGER size;
+    DATA_BLOB in = {0}, out = {0};
+    if (GetFileSizeEx(h, &size) && size.QuadPart > 0 && size.QuadPart <= (protect ? 16 : 17) * 1024 * 1024) {
+        in.cbData = size.LowPart;
+        in.pbData = malloc(in.cbData);
+    }
+    DWORD n;
+    BOOL ok = in.pbData && ReadFile(h, in.pbData, in.cbData, &n, NULL) && n == in.cbData;
+    CloseHandle(h);
+    if (ok) ok = protect
+        ? CryptProtectData(&in, NULL, NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &out)
+        : CryptUnprotectData(&in, NULL, NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &out);
+    if (in.pbData) { SecureZeroMemory(in.pbData, in.cbData); free(in.pbData); }
+    if (!ok) return FALSE;
+    ok = GetTempFileNameW(dir, L"vds", 0, temp) != 0;
+    if (ok) {
+        ok = SessionWrite(temp, &out);
+        if (ok && protect) ok = MoveFileExW(temp, saved, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+        if (ok && !protect) lstrcpynW(result, temp, MAX_PATH);
+        if (!ok) DeleteFileW(temp);
+    }
+    SecureZeroMemory(out.pbData, out.cbData);
+    LocalFree(out.pbData);
+    return ok;
+}
+BOOL SessionImport(const wchar_t *source) { return SessionConvert(source, TRUE, NULL); }
+BOOL SessionTemp(wchar_t *result) {
+    wchar_t saved[MAX_PATH]; LoginPaths(NULL, saved);
+    return SessionConvert(saved, FALSE, result);
+}
+void SessionInit(void) {
+#ifndef VD_TEST
+    wchar_t dir[MAX_PATH], saved[MAX_PATH], path[MAX_PATH];
+    LoginPaths(dir, saved);
+    if (!dir[0] || !DirExists(dir)) return;
+    PathJoin(path, dir, L"vds*.tmp");
+    WIN32_FIND_DATAW fd;
+    HANDLE find = FindFirstFileW(path, &fd);
+    if (find != INVALID_HANDLE_VALUE) {
+        do {
+            size_t len = wcslen(fd.cFileName);
+            if (len < 8 || len > 11 || wcsspn(fd.cFileName + 3, L"0123456789abcdefABCDEF") != len - 7) continue;
+            PathJoin(path, dir, fd.cFileName);
+            DeleteFileW(path);
+        } while (FindNextFileW(find, &fd));
+        FindClose(find);
+    }
+    PathJoin(path, dir, L"cookies.txt");
+    if (FileExists(path) && !FileExists(saved) && SessionImport(path)) DeleteFileW(path);
+#endif
+}
+BOOL SessionForget(void) {
+    wchar_t dir[MAX_PATH], saved[MAX_PATH], old[MAX_PATH];
+    LoginPaths(dir, saved);
+    if (!dir[0]) return FALSE;
+    PathJoin(old, dir, L"cookies.txt");
+    BOOL ok = DeleteFileW(old) || GetLastError() == ERROR_FILE_NOT_FOUND;
+    return (DeleteFileW(saved) || GetLastError() == ERROR_FILE_NOT_FOUND) && ok;
 }
 
 // ---------- WebView2 yükleyici: programın içinden çıkarılır ----------
@@ -99,13 +183,14 @@ static HRESULT STDMETHODCALLTYPE Ck_Invoke(ICoreWebView2GetCookiesCompletedHandl
     (void)This;
     L_ncookies = 0;
     if (SUCCEEDED(hr) && list) {
-        wchar_t file[MAX_PATH], tmp[MAX_PATH]; LoginPaths(NULL, file);
-        lstrcpyW(tmp, file); wcscat(tmp, L".yeni");
-        HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-        if (f != INVALID_HANDLE_VALUE) {
-            const char *hd = "# Netscape HTTP Cookie File\n# VideoDownloader giris penceresi\n\n"; DWORD wr; WriteFile(f, hd, (DWORD)strlen(hd), &wr, NULL);
+        wchar_t tmp[MAX_PATH];
+        if (L_dataDir[0] && GetTempFileNameW(L_dataDir, L"vds", 0, tmp)) {
+            const char *hd = "# Netscape HTTP Cookie File\n# VideoDownloader giris penceresi\n\n";
+            HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, TRUNCATE_EXISTING, 0, NULL);
+            DWORD wr;
+            BOOL ok = f != INVALID_HANDLE_VALUE && WriteFile(f, hd, (DWORD)strlen(hd), &wr, NULL) && wr == strlen(hd);
             UINT n = 0; ICoreWebView2CookieList_get_Count(list, &n);
-            for (UINT i = 0; i < n; i++) {
+            for (UINT i = 0; ok && i < n; i++) {
                 ICoreWebView2Cookie *c = NULL;
                 if (FAILED(ICoreWebView2CookieList_GetValueAtIndex(list, i, &c)) || !c) continue;
                 LPWSTR name = NULL, val = NULL, dom = NULL, path = NULL; double exp = 0; BOOL sec = FALSE, ho = FALSE, sess = FALSE;
@@ -118,14 +203,16 @@ static HRESULT STDMETHODCALLTYPE Ck_Invoke(ICoreWebView2GetCookiesCompletedHandl
                     char line[8192];
                     int k = snprintf(line, sizeof(line), "%s%s\t%s\t%s\t%s\t%lld\t%s\t%s\n", ho ? "#HttpOnly_" : "", u8d, u8d[0] == '.' ? "TRUE" : "FALSE",
                                      u8p, sec ? "TRUE" : "FALSE", (sess || exp <= 0) ? 0LL : (long long)exp, u8n, u8v);
-                    if (k > 0 && k < (int)sizeof(line)) { WriteFile(f, line, k, &wr, NULL); L_ncookies++; }
+                    ok = k > 0 && k < (int)sizeof(line) && WriteFile(f, line, k, &wr, NULL) && wr == (DWORD)k;
+                    if (ok) L_ncookies++;
                     free(u8n); free(u8v); free(u8d); free(u8p);
                 }
                 if (name) CoTaskMemFree(name); if (val) CoTaskMemFree(val); if (dom) CoTaskMemFree(dom); if (path) CoTaskMemFree(path);
                 ICoreWebView2Cookie_Release(c);
             }
-            CloseHandle(f);
-            MoveFileExW(tmp, file, MOVEFILE_REPLACE_EXISTING);
+            if (f != INVALID_HANDLE_VALUE && !CloseHandle(f)) ok = FALSE;
+            if (!ok || !L_ncookies || !SessionImport(tmp)) L_ncookies = 0;
+            DeleteFileW(tmp);
         }
     }
     L_result = 1;

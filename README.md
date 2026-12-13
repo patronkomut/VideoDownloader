@@ -10,6 +10,13 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.1
+
+- Minimize the main window to keep working in the Windows notification area. Click the VideoDownloader icon to restore the window or right-click for Show and Close. Windows may place the icon under **Show hidden icons**. The window’s X button still exits.
+- Project saves use a temporary file in the destination directory. Failed writes no longer replace the previous project or report success.
+- Failed downloads stay available for retry, including when the downloader exits unsuccessfully without an error message. SponsorBlock and compatibility settings persist after restart.
+- Saved sign-ins use Windows DPAPI. The downloader uses a temporary cookie file per job. Normal completion removes it, and the next launch checks for leftovers after an interruption. Importing a file does not protect or remove your original copy.
+
 ## Contents
 
 - [Download and first start](#download-and-first-start)
@@ -64,7 +71,7 @@ Copy a video link in your browser and press **Paste link** (or **Ctrl+V**) on th
   - **Always smallest:** AV1.
 - **Subtitles** in your language, in English, or both.
 - **Up to 4 downloads at once.** Pause, resume and cancel. Unfinished downloads continue later from where they stopped.
-- **Sign-in videos:** private or age-restricted videos use your browser session (Firefox works best). There is also a built-in sign-in window. You can load a `cookies.txt` file too, and "Forget saved sign-ins" removes them again.
+- **Sign-in videos:** browser session lookup is off by default. Enable it under Options to try Firefox, Edge and Chrome. There is also a built-in sign-in window. You can load a `cookies.txt` file too, and "Forget saved sign-ins" removes them again.
 - **SponsorBlock:** optionally cut sponsor and ad segments out of YouTube videos.
 - **Metadata and chapters** are embedded in the file.
 
@@ -219,7 +226,7 @@ Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
 Their Windows probably lacks AV1 or HEVC support. Right-click the video → **Save for sharing**, or set **Options → Video format → Opens on every computer (H.264 + AAC)** before downloading.
 
 **"Sign-in required" or "private video".**
-Sign in to the site in Firefox, close Firefox and press **Retry**. Or use **Options → Sign in to a site (in-app browser)** inside the program. Chrome's newer cookie encryption cannot be read by any external program.
+Enable saved browser sessions in Options, sign in to the site in Firefox, close Firefox and press **Retry**. Or use **Options → Sign in to a site (in-app browser)** inside the program. Chrome's newer cookie encryption cannot be read by any external program.
 
 **A site stopped working.**
 The download engine (yt-dlp) updates itself once a day. Wait a day or restart the program, then try again.

@@ -1,6 +1,6 @@
-surum 6.2.0
-app 3380224 77c3056d3309ea155bee57e768835d3a84043d4b27b749832b647f87467e77e8
+surum 6.2.1
+app 3384320 5c8dcc5ad202c242617d508920ca2dd185d6ed72162c8a6c67fe60463ee9e7be
 paket 146656595
 tam 0 -
-not Program çökerse ya da donarsa artık sana sorup geliştiriciye hata raporu gönderebiliyor; böylece sorunlar daha hızlı düzeltilecek. Ayrıca bazı gizli çökmeler artık yakalanıyor ve oynatıcıdaki netleştirme mesajları da senin dilinde.
-not-en The program can now send an error report to the developer when it crashes or freezes (it always asks first), so problems get fixed faster. Player sharpening messages are now translated too.
+not Küçültünce program bildirim alanında çalışır. Geri açmak için simgesine tıkla. Proje kaydı ve indirme hataları düzeltildi. Kayıtlı oturumlar artık Windows ile korunur. SponsorBlock ve uyumluluk tercihleri korunur.
+not-en Minimize to the system tray and click the icon to restore. Fixed project saves and download results. Windows now protects saved sessions. SponsorBlock and compatibility preferences persist after restart.

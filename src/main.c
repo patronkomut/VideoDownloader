@@ -272,8 +272,61 @@ void LangRestart(void) {
     STARTUPINFOW si = { sizeof(si) }; PROCESS_INFORMATION pi;
     if (CreateProcessW(self, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) { CloseHandle(pi.hThread); CloseHandle(pi.hProcess); PostMessageW(g_hwnd, WM_CLOSE, 0, 0); }
 }
+// Windows bildirim alanı. Simge eklenemezse normal küçültme çalışmaya devam eder.
+#define WM_VD_TRAY (WM_APP + 49)
+static UINT taskbarCreated;
+static BOOL trayReady;
+static NOTIFYICONDATAW tray;
+
+static void TrayAdd(HWND h) {
+    tray.cbSize = sizeof(tray);
+    tray.hWnd = h;
+    tray.uID = 1;
+    tray.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
+    tray.uCallbackMessage = WM_VD_TRAY;
+    tray.hIcon = (HICON)GetClassLongPtrW(h, GCLP_HICON);
+    lstrcpynW(tray.szTip, APP_NAME, ARRAYSIZE(tray.szTip));
+    trayReady = Shell_NotifyIconW(NIM_ADD, &tray);
+    if (!trayReady && !IsWindowVisible(h) && IsIconic(h)) ShowWindow(h, SW_RESTORE);
+}
+
+static void TrayOpen(HWND h) {
+    if (IsIconic(h)) ShowWindow(h, SW_RESTORE);
+    else if (!IsWindowVisible(h)) ShowWindow(h, SW_SHOW);
+    SetForegroundWindow(GetLastActivePopup(h));
+}
+
+static void TrayMenu(HWND h) {
+    if (!IsWindowEnabled(h)) { TrayOpen(h); return; }
+    POINT p;
+    if (!GetCursorPos(&p)) return;
+    HMENU menu = CreatePopupMenu();
+    if (!menu) return;
+    wchar_t label[128] = L"";
+    if (!GetMenuStringW(GetSystemMenu(h, FALSE), SC_CLOSE, label, ARRAYSIZE(label), MF_BYCOMMAND))
+        lstrcpyW(label, LangIsTr() ? L"Çıkış" : L"Exit");
+    wchar_t *tab = wcschr(label, L'\t');
+    if (tab) *tab = 0;
+    AppendMenuW(menu, MF_STRING, 1, TR(L"GÖSTER"));
+    AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(menu, MF_STRING, 2, label);
+    SetMenuDefaultItem(menu, 1, FALSE);
+    SetForegroundWindow(h);
+    int choice = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_NONOTIFY,
+                                p.x, p.y, 0, h, NULL);
+    DestroyMenu(menu);
+    PostMessageW(h, WM_NULL, 0, 0);
+    if (choice == 1 || choice == 2) TrayOpen(h);
+    if (choice == 2) PostMessageW(h, WM_CLOSE, 0, 0);
+}
+
 static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    if (taskbarCreated && m == taskbarCreated) { TrayAdd(h); return 0; }
     switch (m) {
+    case WM_VD_TRAY:
+        if (w == 1 && l == WM_LBUTTONUP) TrayOpen(h);
+        else if (w == 1 && l == WM_RBUTTONUP) TrayMenu(h);
+        return 0;
     case WM_CREATE:
         g_hwnd = h;
         g_sec[0] = Btn(h, TR(L"\uE8F1  Kitaplık"), ID_SEC0, 0, 0, 10, 10);
@@ -293,9 +346,15 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         RecCreate(h);
         EdCreate(h);
         GuideCreate(h);
+        taskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
+        TrayAdd(h);
         CloseHandle(CreateThread(NULL, 0, PrepareThread, NULL, 0, NULL));
         return 0;
-    case WM_SIZE: if (g_sec[0]) Layout(); return 0;
+    case WM_SIZE:
+        if (w == SIZE_MINIMIZED) {
+            if (trayReady && taskbarCreated) ShowWindow(h, SW_HIDE);
+        } else if (g_sec[0]) Layout();
+        return 0;
     case WM_GETMINMAXINFO: { MINMAXINFO *mm = (MINMAXINFO *)l; mm->ptMinTrackSize.x = S(1000); mm->ptMinTrackSize.y = S(560); return 0; }
     case WM_MEASUREITEM: if (LibMeasure((MEASUREITEMSTRUCT *)l)) return TRUE; break;
     case WM_DRAWITEM: {
@@ -361,6 +420,8 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         }
         return 0;
     case WM_DESTROY:
+        if (trayReady) Shell_NotifyIconW(NIM_DELETE, &tray);
+        trayReady = FALSE;
         DlStopAll();
         ShrinkStopForExit(); UpsCancel();   // yarım kalan küçültme bir sonraki açılışta kaldığı yerden sürer
         EdShutdown();          // oynatıcı ayrı bir süreç: ana program kapansa da açık kalır
