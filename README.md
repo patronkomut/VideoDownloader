@@ -1,52 +1,255 @@
 # VideoDownloader
 
-Windows için kurulum gerektirmeyen, tek dosyalık video programı:
+**A free, portable all-in-one video app for Windows.** Download, record, edit and watch videos in one program. There is no installer: a single `.exe` file and nothing else.
 
-- **İndirme:** YouTube ve yüzlerce siteden video, oynatma listesi ve MP3 indirme
-- **Kitaplık:** İndirilen ve kaydedilen videoların listesi
-- **Ekran kaydı:** Oyun ve masaüstü kaydı, anlık tekrar (F8)
-- **Editör:** Çoklu iz, geçişler, efektler, anahtar kare, yeşil ekran, otomatik altyazı
-- **Oynatıcı:** Ekran kartıyla görüntü netleştirme (NVIDIA RTX)
-- **14 dil:** Türkçe, English, Deutsch, Français, Español, Português, Italiano, Nederlands, Русский, العربية, हिन्दी, 中文, 日本語, 한국어 (Windows diline göre kendiliğinden seçilir, üstteki dünya simgesinden değiştirilir)
+| Download | Record | Edit | Watch |
+|---|---|---|---|
+| Videos, playlists and MP3s from YouTube and 1,800+ sites | Screen and game recording with hardware encoding, instant replay (F8) | Multi-track editor with transitions, keyframes, green screen and auto subtitles | Player with NVIDIA RTX AI sharpening and AI 4K upscaling |
 
-## İndir
+Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Português, Italiano, Nederlands, Русский, العربية, हिन्दी, 中文, 日本語, 한국어.
 
-**[VideoDownloader.exe'yi indir](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (yaklaşık 3 MB)
+---
 
-Kurulum yok: indirdiğin dosyayı çift tıklayıp açman yeterli. İlk açılışta program, video araçlarını
-(yaklaşık 140 MB) bu sayfadan bir kez indirir; ilerleme pencerenin altındaki durum çubuğunda görünür.
+## Contents
 
-Program dijital olarak imzalanmadığı için Windows uyarı gösterebilir:
+- [Download and first start](#download-and-first-start)
+- [Features](#features)
+  - [Downloading](#downloading)
+  - [Library](#library)
+  - [Player](#player)
+  - [Screen and game recording](#screen-and-game-recording)
+  - [Editor](#editor)
+  - [Compression, sharing and AI upscaling](#compression-sharing-and-ai-upscaling)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Where are my files?](#where-are-my-files)
+- [Updates](#updates)
+- [Error reports and privacy](#error-reports-and-privacy)
+- [System requirements](#system-requirements)
+- [Troubleshooting and FAQ](#troubleshooting-and-faq)
+- [Responsible use](#responsible-use)
+- [Open-source components](#open-source-components)
 
-- Edge "yaygın olarak indirilmez" derse: dosyanın yanındaki **⋯ → Sakla → Yine de sakla**
-- "Windows bilgisayarınızı korudu" çıkarsa: **Ek bilgi → Yine de çalıştır**
+---
 
-Program yeni sürümleri kendisi denetler ve günceller. Güncelleme dosyaları bu depodaki `guncelleme/` klasöründedir
-(yalnızca ~3 MB'lık program dosyası iner, araçlar bilgisayardaki kopyadan kullanılır).
+## Download and first start
 
-**Hata raporları:** Program çökerse, donarsa ya da bir işlem hata verirse sana sorar ve izin verirsen geliştiriciye
-teknik bir rapor gönderir (program sürümü, Windows ve ekran kartı bilgisi, hata anındaki program durumu). Videoların ve
-kişisel dosyaların gönderilmez. Seçimini **Seçenekler → Hata raporları** menüsünden değiştirebilirsin.
+**[⬇ Download VideoDownloader.exe](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (about 3 MB)
 
-## English
+1. Download the file and double-click it. Nothing is installed.
+2. On first start the program downloads its video tools once (about 140 MB: yt-dlp, FFmpeg, mpv). Progress is shown in the status bar at the bottom of the window. Later starts are instant.
+3. The program picks your Windows language automatically. Change it any time with the **globe button** at the top right.
+4. A Start menu shortcut is added for you.
 
-VideoDownloader is a free, portable Windows app (no installation): download videos, playlists and MP3s from YouTube and hundreds of sites, record your screen and games (instant replay with F8), edit videos (multi-track, transitions, keyframes, green screen, auto subtitles) and watch them with NVIDIA RTX sharpening.
+**Windows warning.** The program is not digitally signed yet, so Windows may show a warning the first time:
 
-**[Download VideoDownloader.exe](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (about 3 MB). On first start it downloads its video tools (about 140 MB) once. The program picks your Windows language automatically; change it with the globe button at the top. Available in 14 languages.
+- In **Edge**, if the download says "isn't commonly downloaded": click **⋯ → Keep → Keep anyway**.
+- If **"Windows protected your PC"** appears: click **More info → Run anyway**.
 
-The file is not digitally signed, so Windows may warn you: in Edge choose **⋯ → Keep → Keep anyway**; on "Windows protected your PC" choose **More info → Run anyway**. The program updates itself.
+---
 
-**Error reports:** if the program crashes, freezes or an operation fails, it asks you before sending a technical report to the developer (program version, Windows and graphics card details, the program's state at the time of the error). Your videos and personal files are never sent. Change this under **Options → Error reports**.
+## Features
 
-## Kullanılan açık kaynak bileşenler
+### Downloading
 
-Program aşağıdaki açık kaynak araçları içerir; her biri kendi lisansıyla dağıtılır:
+Copy a video link in your browser and press **Paste link** (or **Ctrl+V**) on the Library tab. The download starts right away.
+
+- **1,800+ sites:** YouTube, Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit and many more (powered by yt-dlp). On unlisted sites the program still tries to find the video on the page.
+- **Whole playlists and channels** or just the single video. Playlists get their own folder and keep their original order.
+- **Format:** video (MP4) or audio only (MP3, high quality).
+- **Quality:** "Best" picks the highest resolution and frame rate (60 fps when available) and prefers the codec that gives the same picture at the smallest size. Or cap it at 1080p, 720p and so on.
+- **Video format choice:**
+  - **Automatic:** smallest file (AV1) if this PC can play it, otherwise H.264.
+  - **Opens on every computer:** H.264 + AAC. Use this for videos you will send to other people.
+  - **Always smallest:** AV1.
+- **Subtitles** in your language, in English, or both.
+- **Up to 4 downloads at once.** Pause, resume and cancel. Unfinished downloads continue later from where they stopped.
+- **Sign-in videos:** private or age-restricted videos use your browser session (Firefox works best). There is also a built-in sign-in window. You can load a `cookies.txt` file too, and "Forget saved sign-ins" removes them again.
+- **SponsorBlock:** optionally cut sponsor and ad segments out of YouTube videos.
+- **Metadata and chapters** are embedded in the file.
+
+### Library
+
+Everything you download, record and edit appears in one list.
+
+- **Tabs:** All, Video, Audio, Playlists, Recordings, Edited.
+- **Instant search** and sorting by date, name, size or length.
+- **Right-click a video** (or press ⋮) to play, add to editor, compress, save for sharing, upscale to 4K, show in folder, copy link, move to a playlist, rename or delete.
+- **Multi-select** with Ctrl / Shift, **Ctrl+A** for all. Enter plays the selection, Delete removes it.
+- **Your own playlists:** create an empty list and move videos into it.
+- Videos and playlists downloaded earlier with 4K Video Downloader+ are listed automatically, so there is no need to download them again.
+
+### Player
+
+The player runs in its own window. A video keeps playing even if you close the main program.
+
+- Hardware-accelerated playback of every common format (H.264, H.265/HEVC, AV1, VP9 and more).
+- **Speed from 0.05× to 16×** with natural-sounding pitch. Use the preset buttons or type any value such as `2.63`.
+- **Volume up to 150%.**
+- **Loop** the video or the whole list. **Subtitles** on and off with V.
+- **AI sharpening on NVIDIA RTX cards** (RTX Video Super Resolution). On other cards a GPU sharpening filter is used.
+- The control panel hides after 2.5 seconds without mouse movement.
+
+### Screen and game recording
+
+A screen recorder in the style of Bandicam, built for games.
+
+- **Sources:** full screen (choose the monitor), a single window, or an area you draw with the mouse.
+- **Hardware encoding** on NVIDIA (NVENC), Intel (Quick Sync) and AMD (AMF), with AV1 → HEVC → H.264 picked automatically. The result is smooth 60 fps with small files. The best method for your PC is chosen on the first recording.
+- **Game capture** with Windows Graphics Capture (the method OBS uses). Switching to full screen, changing resolution or toggling HDR does not stop the recording.
+- **Audio:** computer sound and microphone, each switched on separately.
+- **Quality presets** (Low 720p / Medium / High / Very high) and 30 or 60 fps.
+- **F9** start / stop and **F10** pause / resume. Both work while the program is minimized.
+- **Instant replay:** keeps the last moments in memory. Press **F8** to save the last 30 seconds as a clip.
+- A small overlay shows the recording time and file size.
+
+> Tip: set your game's display mode to **Borderless window** for the best results. In GTA V: Settings → Graphics → Screen Type → Borderless window.
+
+### Editor
+
+A built-in editor in the style of Camtasia, with four tracks: **Text**, **Overlay** (logo, image, small video), **Video** and **Music**.
+
+- Drag, trim, split, copy, duplicate, detach audio, freeze frame.
+- **Transitions**, fades, speed, volume, color adjustments, cropping, position and size.
+- **Text** with fonts, colors and animations.
+- **Keyframe motion:** custom zoom and pan from start to end of a clip.
+- **Green screen:** remove the background of an overlay.
+- **Automatic subtitles:** speech is turned into subtitles on your own PC with whisper.cpp. Nothing is uploaded.
+- **Undo / redo**, markers and saving projects to continue later.
+- **Export:** MP4 (720p, 1080p, 4K), H.265 (half the size), AV1, GIF or MP3 only. The graphics card is used when available, which makes export much faster.
+- **Lossless and instant:** cuts without effects are saved in seconds with no quality loss.
+- **Professional editor:** one click sends your project to the free [Shotcut](https://shotcut.org) editor (downloaded on first use) for unlimited tracks and hundreds of effects.
+
+### Compression, sharing and AI upscaling
+
+- **Compress (AV1):** shrinks inefficiently compressed videos, often to about half their size, in the background. Files that are already efficient are left untouched. This can run automatically after downloads and recordings.
+- **Save for sharing:** makes an H.264/AAC MP4 copy that plays on any PC or phone without extra codecs, and puts it on the clipboard ready to paste into a chat.
+- **Upscale to 4K (AI):** enlarges low-resolution videos with Real-ESRGAN on your graphics card (Vulkan).
+
+---
+
+## Keyboard shortcuts
+
+**Anywhere**
+
+| Key | Action |
+|---|---|
+| Ctrl+V | Paste a link and start downloading |
+| F9 | Start / stop screen recording |
+| F10 | Pause / resume recording |
+| F8 | Save the last 30 seconds (instant replay) |
+
+**Player**
+
+| Key | Action |
+|---|---|
+| Space | Play / pause |
+| ← / → | Back / forward 10 s (60 s with Shift) |
+| ↑ / ↓ | Volume up / down |
+| [ / ] or - / + | Slower / faster |
+| Backspace | Reset speed to 1× |
+| F · Esc | Full screen · exit full screen |
+| N · P | Next · previous video |
+| M · R · L · V | Mute · loop · show list · subtitles |
+
+**Editor**
+
+| Key | Action |
+|---|---|
+| S · T · M | Split at the playhead · add text · add marker |
+| Delete | Delete the selected clip |
+| Ctrl+Z · Ctrl+Y | Undo · redo |
+| Ctrl+C · Ctrl+V · Ctrl+D | Copy · paste · duplicate |
+| Ctrl+S | Save project |
+| ← / → | 1 s (5 s with Shift, 1 frame with Ctrl) |
+| , · . | One frame back · forward |
+| Home · End · Z | Go to start · go to end · fit the whole project |
+| Ctrl + mouse wheel | Zoom the timeline |
+
+---
+
+## Where are my files?
+
+| What | Folder |
+|---|---|
+| Downloaded videos | `Videos\VideoDownloader\Videos` |
+| Downloaded audio (MP3) | `Videos\VideoDownloader\Audio` |
+| Playlists | `Videos\VideoDownloader\Playlists` |
+| Screen recordings | `Videos\VideoDownloader\Recordings` (can be changed) |
+| Editor output | `Videos\VideoDownloader\Edited` |
+| Settings and tools | `%LOCALAPPDATA%\VideoDownloader` |
+
+On Turkish systems the folder names are Turkish (Videolar, Ses, Kayıtlar, Oynatma Listeleri, Düzenlenenler).
+
+**To remove the program**, delete the `.exe` file and the `%LOCALAPPDATA%\VideoDownloader` folder. Your videos stay where they are.
+
+---
+
+## Updates
+
+The program checks this page for a new version once a day and updates itself. Only the small program file (about 3 MB) is downloaded, and every file is checked with SHA-256 before use. The video tools are kept and not downloaded again. Turn this off or check manually under **Options → Update the program automatically / Check for updates now**.
+
+Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
+
+---
+
+## Error reports and privacy
+
+- The program contains **no ads, no tracking and no analytics**.
+- When the program **crashes, freezes** for more than 12 seconds, or an operation such as recording or export **fails**, it **asks you** before sending a technical error report to the developer. Click "What's in the report?" to see exactly what would be sent.
+- A report contains: program version, Windows version, graphics card name, the program's language, the status-bar text and the error location. For crashes and freezes it also includes a small snapshot of the program's memory (minidump), which may contain file names or video links. **Your videos and personal files are never sent.**
+- A random installation number (not linked to you) is used to count how many PCs see the same error.
+- Reports go to [Sentry](https://sentry.io) (EU region) and are deleted after 30 days.
+- Choose **Ask before sending**, **Send without asking** or **Don't send** under **Options → Error reports**. Reports you decline are deleted from your PC.
+
+---
+
+## System requirements
+
+- Windows 10 or 11, 64-bit
+- About 400 MB of free disk space for the tools (Shotcut, the AI upscaler and speech recognition are downloaded only if you use them)
+- Internet connection for downloading and on first start
+- Optional: a graphics card with a hardware encoder (NVIDIA GTX 10 series or newer, Intel 7th gen or newer, AMD RX 400 or newer) for fast recording and export. NVIDIA RTX is needed for AI sharpening.
+
+---
+
+## Troubleshooting and FAQ
+
+**A video I sent to a friend does not open on their PC.**
+Their Windows probably lacks AV1 or HEVC support. Right-click the video → **Save for sharing**, or set **Options → Video format → Opens on every computer (H.264 + AAC)** before downloading.
+
+**"Sign-in required" or "private video".**
+Sign in to the site in Firefox, close Firefox and press **Retry**. Or use **Options → Sign in to a site (in-app browser)** inside the program. Chrome's newer cookie encryption cannot be read by any external program.
+
+**A site stopped working.**
+The download engine (yt-dlp) updates itself once a day. Wait a day or restart the program, then try again.
+
+**My antivirus complains.**
+The program is not signed yet, and portable programs that download tools are sometimes flagged by mistake. You can check the file on [VirusTotal](https://www.virustotal.com).
+
+**Recording a game shows a black screen.**
+Set the game to **Borderless window** and choose the game window under **Source → A window**.
+
+**The first start takes a while.**
+The video tools (about 140 MB) are downloaded once. This needs an internet connection.
+
+---
+
+## Responsible use
+
+Download only content you own, content that is in the public domain, or content you have permission to save, and respect each site's terms of service. VideoDownloader does not bypass DRM or other copy protection and does not support piracy streaming sites.
+
+---
+
+## Open-source components
+
+VideoDownloader includes or downloads the following open-source tools. Each keeps its own license:
 
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense)
-- [FFmpeg](https://ffmpeg.org) (GPL / LGPL), kaynak kodu: https://ffmpeg.org/download.html
-- [mpv / libmpv](https://mpv.io) (GPL / LGPL), kaynak kodu: https://github.com/mpv-player/mpv
-- [MLT Framework](https://www.mltframework.org) ve [Shotcut](https://shotcut.org) (GPL / LGPL), ilk kullanımda indirilir
-- [whisper.cpp](https://github.com/ggerganov/whisper.cpp) (MIT), ilk kullanımda indirilir
-- [Real-ESRGAN ncnn Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) (BSD-3), ilk kullanımda indirilir
-- [Deno](https://deno.com) (MIT), ilk kullanımda indirilir
-- [SQLite](https://sqlite.org) (kamu malı)
+- [FFmpeg](https://ffmpeg.org) (GPL / LGPL), source: https://ffmpeg.org/download.html
+- [mpv / libmpv](https://mpv.io) (GPL / LGPL), source: https://github.com/mpv-player/mpv
+- [MLT Framework](https://www.mltframework.org) and [Shotcut](https://shotcut.org) (GPL / LGPL), downloaded on first use
+- [whisper.cpp](https://github.com/ggerganov/whisper.cpp) (MIT), downloaded on first use
+- [Real-ESRGAN ncnn Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) (BSD-3), downloaded on first use
+- [Deno](https://deno.com) (MIT), downloaded on first use for YouTube
+- [SQLite](https://sqlite.org) (public domain)
+- [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) loader, for the sign-in window
