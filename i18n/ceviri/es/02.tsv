@@ -1,0 +1,140 @@
+1ead624 Automático (según el primer clip)
+b70fa3f 16:9 horizontal (YouTube)
+52db199 9:16 vertical (Reels, TikTok, Shorts)
+efd6b31 1:1 cuadrado
+358ba4d 4:5 (publicación de Instagram)
+9914fed 21:9 cine
+bde7aa2 Ajustar (bordes negros)
+6ddf1d6 Fondo desenfocado
+8033e98 Rellenar (recortar bordes)
+6786696 Desactivado
+2eb9cba Pantalla verde
+417f35e Pantalla azul
+adc11c5 Acercar
+05b1511 Alejar
+0770fa9 Personalizado: del inicio al final (fotograma clave)
+7c27ffa Aparecer
+e88db93 Deslizar desde abajo
+52500d2 Girar tono
+047e843 Color
+420941c Gira todos los colores en la rueda de color.
+4d0ce18 Intensidad
+d69c5f7 Aviva los colores apagados sin exagerar los tonos de piel.
+a14684b Desaturar (blanco y negro)
+b3a4572 Cuanto mayor la intensidad, más se acerca la imagen al blanco y negro.
+004edc9 Reducir el ruido de imagen
+ad47bde Nitidez
+f98d110 Limpia el grano en escenas oscuras.
+cdfbfea Enfoque inteligente
+120b886 Enfoca los detalles sin crear halos en los bordes (AMD CAS).
+ffc94f3 Grano de película
+820cfc2 Estilo
+2304232 Añade grano en movimiento como en una película de cine.
+ffd41f2 Bordes de dibujo animado
+4984227 Resalta los bordes con líneas oscuras de dibujo animado.
+1bab6f4 Pixelar
+6a74cad Divide la imagen en cuadros grandes (también para ocultar caras/matrículas).
+eec1494 Desplazamiento de color (glitch)
+b14b01e Desplaza los canales rojo y azul.
+7250268 Lente (ojo de pez)
+e5c2faa Curva la imagen como una cámara de acción.
+097058e No se pudo iniciar el motor profesional; se usa la vista previa simple. (%s)
+213e6b1 No se pudo preparar la vista previa: %s
+c92ec3f   Pausa
+7f8e0a0   Reproducir
+2ff7c1a No se pudo abrir este archivo:\n%s
+8eded03 Este archivo no tiene imagen. Puedes añadir archivos de audio con \"Música\".
+b9f6bd6 Este archivo no tiene audio o no se pudo abrir.
+a6a0dd0 No se pudo añadir este archivo como capa (no tiene imagen o no se pudo abrir).
+aebf7d1 Escribe tu texto aquí
+e55147b Archivos de audio y video\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\0Todos los archivos\0*.*\0\0
+9bc79f2 Videos y fotos\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\0Todos los archivos\0*.*\0\0
+7d1ce69 Añadir música
+e04d625 Añadir capa (logo, imagen o video pequeño)
+74ebead Añadir video o foto
+3573d96 Para dividir, lleva la línea roja al medio de un clip.
+1eaab71 Para eliminar, primero haz clic en un clip de la línea de tiempo.
+4f840cc Clip copiado. Ctrl+V para pegar.
+77b2819 Este clip no tiene audio.
+848e928 No se puede separar el audio de clips con velocidad cambiada o en reversa. Pon primero la velocidad en 1x.
+c1757c4 Audio separado: ahora puedes recortarlo y moverlo por separado en la pista de música.
+ef8bdcb Los clips de foto no necesitan congelar fotograma; basta con alargar su duración.
+1f6eced No se pudo capturar el fotograma.
+867b291 Música
+4295254 Texto
+76aee13 Capa
+bc17c1f Video
+3273351 + nueva pista
+7cff012   ·  %d.%02dx
+f3cd8f2   ·  en reversa
+8e4db68 %.100s  ·  tamaño %d%%
+9b6ae11 Para empezar, pulsa el botón \"Video\" o haz clic derecho en un video de la biblioteca y elige \"Añadir al editor\".
+759ef51 Poner un marcador aquí  (M)
+bf725ad Borrar todos los marcadores
+5c0a064 Ajustar todo el proyecto  (Z)
+f8a9492 Dividir en la línea roja\tS
+b40dc35 Copiar\tCtrl+C
+740b41d Pegar\tCtrl+V
+76d0c1e Duplicar\tCtrl+D
+5c3715d Separar el audio
+d593c2f Congelar fotograma (2 s)
+b2fc419 Eliminar\tSupr
+4be05dc Imagen
+a400edf Efecto
+e8bff35 Audio
+7263b83 Transición
+2c8a418 Texto
+8173539 Duración
+c3ecef8 s
+425657d Velocidad
+52a2e0a Reproducir al revés
+3868d97 Girar
+32d0150 Espejo
+eb6d5d2 Encuadre
+a672691 Movimiento
+7c38b54 Zoom inicial
+3741157 Zoom
+410c40b Horizontal inicial
+177fe62 Desplazar horizontal
+7f73c59 Vertical inicial
+e40c5b7 Desplazar vertical
+0797e19 Zoom final
+c457858 Horizontal final
+4ff5516 Vertical final
+da2e173 Acelerar / frenar suave
+a12ceef Añadir / quitar efecto…
+9b759d6 Filtro
+28e4aa7 Brillo
+4074042 Contraste
+5e35e54 Saturación
+7537261 Temperatura
+1c287ae Nitidez
+2db706d Desenfoque
+dab7d08 Viñeta
+1f4f8aa Restablecer los colores
+60dc9cf Silencio
+711e49c Mejorar el audio (reducir ruido)
+f84e4e6 Aparecer gradualmente
+a53463c Desvanecer
+d70e1cb Transición al siguiente
+704825a Duración de la transición
+898492f Congelar el fotograma de la línea roja
+5873081 Inicio
+721686a Aparecer
+fa6465c Desaparecer
+c40d2c3 Animación
+47bc88d Fuente
+0ed2de0 Tamaño
+141e669 Posición
+47dd7e3 Cuadro de fondo
+db32149 Posición horizontal
+90ffa6e Posición vertical
+67e55db Opacidad
+52dfec1 Quitar el fondo
+0406910 Sensibilidad
+117ba24 SÍ
+86fc112 NO
+d32d474 Quitar: %s
+d71715d Un clip puede tener como máximo 4 efectos
+ea89208 %s añadido. Ajusta la intensidad con el control deslizante; con ◆ puedes cambiarla con el tiempo.
+73ae847 CLIP DE FOTO

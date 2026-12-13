@@ -1,0 +1,140 @@
+1f47bd2 Raccourcis du lecteur
+72e825a Espace\tLecture / pause
+7b694e6 ← / →\tReculer / avancer de 10 secondes (60 secondes avec Maj)
+bc113e8 ↑ / ↓\tMonter / baisser le volume de 5
+8217fd6 [ / ]  ou  - / +\tRalentir / accélérer
+10d3ea8 Retour arrière\tRemettre la vitesse à 1x
+f76520d F  ·  Échap\tPlein écran  ·  quitter le plein écran
+d4182ee N  ·  P\tVidéo suivante  ·  précédente
+b2d6522 M  ·  R  ·  L  ·  V\tMuet  ·  boucle  ·  afficher/masquer la liste  ·  sous-titres
+60c1dfa Enregistreur d'écran
+aa6d496 Un enregistreur d'écran façon Bandicam. Les enregistrements utilisent l'encodeur matériel de ta carte graphique : 60 i/s fluides, petits fichiers. Au premier enregistrement, le programme choisit lui-même la meilleure méthode pour ton ordinateur.
+5f110ef Source\tPlein écran (lequel, si tu as plusieurs écrans), une seule fenêtre ou une zone choisie à la souris.
+3fdd62d FPS\t60 pour une image fluide, 30 pour des fichiers plus petits.
+1155f4b Qualité\tBasse (réduit en 720p, fichier le plus petit), Moyenne (recommandée), Haute (la plus nette).
+9e28c5a Son\tLe son de l'ordinateur et le micro s'activent séparément ; choisis le micro dans la liste.
+c122bf2 F9\tDémarrer / arrêter l'enregistrement. Fonctionne aussi programme réduit.
+bbf5854 F10\tPause / reprise. Les passages en pause ne sont pas dans la vidéo.
+d243e41 Pendant l'enregistrement, un petit panneau en haut de l'écran affiche la durée et la taille du fichier. À la fin, le fichier arrive dans Bibliothèque > Enregistrements.
+427c154 Enregistrer un jeu
+7cc1884 Les jeux sont capturés avec Windows Graphics Capture (la méthode d'OBS). Même si le jeu passe en plein écran ou change de résolution ou de réglage HDR, l'enregistrement ne s'arrête pas ; l'image marque une courte pause puis continue dans le même fichier.
+2ff2ade Pour un meilleur résultat, règle l'affichage du jeu sur \"Fenêtre sans bordure\" (Borderless). Dans GTA 5 : Paramètres > Graphismes > Type d'écran > Fenêtre sans bordure.
+7ac2822 Pour n'enregistrer que le jeu, choisis sa fenêtre dans Source > Une fenêtre ; les notifications et le bureau restent hors de l'enregistrement.
+61a5684 Éditeur
+91e8a4f Un éditeur façon Camtasia à quatre pistes : Texte, Calque (logo, image, petite vidéo), Vidéo et Musique. Tu peux aussi commencer par un clic droit sur une vidéo de la bibliothèque, puis \"Ajouter à l'éditeur\".
+b9035f4 Ajout\tLes boutons Vidéo, Musique, Texte et Calque en haut ajoutent des fichiers ou du texte.
+7029efd Montage\tFais glisser les clips sur la timeline ; attrape leurs bords pour les rogner. La ligne rouge est la position de lecture ; clique sur la timeline pour la déplacer.
+672e368 Propriétés\tSélectionne un clip : le panneau de droite ouvre ses réglages par onglets (vitesse, volume, fondus, couleur, recadrage, position, taille, police...). Les changements s'affichent tout de suite dans l'aperçu.
+54fcb7f Clic droit\tSur un clip : couper, copier, coller, dupliquer, séparer le son, arrêt sur image, supprimer. Sur la règle : placer un repère, afficher tout le projet.
+336a143 Projet\tEnregistre le projet et rouvre-le plus tard là où tu t'étais arrêté.
+da82e75 Exporter\tMP4 (1080p, 720p, 4K), H.265 (moitié moins lourd), AV1, GIF ou MP3 seul. Avec une carte graphique, l'export est bien plus rapide. Pour des coupes sans effets, \"Sans perte et instantané\" enregistre en quelques secondes sans aucune perte.
+c8970ab Mouvement\tDans l'onglet Image du clip, choisis Mouvement = \"Personnalisé\" et règle le zoom/décalage au début et à la fin (images clés).
+e86e87e Fond vert\tClique sur le calque, \"Supprimer l'arrière-plan\" = Fond vert. En pause, l'aperçu montre le vrai résultat.
+f83af3f Éditeur professionnel (Shotcut)
+3e3c4cd Pour les gros projets, le logiciel libre et gratuit Shotcut est relié : pistes vidéo et audio illimitées, images clés sur chaque réglage, des centaines d'effets, correction des couleurs et sous-titres automatiques à partir de la parole. Avec \"Ouvrir dans l'éditeur professionnel\" du menu Projet, ton projet (clips, musique, calques, textes) est transféré dans Shotcut. Tu peux aussi l'ouvrir par clic droit sur une vidéo de la bibliothèque. Il est téléchargé une seule fois (environ 190 Mo). Pour les sous-titres automatiques dans Shotcut : Sous-titres > Transcription de la parole (Speech to Text).
+2f6a210 Raccourcis de l'éditeur
+0ac36d2 S  ·  T  ·  M\tCouper à la ligne rouge  ·  ajouter du texte  ·  placer un repère
+b7ae02f Suppr\tSupprimer le clip sélectionné
+4da423d Ctrl+Z  ·  Ctrl+Y\tAnnuler  ·  rétablir
+6b79e9a Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\tCopier  ·  coller  ·  dupliquer
+b2a08c7 Ctrl+S\tEnregistrer le projet
+0b44f0b ← / →\t1 seconde (5 secondes avec Maj, 1 image avec Ctrl)
+781c0bc ,  ·  .\tUne image en arrière  ·  en avant
+c2eb844 Début  ·  Fin  ·  Z\tAu début  ·  à la fin  ·  afficher tout le projet
+bda8208 Ctrl + molette\tZoomer / dézoomer la timeline
+aad1b65 Où sont les fichiers ?
+66fdc2c Vidéos\t%V
+2fb1d47 Playlists\t%P
+ad05561 Enregistrements d'écran\t%R  (modifiable dans la Bibliothèque)
+dfda865 Fichiers de l'éditeur\t%E
+7bff6b3 Le programme ne nécessite aucune installation ; c'est un seul fichier .exe. Au premier lancement, il extrait les outils nécessaires dans son propre dossier et ajoute un raccourci au menu Démarrer.
+8c62415 Guide
+bc0cb71 Premier lancement : téléchargement des outils du programme... %d %%  (%d / %d Mo). Cela n'arrive qu'une fois.
+a3f37d6 Impossible d'obtenir les informations de mise à jour (vérifie ta connexion Internet).
+922928d La nouvelle version n'a pas pu être téléchargée ou est arrivée endommagée. Nouvel essai plus tard.
+54fef9f Impossible d'écrire la nouvelle version sur le disque (dossier protégé en écriture ou disque plein).
+18488a4 Impossible d'écrire la nouvelle version sur le disque.
+a602af0 L'emplacement des mises à jour n'est pas encore défini.
+ca2f141 Recherche de mises à jour déjà en cours...
+4071dc4 Recherche de mises à jour...
+324ccc8 Impossible de lancer la nouvelle version. Le programme réessaiera à la prochaine ouverture.
+8e2b64b Le programme est à jour (version %s).
+b7f3881 Impossible de vérifier les mises à jour.
+3cae0a3 VideoDownloader %ls est prêt. La nouvelle version s'ouvrira au prochain lancement.
+dd2fe01 Une nouvelle version de VideoDownloader est prête : %ls\n\n%ls%lsRedémarrer maintenant pour passer à la nouvelle version ?\n(Si tu réponds Non, le passage se fera au prochain lancement.)
+684a52b Termine d'abord l'enregistrement, les téléchargements ou l'export ; ensuite, ferme et rouvre simplement le programme.
+14409b6 VideoDownloader a été mis à jour en version %s.
+f6223bf L'emplacement de téléchargement n'est pas défini.
+728cd5d Premier lancement : téléchargement des outils du programme...
+8a5e7bc Impossible de télécharger les outils du programme. Vérifie ta connexion Internet et rouvre le programme.
+0e17ca9 Informations du paquet incorrectes.
+ddf8cb7 Impossible d'écrire dans le dossier temporaire.
+68a8f1e Les outils du programme n'ont pas pu être téléchargés ou sont arrivés endommagés. Vérifie ta connexion Internet et rouvre le programme.
+032ed29 Premier lancement : extraction des outils du programme...
+8daf748 Tout
+872c1fd Playlists
+996b155 Enregistrements
+bf386a0 Montages
+1d8f5a5 Date d'ajout
+94b6931 Nom
+6e8191e Aucune vidéo à lire.
+c16bc15 Cette playlist ne contient aucune vidéo.
+a16d876 %d vidéo(s) déplacée(s) vers la liste \"%.150s\".
+26e8bc1 Nom de la playlist (si elle existe déjà, les vidéos y sont ajoutées) :
+0069920 Sélectionne d'abord les éléments à supprimer.
+f1ea1a3 Supprimer la playlist \"%.200s\" et ses %d vidéo(s) ?\n\nElles seront déplacées dans la Corbeille.
+65b3c16 Supprimer \"%.200s\" ?\n\nCela sera déplacé dans la Corbeille.
+552c962 Supprimer les %d élément(s) sélectionné(s) ?\n\nIls seront déplacés dans la Corbeille.
+fe1e4ff Supprimé (dans la Corbeille).
+d5ee08f Certains éléments n'ont pas pu être supprimés.
+1a86700 Nouveau nom :
+61fc066 Une liste porte déjà ce nom.
+b914e5e Impossible de renommer.
+fd38f08 Playlist : %s\n\nNombre de vidéos : %d\nDurée totale : %s\nTaille totale : %s\nEmplacement : %s
+3425c06 %s\n\nDurée : %s\nTaille : %s\nRésolution : %dx%d\nFréquence d'images : %s i/s\nCodec : %s\nChaîne : %s\nAjouté le : %02d.%02d.%04d %02d:%02d\nSource : %s\nEmplacement : %s
+58a377a Vidéo (téléchargements)
+da83e5f + Nouvelle playlist...
+9a6eb0d Le programme se prépare encore, réessaie dans quelques secondes.
+5f61ebd %d vidéo(s) vont être recompressées dans le format le plus efficace (AV1). L'image reste presque identique à l'œil, et les fichiers perdent souvent la moitié de leur taille ou plus. Les fichiers déjà efficaces ne sont pas touchés.\n\nCela se fait en arrière-plan, en priorité minimale ; tu peux continuer à utiliser ton ordinateur. Si un enregistrement d'écran démarre, la compression attend.\n\nLes fichiers originaux sont envoyés dans la Corbeille (tu peux les restaurer).\n\nContinuer ?
+d8ef591 Compression mise en file d'attente. Elle se fera en arrière-plan.
+1fffd9a Ouvrir la liste
+d6075b4 Tout lire
+6025c18 Lire
+5d02e1b Lire seulement la sélection
+22c2315 Ajouter la sélection à l'éditeur
+03b3db7 Ajouter à l'éditeur
+16781c6 Ouvrir dans l'éditeur professionnel (Shotcut)
+d1833c8 Enregistrer la sélection pour partager (s'ouvre sur tout ordinateur sans réglage)
+b0d22fc Enregistrer pour partager (s'ouvre sur tout ordinateur sans réglage)
+66a5133 Arrêter le passage en 4K
+3f7d9c2 Rapide (bien pour les jeux, dessins animés, enregistrements d'écran)
+d09b8a8 Meilleure qualité (seulement jusqu'à 720p ; trop lent pour cette vidéo)
+b392f7b Meilleure qualité (pour les vraies prises de vue, très lent)
+57b77c0 Passer en 4K (IA)
+d778aa8 Compresser la sélection (prendre moins de place)
+32d72c2 Compresser le fichier (prendre moins de place)
+ed54db9 Afficher les détails
+e400a0e Afficher dans le dossier
+3af9b25 Ouvrir son dossier
+5e0cd6f Copier l'adresse du lien
+6636513 Ouvrir le lien dans le navigateur
+c2f94c7 Fusionner la sélection en une liste
+ea23503 Fusionner avec une autre liste
+4d6d2d0 Déplacer la sélection vers une liste
+b26ddf0 Déplacer vers une playlist
+d06298c Renommer...
+9cc1899 Supprimer la sélection
+08762e7 Supprimer...
+81702d3 Préparation d'une copie à partager (H.264 MP4)... Ensuite, le fichier est affiché dans son dossier et copié dans le presse-papiers.
+a27195f Lien copié dans le presse-papiers.
+74112cd Nouvelle liste
+3bc1c98 Trier : %s  ▾
+e5cd992 Rien ne correspond à la recherche.
+7157cef Cette liste ne contient aucune vidéo.
+cd36945 Aucun enregistrement pour l'instant. Tes enregistrements d'écran apparaîtront ici.
+3a45aeb Aucune vidéo montée pour l'instant.
+16e2b54 C'est vide ici. Copie un lien vidéo dans ton navigateur et appuie sur \"Coller le lien\" (ou Ctrl+V).
+c535802 En attente
+0cf0c04 En pause
+c1679e0 Erreur : %s
+3d8519b Démarrage...

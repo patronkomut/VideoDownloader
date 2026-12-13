@@ -1,0 +1,852 @@
+04c7ee8	Otomatik algıla
+fc74322	İnternete bağlanılamadı.
+437be53	Dosya yazılamadı.
+0fccf71	Konuşma tanıma modeli indirilemedi. Tekrar denediğinde kaldığı yerden devam eder.
+806eba8	Videonun sesi alınamadı.
+eec42f8	Konuşma yazıya dökülemedi (kod %d).
+6741b6a	Videoda anlaşılır bir konuşma bulunamadı.
+ac0f336	Konuşma tanıma modeli indiriliyor (yalnızca ilk seferde)... %%%d
+011c194	Otomatik altyazı: ses hazırlanıyor...
+fe5c13d	Otomatik altyazı: konuşma yazıya dökülüyor... %%%d
+e9c415d	Otomatik altyazı durduruldu.
+89bffa6	Otomatik altyazı yapılamadı.
+304351d	Otomatik altyazı eklendi: %d satır, ayrı bir yazı izinde. Yanlış kelimeleri yazıya tıklayıp düzeltebilirsin.
+c950547	Önce zaman çizelgesine konuşma içeren bir video ekle.
+113ab05	Otomatik altyazı profesyonel video motoruyla çalışır. Proje menüsünden \"Profesyonel video motoru\"nu aç.
+a7e618f	Otomatik altyazı, konuşmayı bu bilgisayarda (internete göndermeden) yazıya döker. Türkçe dahil 90'dan fazla dili tanır.\n\nBunun için konuşma tanıma modeli bir kez indirilir (yaklaşık %d MB).%s\n\nŞimdi indirilsin mi?
+e7daed2	\nBu en doğru modeldir; yavaş internette uzun sürebilir.
+b7d7073	Geçici dosya yazılamadı.
+278b9e5	Otomatik altyazı başladı...
+40e9832	Mikrofon
+4c926cd	En iyi
+cbabb7d	Yok
+9550c2d	İngilizce
+9274d5a	Tür:  %s  ▾
+16cf970	Oynatma listesi
+e3aa80f	Tek video
+6820af0	Biçim:  %s  ▾
+c012823	Ses (MP3)
+dfbe2b0	Video (MP4)
+62fa86c	Kalite:  %s  ▾
+bc198e7	Altyazı:  %s  ▾
+201c793	Kayıt yeri:  %.60s  ▾
+8fbab61	Seçenekler  ▾
+54df88e	\uE77F  Bağlantıyı yapıştır
+93df6ce	Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site (Ctrl+V)
+a67c7e2	İndirince küçültme, reklam bölümlerini çıkarma, giriş isteyen siteler, aynı anda kaç indirme
+2be79d4	Bağlantı bir listedeyse: yalnızca bu video mu, bütün oynatma listesi mi
+4a2a6d9	Video (MP4) ya da yalnızca ses (MP3)
+4e3fbb0	En iyi: videonun en yüksek çözünürlüğü ve 60 fps. Düşük seçim daha küçük dosya demek
+0a71131	Varsa Türkçe ve/veya İngilizce altyazıyı da indir
+d69d658	İndirilen dosyaların kaydedileceği klasör
+b36be45	Tek video  (linkte liste olsa bile sadece o video)
+665c7e9	Oynatma listesi  (listenin tamamı)
+2f3d8ee	Sadece ses (MP3)
+f38bdec	İndirince küçült (uyumlu biçimde kapalı: AV1 bu bilgisayarda/başkasında açılmayabilir)
+2d86f87	İndirince küçült – en küçük dosya (AV1, arka planda; zaten verimli olanlara dokunmaz)
+987b1bc	Otomatik (bu bilgisayar AV1 açabiliyor: en küçük dosya)
+640e846	Otomatik (bu bilgisayar AV1 açamıyor: her yerde açılan H.264)
+7535667	Her bilgisayarda açılsın (H.264 + AAC, başkalarına göndereceksen)
+4b605ab	Her zaman en küçük (AV1; bazı bilgisayarlarda eklenti ister)
+807ace3	Windows'a ücretsiz AV1 desteği ekle (Microsoft Store)...
+5276f20	Video biçimi
+fd1d65e	YouTube: sponsor/reklam bölümlerini videodan çıkar (SponsorBlock)
+f9c2598	Giriş isteyen sitelerde kayıtlı oturumu kullan (program içi giriş, Firefox, Edge, Chrome)
+253549a	Siteye giriş yap (program içi tarayıcı)...
+5caaaf7	Oturum dosyası yükle (cookies.txt)...
+2b36709	Kayıtlı girişleri unut
+f7f0010	Aynı anda 1 indirme (sırayla)
+a58c879	Aynı anda %d indirme
+c4116ad	Programı otomatik güncelle
+9577d3a	Güncellemeleri şimdi denetle  (sürüm %s)
+1a69769	Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.
+10d9d9f	Çerez dosyası (*.txt)\0*.txt\0Tüm dosyalar\0*.*\0
+ad45062	Oturum dosyası yüklendi.
+ab8c93c	Dosya kopyalanamadı.
+f2118a5	Kayıtlı oturum dosyası silindi. (Giriş penceresinde siteden çıkış yaparak oradaki girişi de kapatabilirsin.)
+8293802	Şu an: %s
+6465585	Klasörü aç
+5286b95	Başka bir klasör seç...
+62fc6e7	Varsayılana dön (Videolar\\VideoDownloader)
+ea1533c	Tek videoların ve seslerin indirileceği klasörü seç:
+09245a9	%s%%%d  ·  %.24s  ·  kalan %.24s
+119f4ca	MP3'e dönüştürülüyor...
+470bb66	Görüntü ve ses birleştiriliyor...
+b808882	Bu adreste video yok (sayfa bulunamadı). Bağlantıyı kontrol et.
+8d9846d	Bu video giriş gerektiriyor. Videoyu izlediğin tarayıcıda (en iyi Firefox) siteye giriş yap, tarayıcıyı kapat ve TEKRAR DENE'ye bas.
+cb3aa93	Bu sayfada indirilebilir video bulunamadı. Videonun kendi sayfasının bağlantısını dene.
+8f57a00	Site indirmeyi engelledi. Biraz sonra TEKRAR DENE'ye bas.
+203ea3d	Bu video bulunduğun ülkede yayınlanmıyor.
+63edc65	Bağlantı koptu. İnternetini kontrol et.
+58fdd2d	Bu video kopya korumalı (DRM). Yasal olarak indirilemez; ekran kaydı da korumalı görüntüyü siyah alır.
+b5a86bc	İnternete bağlı değilsin.
+2bbec63	İndirici güncelleniyor...
+5948839	İndirici başlatılamadı. Antivirüs engelliyor olabilir.
+ba72be0	Site korumalı, tarayıcı gibi bağlanılıyor...
+3e3caef	program içi giriş
+88991b9	Giriş gerekiyor: %s oturumun deneniyor...
+7a4bb28	Liste indirildi, ancak bazı videolar indirilemedi (%.200s).
+aa9a5db	İndirme tamamlandı: %.200s
+aca01f0	İndirme iptal edildi.
+3194bd3	Bu video giriş istiyor.\n\nSiteye program içinden giriş yapmak ister misin? Açılacak pencerede kendi hesabınla giriş yap, sonra \"Girişi tamamladım\"a bas; indirme kendiliğinden yeniden başlar.\n\n(Edge ve Chrome açıkken oturum bilgilerini kilitlediği için doğrudan okunamıyor. Bu pencere her tarayıcıdan bağımsız çalışır, girişin bir kez yapılması yeter.)
+8fef892	Giriş kaydedildi. İndirme yeniden deneniyor.
+fb21be4	Bir indirme tamamlanamadı. Satırdaki \"TEKRAR DENE\" ile yeniden deneyebilirsin.
+8f7bb38	Bu bir video bağlantısı değil.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı (https:// ile başlayan) kopyala.
+1be4f01	Kuyrukta çok fazla indirme var. Biraz bekle.
+2fdcb4d	Bu bağlantı bir oynatma listesi değil.\n\nTek video indirmek için \"Tür\" menüsünden \"Tek video\"yu seç.
+c413ba9	Bu bir oynatma listesi bağlantısı.\n\nListenin tamamını indirmek için \"Tür\" menüsünden \"Oynatma listesi\"ni seç.
+1820b4d	İndirme kuyruğa eklendi.
+9861a62	Program hâlâ hazırlanıyor, birkaç saniye bekle.
+4c2cab1	Panoda bir video bağlantısı yok.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı kopyala (Ctrl+C), sonra \"Bağlantıyı Yapıştır\"a bas.
+d0ea5dd	Beyaz
+e436489	Sarı
+b277684	Kırmızı
+8b21dae	Yeşil
+6461184	Mavi
+b95ff2a	Siyah
+21bce35	Sol üst
+a845a5e	Üst orta
+d5a18d5	Sağ üst
+f964648	Sol orta
+e3ee141	Tam orta
+757ada1	Sağ orta
+6be87ae	Sol alt
+4bd7ca9	Alt orta
+3e4b5c2	Sağ alt
+b6328e4	Çapraz geçiş
+74c583d	Siyaha geçiş
+458a28b	Beyaza geçiş
+72d10b2	Erime
+8b0e55d	Sola sil
+b4b5a58	Sağa sil
+13f925f	Sola kaydır
+c795b27	Sağa kaydır
+dd44f78	Yukarı kaydır
+19d80ca	Daire açılım
+7cecd24	Yakınlaşma
+dbb679c	Dairesel sil
+d73ab71	Yumuşak sola
+c4f7488	Siyah-beyaz
+5d87473	Sepya
+d2acb3c	Sinematik
+4bdbc2a	Canlı
+eceabee	Vintage
+80292b4	Sıcak
+6841b68	Soğuk
+222b07e	Dramatik
+196598a	Çapraz işlem
+0c1f961	Arial (kalın)
+9c56200	Verdana (kalın)
+130c156	Times (kalın)
+1ead624	Otomatik (ilk klibe göre)
+b70fa3f	16:9 yatay (YouTube)
+52db199	9:16 dikey (Reels, TikTok, Shorts)
+efd6b31	1:1 kare
+358ba4d	4:5 (Instagram gönderisi)
+9914fed	21:9 sinema
+bde7aa2	Sığdır (siyah kenar)
+6ddf1d6	Bulanık arka plan
+8033e98	Doldur (kenarları kırp)
+6786696	Kapalı
+2eb9cba	Yeşil ekran
+417f35e	Mavi ekran
+adc11c5	Yakınlaş
+05b1511	Uzaklaş
+0770fa9	Özel: başlangıçtan bitişe (anahtar kare)
+7c27ffa	Belirerek
+e88db93	Aşağıdan kayarak
+52500d2	Renk tonunu çevir
+047e843	Renk
+420941c	Tüm renkleri renk çemberinde döndürür.
+4d0ce18	Canlılık
+d69c5f7	Soluk renkleri canlandırır, ten rengini fazla bozmaz.
+a14684b	Renkleri soldur (siyah-beyaz)
+b3a4572	Yoğunluk arttıkça görüntü siyah-beyaza döner.
+004edc9	Görüntü gürültüsünü azalt
+ad47bde	Netlik
+f98d110	Karanlık sahnelerdeki karıncalanmayı temizler.
+cdfbfea	Akıllı netleştirme
+120b886	Ayrıntıları keskinleştirir, kenarlarda hale oluşturmaz (AMD CAS).
+ffc94f3	Film greni
+820cfc2	Stil
+2304232	Sinema filmi gibi hareketli gren ekler.
+ffd41f2	Çizgi film kenarları
+4984227	Kenarları çizgi film gibi koyu çizgilerle belirginleştirir.
+1bab6f4	Pikselleştir
+6a74cad	Görüntüyü büyük karelere böler (yüz/plaka gizleme için de).
+eec1494	Renk kayması (glitch)
+b14b01e	Kırmızı ve mavi kanalları kaydırır.
+7250268	Mercek (balık gözü)
+e5c2faa	Görüntüyü aksiyon kamerası gibi büker.
+097058e	Profesyonel motor açılamadı, basit önizleme kullanılıyor. (%s)
+213e6b1	Önizleme hazırlanamadı: %s
+c92ec3f	  Duraklat
+7f8e0a0	  Oynat
+2ff7c1a	Bu dosya açılamadı:\n%s
+8eded03	Bu dosyada görüntü yok. Ses dosyalarını \"Müzik\" ile ekleyebilirsin.
+b9f6bd6	Bu dosyada ses yok ya da açılamadı.
+a6a0dd0	Bu dosya katman olarak eklenemedi (görüntü yok ya da açılamadı).
+aebf7d1	Yazınızı buraya girin
+e55147b	Ses ve video dosyaları\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\0Tüm dosyalar\0*.*\0\0
+9bc79f2	Video ve fotoğraflar\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\0Tüm dosyalar\0*.*\0\0
+7d1ce69	Müzik ekle
+e04d625	Katman ekle (logo, resim ya da küçük video)
+74ebead	Video veya fotoğraf ekle
+3573d96	Bölmek için kırmızı çizgiyi bir klibin ortasına getir.
+1eaab71	Silmek için önce zaman çizelgesinde bir klibe tıkla.
+4f840cc	Klip kopyalandı. Yapıştırmak için Ctrl+V.
+77b2819	Bu klipte ses yok.
+848e928	Hızı değiştirilmiş ya da ters oynatılan kliplerin sesi ayrılamaz. Önce hızı 1x yap.
+c1757c4	Ses ayrıldı: artık müzik izinde ayrı olarak kırpabilir, taşıyabilirsin.
+ef8bdcb	Fotoğraf kliplerinde kare dondurmaya gerek yok; süresini uzatman yeterli.
+1f6eced	Kare alınamadı.
+867b291	Müzik
+4295254	Yazı
+76aee13	Katman
+bc17c1f	Video
+3273351	+ yeni iz
+7cff012	  ·  %d.%02dx
+f3cd8f2	  ·  ters
+8e4db68	%.100s  ·  boyut %%%d
+9b6ae11	Başlamak için \"Video\" düğmesine bas ya da kitaplıkta bir videoya sağ tıklayıp \"Editöre ekle\"yi seç.
+759ef51	Buraya işaret koy  (M)
+bf725ad	Tüm işaretleri temizle
+5c0a064	Tüm projeyi sığdır  (Z)
+f8a9492	Kırmızı çizgide böl\tS
+b40dc35	Kopyala\tCtrl+C
+740b41d	Yapıştır\tCtrl+V
+76d0c1e	Çoğalt\tCtrl+D
+5c3715d	Sesi ayrı parçaya al
+d593c2f	Kareyi dondur (2 sn)
+b2fc419	Sil\tDelete
+4be05dc	Görüntü
+a400edf	Efekt
+e8bff35	Ses
+7263b83	Geçiş
+2c8a418	Metin
+8173539	Süre
+c3ecef8	sn
+425657d	Hız
+52a2e0a	Ters oynat
+3868d97	Döndür
+32d0150	Aynala
+eb6d5d2	Çerçeveye
+a672691	Hareket
+7c38b54	Başta yakınlaştır
+3741157	Yakınlaştır
+410c40b	Başta yatay
+177fe62	Yatay kaydır
+7f73c59	Başta dikey
+e40c5b7	Dikey kaydır
+0797e19	Sonda yakınlaştır
+c457858	Sonda yatay
+4ff5516	Sonda dikey
+da2e173	Yumuşak hızlan / yavaşla
+a12ceef	Efekt ekle / kaldır…
+9b759d6	Filtre
+28e4aa7	Parlaklık
+4074042	Kontrast
+5e35e54	Doygunluk
+7537261	Sıcaklık
+1c287ae	Keskinlik
+2db706d	Bulanıklık
+dab7d08	Vinyet
+1f4f8aa	Renk ayarlarını sıfırla
+60dc9cf	Sessiz
+711e49c	Sesi iyileştir (gürültü azalt)
+f84e4e6	Yavaş belir
+a53463c	Yavaş kaybol
+d70e1cb	Sonrakine geçiş
+704825a	Geçiş süresi
+898492f	Kırmızı çizgideki kareyi dondur
+5873081	Başlangıç
+721686a	Yavaş açılış
+fa6465c	Yavaş kapanış
+c40d2c3	Animasyon
+47bc88d	Yazı tipi
+0ed2de0	Boyut
+141e669	Konum
+47dd7e3	Arka plan kutusu
+db32149	Yatay konum
+90ffa6e	Dikey konum
+67e55db	Opaklık
+52dfec1	Arka planı kaldır
+0406910	Hassasiyet
+117ba24	AÇIK
+86fc112	KAPALI
+d32d474	Kaldır: %s
+d71715d	Bir klipte en fazla 4 efekt olabilir
+ea89208	%s eklendi. Yoğunluğunu kaydırıcıyla ayarla; ◆ ile zaman içinde değiştirebilirsin.
+73ae847	FOTOĞRAF KLİBİ
+af7be66	VİDEO KLİBİ
+c076519	MÜZİK
+ad09bb3	YAZI
+2366994	KATMAN
+179e7ae	ÖZELLİKLER
+02393f8	Zaman çizelgesinde bir klibe tıkla; ayarları burada görünür.\n\nKenarı sürükle: kırp  ·  Klibi sürükle: taşı\nS: böl  ·  Delete: sil  ·  Ctrl+C / V / D\nBoşluk veya K / L: duraklat / oynat\nJ: 1 sn geri  ·  , ve . : kare kare\nM: işaret  ·  Z: tümünü sığdır\nCtrl + tekerlek: yakınlaştır\nCtrl+Z / Ctrl+Y: geri al / yinele\nCtrl+S: projeyi kaydet
+b92f262	Ekranda %s
+d2edfd9	Kaynaktan %s – %s  ·  %s
+386da6f	%s anında başlar  ·  %s
+dbcb4c3	Ekranda %s – %s
+152ed71	Anahtar kare: kırmızı çizginin olduğu anda bu ayarın değerini kaydeder. Başka bir anda değeri değiştirince ayar iki kare arasında yavaşça değişir. Tekrar tıklayınca kare silinir.
+a71f137	Önce zaman çizelgesine en az bir video veya fotoğraf ekle.
+9d86abe	ilk klibe göre
+8291cac	MP4 – kaynak kalitesi (%dx%d)
+ff15720	MP4 – 1080p (YouTube, Instagram, TikTok)
+966e141	MP4 – 720p (küçük dosya)
+b480deb	MP4 – H.265 (yarı boyut, yeni cihazlar)
+df63b75	Kaynak kalitesi
+f00cfcf	MP4 – AV1 (en küçük dosya; YouTube'a yüklemeye uygun, dışa aktarma daha uzun sürer)
+0ee84ec	Kayıpsız ve anında – yeniden kodlamadan (kalite hiç düşmez; kesimler en yakın anahtar kareye denk gelir)
+4845def	Kayıpsız ve anında – yalnızca efektsiz kesme/birleştirme projelerinde
+a05cfb8	GIF (sessiz, kısa klipler için)
+a7310d2	Sadece ses – MP3
+449a649	Yüksek (büyük dosya)
+c69f6e1	Normal (önerilen)
+d2a85f7	Küçük dosya
+f11a646	Video kalitesi
+4e8a743	Kesilmiş video %04d-%02d-%02d %02d.%02d
+8a6299e	Dosyanın adı (\"Düzenlenenler\" bölümüne kaydedilir):
+a2620e0	  Kaydediliyor...
+d96697a	Kayıpsız kaydediliyor (yeniden kodlama yok)...
+f90c6a0	Düzenlenmiş ses %04d-%02d-%02d %02d.%02d
+4504c16	Düzenlenmiş video %04d-%02d-%02d %02d.%02d
+43cf010	  İptal  (%0)
+b0a49e9	Dışa aktarılıyor...
+5fb7807	  İptal  (%%%d)
+fdc9299	Dışa aktarılıyor... %%%d
+0235cd9	  Dışa aktar  ▾
+1c8999b	Hazır: %s
+b76a65f	Dosya hazır ve \"Düzenlenenler\" bölümüne kaydedildi.\n\nŞimdi açmak ister misin?
+5f6ee55	Dışa aktarma iptal edildi.
+36fcdde	Dışa aktarma başarısız oldu.
+bd7b0cd	Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.
+9af249f	Dışa aktarılamadı. Kliplerden biri bozuk ya da silinmiş olabilir.\n\nAyrıntı:\n%s
+24947ba	(bilgi yok)
+92ad54c	Proje kaydedildi.
+8abf466	Projem.vdproje
+defff07	VideoDownloader projesi\0*.vdproje\0\0
+5108525	Projeyi kaydet
+791b51d	Yeni proje
+e557e8e	Proje aç...
+29cee93	Projeyi kaydet\tCtrl+S
+51cab17	Farklı kaydet...
+475781c	Görüntü oranı
+9f8c870	Ses seviyesini eşitle (YouTube standardı, -14 LUFS)
+47ac7b2	Konuşma olunca müziği otomatik kıs (profesyonel motor kapalıyken)
+0fd3da1	Konuşma olunca müziği otomatik kıs
+000d5d3	Ses ayarları (dışa aktarmada)
+c925e02	Otomatik altyazıyı durdur
+96fe27d	En doğru (önerilen, ilk kullanımda ~550 MB model iner)
+17a79ea	Hızlı (ilk kullanımda ~180 MB model iner)
+3bfab76	Konuşma dili: %s
+f5dce2b	Otomatik altyazı (konuşmayı yazıya dök)
+831387b	Önizlemedeki kareyi resim olarak kaydet (PNG)
+f554446	Profesyonel video motoru (Shotcut motoru: önizleme = dışa aktarma, saydam yeşil ekran)
+0a7e50a	Shotcut'ta aç (çoklu iz, anahtar kare, otomatik altyazı...)
+763459d	Zaman çizelgesi temizlensin mi?\n\n(Videoların silinmez; Geri al ile geri getirebilirsin.)
+83850c8	Proje aç
+8732979	Proje açıldı.
+fcc6e5f	Basit önizleme kullanılıyor.
+27eace8	Önizlemede gösterilen bir kare yok.
+b596983	Kare %04d-%02d-%02d %02d.%02d.%02d.png
+a863387	Kare kaydedildi: %s
+e4b9c95	Kare kaydedilemedi.
+3db2453	  Video
+e1e9053	  Müzik
+302ba59	  Yazı
+a3af19a	  Katman
+6f6dfac	  Böl
+4ea3e25	  Sil
+832ac01	  Proje  ▾
+0fa4c62	Ana video izine video veya fotoğraf ekle
+11952a4	Arka plan müziği ya da ses ekle
+c00708a	Yazı ekle (T)
+fc6e37d	Logo, resim ya da küçük video ekle (resim içinde resim)
+23c4787	Kırmızı çizginin olduğu yerden böl (S)
+338571e	Seçili klibi sil (Delete)
+5befedf	Geri al (Ctrl+Z)
+01adba1	Yinele (Ctrl+Y)
+4038715	Yakınlaştır (Ctrl + tekerlek)
+b3ea112	Uzaklaştır
+adce344	Yapışma: klipler birbirine, işaretlere ve kırmızı çizgiye yapışır
+fba99ba	Önizlemeyi oynat / duraklat (Boşluk)
+dcf4c34	Yeni proje, proje aç, kaydet
+d17f462	Videoyu MP4 (H.264/H.265), GIF ya da MP3 olarak kaydet
+7942a44	Zaman çizelgesi: klipleri sürükle, kenarlarından kırp, kırmızı çizgiyi tıklayarak konumlan
+acc9313	Oran: otomatik
+bb64294	Oran: %s
+feee217	Shotcut projeleri
+0ba7104	Proje %04d-%02d-%02d %02d.%02d
+a117de3	Proje dosyası yazılamadı.
+2a87b9c	Motor işlevi bulunamadı: %S
+8c61b46	Motor kurulu değil.
+77748aa	Motor yüklenemedi (hata %lu).
+b7d6633	Motor başlatılamadı.
+d7a6911	Proje motorda açılamadı.
+3eadb7c	Ses çıkışı açılamadı.
+cdb4622	Önizleme başlatılamadı.
+2632108	Hızlı başlangıç
+95f0171	VideoDownloader dört bölümden oluşur: Kitaplık (indirme ve izleme), Ekran kaydı, Editör ve bu Rehber. Bölümler arasında üstteki sekmelerle geçersin. Herhangi bir düğmenin üstünde fareyi biraz beklettiğinde ne işe yaradığını anlatan kısa bir not çıkar.
+26dcc2d	Tarayıcıda videonun adresini kopyala. YouTube'un yanında Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit ve 1800'den fazla site desteklenir. Listede olmayan sitelerde de sayfadaki video bulunmaya çalışılır.
+ce82ae9	Giriş isteyen bir videoda (ör. özel Instagram gönderisi) program, bilgisayarındaki tarayıcının oturumunu otomatik dener. En sorunsuz Firefox ile çalışır: siteye Firefox'ta giriş yap, Firefox'u kapat ve TEKRAR DENE'ye bas.
+bf63b45	Seçenekler > \"İndirince küçült\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir.
+1319b98	Kitaplık sekmesinde \"Bağlantıyı yapıştır\"a bas (ya da Ctrl+V). İndirme hemen başlar ve listenin en üstünde ilerlemesi görünür.
+e045947	İndirme bitince videoya çift tıkla: oynatıcı açılır.
+3c407c4	Video ve oynatma listesi indirme
+99ffbc9	Bağlantı düğmesinin yanındaki açılır seçenekler bir sonraki indirmeyi belirler. Seçimlerin hatırlanır.
+1c32582	Kapsam\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır.
+7e68ff5	Biçim\tVideo (MP4) ya da yalnızca ses (MP3).
+1ea1481	Kalite\t\"En iyi\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur.
+7f4330c	Altyazı\tVarsa Türkçe, İngilizce ya da ikisini birden indirir. Oynatıcıda V tuşuyla açıp kapatırsın.
+d913c54	Klasör\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\VideoDownloader.
+cf31f7e	İndirme satırındaki düğmelerle duraklatıp devam ettirebilir ya da iptal edebilirsin. Program kapanırsa yarım kalan indirmeyi daha sonra \"Devam\" ile kaldığı yerden sürdürürsün.
+e150e0a	Kitaplık
+3eb321e	İndirdiğin, kaydettiğin ve editörde hazırladığın her şey burada listelenir. 4K Video Downloader+ ile indirdiğin videolar ve oynatma listeleri de otomatik olarak burada görünür; yeniden indirmen gerekmez.
+1c04cd8	Sekmeler\tTümü, Video, Ses, Oynatma listeleri, Kayıtlar ve Düzenlenenler.
+48756ca	Arama\tArama kutusuna yazdıkça liste süzülür.
+b26c1a3	Sırala\tEklenme tarihi, ad, boyut ya da süre.
+25d3a47	Oynatma listesi\tSatıra çift tıkla ya da sağdaki oka bir kez tıkla: liste açılır. \"Geri\" (ya da Backspace) ile dönersin. Liste içindeki videolar YouTube'daki sırasıyla gösterilir.
+c2bc31e	Seçenekler\tBir satıra sağ tıkla ya da sağdaki ⋮ simgesine bas: oynat, editöre ekle, dosyayı küçült, klasörde göster, bağlantıyı kopyala, oynatma listesine taşı, yeniden adlandır, sil.
+0ce39e0	Çoklu seçim\tCtrl ya da Shift ile birden çok satır seç; Ctrl+A hepsini seçer. Delete seçilenleri siler, Enter oynatır.
+34c912f	Yeni liste\tBoş bir oynatma listesi açar. Videoları sağ tık > \"Oynatma listesine taşı\" ile içine alırsın.
+92b1602	Oynatıcı
+e8f5021	Oynatıcı kendi penceresinde, programdan bağımsız çalışır: ana programı kapatsan da video oynamaya devam eder. Kitaplıktan yeni bir video açtığında aynı oynatıcı penceresi kullanılır.
+ba69130	Videoya tıkla\tDuraklat / devam et.
+3963d6c	Videoya çift tıkla\tTam ekran ile pencere arasında geç.
+bfa3c5b	Kontrol paneli\tVideo oynarken fare 2,5 saniye hareket etmezse alttaki panel ve imleç gizlenir; fareyi oynatınca geri gelir. Video duraklatıldığında panel açık kalır.
+8c63ddb	Hız\t0,25x ile 4x arası hazır düğmeler, ya da kutuya istediğin değeri yaz (ör. 2.63) ve Enter'a bas. 0,05x ile 16x arası desteklenir; ses perdesi bozulmaz.
+2497099	Ses\tKaydırıcıyı sürükle, fare tekerleğini çevir ya da kutuya 0–150 arası bir değer yaz.
+4d975e4	Döngü\tKapalı → bu videoyu tekrarla → bütün listeyi tekrarla.
+1f47bd2	Oynatıcı kısayolları
+72e825a	Boşluk\tOynat / duraklat
+7b694e6	← / →\t10 saniye geri / ileri (Shift ile 60 saniye)
+bc113e8	↑ / ↓\tSesi 5 artır / azalt
+8217fd6	[ / ]  ya da  - / +\tYavaşlat / hızlandır
+10d3ea8	Backspace\tHızı 1x'e döndür
+f76520d	F  ·  Esc\tTam ekran  ·  tam ekrandan çık
+d4182ee	N  ·  P\tSonraki  ·  önceki video
+b2d6522	M  ·  R  ·  L  ·  V\tSessiz  ·  döngü  ·  listeyi göster/gizle  ·  altyazı
+60c1dfa	Ekran kaydı
+aa6d496	Bandicam benzeri ekran kaydedici. Kayıtlar ekran kartının donanım kodlayıcısıyla alınır: 60 fps akıcı görüntü, küçük dosya. Program bilgisayarına en uygun yöntemi ilk kayıtta kendisi seçer.
+5f110ef	Kaynak\tTam ekran (birden çok monitör varsa hangisi), tek bir pencere ya da fareyle seçtiğin bir bölge.
+3fdd62d	FPS\t60 akıcı görüntü için, 30 daha küçük dosya için.
+1155f4b	Kalite\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net).
+9e28c5a	Ses\tBilgisayar sesi ve mikrofon ayrı ayrı açılıp kapatılır; mikrofonu listeden seçersin.
+c122bf2	F9\tKaydı başlat / bitir. Program küçültülmüşken de çalışır.
+bbf5854	F10\tDuraklat / devam et. Duraklatılan kısımlar videoya girmez.
+d243e41	Kayıt sırasında ekranın üstünde küçük bir panel süreyi ve dosya boyutunu gösterir. Kayıt bitince dosya Kitaplık > Kayıtlar sekmesine düşer.
+427c154	Oyun kaydı
+7cc1884	Oyunlar Windows Graphics Capture ile yakalanır (OBS'nin kullandığı yöntem). Oyun tam ekrana geçse, çözünürlüğünü ya da HDR ayarını değiştirse bile kayıt kesilmez; görüntü kısa bir an duraksayıp aynı dosyada sürer.
+2ff2ade	En iyi sonuç için oyunun görüntü ayarını \"Kenarlıksız pencere\" (Borderless) yap. GTA 5'te: Ayarlar > Grafik > Ekran Türü (Screen Type) > Kenarlıksız pencere.
+7ac2822	Yalnızca oyunu kaydetmek için Kaynak > Bir pencere menüsünden oyunun penceresini seç; bildirimler ve masaüstü kayda girmez.
+61a5684	Editör
+91e8a4f	Camtasia benzeri, dört izli bir düzenleyici: Yazı, Katman (logo, resim, küçük video), Video ve Müzik. Kitaplıkta bir videoya sağ tıklayıp \"Editöre ekle\" ile de başlayabilirsin.
+b9035f4	Ekleme\tÜstteki Video, Müzik, Yazı ve Katman düğmeleriyle dosya ya da yazı eklersin.
+7029efd	Düzenleme\tKlipleri zaman çizelgesinde sürükle; kenarlarından tutup kırp. Kırmızı çizgi oynatma konumudur; çizelgeye tıklayarak taşırsın.
+672e368	Özellikler\tBir klibi seçince sağdaki panelde hız, ses, solma, renk, kırpma, konum, boyut, yazı tipi gibi ayarlar sekmeler halinde açılır. Değişiklik önizlemede anında görünür.
+54fcb7f	Sağ tık\tKlip üzerinde: böl, kopyala, yapıştır, çoğalt, sesi ayrı parçaya al, kareyi dondur, sil. Cetvel üzerinde: işaret koy, tüm projeyi sığdır.
+336a143	Proje\tProjeyi kaydedip sonra kaldığın yerden açarsın.
+da82e75	Dışa aktar\tMP4 (1080p, 720p, 4K), H.265 (yarı boyut), AV1, GIF ya da yalnızca MP3. Ekran kartı varsa onunla çok daha hızlı aktarılır. Efektsiz kesimlerde \"Kayıpsız ve anında\" seçeneği kaliteyi hiç düşürmeden saniyeler içinde kaydeder.
+c8970ab	Hareket\tKlibin Görüntü sekmesinde Hareket = \"Özel\" seçip baştaki ve sondaki yakınlaştırma/kaydırmayı ayarlarsın (anahtar kare).
+e86e87e	Yeşil ekran\tKatmana tıkla, \"Arka planı kaldır\" = Yeşil ekran. Durdurunca önizleme gerçek sonucu gösterir.
+f83af3f	Profesyonel editör (Shotcut)
+3e3c4cd	Daha büyük projeler için ücretsiz ve açık kaynaklı Shotcut bağlıdır: sınırsız video ve ses izi, her ayarda anahtar kare, yüzlerce efekt, renk düzeltme ve konuşmadan otomatik altyazı. Proje menüsünden \"Profesyonel editörde aç\" dediğinde buradaki projen (klipler, müzik, katmanlar, yazılar) Shotcut'a aktarılır. Kitaplıkta bir videoya sağ tıklayıp da açabilirsin. İlk kullanımda bir kez indirilir (yaklaşık 190 MB). Otomatik altyazı için Shotcut'ta Altyazılar > Konuşmayı yazıya dök (Speech to Text) kullanılır.
+2f6a210	Editör kısayolları
+0ac36d2	S  ·  T  ·  M\tKırmızı çizgide böl  ·  yazı ekle  ·  işaret koy
+b7ae02f	Delete\tSeçili klibi sil
+4da423d	Ctrl+Z  ·  Ctrl+Y\tGeri al  ·  yinele
+6b79e9a	Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\tKopyala  ·  yapıştır  ·  çoğalt
+b2a08c7	Ctrl+S\tProjeyi kaydet
+0b44f0b	← / →\t1 saniye (Shift ile 5 saniye, Ctrl ile 1 kare)
+781c0bc	,  ·  .\tBir kare geri  ·  ileri
+c2eb844	Home  ·  End  ·  Z\tBaşa  ·  sona  ·  tüm projeyi sığdır
+bda8208	Ctrl + tekerlek\tZaman çizelgesini yakınlaştır / uzaklaştır
+aad1b65	Dosyalar nerede?
+66fdc2c	Videolar\t%V
+2fb1d47	Oynatma listeleri\t%P
+ad05561	Ekran kayıtları\t%R  (Kitaplık'ta değiştirilebilir)
+dfda865	Editör çıktıları\t%E
+7bff6b3	Program kurulum gerektirmez; tek bir .exe dosyasıdır. İlk açılışta gerekli araçları kendi klasörüne çıkarır ve Başlat menüsüne kısayol ekler.
+8c62415	Rehber
+bc0cb71	İlk açılış: program araçları indiriliyor... %%%d  (%d / %d MB). Bu yalnızca bir kez yapılır.
+a3f37d6	Güncelleme bilgisine ulaşılamadı (internet bağlantısını kontrol et).
+922928d	Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek.
+54fef9f	Yeni sürüm diske yazılamadı (klasör yazmaya kapalı ya da disk dolu olabilir).
+18488a4	Yeni sürüm diske yazılamadı.
+a602af0	Güncelleme yeri henüz ayarlanmadı.
+ca2f141	Güncelleme zaten denetleniyor...
+4071dc4	Güncelleme denetleniyor...
+324ccc8	Yeni sürüm başlatılamadı. Program bir dahaki açılışta tekrar dener.
+8e2b64b	Program güncel (sürüm %s).
+b7f3881	Güncelleme denetlenemedi.
+3cae0a3	VideoDownloader %ls hazır. Programı bir dahaki açışında yeni sürüm açılacak.
+dd2fe01	VideoDownloader'ın yeni sürümü hazır: %ls\n\n%ls%lsŞimdi yeniden başlatılıp yeni sürüme geçilsin mi?\n(Hayır dersen bir dahaki açılışta geçilir.)
+684a52b	Önce kaydı, indirmeleri ya da dışa aktarmayı bitir; sonra programı kapatıp açman yeterli.
+14409b6	VideoDownloader %s sürümüne güncellendi.
+f6223bf	İndirme yeri ayarlı değil.
+728cd5d	İlk açılış: program araçları indiriliyor...
+8a5e7bc	Program araçları indirilemedi. İnternet bağlantını kontrol edip programı yeniden aç.
+0e17ca9	Paket bilgisi hatalı.
+ddf8cb7	Geçici klasöre yazılamadı.
+68a8f1e	Program araçları indirilemedi ya da bozuk geldi. İnternet bağlantını kontrol edip programı yeniden aç.
+032ed29	İlk açılış: program araçları açılıyor...
+8daf748	Tümü
+872c1fd	Oynatma listeleri
+996b155	Kayıtlar
+bf386a0	Düzenlenenler
+1d8f5a5	Eklenme tarihi
+94b6931	Ad
+6e8191e	Oynatılacak video yok.
+c16bc15	Bu oynatma listesinde video yok.
+a16d876	%d video \"%.150s\" listesine taşındı.
+26e8bc1	Oynatma listesinin adı (var olan bir adsa ona eklenir):
+0069920	Önce silmek istediğin öğeleri seç.
+f1ea1a3	\"%.200s\" oynatma listesi ve içindeki %d video silinsin mi?\n\nGeri dönüşüm kutusuna taşınır.
+65b3c16	\"%.200s\" silinsin mi?\n\nGeri dönüşüm kutusuna taşınır.
+552c962	Seçilen %d öğe silinsin mi?\n\nGeri dönüşüm kutusuna taşınır.
+fe1e4ff	Silindi (geri dönüşüm kutusunda).
+d5ee08f	Bazı öğeler silinemedi.
+1a86700	Yeni ad:
+61fc066	Bu adda bir liste zaten var.
+b914e5e	Yeniden adlandırılamadı.
+fd38f08	Oynatma listesi: %s\n\nVideo sayısı: %d\nToplam süre: %s\nToplam boyut: %s\nKonum: %s
+3425c06	%s\n\nSüre: %s\nBoyut: %s\nÇözünürlük: %dx%d\nKare hızı: %s fps\nKodek: %s\nKanal: %s\nEklenme: %02d.%02d.%04d %02d:%02d\nKaynak: %s\nKonum: %s
+58a377a	Video (indirilenler)
+da83e5f	+ Yeni oynatma listesi...
+9a6eb0d	Program hâlâ hazırlanıyor, birkaç saniye sonra tekrar dene.
+5f61ebd	%d video en verimli biçimle (AV1) yeniden sıkıştırılacak. Görüntü kalitesi gözle neredeyse aynı kalır, dosya genelde yarı yarıya ya da daha fazla küçülür. Zaten verimli olan dosyalara dokunulmaz.\n\nİşlem arka planda, en düşük öncelikte yapılır; bilgisayarı kullanmaya devam edebilirsin. Ekran kaydı başlarsa küçültme bekler.\n\nOrijinal dosyalar Geri Dönüşüm Kutusu'na gönderilir (istersen geri alabilirsin).\n\nDevam edilsin mi?
+d8ef591	Küçültme sıraya alındı. Arka planda yapılacak.
+1fffd9a	Listeyi aç
+d6075b4	Tümünü oynat
+6025c18	Oynat
+5d02e1b	Sadece seçilenleri oynat
+22c2315	Seçilenleri editöre ekle
+03b3db7	Editöre ekle
+16781c6	Profesyonel editörde aç (Shotcut)
+d1833c8	Seçilenleri paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)
+b0d22fc	Paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)
+66a5133	4K'ya yükseltmeyi durdur
+3f7d9c2	Hızlı (oyun, çizgi film, ekran kaydı için iyi)
+d09b8a8	En iyi kalite (yalnızca 720p ve altı videolar için; bu video için çok yavaş olur)
+b392f7b	En iyi kalite (gerçek çekimler için, çok yavaş)
+57b77c0	4K'ya yükselt (yapay zeka)
+d778aa8	Seçilenleri küçült (daha az yer kaplasın)
+32d72c2	Dosyayı küçült (daha az yer kaplasın)
+ed54db9	Detayları göster
+e400a0e	Klasörde göster
+3af9b25	Klasörünü aç
+5e0cd6f	Bağlantı adresini kopyala
+6636513	Bağlantıyı tarayıcıda aç
+c2f94c7	Seçilenleri tek listede birleştir
+ea23503	Başka listeyle birleştir
+4d6d2d0	Seçilenleri listeye taşı
+b26ddf0	Oynatma listesine taşı
+d06298c	Yeniden adlandır...
+9cc1899	Seçilenleri sil
+08762e7	Sil...
+81702d3	Paylaşım kopyası hazırlanıyor (H.264 MP4)... Bitince dosya klasörde gösterilir ve panoya kopyalanır.
+a27195f	Bağlantı panoya kopyalandı.
+74112cd	Yeni liste
+3bc1c98	Sırala: %s  ▾
+e5cd992	Aramaya uyan bir şey yok.
+7157cef	Bu listede video yok.
+cd36945	Henüz kayıt yok. Ekran kayıtların burada toplanacak.
+3a45aeb	Henüz düzenlenmiş video yok.
+16e2b54	Burası boş. Tarayıcıdan bir video bağlantısı kopyala ve \"Bağlantıyı yapıştır\"a bas (ya da Ctrl+V).
+c535802	Sırada bekliyor
+0cf0c04	Duraklatıldı
+c1679e0	Hata: %s
+3d8519b	Başlatılıyor...
+3756873	Duraklat
+555367e	Tekrar dene
+1b63a28	Devam
+d38bc7b	Kaldır
+85e2d08	İptal
+fb23dc1	Oynatma listesi · %d video · %s · %s
+beff8a1	Oynatma listesi · %d video · %s
+a3adf15	 · 4K Video Downloader+
+6f79b9a	 · %dp
+9d3321a	 · %dfps
+c5af8be	Kitaplıkta ara...
+d77ddf9	Sırala: Eklenme tarihi  ▾
+6f30370	\uE710  Yeni liste
+9950d18	\uE8B7  Kayıt klasörünü değiştir
+67a3660	\uE838  Klasörü aç
+7530d77	\uE72B  Geri
+bfbe160	\uE768  Tümünü oynat
+4c3a6d7	İndirilen ve kaydedilen her şey
+d68e8f0	Yalnızca videolar
+e0171fb	Yalnızca ses dosyaları (MP3 vb.)
+d720a19	Oynatma listeleri (4K Video Downloader+ listeleri dahil)
+268756d	Ekran kayıtları
+e2f55d7	Editörden dışa aktarılan videolar
+cb14387	Ada göre ara; yazdıkça liste süzülür
+39bcfdc	Sıralama ölçütünü seç
+0f952d0	Boş bir oynatma listesi oluştur; videoları sağ tıklayıp listeye ekleyebilirsin
+0745cb2	Ekran kayıtlarının kaydedileceği klasörü değiştir
+c6b7aa7	Bu bölümün klasörünü Dosya Gezgini'nde aç
+0a67693	Oynatma listelerine geri dön (Backspace)
+de5b535	Listedeki bütün videoları sırayla oynat
+e6ae000	Çift tıkla: oynat · Listedeki ok: listeyi aç · Sağ tık ya da ⋮: yeniden adlandır, sil, listeye ekle, editörde aç
+1b2e51e	%d öğe · %s · %s
+13afb82	%d öğe · %s
+ba5c13a	Bu bölümde oynatılacak video yok.
+387ba5a	Varsayılana dön (Videolar\\VideoDownloader\\Kayıtlar)
+8881df4	Ekran kayıtlarının kaydedileceği klasörü seç:
+b8570a9	Kayıt klasörü değiştirildi.
+4dcc666	Kayıt klasörü varsayılana döndü.
+9287a23	Program içi giriş penceresi için Microsoft Edge WebView2 bileşeni bulunamadı.\n\nWindows 10 ve 11'de normalde yüklüdür. Yüklemek için: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+bd0f9b4	Siteye giriş yap – VideoDownloader
+3af6000	Aşağıda siteye kendi hesabınla giriş yap (gerekirse videonun sayfasını aç). Bitince yeşil düğmeye bas. Giriş bilgilerin yalnızca bu bilgisayarda kalır.
+5819778	Git
+353b687	  Girişi tamamladım
+14d2482	Vazgeç
+975b928	Giriş penceresi açılamadı (WebView2 başlatılamadı).
+7f66401	VideoDownloader - video indir, izle, kaydet, düzenle
+001fecf	Programın dili değiştirildi. Program şimdi yeniden başlatılsın mı?\n\n(Hayır dersen bir dahaki açılışta geçerli olur.)
+490f4a4	\uE8F1  Kitaplık
+09e3b63	\uE7C8  Ekran kaydı
+25e1c20	\uE70F  Editör
+5118e63	İndirme, indirilen videolar, oynatma listeleri ve kayıtlar
+301be53	Ekranı ya da bir pencereyi sesli kaydet (Bandicam benzeri)
+8f7c3f4	Videoları kes, birleştir, yazı/müzik/logo ekle ve dışa aktar
+dddae25	\uE897  Rehber
+5e3ca26	Programın her özelliğinin nasıl kullanıldığını anlatan rehber ve kısayollar
+9b459ac	Programın dili
+afd7106	Hazır. Tarayıcıdan bir video bağlantısı kopyala ve \"Bağlantıyı Yapıştır\"a bas (ya da Ctrl+V).
+d533601	Program dosyaları hazırlanamadı. Antivirüs engellemiş olabilir; programı yeniden aç.
+f4da495	Kayıt devam ediyor. Kaydı bitirip çıkmak istiyor musun?\n\n(Hayır dersen program açık kalır.)
+41b8f9d	Devam eden indirmeler var. Yine de çıkılsın mı?\n\n(Sonra programı açıp \"DEVAM\" ile kaldığı yerden sürdürebilirsin.)
+fd4e7fe	Editörde dışa aktarma sürüyor. Yine de çıkılsın mı?
+3df12bd	İnternete bağlı değilsin. İndirdiğin videoları yine de izleyebilirsin.
+4ead9c6	İnternete bağlı değilsin.\n\nYeni video veya oynatma listesi indirmek için internete bağlan.\nDaha önce indirdiğin videoları internetsiz izleyebilirsin.
+65b3084	Hazırlanıyor, lütfen bekleyin...
+6cc3ac5	\uE8EE  Döngü: Kapalı
+0d3ece0	\uE8ED  Döngü: Bu video
+f4959a6	\uE8EE  Döngü: Tüm liste
+a3557f4	\uE8EE
+90a1b37	\uE8ED
+7a32b80	\uE8EE  Tümü
+40b7313	\uE73F  Pencere
+8ad1d31	\uE740  Tam ekran
+ca98923	\uE8FD  Liste
+f21f8de	\uE7F0  Altyazı açık
+34ec7f3	\uE7F0  Altyazı
+743c2cb	\uE9F5  RTX
+1992ee7	\uE9F5  Netleştir (RTX)
+cc9f83b	  Oynatma listesi · %d video
+83ed081	%s / %s   (%s kaldı)
+ee8f4ac	Boşluk: duraklat · ← →: 10 sn · ↑ ↓: ses · [ ]: hız · F: tam ekran · R: döngü · V: altyazı · Backspace: 1x
+ddbca01	%s — VideoDownloader
+b32f6b3	−10 sn
+d792e2e	+10 sn
+78c2f6a	Önceki video (P)
+d977756	10 saniye geri (←, Shift+← ile 60 sn)
+0579b26	Oynat / duraklat (Boşluk ya da videoya tıkla)
+23f3c9d	10 saniye ileri (→, Shift+→ ile 60 sn)
+20adcd7	Sonraki video (N)
+7bc7b20	Yavaşlat ([ ya da -)
+972a5e4	Hızlandır (] ya da +)
+71fd372	Döngü: kapalı → bu video → tüm liste (R)
+66fe71e	Sesi kapat / aç (M)
+a69206e	Oynatma listesini göster / gizle (L)
+9cc0e00	Tam ekran (F ya da videoya çift tıkla, çıkmak için Esc)
+27d8ed2	Altyazılar arasında geç (V)
+81b16a1	Yapay zeka ile netleştir: NVIDIA RTX Video Super Resolution (ekran kartı videoyu pencere boyutuna akıllıca büyütür) (Y)
+10a3f28	Oynatma hızı (Backspace: 1x'e dön)
+20c9620	Hızı elle yaz (ör. 2.63) ve Enter'a bas
+551662f	Ses seviyesini elle yaz (0–150) ve Enter'a bas
+66f5fed	Oynatıcı motoru (libmpv) yüklenemedi. Antivirüs engellemiş olabilir; programı yeniden aç.
+7a68873	Oynatıcı başlatılamadı.
+4e15483	Oynatıcı başlatılamadı (video motoru açılamadı). Programı kapatıp yeniden açmayı dene.
+b01171a	Oynatma listesi hazırlanamadı.
+44241a4	Shotcut'un indirme bağlantısı bulunamadı (GitHub'a ulaşılamadı).
+363269b	Shotcut indirmesi tamamlanamadı (bağlantı çok kez koptu). Tekrar denediğinde kaldığı yerden devam eder.
+d1e8911	Shotcut indirildi ama açılamadı.
+7dd3c0b	Profesyonel editör (Shotcut) indiriliyor... %%%d   –  yalnızca ilk seferde
+d6893a1	Profesyonel editör (Shotcut) indiriliyor... %d MB
+800d850	Profesyonel editör kuruluyor (dosyalar açılıyor)...
+0df3d07	Profesyonel editör hazırlanamadı.
+e071be1	Profesyonel video motoru hazır.
+b3d8e51	Profesyonel editör hazır. Açılıyor...
+c08fc1a	Profesyonel editör (Shotcut) açılıyor...
+6c8e9ae	Profesyonel editör hâlâ indiriliyor, bitince kendiliğinden açılacak.
+f3d43b6	Profesyonel editör için ücretsiz ve açık kaynaklı Shotcut kullanılır.\n\nÇoklu iz, anahtar kare, yeşil ekran, otomatik altyazı ve yüzlerce efekt içerir.\nİlk kullanımda bir kez indirilir (yaklaşık 190 MB) ve bu bilgisayarda saklanır.\n\nŞimdi indirilsin mi?
+93ac4c7	Profesyonel editör (Shotcut) indiriliyor...
+ffa1377	Profesyonel motor hâlâ indiriliyor...
+2c02bd0	Editör, Shotcut'ın profesyonel video motoruyla (MLT) çalışabilir:\nönizleme dışa aktarılan videoyla birebir aynı olur, yeşil ekran önizlemede de saydam görünür,\nçoklu iz ve gelişmiş efektler kullanılabilir.\n\nMotor ilk kullanımda bir kez indirilir (yaklaşık 190 MB). Şimdi indirilsin mi?
+282953f	Profesyonel video motoru indiriliyor...
+7f6c289	Varsayılan mikrofon
+5bbb7ac	Tam ekran (%dx%d)
+ffcd8ee	Kaynak:  %.120s  ▾
+1bead62	Kare hızı:  %d FPS  ▾
+c496d50	Düşük
+e979e2e	Orta
+978d3b1	Yüksek
+988d12f	Çok yüksek
+4b1a552	Kalite:  %s%s  ▾
+5b881f6	Fare imleci: GÖSTER
+9ba8f35	Fare imleci: GİZLE
+6fdad8d	Bilgisayar sesi: AÇIK
+44952a3	Bilgisayar sesi: KAPALI
+9ad69ef	Mikrofon: AÇIK
+3d705f3	Mikrofon: KAPALI
+36b9866	Mikrofon:  %.80s  ▾
+ef1871b	Kayıt yeri:  %.80s  ▾
+86a8162	Bitince nereye kaydedileceğini SOR
+a5045e2	Bitince kayıt yerine otomatik kaydet
+2897fcd	Kayıt başlayınca pencereyi küçült: EVET
+64ed41f	Kayıt başlayınca pencereyi küçült: HAYIR
+dadbdb0	●  KAYDI BAŞLAT  (F9)
+b114b50	KAYDEDİLİYOR...
+f8398ea	■  KAYDI BİTİR  (F9)
+50881e1	▶  DEVAM ET  (F10)
+50cff67	❚❚  DURAKLAT  (F10)
+b03eea1	Kaydedilecek alanı fareyle sürükleyerek seç.  (Vazgeçmek için Esc veya sağ tık)
+e4f237a	Ekran %d  (%dx%d)
+f532616	(açık pencere yok)
+617cee8	Tam ekran
+615b2d7	Bir pencere
+7c7282f	Ekranda bir bölge seç...
+55c5aee	Tam ekran %d (%dx%d)
+9c43f28	Pencere: %.80s
+0ac575c	Bölge (%dx%d)
+1563f97	(mikrofon bulunamadı)
+efb27d6	%s %s  —  VideoDownloader
+4792b24	● KAYIT
+d498bad	❚❚ DURAKLATILDI
+815f5df	%s  ·  %s  ·  F9 bitir
+05418aa	DURAKLATILDI
+8d3b1a1	KAYDEDİLİYOR
+9b0ff93	VideoDownloader kayıt
+7ba6c9a	DURAKLAT
+49f9ac9	BİTİR
+31d7592	Duraklat / sürdür (F10)
+ecddd27	Kaydı bitir (F9)
+f839706	DEVAM ET
+0055601	Bu bilgisayar için en akıcı kayıt yöntemi seçiliyor (yalnızca ilk kayıtta, birkaç saniye)...
+f801976	Anlık tekrar kapalı.\n\nAçmak için Ekran kaydı sekmesinde Kalite menüsünden \"Anlık tekrar\"ı seç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir.
+da3d0e7	Anlık tekrar %04d-%02d-%02d %02d.%02d.%02d.mp4
+797bf95	Seçtiğin pencere artık açık değil. Kaynağı yeniden seç.
+c98ba25	Kayıt başlatılamadı.
+1ae8286	Kayıt yapılıyor. Bitirmek için F9'a bas (duraklatmak için F10).
+3448484	Kayıt duraklatıldı. Devam etmek için F10.
+5b3d3fa	Kayda devam edilemedi.
+429c951	Kayda devam ediliyor.
+92bde8e	Kayıt %04d-%02d-%02d %02d.%02d.%02d.mp4
+77010b8	Kaydı nereye kaydedeyim?
+3f8b83a	Kayıt dosyası hazırlanıyor...
+f06ea30	■  BİTİR
+4c6700e	KAYITLARI GÖSTER
+df147c9	Kaydı başlat (F9). Kayıt sırasında küçük bir kontrol paneli görünür
+839629f	Kaydı duraklat / sürdür (F10)
+1869599	Kaydı bitir ve dosyayı kaydet (F9)
+6917c9a	Tam ekran, bir monitör, seçilen bölge ya da tek pencere
+acfd3fe	Saniyedeki kare sayısı: 60 akıcı görüntü, 30 daha küçük dosya
+097cf0f	Görüntü kalitesi: yüksek kalite daha büyük dosya
+914357d	Fare imleci videoda görünsün mü
+c9468b4	Bilgisayardan çıkan sesi kaydet
+a9f864e	Mikrofonu kaydet
+18fa4ee	Hangi mikrofonun kullanılacağı
+75005fd	Kayıtların kaydedileceği klasör
+a420748	Kayıt bitince dosyanın nereye ve hangi adla kaydedileceği sorulsun mu
+21dcac7	Kayıt başlayınca program simge durumuna küçülsün mü
+bf57451	Kayıtları Kitaplık'ta göster
+e16809b	GÖRÜNTÜ
+6c42550	SES
+be00347	KAYIT
+3d7711e	Intel Quick Sync (akıcı 60 FPS)
+76731e7	NVIDIA NVENC (akıcı 60 FPS)
+5359d1f	AMD (akıcı 60 FPS)
+efe5ed2	ekran kartıyla yakalama
+fa72684	klasik (GDI)
+1c33d71	Kayıt yöntemi: ilk kayıtta bu bilgisayara göre seçilir
+26bbcd8	Kayıt yöntemi: klasik (GDI)%s
+c9d1222	 + NVIDIA kodlama
+22dc0be	Kayıt yöntemi: %s + %s, %s
+7e5509d	Masaüstü Çoğaltma
+6cca0cd	NVIDIA kodlama
+fddeb3c	İkisi birden açıksa sesler karıştırılır.
+c76368b	Bilgisayar sesi: oyun, video, müzik vb.
+fe621f0	F9: kaydı başlat / bitir      F10: duraklat / devam et      F8: son 30 saniyeyi kaydet (anlık tekrar)\nAnlık tekrar: %s\nKayıtlar varsayılan olarak kitaplıktaki \"Kayıtlar\" bölümünde toplanır. Kısayollar program küçültülmüşken ve oyun içindeyken de çalışır.
+d740c15	AÇIK – arka planda hazır bekliyor
+606031e	açık, başlatılıyor...
+f2190c6	kapalı (Kalite menüsünden açabilirsin)
+4fed9d9	Düşük – en küçük dosya (720p'ye küçültür)
+2ac2384	Orta – önerilen (iyi görüntü, küçük dosya)
+c494088	Yüksek – net görüntü (daha büyük dosya)
+b0b4e8c	Çok yüksek – orijinale en yakın, hızlı sahnelerde bile bulanıklaşmaz (büyük dosya)
+55b5fb0	Dosya biçimi: otomatik – en küçük dosya (HEVC/AV1, önerilen)
+d47819a	Dosya biçimi: H.264 – her cihazda açılır (yaklaşık 2 kat büyük)
+9ee4cc2	Anlık tekrar: oyunda F8'e basınca son 30 saniyeyi kaydet (arka planda sürekli hazır bekler)
+5a75525	Kayıt bitince daha da küçült (AV1, arka planda; kayıt/oyun sırasında bekler)
+5f727ad	Anlık tekrar açık: oyunda F8'e basınca son 30 saniye Kayıtlar klasörüne kaydedilir.
+8dbc291	Anlık tekrar kapatıldı.
+1ee47ea	Kayıt oluşturulamadı.\n\nAyrıntı:\n%.1100s
+7f0f4bb	Kayıt oluşturulamadı.
+8845bb8	Son %d saniye kaydedildi: %s
+bb53da5	Anlık tekrar kaydedilemedi.
+927ddbc	Kayıt kaydedildi: %s
+a1b046e	Bu kayıt yöntemi desteklenmedi; başka bir yöntemle kaydediliyor.
+3548a6e	Ekran kartıyla yakalama koptu; kayıt klasik yöntemle sürüyor. (Oyunu \"kenarlıksız pencere\" moduna almak en iyi sonucu verir.)
+fc472ee	Görüntü kaynağı değişti (ör. oyun tam ekrana geçti); kayıt kaldığı yerden sürüyor.
+af860dd	%.240s (paylaşım).mp4
+04615f0	%.240s (paylaşım %d).mp4
+a6ff4c2	Paylaşım kopyası hazırlanıyor (H.264 MP4)... %%%d
+020ac5b	Videolar küçültülüyor (AV1): %d / %d  ·  %%%d   –  arka planda, bilgisayarı yavaşlatmadan
+34345c4	Video küçültülüyor (AV1)... %%%d   –  arka planda, bilgisayarı yavaşlatmadan
+e64456c	Paylaşım kopyası hazır ve panoya kopyalandı: WhatsApp, Discord ya da e-postaya Ctrl+V ile yapıştırabilirsin. Her bilgisayarda ek ayar gerekmeden açılır.
+d5dee40	Küçültme bitti. Kazanılan yer: %s. %d dosya küçültülemedi (açık olabilir).
+8fe59ab	Küçültme bitti. Kazanılan yer: %s.
+369eafc	Dosyalar zaten verimli sıkıştırılmış, değiştirilmedi.
+8287de3	Yapay zeka modeli indirilemedi. Tekrar denediğinde kaldığı yerden devam eder.
+cc7f8a0	Yapay zeka modeli indirildi ama açılamadı.
+f0bf397	Video okunamadı.
+946aea2	Geçici klasör yazılamadı.
+89ac879	Videodan kare alınamadı.
+8867fad	Yapay zeka büyütmesi çalışmadı (ekran kartı Vulkan desteklemiyor olabilir).\n\n%.200s
+67761c7	4K video kodlanamadı.
+e65b625	Parçalar birleştirilemedi.
+e89ad7f	Yapay zeka modeli indiriliyor (Real-ESRGAN, yalnızca ilk seferde)... %%%d
+6236a36	4K'ya yükseltiliyor (yapay zeka)... %%%d  ·  kalan yaklaşık %d sa %d dk
+a57fb88	4K'ya yükseltiliyor (yapay zeka)... %%%d  ·  kalan yaklaşık %d dk
+08406b1	4K video birleştiriliyor...
+dc35870	4K'ya yükseltme durduruldu.
+218b512	4K'ya yükseltme yapılamadı.
+d09a9dc	4K video hazır: orijinalin yanına \"(4K)\" adıyla kaydedildi.
+74b9469	Şu anda başka bir video 4K'ya yükseltiliyor. Bitmesini bekle ya da sağ tık menüsünden durdur.
+675fe4c	Bu video zaten 4K ya da daha büyük.
+665a639	yaklaşık %d saat
+e4f2853	yaklaşık %d dakika
+7995f1b	%ls  (%dx%d, %d kare)\nTahmini süre: %ls (ekran kartına göre değişir)\n\nYapay zeka (Real-ESRGAN) her kareyi tek tek büyütür ve ayrıntıları tahmin ederek netleştirir. Sonuç orijinalin yanına \"(4K)\" adıyla ayrı bir dosya olarak kaydedilir; orijinal değişmez.\n\n%ls\n\nBu iş ekran kartını yoğun kullanır ve uzun sürebilir; ilerleme ve kalan süre alttaki durum çubuğunda görünür. Oyun ya da ekran kaydı sırasında kendiliğinden bekler.%ls\n\nBaşlatılsın mı?
+b9ae189	Mod: En iyi kalite. Gerçek çekimlerde en doğal sonucu verir ama çok yavaştır. Kısa videolar için önerilir.
+e9523d4	Mod: Hızlı. Birkaç kat daha hızlıdır; çizgi film ve oyun görüntülerinde çok iyi, gerçek çekimlerde biraz \"boyanmış\" görünebilir.
+a761f1f	\n\nİlk kullanımda yapay zeka modeli bir kez indirilir (yaklaşık 45 MB).
+8eee428	4K'ya yükseltme başlıyor...
+7198c83	Yapay zeka modeli indiriliyor (yalnızca ilk seferde)...
+1ed819d	EVET
+5c9345d	GÖSTER
+2dfaaf8	Tamam
+90d6947	HAYIR
+63293a3	GİZLE
+d10bbf5	VideoDownloader beklenmedik şekilde kapandı.
+bd894bd	VideoDownloader bir süre yanıt vermedi.
+6f347fc	Bu hatayı geliştiriciye bildirelim mi?
+3ec6e22	Önceki oturumda bildirilmemiş hatalar var.
+cf96816	Sorunu düzeltebilmemiz için geliştiriciye teknik bir rapor gönderilsin mi?\n\nRaporda program sürümü, Windows ve ekran kartı bilgisi ile hata anındaki program durumu bulunur; dosya adları ve video bağlantıları da yer alabilir. Videoların ve kişisel dosyaların gönderilmez.
+6a23eb2	Gönder
+fdc891a	Gönderme
+613ba97	Bu soruyu bir daha sorma (seçimim hatırlansın)
+a855aee	Raporu gizle
+112a1d0	Raporda ne var?
+1815b49	\n+ hata anındaki program belleğinin küçük bir kesiti (minidump)
+87d6353	Gönderilmemiş rapor sayısı: %d
+c48681e	Göndermeden önce sor
+c5bd8b8	Sormadan gönder
+bd95619	Hata raporları klasörünü aç
+61e1836	Hata raporları
+f74d02a	Yapay zeka ile netleştirme açık (NVIDIA RTX): %dp → %dp
+34d1d65	Yapay zeka ile netleştirme açık (NVIDIA RTX)
+d2e183b	Netleştirme açık (ekran kartı)
+4d96a93	Netleştirme kapalı

@@ -1,0 +1,140 @@
+1f47bd2 Player shortcuts
+72e825a Space\tPlay / pause
+7b694e6 ← / →\tBack / forward 10 seconds (60 seconds with Shift)
+bc113e8 ↑ / ↓\tVolume up / down by 5
+8217fd6 [ / ]  or  - / +\tSlow down / speed up
+10d3ea8 Backspace\tReset speed to 1x
+f76520d F  ·  Esc\tFull screen  ·  exit full screen
+d4182ee N  ·  P\tNext  ·  previous video
+b2d6522 M  ·  R  ·  L  ·  V\tMute  ·  loop  ·  show/hide list  ·  subtitles
+60c1dfa Screen recorder
+aa6d496 A Bandicam-style screen recorder. Recordings use your graphics card's hardware encoder: smooth 60 fps, small files. The program picks the best method for your computer on the first recording.
+5f110ef Source\tFull screen (which one, if you have several monitors), a single window or an area you select with the mouse.
+3fdd62d FPS\t60 for smooth motion, 30 for smaller files.
+1155f4b Quality\tLow (scales to 720p, smallest file), Medium (recommended), High (sharpest).
+9e28c5a Audio\tComputer sound and microphone are turned on and off separately; pick the microphone from the list.
+c122bf2 F9\tStart / stop recording. Works even when the program is minimized.
+bbf5854 F10\tPause / resume. Paused parts are left out of the video.
+d243e41 While recording, a small panel at the top of the screen shows the time and file size. When you stop, the file appears in Library > Recordings.
+427c154 Game recording
+7cc1884 Games are captured with Windows Graphics Capture (the method OBS uses). Even if the game switches to full screen or changes its resolution or HDR setting, the recording doesn't stop; the picture pauses for a moment and continues in the same file.
+2ff2ade For best results, set the game's display mode to \"Borderless window\". In GTA 5: Settings > Graphics > Screen Type > Borderless window.
+7ac2822 To record only the game, choose the game's window from Source > A window; notifications and the desktop stay out of the recording.
+61a5684 Editor
+91e8a4f A Camtasia-style editor with four tracks: Text, Overlay (logo, image, small video), Video and Music. You can also start by right-clicking a video in the library and choosing \"Add to editor\".
+b9035f4 Adding\tAdd files or text with the Video, Music, Text and Overlay buttons at the top.
+7029efd Editing\tDrag clips on the timeline; grab their edges to trim. The red line is the playback position; click the timeline to move it.
+672e368 Properties\tSelect a clip and the panel on the right opens settings in tabs: speed, volume, fades, color, cropping, position, size, font and more. Changes show up in the preview right away.
+54fcb7f Right-click\tOn a clip: split, copy, paste, duplicate, detach audio, freeze frame, delete. On the ruler: add a marker, fit the whole project.
+336a143 Project\tSave the project and open it later where you left off.
+da82e75 Export\tMP4 (1080p, 720p, 4K), H.265 (half size), AV1, GIF or MP3 only. With a graphics card, export is much faster. For cuts without effects, \"Lossless and instant\" saves in seconds with no quality loss.
+c8970ab Motion\tOn the clip's Picture tab, set Motion = \"Custom\" and adjust the zoom/pan at the start and end (keyframes).
+e86e87e Green screen\tClick the overlay and set \"Remove background\" = Green screen. When paused, the preview shows the real result.
+f83af3f Professional editor (Shotcut)
+3e3c4cd For bigger projects, the free and open-source Shotcut is connected: unlimited video and audio tracks, keyframes on every setting, hundreds of effects, color correction and automatic subtitles from speech. Choose \"Open in professional editor\" in the Project menu and your project here (clips, music, overlays, text) is transferred to Shotcut. You can also open it by right-clicking a video in the library. It is downloaded once on first use (about 190 MB). For automatic subtitles in Shotcut, use Subtitles > Speech to Text.
+2f6a210 Editor shortcuts
+0ac36d2 S  ·  T  ·  M\tSplit at red line  ·  add text  ·  add marker
+b7ae02f Delete\tDelete the selected clip
+4da423d Ctrl+Z  ·  Ctrl+Y\tUndo  ·  redo
+6b79e9a Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\tCopy  ·  paste  ·  duplicate
+b2a08c7 Ctrl+S\tSave project
+0b44f0b ← / →\t1 second (5 seconds with Shift, 1 frame with Ctrl)
+781c0bc ,  ·  .\tOne frame back  ·  forward
+c2eb844 Home  ·  End  ·  Z\tTo start  ·  to end  ·  fit the whole project
+bda8208 Ctrl + wheel\tZoom the timeline in / out
+aad1b65 Where are the files?
+66fdc2c Videos\t%V
+2fb1d47 Playlists\t%P
+ad05561 Screen recordings\t%R  (can be changed in the Library)
+dfda865 Editor output\t%E
+7bff6b3 The program needs no installation; it is a single .exe file. On first launch it unpacks the tools it needs into its own folder and adds a shortcut to the Start menu.
+8c62415 Guide
+bc0cb71 First launch: downloading program tools... %d%%  (%d / %d MB). This happens only once.
+a3f37d6 Could not get update information (check your internet connection).
+922928d The new version could not be downloaded or arrived damaged. It will try again later.
+54fef9f The new version could not be written to disk (the folder may be read-only or the disk full).
+18488a4 The new version could not be written to disk.
+a602af0 The update location is not set yet.
+ca2f141 Already checking for updates...
+4071dc4 Checking for updates...
+324ccc8 The new version could not start. The program will try again next time it opens.
+8e2b64b The program is up to date (version %s).
+b7f3881 Could not check for updates.
+3cae0a3 VideoDownloader %ls is ready. The new version will open the next time you start the program.
+dd2fe01 A new version of VideoDownloader is ready: %ls\n\n%ls%lsRestart now and switch to the new version?\n(If you choose No, it switches next time you open it.)
+684a52b Finish the recording, downloads or export first; then just close and reopen the program.
+14409b6 VideoDownloader was updated to version %s.
+f6223bf The download location is not set.
+728cd5d First launch: downloading program tools...
+8a5e7bc Could not download the program tools. Check your internet connection and reopen the program.
+0e17ca9 The package information is invalid.
+ddf8cb7 Could not write to the temporary folder.
+68a8f1e The program tools could not be downloaded or arrived damaged. Check your internet connection and reopen the program.
+032ed29 First launch: unpacking program tools...
+8daf748 All
+872c1fd Playlists
+996b155 Recordings
+bf386a0 Edited
+1d8f5a5 Date added
+94b6931 Name
+6e8191e There is no video to play.
+c16bc15 This playlist has no videos.
+a16d876 %d video(s) moved to the \"%.150s\" list.
+26e8bc1 Playlist name (if it already exists, they are added to it):
+0069920 First select the items you want to delete.
+f1ea1a3 Delete the \"%.200s\" playlist and the %d video(s) in it?\n\nThey will be moved to the Recycle Bin.
+65b3c16 Delete \"%.200s\"?\n\nIt will be moved to the Recycle Bin.
+552c962 Delete the %d selected item(s)?\n\nThey will be moved to the Recycle Bin.
+fe1e4ff Deleted (in the Recycle Bin).
+d5ee08f Some items could not be deleted.
+1a86700 New name:
+61fc066 A list with this name already exists.
+b914e5e Could not rename.
+fd38f08 Playlist: %s\n\nVideos: %d\nTotal length: %s\nTotal size: %s\nLocation: %s
+3425c06 %s\n\nLength: %s\nSize: %s\nResolution: %dx%d\nFrame rate: %s fps\nCodec: %s\nChannel: %s\nAdded: %02d.%02d.%04d %02d:%02d\nSource: %s\nLocation: %s
+58a377a Video (downloads)
+da83e5f + New playlist...
+9a6eb0d The program is still getting ready; try again in a few seconds.
+5f61ebd %d video(s) will be recompressed in the most efficient format (AV1). The picture looks almost the same, and files usually shrink by half or more. Files that are already efficient are left alone.\n\nIt runs in the background at the lowest priority; you can keep using your computer. If a screen recording starts, compression waits.\n\nThe original files are sent to the Recycle Bin (you can restore them if you want).\n\nContinue?
+d8ef591 Compression queued. It will run in the background.
+1fffd9a Open list
+d6075b4 Play all
+6025c18 Play
+5d02e1b Play only the selected
+22c2315 Add selected to editor
+03b3db7 Add to editor
+16781c6 Open in professional editor (Shotcut)
+d1833c8 Save selected for sharing (opens on any computer without extra setup)
+b0d22fc Save for sharing (opens on any computer without extra setup)
+66a5133 Stop upscaling to 4K
+3f7d9c2 Fast (good for games, cartoons, screen recordings)
+d09b8a8 Best quality (only for videos 720p and below; too slow for this video)
+b392f7b Best quality (for real footage, very slow)
+57b77c0 Upscale to 4K (AI)
+d778aa8 Compress selected (take up less space)
+32d72c2 Compress file (take up less space)
+ed54db9 Show details
+e400a0e Show in folder
+3af9b25 Open its folder
+5e0cd6f Copy link address
+6636513 Open link in browser
+c2f94c7 Merge selected into one list
+ea23503 Merge with another list
+4d6d2d0 Move selected to a list
+b26ddf0 Move to playlist
+d06298c Rename...
+9cc1899 Delete selected
+08762e7 Delete...
+81702d3 Preparing a sharing copy (H.264 MP4)... When done, the file is shown in its folder and copied to the clipboard.
+a27195f Link copied to the clipboard.
+74112cd New list
+3bc1c98 Sort: %s  ▾
+e5cd992 Nothing matches your search.
+7157cef This list has no videos.
+cd36945 No recordings yet. Your screen recordings will be collected here.
+3a45aeb No edited videos yet.
+16e2b54 Nothing here yet. Copy a video link from your browser and press \"Paste link\" (or Ctrl+V).
+c535802 Waiting in queue
+0cf0c04 Paused
+c1679e0 Error: %s
+3d8519b Starting...

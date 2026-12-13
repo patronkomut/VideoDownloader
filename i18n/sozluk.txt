@@ -1,0 +1,29 @@
+# Ortak terimler (kitaplık sekmeleri, ana sekmeler, düğmeler) - tutarlılık için
+tr: Kitaplık | Ekran kaydı | Editör | Rehber | Tümü | Video | Ses | Oynatma listeleri | Kayıtlar | Düzenlenenler | Bağlantıyı yapıştır | TEKRAR DENE | Devam | İndirince küçült | Editöre ekle | Oynatma listesine taşı | Geri
+en: Library | Screen recorder | Editor | Guide | All | Video | Audio | Playlists | Recordings | Edited | Paste link | RETRY | Resume | Compress after download | Add to editor | Move to playlist | Back
+de: Bibliothek | Bildschirmaufnahme | Editor | Anleitung | Alle | Video | Audio | Playlists | Aufnahmen | Bearbeitet | Link einfügen | ERNEUT VERSUCHEN | Fortsetzen | Nach dem Download verkleinern | Zum Editor hinzufügen | In Playlist verschieben | Zurück
+fr: Bibliothèque | Enregistreur d'écran | Éditeur | Guide | Tout | Vidéo | Audio | Playlists | Enregistrements | Montages | Coller le lien | RÉESSAYER | Reprendre | Compresser après le téléchargement | Ajouter à l'éditeur | Déplacer vers une playlist | Retour
+es: Biblioteca | Grabación de pantalla | Editor | Guía | Todo | Video | Audio | Listas de reproducción | Grabaciones | Editados | Pegar enlace | REINTENTAR | Reanudar | Comprimir al descargar | Añadir al editor | Mover a lista de reproducción | Atrás
+pt: Biblioteca | Gravador de tela | Editor | Guia | Tudo | Vídeo | Áudio | Playlists | Gravações | Editados | Colar link | TENTAR NOVAMENTE | Continuar | Compactar após baixar | Adicionar ao editor | Mover para playlist | Voltar
+it: Libreria | Registrazione schermo | Editor | Guida | Tutti | Video | Audio | Playlist | Registrazioni | Modificati | Incolla link | RIPROVA | Riprendi | Comprimi dopo il download | Aggiungi all'editor | Sposta nella playlist | Indietro
+nl: Bibliotheek | Schermopname | Editor | Handleiding | Alles | Video | Audio | Afspeellijsten | Opnamen | Bewerkt | Link plakken | OPNIEUW | Hervatten | Verkleinen na download | Aan editor toevoegen | Naar afspeellijst verplaatsen | Terug
+ru: Библиотека | Запись экрана | Редактор | Справка | Все | Видео | Аудио | Плейлисты | Записи | Изменённые | Вставить ссылку | ПОВТОРИТЬ | Продолжить | Сжимать после загрузки | Добавить в редактор | Переместить в плейлист | Назад
+ar: المكتبة | تسجيل الشاشة | المحرر | الدليل | الكل | فيديو | صوت | قوائم التشغيل | التسجيلات | المعدّلة | لصق الرابط | إعادة المحاولة | استئناف | الضغط بعد التنزيل | إضافة إلى المحرر | نقل إلى قائمة تشغيل | رجوع
+hi: लाइब्रेरी | स्क्रीन रिकॉर्डर | एडिटर | गाइड | सभी | वीडियो | ऑडियो | प्लेलिस्ट | रिकॉर्डिंग | संपादित | लिंक पेस्ट करें | फिर से कोशिश करें | जारी रखें | डाउनलोड के बाद छोटा करें | एडिटर में जोड़ें | प्लेलिस्ट में ले जाएँ | वापस
+zh: 库 | 屏幕录制 | 编辑器 | 指南 | 全部 | 视频 | 音频 | 播放列表 | 录制 | 已编辑 | 粘贴链接 | 重试 | 继续 | 下载后压缩 | 添加到编辑器 | 移到播放列表 | 返回
+ja: ライブラリ | 画面録画 | エディター | ガイド | すべて | 動画 | 音声 | プレイリスト | 録画 | 編集済み | リンクを貼り付け | 再試行 | 再開 | ダウンロード後に圧縮 | エディターに追加 | プレイリストへ移動 | 戻る
+ko: 라이브러리 | 화면 녹화 | 편집기 | 가이드 | 전체 | 동영상 | 오디오 | 재생목록 | 녹화 | 편집됨 | 링크 붙여넣기 | 다시 시도 | 계속 | 다운로드 후 압축 | 편집기에 추가 | 재생목록으로 이동 | 뒤로
+# Anahtar kelimeler AÇIK/KAPALI/EVET/HAYIR/GÖSTER/GİZLE
+en: ON/OFF/YES/NO/SHOW/HIDE
+de: AN/AUS/JA/NEIN/ZEIGEN/AUSBLENDEN
+fr: ACTIVÉ/DÉSACTIVÉ/OUI/NON/AFFICHER/MASQUER
+es: SÍ/NO/SÍ/NO/MOSTRAR/OCULTAR
+pt: LIGADO/DESLIGADO/SIM/NÃO/MOSTRAR/OCULTAR
+it: SÌ/NO/SÌ/NO/MOSTRA/NASCONDI
+nl: AAN/UIT/JA/NEE/TONEN/VERBERGEN
+ru: ВКЛ/ВЫКЛ/ДА/НЕТ/ПОКАЗЫВАТЬ/СКРЫВАТЬ
+ar: تشغيل/إيقاف/نعم/لا/إظهار/إخفاء
+hi: चालू/बंद/हाँ/नहीं/दिखाएँ/छिपाएँ
+zh: 开/关/是/否/显示/隐藏
+ja: オン/オフ/はい/いいえ/表示/非表示
+ko: 켬/끔/예/아니요/표시/숨김

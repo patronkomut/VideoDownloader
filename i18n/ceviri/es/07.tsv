@@ -1,0 +1,20 @@
+d10bbf5 VideoDownloader se cerró inesperadamente.
+bd894bd VideoDownloader dejó de responder durante un rato.
+6f347fc ¿Enviar este error al desarrollador?
+3ec6e22 Hay errores sin enviar de la sesión anterior.
+cf96816 ¿Enviar un informe técnico al desarrollador para que pueda solucionar el problema?\n\nEl informe incluye la versión del programa, datos de Windows y de la tarjeta gráfica y el estado del programa en el momento del error; también puede incluir nombres de archivo y enlaces de video. Tus videos y archivos personales no se envían.
+6a23eb2 Enviar
+fdc891a No enviar
+613ba97 No volver a preguntar (recordar mi elección)
+a855aee Ocultar informe
+112a1d0 ¿Qué incluye el informe?
+1815b49 \n+ una pequeña parte de la memoria del programa en el momento del error (minidump)
+87d6353 Informes sin enviar: %d
+c48681e Preguntar antes de enviar
+c5bd8b8 Enviar sin preguntar
+bd95619 Abrir la carpeta de informes de errores
+61e1836 Informes de errores
+f74d02a Nitidez con IA activada (NVIDIA RTX): %dp → %dp
+34d1d65 Nitidez con IA activada (NVIDIA RTX)
+d2e183b Nitidez activada (tarjeta gráfica)
+4d96a93 Nitidez desactivada

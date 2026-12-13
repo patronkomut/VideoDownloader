@@ -1,0 +1,132 @@
+dadbdb0 ●  GRAVAR  (F9)
+b114b50 SALVANDO...
+f8398ea ■  PARAR  (F9)
+50881e1 ▶  RETOMAR  (F10)
+50cff67 ❚❚  PAUSAR  (F10)
+b03eea1 Arraste com o mouse para selecionar a área a gravar.  (Esc ou clique direito para cancelar)
+e4f237a Tela %d  (%dx%d)
+f532616 (nenhuma janela aberta)
+617cee8 Tela inteira
+615b2d7 Uma janela
+7c7282f Selecionar uma área da tela...
+55c5aee Tela inteira %d (%dx%d)
+9c43f28 Janela: %.80s
+0ac575c Área (%dx%d)
+1563f97 (nenhum microfone encontrado)
+efb27d6 %s %s  —  VideoDownloader
+4792b24 ● GRAV
+d498bad ❚❚ PAUSADO
+815f5df %s  ·  %s  ·  F9 para parar
+05418aa PAUSADO
+8d3b1a1 GRAVANDO
+9b0ff93 Gravação do VideoDownloader
+7ba6c9a PAUSAR
+49f9ac9 PARAR
+31d7592 Pausar / retomar (F10)
+ecddd27 Parar a gravação (F9)
+f839706 RETOMAR
+0055601 Escolhendo o método de gravação mais fluido para este computador (só na primeira gravação, alguns segundos)...
+f801976 O replay instantâneo está desligado.\n\nPara ligá-lo, escolha \"Replay instantâneo\" no menu Qualidade da aba Gravador de tela. Depois, ao apertar F8 no jogo, os últimos 30 segundos são salvos.
+da3d0e7 Replay instantâneo %04d-%02d-%02d %02d.%02d.%02d.mp4
+797bf95 A janela escolhida não está mais aberta. Escolha a fonte de novo.
+c98ba25 Não foi possível iniciar a gravação.
+1ae8286 Gravando. Aperte F9 para parar (F10 para pausar).
+3448484 Gravação pausada. Aperte F10 para retomar.
+5b3d3fa Não foi possível retomar a gravação.
+429c951 A gravação continua.
+92bde8e Gravação %04d-%02d-%02d %02d.%02d.%02d.mp4
+77010b8 Onde salvar a gravação?
+3f8b83a Preparando o arquivo da gravação...
+f06ea30 ■  PARAR
+4c6700e VER GRAVAÇÕES
+df147c9 Iniciar a gravação (F9). Durante a gravação aparece um pequeno painel de controle
+839629f Pausar / retomar a gravação (F10)
+1869599 Parar a gravação e salvar o arquivo (F9)
+6917c9a Tela inteira, um monitor, uma área escolhida ou uma única janela
+acfd3fe Quadros por segundo: 60 é fluido, 30 gera um arquivo menor
+097cf0f Qualidade da imagem: mais qualidade significa arquivo maior
+914357d Mostrar o cursor do mouse no vídeo?
+c9468b4 Gravar o som do computador
+a9f864e Gravar o microfone
+18fa4ee Qual microfone usar
+75005fd Pasta onde as gravações são salvas
+a420748 Perguntar onde e com que nome salvar o arquivo quando a gravação terminar?
+21dcac7 Minimizar o programa quando a gravação começar?
+bf57451 Ver as gravações na Biblioteca
+e16809b IMAGEM
+6c42550 SOM
+be00347 GRAVAÇÃO
+3d7711e Intel Quick Sync (60 FPS fluidos)
+76731e7 NVIDIA NVENC (60 FPS fluidos)
+5359d1f AMD (60 FPS fluidos)
+efe5ed2 captura pela placa de vídeo
+fa72684 clássico (GDI)
+1c33d71 Método de gravação: escolhido para este computador na primeira gravação
+26bbcd8 Método de gravação: clássico (GDI)%s
+c9d1222  + codificação NVIDIA
+22dc0be Método de gravação: %s + %s, %s
+7e5509d Duplicação da Área de Trabalho
+6cca0cd codificação NVIDIA
+fddeb3c Se os dois estiverem ligados, os sons são misturados.
+c76368b Som do computador: jogos, vídeos, música etc.
+fe621f0 F9: iniciar / parar a gravação      F10: pausar / retomar      F8: salvar os últimos 30 segundos (replay instantâneo)\nReplay instantâneo: %s\nPor padrão, as gravações ficam na seção \"Gravações\" da biblioteca. Os atalhos também funcionam com o programa minimizado e dentro dos jogos.
+d740c15 LIGADO – pronto em segundo plano
+606031e ligado, iniciando...
+f2190c6 desligado (você pode ligá-lo no menu Qualidade)
+4fed9d9 Baixa – menor arquivo (reduz para 720p)
+2ac2384 Média – recomendada (boa imagem, arquivo pequeno)
+c494088 Alta – imagem nítida (arquivo maior)
+b0b4e8c Muito alta – o mais próximo do original, sem borrar nem em cenas rápidas (arquivo grande)
+55b5fb0 Formato do arquivo: automático – menor arquivo (HEVC/AV1, recomendado)
+d47819a Formato do arquivo: H.264 – abre em qualquer aparelho (cerca de 2× maior)
+9ee4cc2 Replay instantâneo: aperte F8 no jogo para salvar os últimos 30 segundos (sempre pronto em segundo plano)
+5a75525 Compactar ainda mais após a gravação (AV1, em segundo plano; espera durante gravação/jogo)
+5f727ad Replay instantâneo ligado: aperte F8 no jogo para salvar os últimos 30 segundos na pasta Gravações.
+8dbc291 Replay instantâneo desligado.
+1ee47ea Não foi possível criar a gravação.\n\nDetalhes:\n%.1100s
+7f0f4bb Não foi possível criar a gravação.
+8845bb8 Últimos %d segundos salvos: %s
+bb53da5 Não foi possível salvar o replay instantâneo.
+927ddbc Gravação salva: %s
+a1b046e Este método de gravação não é compatível; gravando com outro método.
+3548a6e A captura pela placa de vídeo parou; a gravação continua com o método clássico. (Colocar o jogo no modo \"janela sem bordas\" dá o melhor resultado.)
+fc472ee A fonte da imagem mudou (ex.: o jogo foi para tela inteira); a gravação continua de onde parou.
+af860dd %.240s (compartilhar).mp4
+04615f0 %.240s (compartilhar %d).mp4
+a6ff4c2 Preparando uma cópia para compartilhar (H.264 MP4)... %d%%
+020ac5b Compactando vídeos (AV1): %d / %d  ·  %d%%   –  em segundo plano, sem deixar o computador lento
+34345c4 Compactando o vídeo (AV1)... %d%%   –  em segundo plano, sem deixar o computador lento
+e64456c A cópia para compartilhar está pronta e foi copiada para a área de transferência: cole no WhatsApp, Discord ou num e-mail com Ctrl+V. Abre em qualquer computador sem ajustes.
+d5dee40 Compactação concluída. Espaço liberado: %s. %d arquivos não puderam ser compactados (podem estar abertos).
+8fe59ab Compactação concluída. Espaço liberado: %s.
+369eafc Os arquivos já estão compactados de forma eficiente; nada foi alterado.
+8287de3 Não foi possível baixar o modelo de IA. Ao tentar de novo, ele continua de onde parou.
+cc7f8a0 O modelo de IA foi baixado, mas não pôde ser aberto.
+f0bf397 Não foi possível ler o vídeo.
+946aea2 Não foi possível gravar na pasta temporária.
+89ac879 Não foi possível extrair quadros do vídeo.
+8867fad A ampliação por IA não funcionou (a placa de vídeo talvez não suporte Vulkan).\n\n%.200s
+67761c7 Não foi possível codificar o vídeo 4K.
+e65b625 Não foi possível juntar as partes.
+e89ad7f Baixando o modelo de IA (Real-ESRGAN, só na primeira vez)... %d%%
+6236a36 Ampliando para 4K (IA)... %d%%  ·  faltam cerca de %d h %d min
+a57fb88 Ampliando para 4K (IA)... %d%%  ·  faltam cerca de %d min
+08406b1 Juntando o vídeo 4K...
+dc35870 Ampliação para 4K interrompida.
+218b512 Não foi possível ampliar para 4K.
+d09a9dc O vídeo 4K está pronto: salvo ao lado do original com \"(4K)\" no nome.
+74b9469 Outro vídeo já está sendo ampliado para 4K. Espere terminar ou pare pelo menu do clique direito.
+675fe4c Este vídeo já é 4K ou maior.
+665a639 cerca de %d horas
+e4f2853 cerca de %d minutos
+7995f1b %ls  (%dx%d, %d quadros)\nTempo estimado: %ls (depende da placa de vídeo)\n\nA IA (Real-ESRGAN) amplia cada quadro um a um e deixa mais nítido prevendo os detalhes. O resultado é salvo como um arquivo separado ao lado do original com \"(4K)\" no nome; o original não é alterado.\n\n%ls\n\nIsso usa muito a placa de vídeo e pode demorar; o progresso e o tempo restante aparecem na barra de status embaixo. Espera automaticamente durante jogos ou gravação de tela.%ls\n\nComeçar?
+b9ae189 Modo: Melhor qualidade. Dá o resultado mais natural em imagens reais, mas é muito lento. Recomendado para vídeos curtos.
+e9523d4 Modo: Rápido. Várias vezes mais rápido; muito bom para desenhos e jogos, em imagens reais pode parecer um pouco \"pintado\".
+a761f1f \n\nNo primeiro uso, o modelo de IA é baixado uma vez (cerca de 45 MB).
+8eee428 Iniciando a ampliação para 4K...
+7198c83 Baixando o modelo de IA (só na primeira vez)...
+1ed819d SIM
+5c9345d MOSTRAR
+2dfaaf8 OK
+90d6947 NÃO
+63293a3 OCULTAR

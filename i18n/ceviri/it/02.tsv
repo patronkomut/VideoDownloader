@@ -1,0 +1,140 @@
+1ead624 Automatico (dal primo clip)
+b70fa3f 16:9 orizzontale (YouTube)
+52db199 9:16 verticale (Reels, TikTok, Shorts)
+efd6b31 1:1 quadrato
+358ba4d 4:5 (post di Instagram)
+9914fed 21:9 cinema
+bde7aa2 Adatta (bande nere)
+6ddf1d6 Sfondo sfocato
+8033e98 Riempi (ritaglia i bordi)
+6786696 Disattivato
+2eb9cba Green screen
+417f35e Blue screen
+adc11c5 Zoom avanti
+05b1511 Zoom indietro
+0770fa9 Personalizzato: dall'inizio alla fine (fotogramma chiave)
+7c27ffa Comparsa
+e88db93 Scorri dal basso
+52500d2 Ruota tonalità
+047e843 Colore
+420941c Ruota tutti i colori sulla ruota dei colori.
+4d0ce18 Vividezza
+d69c5f7 Ravviva i colori spenti senza esagerare i toni della pelle.
+a14684b Desatura (bianco e nero)
+b3a4572 Più alta è l'intensità, più l'immagine diventa in bianco e nero.
+004edc9 Riduci il rumore dell'immagine
+ad47bde Nitidezza
+f98d110 Pulisce la grana nelle scene scure.
+cdfbfea Nitidezza intelligente
+120b886 Rende nitidi i dettagli senza aloni sui bordi (AMD CAS).
+ffc94f3 Grana pellicola
+820cfc2 Stile
+2304232 Aggiunge una grana in movimento come in una pellicola cinematografica.
+ffd41f2 Bordi da cartone
+4984227 Evidenzia i bordi con linee scure da cartone animato.
+1bab6f4 Pixel
+6a74cad Divide l'immagine in grandi quadrati (anche per nascondere volti/targhe).
+eec1494 Spostamento colore (glitch)
+b14b01e Sposta i canali rosso e blu.
+7250268 Obiettivo (fisheye)
+e5c2faa Curva l'immagine come una action cam.
+097058e Impossibile avviare il motore professionale; uso l'anteprima semplice. (%s)
+213e6b1 Impossibile preparare l'anteprima: %s
+c92ec3f   Pausa
+7f8e0a0   Riproduci
+2ff7c1a Impossibile aprire questo file:\n%s
+8eded03 Questo file non ha immagini. Puoi aggiungere file audio con \"Musica\".
+b9f6bd6 Questo file non ha audio o non è stato possibile aprirlo.
+a6a0dd0 Impossibile aggiungere questo file come livello (nessuna immagine o non apribile).
+aebf7d1 Scrivi qui il tuo testo
+e55147b File audio e video\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\0Tutti i file\0*.*\0\0
+9bc79f2 Video e foto\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\0Tutti i file\0*.*\0\0
+7d1ce69 Aggiungi musica
+e04d625 Aggiungi livello (logo, immagine o piccolo video)
+74ebead Aggiungi video o foto
+3573d96 Per dividere, porta la linea rossa a metà di un clip.
+1eaab71 Per eliminare, fai prima clic su un clip nella timeline.
+4f840cc Clip copiato. Ctrl+V per incollare.
+77b2819 Questo clip non ha audio.
+848e928 Non è possibile separare l'audio di clip con velocità cambiata o al contrario. Riporta prima la velocità a 1x.
+c1757c4 Audio separato: ora puoi tagliarlo e spostarlo da solo sulla traccia musica.
+ef8bdcb I clip foto non hanno bisogno del fermo immagine; basta allungarne la durata.
+1f6eced Impossibile catturare il fotogramma.
+867b291 Musica
+4295254 Testo
+76aee13 Livello
+bc17c1f Video
+3273351 + nuova traccia
+7cff012   ·  %d.%02dx
+f3cd8f2   ·  al contrario
+8e4db68 %.100s  ·  dimensione %d%%
+9b6ae11 Per iniziare premi il pulsante \"Video\" oppure fai clic destro su un video nella libreria e scegli \"Aggiungi all'editor\".
+759ef51 Metti un indicatore qui  (M)
+bf725ad Cancella tutti gli indicatori
+5c0a064 Adatta tutto il progetto  (Z)
+f8a9492 Dividi alla linea rossa\tS
+b40dc35 Copia\tCtrl+C
+740b41d Incolla\tCtrl+V
+76d0c1e Duplica\tCtrl+D
+5c3715d Separa l'audio
+d593c2f Fermo immagine (2 s)
+b2fc419 Elimina\tCanc
+4be05dc Immagine
+a400edf Effetto
+e8bff35 Audio
+7263b83 Transizione
+2c8a418 Testo
+8173539 Durata
+c3ecef8 s
+425657d Velocità
+52a2e0a Riproduci al contrario
+3868d97 Ruota
+32d0150 Specchia
+eb6d5d2 Inquadratura
+a672691 Movimento
+7c38b54 Zoom iniziale
+3741157 Zoom
+410c40b Orizzontale iniziale
+177fe62 Sposta in orizzontale
+7f73c59 Verticale iniziale
+e40c5b7 Sposta in verticale
+0797e19 Zoom finale
+c457858 Orizzontale finale
+4ff5516 Verticale finale
+da2e173 Accelera / rallenta dolcemente
+a12ceef Aggiungi / rimuovi effetto…
+9b759d6 Filtro
+28e4aa7 Luminosità
+4074042 Contrasto
+5e35e54 Saturazione
+7537261 Temperatura
+1c287ae Nitidezza
+2db706d Sfocatura
+dab7d08 Vignettatura
+1f4f8aa Reimposta i colori
+60dc9cf Muto
+711e49c Migliora l'audio (riduci il rumore)
+f84e4e6 Dissolvenza in entrata
+a53463c Dissolvenza in uscita
+d70e1cb Transizione al successivo
+704825a Durata transizione
+898492f Fermo immagine alla linea rossa
+5873081 Inizio
+721686a Comparsa graduale
+fa6465c Scomparsa graduale
+c40d2c3 Animazione
+47bc88d Carattere
+0ed2de0 Dimensione
+141e669 Posizione
+47dd7e3 Riquadro di sfondo
+db32149 Posizione orizzontale
+90ffa6e Posizione verticale
+67e55db Opacità
+52dfec1 Rimuovi lo sfondo
+0406910 Sensibilità
+117ba24 SÌ
+86fc112 NO
+d32d474 Rimuovi: %s
+d71715d Un clip può avere al massimo 4 effetti
+ea89208 %s aggiunto. Regola l'intensità con il cursore; con ◆ puoi cambiarla nel tempo.
+73ae847 CLIP FOTO

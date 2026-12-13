@@ -1,0 +1,20 @@
+d10bbf5 O VideoDownloader fechou inesperadamente.
+bd894bd O VideoDownloader ficou sem responder por um tempo.
+6f347fc Enviar este erro ao desenvolvedor?
+3ec6e22 Há erros não enviados da sessão anterior.
+cf96816 Enviar um relatório técnico ao desenvolvedor para que o problema possa ser corrigido?\n\nO relatório contém a versão do programa, dados do Windows e da placa de vídeo e o estado do programa no momento do erro; também pode incluir nomes de arquivos e links de vídeos. Seus vídeos e arquivos pessoais não são enviados.
+6a23eb2 Enviar
+fdc891a Não enviar
+613ba97 Não perguntar de novo (lembrar minha escolha)
+a855aee Ocultar relatório
+112a1d0 O que tem no relatório?
+1815b49 \n+ um pequeno trecho da memória do programa no momento do erro (minidump)
+87d6353 Relatórios não enviados: %d
+c48681e Perguntar antes de enviar
+c5bd8b8 Enviar sem perguntar
+bd95619 Abrir a pasta de relatórios de erro
+61e1836 Relatórios de erro
+f74d02a Nitidez com IA ativada (NVIDIA RTX): %dp → %dp
+34d1d65 Nitidez com IA ativada (NVIDIA RTX)
+d2e183b Nitidez ativada (placa de vídeo)
+4d96a93 Nitidez desativada

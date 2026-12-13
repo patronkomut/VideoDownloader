@@ -1,0 +1,140 @@
+04c7ee8 Detect automatically
+fc74322 Could not connect to the internet.
+437be53 Could not write the file.
+0fccf71 Could not download the speech recognition model. It will resume where it left off when you try again.
+806eba8 Could not read the video's audio.
+eec42f8 Could not transcribe the speech (code %d).
+6741b6a No clear speech was found in the video.
+ac0f336 Downloading the speech recognition model (first time only)... %d%%
+011c194 Auto subtitles: preparing audio...
+fe5c13d Auto subtitles: transcribing speech... %d%%
+e9c415d Auto subtitles stopped.
+89bffa6 Auto subtitles failed.
+304351d Auto subtitles added: %d lines, on a separate text track. Click a caption to fix any wrong words.
+c950547 First add a video with speech to the timeline.
+113ab05 Auto subtitles work with the professional video engine. Turn on \"Professional video engine\" in the Project menu.
+a7e618f Auto subtitles transcribe speech on this computer (nothing is sent to the internet). More than 90 languages are recognized.\n\nThis needs a speech recognition model, downloaded once (about %d MB).%s\n\nDownload it now?
+e7daed2 \nThis is the most accurate model; it may take a while on a slow connection.
+b7d7073 Could not write a temporary file.
+278b9e5 Auto subtitles started...
+40e9832 Microphone
+4c926cd Best
+cbabb7d None
+9550c2d English
+9274d5a Type:  %s  ▾
+16cf970 Playlist
+e3aa80f Single video
+6820af0 Format:  %s  ▾
+c012823 Audio (MP3)
+dfbe2b0 Video (MP4)
+62fa86c Quality:  %s  ▾
+bc198e7 Subtitles:  %s  ▾
+201c793 Save to:  %.60s  ▾
+8fbab61 Options  ▾
+54df88e   Paste link
+93df6ce Downloads the video link you copied in your browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo and more than 1800 sites (Ctrl+V)
+a67c7e2 Compress after download, remove ad segments, sites that require sign-in, simultaneous downloads
+2be79d4 If the link is in a playlist: just this video, or the whole playlist
+4a2a6d9 Video (MP4) or audio only (MP3)
+4e3fbb0 Best: the video's highest resolution and 60 fps. A lower choice means a smaller file
+0a71131 Also download subtitles in your language and/or English, if available
+d69d658 Folder where downloaded files are saved
+b36be45 Single video  (only that video, even if the link has a playlist)
+665c7e9 Playlist  (the whole list)
+2f3d8ee Audio only (MP3)
+f38bdec Compress after download (off in compatible format: AV1 may not open on this or other computers)
+2d86f87 Compress after download – smallest file (AV1, in the background; leaves already efficient files alone)
+987b1bc Automatic (this computer can play AV1: smallest file)
+640e846 Automatic (this computer can't play AV1: H.264, opens everywhere)
+7535667 Opens on every computer (H.264 + AAC, if you'll send it to others)
+4b605ab Always smallest (AV1; some computers need an add-on)
+807ace3 Add free AV1 support to Windows (Microsoft Store)...
+5276f20 Video format
+fd1d65e YouTube: remove sponsor/ad segments from the video (SponsorBlock)
+f9c2598 Use saved sign-ins for sites that require login (in-app sign-in, Firefox, Edge, Chrome)
+253549a Sign in to a site (in-app browser)...
+5caaaf7 Load a cookie file (cookies.txt)...
+2b36709 Forget saved sign-ins
+f7f0010 1 download at a time (one after another)
+a58c879 %d downloads at a time
+c4116ad Update the program automatically
+9577d3a Check for updates now  (version %s)
+1a69769 Sign-in saved. Videos that require login will now be downloaded with this session.
+10d9d9f Cookie file (*.txt)\0*.txt\0All files\0*.*\0
+ad45062 Cookie file loaded.
+ab8c93c Could not copy the file.
+f2118a5 Saved cookie file deleted. (You can also sign out of the site in the sign-in window to end that session.)
+8293802 Current: %s
+6465585 Open folder
+5286b95 Choose another folder...
+62fc6e7 Reset to default (Videos\\VideoDownloader)
+ea1533c Choose the folder for single videos and audio:
+09245a9 %s%d%%  ·  %.24s  ·  %.24s left
+119f4ca Converting to MP3...
+470bb66 Merging video and audio...
+b808882 There is no video at this address (page not found). Check the link.
+8d9846d This video requires sign-in. Sign in to the site in the browser where you watch it (Firefox works best), close the browser and press RETRY.
+cb3aa93 No downloadable video was found on this page. Try the link of the video's own page.
+8f57a00 The site blocked the download. Press RETRY in a little while.
+203ea3d This video is not available in your country.
+63edc65 The connection dropped. Check your internet.
+58fdd2d This video is copy-protected (DRM). It can't legally be downloaded; screen recording also captures protected video as black.
+b5a86bc You are not connected to the internet.
+2bbec63 Updating the downloader...
+5948839 Could not start the downloader. An antivirus may be blocking it.
+ba72be0 The site is protected, connecting like a browser...
+3e3caef in-app sign-in
+88991b9 Sign-in required: trying your %s session...
+7a4bb28 Playlist downloaded, but some videos could not be downloaded (%.200s).
+aa9a5db Download complete: %.200s
+aca01f0 Download cancelled.
+3194bd3 This video requires sign-in.\n\nDo you want to sign in to the site inside the program? Sign in with your own account in the window that opens, then press \"I'm signed in\"; the download restarts by itself.\n\n(Edge and Chrome lock their session data while open, so it can't be read directly. This window works independently of any browser; you only need to sign in once.)
+8fef892 Sign-in saved. Retrying the download.
+fb21be4 A download could not be completed. You can try again with \"RETRY\" on its row.
+8f7bb38 This is not a video link.\n\nIn your browser, copy the link from the video's address bar (starting with https://).
+1be4f01 There are too many downloads in the queue. Please wait a bit.
+2fdcb4d This link is not a playlist.\n\nTo download a single video, choose \"Single video\" in the \"Type\" menu.
+c413ba9 This is a playlist link.\n\nTo download the whole list, choose \"Playlist\" in the \"Type\" menu.
+1820b4d Download added to the queue.
+9861a62 The program is still getting ready, wait a few seconds.
+4c2cab1 There is no video link on the clipboard.\n\nIn your browser, copy the link from the video's address bar (Ctrl+C), then press \"Paste link\".
+d0ea5dd White
+e436489 Yellow
+b277684 Red
+8b21dae Green
+6461184 Blue
+b95ff2a Black
+21bce35 Top left
+a845a5e Top center
+d5a18d5 Top right
+f964648 Middle left
+e3ee141 Center
+757ada1 Middle right
+6be87ae Bottom left
+4bd7ca9 Bottom center
+3e4b5c2 Bottom right
+b6328e4 Crossfade
+74c583d Fade to black
+458a28b Fade to white
+72d10b2 Dissolve
+8b0e55d Wipe left
+b4b5a58 Wipe right
+13f925f Slide left
+c795b27 Slide right
+dd44f78 Slide up
+19d80ca Circle open
+7cecd24 Zoom in
+dbb679c Radial wipe
+d73ab71 Smooth left
+c4f7488 Black and white
+5d87473 Sepia
+d2acb3c Cinematic
+4bdbc2a Vivid
+eceabee Vintage
+80292b4 Warm
+6841b68 Cool
+222b07e Dramatic
+196598a Cross process
+0c1f961 Arial (bold)
+9c56200 Verdana (bold)
+130c156 Times (bold)

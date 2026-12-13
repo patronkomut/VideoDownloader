@@ -1,0 +1,140 @@
+1ead624 Automatisch (nach dem ersten Clip)
+b70fa3f 16:9 quer (YouTube)
+52db199 9:16 hochkant (Reels, TikTok, Shorts)
+efd6b31 1:1 quadratisch
+358ba4d 4:5 (Instagram-Beitrag)
+9914fed 21:9 Kino
+bde7aa2 Einpassen (schwarze Ränder)
+6ddf1d6 Unscharfer Hintergrund
+8033e98 Füllen (Ränder beschneiden)
+6786696 Aus
+2eb9cba Greenscreen
+417f35e Bluescreen
+adc11c5 Hineinzoomen
+05b1511 Herauszoomen
+0770fa9 Benutzerdefiniert: von Anfang bis Ende (Keyframe)
+7c27ffa Einblenden
+e88db93 Von unten hineingleiten
+52500d2 Farbton drehen
+047e843 Farbe
+420941c Dreht alle Farben auf dem Farbkreis.
+4d0ce18 Dynamik
+d69c5f7 Belebt blasse Farben, ohne Hauttöne zu übertreiben.
+a14684b Entsättigen (Schwarzweiß)
+b3a4572 Je höher die Stärke, desto mehr wird das Bild schwarzweiß.
+004edc9 Bildrauschen verringern
+ad47bde Klarheit
+f98d110 Entfernt das Kriseln in dunklen Szenen.
+cdfbfea Intelligent schärfen
+120b886 Schärft Details ohne Lichthöfe an Kanten (AMD CAS).
+ffc94f3 Filmkorn
+820cfc2 Stil
+2304232 Fügt bewegtes Korn wie bei Kinofilm hinzu.
+ffd41f2 Comic-Kanten
+4984227 Betont Kanten mit dunklen Linien wie im Comic.
+1bab6f4 Verpixeln
+6a74cad Teilt das Bild in große Quadrate (auch zum Verbergen von Gesichtern/Kennzeichen).
+eec1494 Farbversatz (Glitch)
+b14b01e Verschiebt den Rot- und Blaukanal.
+7250268 Objektiv (Fischauge)
+e5c2faa Krümmt das Bild wie eine Actionkamera.
+097058e Die professionelle Engine konnte nicht starten, einfache Vorschau wird verwendet. (%s)
+213e6b1 Vorschau konnte nicht erstellt werden: %s
+c92ec3f   Pause
+7f8e0a0   Abspielen
+2ff7c1a Diese Datei konnte nicht geöffnet werden:\n%s
+8eded03 Diese Datei enthält kein Bild. Audiodateien kannst du mit \"Musik\" hinzufügen.
+b9f6bd6 Diese Datei hat keinen Ton oder konnte nicht geöffnet werden.
+a6a0dd0 Diese Datei konnte nicht als Ebene hinzugefügt werden (kein Bild oder nicht lesbar).
+aebf7d1 Text hier eingeben
+e55147b Audio- und Videodateien\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\0Alle Dateien\0*.*\0\0
+9bc79f2 Videos und Fotos\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\0Alle Dateien\0*.*\0\0
+7d1ce69 Musik hinzufügen
+e04d625 Ebene hinzufügen (Logo, Bild oder kleines Video)
+74ebead Video oder Foto hinzufügen
+3573d96 Zum Teilen die rote Linie in die Mitte eines Clips setzen.
+1eaab71 Zum Löschen zuerst auf einen Clip in der Zeitleiste klicken.
+4f840cc Clip kopiert. Mit Strg+V einfügen.
+77b2819 Dieser Clip hat keinen Ton.
+848e928 Der Ton von Clips mit geänderter Geschwindigkeit oder Rückwärtswiedergabe kann nicht getrennt werden. Setze die Geschwindigkeit zuerst auf 1x.
+c1757c4 Ton getrennt: Du kannst ihn jetzt auf der Musikspur separat zuschneiden und verschieben.
+ef8bdcb Fotoclips brauchen kein Standbild; verlängere einfach ihre Dauer.
+1f6eced Bild konnte nicht erfasst werden.
+867b291 Musik
+4295254 Text
+76aee13 Ebene
+bc17c1f Video
+3273351 + neue Spur
+7cff012   ·  %d.%02dx
+f3cd8f2   ·  rückwärts
+8e4db68 %.100s  ·  Größe %d %%
+9b6ae11 Klicke zum Start auf \"Video\" oder klicke in der Bibliothek mit rechts auf ein Video und wähle \"Zum Editor hinzufügen\".
+759ef51 Hier eine Markierung setzen  (M)
+bf725ad Alle Markierungen entfernen
+5c0a064 Ganzes Projekt einpassen  (Z)
+f8a9492 An der roten Linie teilen\tS
+b40dc35 Kopieren\tStrg+C
+740b41d Einfügen\tStrg+V
+76d0c1e Duplizieren\tStrg+D
+5c3715d Ton auf eigene Spur legen
+d593c2f Standbild (2 s)
+b2fc419 Löschen\tEntf
+4be05dc Bild
+a400edf Effekt
+e8bff35 Audio
+7263b83 Übergang
+2c8a418 Text
+8173539 Dauer
+c3ecef8 s
+425657d Tempo
+52a2e0a Rückwärts
+3868d97 Drehen
+32d0150 Spiegeln
+eb6d5d2 Einpassen
+a672691 Bewegung
+7c38b54 Zoom am Anfang
+3741157 Zoom
+410c40b Horizontal am Anfang
+177fe62 Horizontal verschieben
+7f73c59 Vertikal am Anfang
+e40c5b7 Vertikal verschieben
+0797e19 Zoom am Ende
+c457858 Horizontal am Ende
+4ff5516 Vertikal am Ende
+da2e173 Sanft beschleunigen / abbremsen
+a12ceef Effekt hinzufügen / entfernen…
+9b759d6 Filter
+28e4aa7 Helligkeit
+4074042 Kontrast
+5e35e54 Sättigung
+7537261 Farbtemperatur
+1c287ae Schärfe
+2db706d Unschärfe
+dab7d08 Vignette
+1f4f8aa Farbeinstellungen zurücksetzen
+60dc9cf Stumm
+711e49c Ton verbessern (Rauschen mindern)
+f84e4e6 Einblenden
+a53463c Ausblenden
+d70e1cb Übergang zum nächsten
+704825a Übergangsdauer
+898492f Standbild an der roten Linie
+5873081 Beginn
+721686a Einblenden
+fa6465c Ausblenden
+c40d2c3 Animation
+47bc88d Schriftart
+0ed2de0 Größe
+141e669 Position
+47dd7e3 Hintergrundbox
+db32149 Horizontale Position
+90ffa6e Vertikale Position
+67e55db Deckkraft
+52dfec1 Hintergrund entfernen
+0406910 Empfindlichkeit
+117ba24 AN
+86fc112 AUS
+d32d474 Entfernen: %s
+d71715d Ein Clip kann höchstens 4 Effekte haben
+ea89208 %s hinzugefügt. Stärke mit dem Schieberegler einstellen; mit ◆ kannst du sie im Zeitverlauf ändern.
+73ae847 FOTOCLIP

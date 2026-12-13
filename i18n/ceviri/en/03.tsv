@@ -1,0 +1,140 @@
+af7be66 VIDEO CLIP
+c076519 MUSIC
+ad09bb3 TEXT
+2366994 OVERLAY
+179e7ae PROPERTIES
+02393f8 Click a clip on the timeline; its settings appear here.\n\nDrag an edge: trim  ·  Drag a clip: move\nS: split  ·  Delete: delete  ·  Ctrl+C / V / D\nSpace or K / L: pause / play\nJ: back 1 s  ·  , and . : frame by frame\nM: marker  ·  Z: fit all\nCtrl + wheel: zoom\nCtrl+Z / Ctrl+Y: undo / redo\nCtrl+S: save project
+b92f262 On screen %s
+d2edfd9 From source %s – %s  ·  %s
+386da6f Starts at %s  ·  %s
+dbcb4c3 On screen %s – %s
+152ed71 Keyframe: saves this setting's value at the red line. Change the value at another moment and the setting changes smoothly between the two frames. Click again to delete the keyframe.
+a71f137 First add at least one video or photo to the timeline.
+9d86abe from first clip
+8291cac MP4 – source quality (%dx%d)
+ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
+966e141 MP4 – 720p (small file)
+b480deb MP4 – H.265 (half size, newer devices)
+df63b75 Source quality
+f00cfcf MP4 – AV1 (smallest file; good for uploading to YouTube, export takes longer)
+0ee84ec Lossless and instant – no re-encoding (no quality loss; cuts snap to the nearest keyframe)
+4845def Lossless and instant – only for cut/join projects without effects
+a05cfb8 GIF (no sound, for short clips)
+a7310d2 Audio only – MP3
+449a649 High (large file)
+c69f6e1 Normal (recommended)
+d2a85f7 Small file
+f11a646 Video quality
+4e8a743 Trimmed video %04d-%02d-%02d %02d.%02d
+8a6299e File name (saved in the \"Edited\" section):
+a2620e0   Saving...
+d96697a Saving losslessly (no re-encoding)...
+f90c6a0 Edited audio %04d-%02d-%02d %02d.%02d
+4504c16 Edited video %04d-%02d-%02d %02d.%02d
+43cf010   Cancel  (0%)
+b0a49e9 Exporting...
+5fb7807   Cancel  (%d%%)
+fdc9299 Exporting... %d%%
+0235cd9   Export  ▾
+1c8999b Ready: %s
+b76a65f The file is ready and saved in the \"Edited\" section.\n\nDo you want to open it now?
+5f6ee55 Export canceled.
+36fcdde Export failed.
+bd7b0cd There are too many clips on the timeline. Try again with fewer clips.
+9af249f Could not export. One of the clips may be damaged or deleted.\n\nDetails:\n%s
+24947ba (no information)
+92ad54c Project saved.
+8abf466 MyProject.vdproje
+defff07 VideoDownloader project\0*.vdproje\0\0
+5108525 Save project
+791b51d New project
+e557e8e Open project...
+29cee93 Save project\tCtrl+S
+51cab17 Save as...
+475781c Aspect ratio
+9f8c870 Normalize loudness (YouTube standard, -14 LUFS)
+47ac7b2 Automatically lower music during speech (when the professional engine is off)
+0fd3da1 Automatically lower music during speech
+000d5d3 Audio settings (on export)
+c925e02 Stop auto subtitles
+96fe27d Most accurate (recommended, downloads a ~550 MB model on first use)
+17a79ea Fast (downloads a ~180 MB model on first use)
+3bfab76 Spoken language: %s
+f5dce2b Auto subtitles (transcribe speech)
+831387b Save the preview frame as an image (PNG)
+f554446 Professional video engine (Shotcut engine: preview = export, transparent green screen)
+0a7e50a Open in Shotcut (multiple tracks, keyframes, auto subtitles...)
+763459d Clear the timeline?\n\n(Your videos are not deleted; you can bring it back with Undo.)
+83850c8 Open project
+8732979 Project opened.
+fcc6e5f Using the simple preview.
+27eace8 There is no frame shown in the preview.
+b596983 Frame %04d-%02d-%02d %02d.%02d.%02d.png
+a863387 Frame saved: %s
+e4b9c95 Could not save the frame.
+3db2453   Video
+e1e9053   Music
+302ba59   Text
+a3af19a   Overlay
+6f6dfac   Split
+4ea3e25   Delete
+832ac01   Project  ▾
+0fa4c62 Add a video or photo to the main video track
+11952a4 Add background music or audio
+c00708a Add text (T)
+fc6e37d Add a logo, image or small video (picture in picture)
+23c4787 Split at the red line (S)
+338571e Delete the selected clip (Delete)
+5befedf Undo (Ctrl+Z)
+01adba1 Redo (Ctrl+Y)
+4038715 Zoom in (Ctrl + wheel)
+b3ea112 Zoom out
+adce344 Snapping: clips snap to each other, to markers and to the red line
+fba99ba Play / pause the preview (Space)
+dcf4c34 New project, open project, save
+d17f462 Save the video as MP4 (H.264/H.265), GIF or MP3
+7942a44 Timeline: drag clips, trim them by their edges, click to place the red line
+acc9313 Ratio: automatic
+bb64294 Ratio: %s
+feee217 Shotcut projects
+0ba7104 Project %04d-%02d-%02d %02d.%02d
+a117de3 Could not write the project file.
+2a87b9c Engine function not found: %S
+8c61b46 The engine is not installed.
+77748aa Could not load the engine (error %lu).
+b7d6633 Could not start the engine.
+d7a6911 Could not open the project in the engine.
+3eadb7c Could not open audio output.
+cdb4622 Could not start the preview.
+2632108 Quick start
+95f0171 VideoDownloader has four sections: Library (download and watch), Screen recorder, Editor and this Guide. Switch between them with the tabs at the top. Hover the mouse over any button for a moment and a short note explains what it does.
+26dcc2d Copy the video's address in your browser. Besides YouTube, Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit and more than 1800 sites are supported. On sites not on the list, the program still tries to find the video on the page.
+ce82ae9 For videos that require sign-in (e.g. a private Instagram post), the program automatically tries your browser's session on this computer. It works best with Firefox: sign in to the site in Firefox, close Firefox and press RETRY.
+bf63b45 When Options > \"Compress after download\" is on, inefficiently compressed videos (most sites' H.264 videos) are converted to AV1 in the background after downloading and usually shrink by half. YouTube videos are already downloaded in the smallest format (AV1/Opus).
+1319b98 On the Library tab, press \"Paste link\" (or Ctrl+V). The download starts right away and its progress appears at the top of the list.
+e045947 When the download finishes, double-click the video: the player opens.
+3c407c4 Downloading videos and playlists
+99ffbc9 The drop-down options next to the link button set up the next download. Your choices are remembered.
+1c32582 Scope\tIf the link is inside a list, choose whether to download only that video or the whole list. Playlist downloads are gathered in their own folders on the Playlists tab.
+7e68ff5 Format\tVideo (MP4) or audio only (MP3).
+1ea1481 Quality\t\"Best\" picks the video's highest resolution and frame rate (60 fps if available) and prefers the codec that gives the same picture at the smallest size. Choose a limit such as 1080p or 720p for a smaller file.
+7f4330c Subtitles\tDownloads subtitles in your language, in English or both, if available. Turn them on and off in the player with the V key.
+d913c54 Folder\tWhere single videos are saved. Default: Videos\\VideoDownloader.
+cf31f7e Use the buttons on the download row to pause, resume or cancel. If the program closes, continue an unfinished download later from where it stopped with \"Resume\".
+e150e0a Library
+3eb321e Everything you download, record and make in the editor is listed here. Videos and playlists downloaded with 4K Video Downloader+ also appear here automatically; no need to download them again.
+1c04cd8 Tabs\tAll, Video, Audio, Playlists, Recordings and Edited.
+48756ca Search\tThe list is filtered as you type in the search box.
+b26c1a3 Sort\tDate added, name, size or length.
+25d3a47 Playlist\tDouble-click the row or click the arrow on the right once: the list opens. Go back with \"Back\" (or Backspace). Videos in a list are shown in their YouTube order.
+c2bc31e Options\tRight-click a row or press the ⋮ icon on the right: play, add to editor, compress file, show in folder, copy link, move to playlist, rename, delete.
+0ce39e0 Multi-select\tSelect several rows with Ctrl or Shift; Ctrl+A selects all. Delete removes the selected ones, Enter plays them.
+34c912f New list\tCreates an empty playlist. Put videos in it with right-click > \"Move to playlist\".
+92b1602 Player
+e8f5021 The player runs in its own window, independent of the program: the video keeps playing even if you close the main program. When you open another video from the library, the same player window is used.
+ba69130 Click the video\tPause / resume.
+3963d6c Double-click the video\tSwitch between full screen and window.
+bfa3c5b Control panel\tWhile a video plays, the bottom panel and cursor hide if the mouse doesn't move for 2.5 seconds; move the mouse to bring them back. The panel stays visible while the video is paused.
+8c63ddb Speed\tPreset buttons from 0.25x to 4x, or type any value in the box (e.g. 2.63) and press Enter. 0.05x to 16x is supported; the pitch stays natural.
+2497099 Volume\tDrag the slider, turn the mouse wheel or type a value from 0 to 150 in the box.
+4d975e4 Loop\tOff → repeat this video → repeat the whole list.

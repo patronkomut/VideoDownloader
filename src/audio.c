@@ -1,0 +1,284 @@
+// VideoDownloader - ses yakalama (WASAPI): bilgisayar sesi (loopback) + mikrofon
+// İkisini 48 kHz / stereo / float'a çevirip karıştırır ve bir boruya (ffmpeg girişi) yazar.
+#include "common.h"
+#include <initguid.h>
+#include <mmdeviceapi.h>
+#include <audioclient.h>
+#include <functiondiscoverykeys_devpkey.h>
+#include <ks.h>
+#include <ksmedia.h>
+#include <mmsystem.h>
+
+#define OUT_RATE 48000
+#define RING_FRAMES (OUT_RATE * 2)   // 2 sn
+
+typedef struct {
+    IAudioClient *ac;
+    IAudioCaptureClient *cc;
+    int ch, rate, isFloat, bits;
+    float *ring;            // stereo float, OUT_RATE
+    int rlen;               // ringdeki kare sayısı
+    double rpos;            // yeniden örnekleme konumu
+    float lastL, lastR;
+} Src;
+
+typedef struct {
+    BOOL sys, mic;
+    wchar_t micId[256];
+    HANDLE pipe;
+    HANDLE ready;              // ffmpeg ilk karenin zamanını bildirince işaretlenir
+    volatile double *vStart;   // ilk karenin saat zamanı (Unix sn)
+    volatile double aStart;    // sesin ilk örneğinin saat zamanı (Unix sn)
+    HANDLE started;
+    volatile BOOL stop;
+    HANDLE thread;
+    float micGain, sysGain;
+} AudCtx;
+
+static AudCtx A;
+
+// ---------- cihaz listesi ----------
+int AudListMics(wchar_t names[][128], wchar_t ids[][256], int max) {
+    IMMDeviceEnumerator *en = NULL;
+    int n = 0;
+    if (FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&en))) return 0;
+    IMMDeviceCollection *col = NULL;
+    if (SUCCEEDED(en->lpVtbl->EnumAudioEndpoints(en, eCapture, DEVICE_STATE_ACTIVE, &col))) {
+        UINT cnt = 0; col->lpVtbl->GetCount(col, &cnt);
+        for (UINT i = 0; i < cnt && n < max; i++) {
+            IMMDevice *d = NULL;
+            if (FAILED(col->lpVtbl->Item(col, i, &d))) continue;
+            LPWSTR id = NULL;
+            d->lpVtbl->GetId(d, &id);
+            IPropertyStore *ps = NULL;
+            names[n][0] = 0;
+            if (SUCCEEDED(d->lpVtbl->OpenPropertyStore(d, STGM_READ, &ps))) {
+                PROPVARIANT pv; PropVariantInit(&pv);
+                if (SUCCEEDED(ps->lpVtbl->GetValue(ps, &PKEY_Device_FriendlyName, &pv)) && pv.vt == VT_LPWSTR) lstrcpynW(names[n], pv.pwszVal, 128);
+                PropVariantClear(&pv);
+                ps->lpVtbl->Release(ps);
+            }
+            if (id) { lstrcpynW(ids[n], id, 256); CoTaskMemFree(id); }
+            if (!names[n][0]) lstrcpyW(names[n], TR(L"Mikrofon"));
+            n++;
+            d->lpVtbl->Release(d);
+        }
+        col->lpVtbl->Release(col);
+    }
+    en->lpVtbl->Release(en);
+    return n;
+}
+
+// ---------- kaynak aç ----------
+static BOOL OpenSrc(Src *s, BOOL loopback, const wchar_t *id) {
+    memset(s, 0, sizeof(*s));
+    IMMDeviceEnumerator *en = NULL;
+    IMMDevice *dev = NULL;
+    if (FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&en))) return FALSE;
+    HRESULT hr;
+    if (loopback) hr = en->lpVtbl->GetDefaultAudioEndpoint(en, eRender, eConsole, &dev);
+    else if (id && id[0]) hr = en->lpVtbl->GetDevice(en, id, &dev);
+    else hr = en->lpVtbl->GetDefaultAudioEndpoint(en, eCapture, eConsole, &dev);
+    en->lpVtbl->Release(en);
+    if (FAILED(hr) || !dev) return FALSE;
+    hr = dev->lpVtbl->Activate(dev, &IID_IAudioClient, CLSCTX_ALL, NULL, (void **)&s->ac);
+    dev->lpVtbl->Release(dev);
+    if (FAILED(hr)) return FALSE;
+    WAVEFORMATEX *wf = NULL;
+    if (FAILED(s->ac->lpVtbl->GetMixFormat(s->ac, &wf))) return FALSE;
+    s->ch = wf->nChannels; s->rate = wf->nSamplesPerSec; s->bits = wf->wBitsPerSample;
+    s->isFloat = (wf->wFormatTag == WAVE_FORMAT_IEEE_FLOAT);
+    if (wf->wFormatTag == WAVE_FORMAT_EXTENSIBLE) {
+        WAVEFORMATEXTENSIBLE *x = (WAVEFORMATEXTENSIBLE *)wf;
+        s->isFloat = IsEqualGUID(&x->SubFormat, &KSDATAFORMAT_SUBTYPE_IEEE_FLOAT);
+    }
+    hr = s->ac->lpVtbl->Initialize(s->ac, AUDCLNT_SHAREMODE_SHARED, loopback ? AUDCLNT_STREAMFLAGS_LOOPBACK : 0, 10000000, 0, wf, NULL);
+    CoTaskMemFree(wf);
+    if (FAILED(hr)) { s->ac->lpVtbl->Release(s->ac); s->ac = NULL; return FALSE; }
+    if (FAILED(s->ac->lpVtbl->GetService(s->ac, &IID_IAudioCaptureClient, (void **)&s->cc))) { s->ac->lpVtbl->Release(s->ac); s->ac = NULL; return FALSE; }
+    s->ring = (float *)calloc(RING_FRAMES * 2, sizeof(float));
+    s->ac->lpVtbl->Start(s->ac);
+    return TRUE;
+}
+static void CloseSrc(Src *s) {
+    if (s->ac) s->ac->lpVtbl->Stop(s->ac);
+    if (s->cc) s->cc->lpVtbl->Release(s->cc);
+    if (s->ac) s->ac->lpVtbl->Release(s->ac);
+    free(s->ring);
+    memset(s, 0, sizeof(*s));
+}
+static float Sample(Src *s, const BYTE *data, UINT32 frame, int c) {
+    if (c >= s->ch) c = s->ch - 1;
+    if (s->isFloat && s->bits == 32) return ((const float *)data)[frame * s->ch + c];
+    if (s->bits == 16) return ((const short *)data)[frame * s->ch + c] / 32768.0f;
+    if (s->bits == 32) return ((const int *)data)[frame * s->ch + c] / 2147483648.0f;
+    if (s->bits == 24) { const BYTE *p = data + (frame * s->ch + c) * 3; int v = (p[0] << 8) | (p[1] << 16) | (p[2] << 24); return v / 2147483648.0f; }
+    return 0;
+}
+// ringe 48 kHz stereo olarak ekle (doğrusal yeniden örnekleme)
+static void Push(Src *s, const BYTE *data, UINT32 n, BOOL silent) {
+    double step = (double)s->rate / OUT_RATE;
+    for (;;) {
+        int i0 = (int)s->rpos;
+        if (i0 >= (int)n) break;
+        double f = s->rpos - i0;
+        float l0, r0, l1, r1;
+        if (silent) { l0 = r0 = l1 = r1 = 0; }
+        else {
+            l0 = (i0 == 0 && f < 0) ? s->lastL : Sample(s, data, i0, 0);
+            r0 = (s->ch == 1) ? l0 : Sample(s, data, i0, 1);
+            if (i0 + 1 < (int)n) { l1 = Sample(s, data, i0 + 1, 0); r1 = (s->ch == 1) ? l1 : Sample(s, data, i0 + 1, 1); }
+            else { l1 = l0; r1 = r0; }
+        }
+        if (s->rlen < RING_FRAMES) {
+            s->ring[s->rlen * 2] = (float)(l0 + (l1 - l0) * f);
+            s->ring[s->rlen * 2 + 1] = (float)(r0 + (r1 - r0) * f);
+            s->rlen++;
+        }
+        s->rpos += step;
+    }
+    s->rpos -= n;
+    if (!silent && n) { s->lastL = Sample(s, data, n - 1, 0); s->lastR = (s->ch == 1) ? s->lastL : Sample(s, data, n - 1, 1); }
+}
+static void Drain(Src *s) {
+    if (!s->cc) return;
+    UINT32 pk = 0;
+    while (SUCCEEDED(s->cc->lpVtbl->GetNextPacketSize(s->cc, &pk)) && pk > 0) {
+        BYTE *data; UINT32 n; DWORD flags;
+        if (FAILED(s->cc->lpVtbl->GetBuffer(s->cc, &data, &n, &flags, NULL, NULL))) break;
+        Push(s, data, n, (flags & AUDCLNT_BUFFERFLAGS_SILENT) != 0);
+        s->cc->lpVtbl->ReleaseBuffer(s->cc, n);
+    }
+}
+static void Take(Src *s, float *dst, int frames, float gain) {
+    int have = s->rlen < frames ? s->rlen : frames;
+    for (int i = 0; i < have * 2; i++) dst[i] += s->ring[i] * gain;
+    memmove(s->ring, s->ring + have * 2, (s->rlen - have) * 2 * sizeof(float));
+    s->rlen -= have;
+}
+
+// Yakalama iş parçacığı: cihazları sürekli boşaltır, karıştırır, büyük bir FIFO'ya yazar (asla boruda beklemez).
+// Yazıcı iş parçacığı: FIFO'dan ffmpeg borusuna yazar (ffmpeg duraksasa bile yakalama kesilmez).
+static CRITICAL_SECTION F_cs; static BOOL F_init = FALSE;
+static float *F_buf = NULL; static size_t F_len = 0, F_cap = 0;     // stereo kare
+static volatile BOOL F_go = FALSE;
+static HANDLE F_writer = NULL;
+static void FifoPush(const float *s, int frames) {
+    EnterCriticalSection(&F_cs);
+    if (F_len + frames > F_cap) {
+        size_t nc = F_cap ? F_cap * 2 : OUT_RATE * 4;
+        while (nc < F_len + frames) nc *= 2;
+        if (nc > (size_t)OUT_RATE * 60) {  // 60 sn'den fazla birikirse en eskiyi at
+            size_t drop = F_len + frames - (size_t)OUT_RATE * 30; if (drop > F_len) drop = F_len;
+            memmove(F_buf, F_buf + drop * 2, (F_len - drop) * 2 * sizeof(float)); F_len -= drop;
+            nc = F_cap ? F_cap : OUT_RATE * 4; while (nc < F_len + frames) nc *= 2;
+        }
+        if (nc != F_cap) { F_buf = (float *)realloc(F_buf, nc * 2 * sizeof(float)); F_cap = nc; }
+    }
+    memcpy(F_buf + F_len * 2, s, frames * 2 * sizeof(float));
+    F_len += frames;
+    LeaveCriticalSection(&F_cs);
+}
+static DWORD WINAPI WriterThread(LPVOID p) {
+    (void)p;
+    DWORD wr;
+    // ffmpeg ilk ekran karesinin saat zamanını bildirene kadar bekle; sesin baş kısmını o ana göre hizala
+    long long drop = 0;
+    if (A.ready && WaitForSingleObject(A.ready, 5000) == WAIT_OBJECT_0 && A.vStart && *A.vStart > 0 && A.aStart > 0) {
+        double off = *A.vStart - A.aStart;                 // >0: ses görüntüden önce başlamış
+        if (off > -2 && off < 5) drop = (long long)(off * OUT_RATE + (off >= 0 ? 0.5 : -0.5));
+    }
+    F_go = TRUE;
+    float *tmp = (float *)malloc(OUT_RATE * 2 * sizeof(float));
+    if (drop < 0) {   // ses geç başlamışsa başına sessizlik ekle
+        long long z = -drop; memset(tmp, 0, OUT_RATE * 2 * sizeof(float));
+        while (z > 0) { long long n = z > OUT_RATE ? OUT_RATE : z; if (!WriteFile(A.pipe, tmp, (DWORD)(n * 2 * sizeof(float)), &wr, NULL)) break; z -= n; }
+        drop = 0;
+    }
+    for (;;) {
+        size_t n = 0;
+        EnterCriticalSection(&F_cs);
+        if (drop > 0 && F_len) { size_t d = (size_t)drop < F_len ? (size_t)drop : F_len; memmove(F_buf, F_buf + d * 2, (F_len - d) * 2 * sizeof(float)); F_len -= d; drop -= d; }
+        if (drop <= 0 && F_len) { n = F_len > OUT_RATE ? OUT_RATE : F_len; memcpy(tmp, F_buf, n * 2 * sizeof(float)); memmove(F_buf, F_buf + n * 2, (F_len - n) * 2 * sizeof(float)); F_len -= n; }
+        LeaveCriticalSection(&F_cs);
+        if (!n) { if (A.stop && drop <= 0) break; if (A.stop) break; Sleep(5); continue; }   // durdurulunca kalan sesi de yazıp çık
+        if (!WriteFile(A.pipe, tmp, (DWORD)(n * 2 * sizeof(float)), &wr, NULL)) break;
+    }
+    free(tmp);
+    return 0;
+}
+static DWORD WINAPI AudThread(LPVOID p) {
+    (void)p;
+    CoInitializeEx(NULL, COINIT_MULTITHREADED);
+    Src sys, mic;
+    memset(&sys, 0, sizeof(sys)); memset(&mic, 0, sizeof(mic));
+    if (A.sys) OpenSrc(&sys, TRUE, NULL);
+    if (A.mic) OpenSrc(&mic, FALSE, A.micId);
+    if (!F_init) { InitializeCriticalSection(&F_cs); F_init = TRUE; }
+    F_len = 0; F_go = FALSE;
+    LARGE_INTEGER fq, t0, t; QueryPerformanceFrequency(&fq);
+    long long written = 0;
+    const int LAT = OUT_RATE / 8;      // 125 ms gecikme tamponu: paketler düzensiz gelse de kesinti olmaz
+    float *buf = (float *)malloc(sizeof(float) * OUT_RATE * 2);
+    timeBeginPeriod(1);
+    // kayıt başlangıcı: bu andan itibaren gelen ses tutulur, saat zamanı not edilir
+    Drain(&sys); Drain(&mic); sys.rlen = 0; mic.rlen = 0;
+    {
+        FILETIME ft; GetSystemTimePreciseAsFileTime(&ft);
+        ULONGLONG u = ((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
+        QueryPerformanceCounter(&t0);
+        A.aStart = (double)(u - 116444736000000000ULL) / 1e7;
+    }
+    F_writer = CreateThread(NULL, 0, WriterThread, NULL, 0, NULL);
+    SetEvent(A.started);
+    while (!A.stop) {
+        Sleep(10);
+        Drain(&sys); Drain(&mic);
+        QueryPerformanceCounter(&t);
+        long long due = (long long)((double)(t.QuadPart - t0.QuadPart) / fq.QuadPart * OUT_RATE) - LAT - written;
+        if (due <= 0) continue;
+        if (due > OUT_RATE) due = OUT_RATE;
+        // aşırı birikme (saat kayması): 400 ms'yi geçerse eskiyi at
+        Src *ss[2] = { &sys, &mic };
+        for (int k = 0; k < 2; k++) if (ss[k]->ring && ss[k]->rlen > due + OUT_RATE * 2 / 5) {
+            int drop = ss[k]->rlen - (int)due - LAT;
+            memmove(ss[k]->ring, ss[k]->ring + drop * 2, (ss[k]->rlen - drop) * 2 * sizeof(float));
+            ss[k]->rlen -= drop;
+        }
+        memset(buf, 0, sizeof(float) * due * 2);
+        if (sys.ring) Take(&sys, buf, (int)due, A.sysGain);
+        if (mic.ring) Take(&mic, buf, (int)due, A.micGain);
+        for (long long i = 0; i < due * 2; i++) { if (buf[i] > 1) buf[i] = 1; else if (buf[i] < -1) buf[i] = -1; }
+        FifoPush(buf, (int)due);
+        written += due;
+    }
+    timeEndPeriod(1);
+    free(buf);
+    CloseSrc(&sys); CloseSrc(&mic);
+    if (F_writer) {
+        // kalan sesi yazması için kısa süre tanı, sonra yazıcıyı durdur
+        for (int i = 0; i < 100; i++) { EnterCriticalSection(&F_cs); size_t l = F_len; LeaveCriticalSection(&F_cs); if (!l) break; Sleep(10); }
+        if (WaitForSingleObject(F_writer, 1500) == WAIT_TIMEOUT) { CancelSynchronousIo(F_writer); WaitForSingleObject(F_writer, 1000); }
+        CloseHandle(F_writer); F_writer = NULL;
+    }
+    CoUninitialize();
+    return 0;
+}
+BOOL AudStart(BOOL sys, BOOL mic, const wchar_t *micId, HANDLE pipe, HANDLE ready, volatile double *vStart) {
+    memset(&A, 0, sizeof(A));
+    A.sys = sys; A.mic = mic; A.pipe = pipe; A.ready = ready; A.vStart = vStart;
+    A.started = CreateEventW(NULL, TRUE, FALSE, NULL);
+    A.sysGain = 1.0f; A.micGain = 1.0f;
+    if (micId) lstrcpynW(A.micId, micId, 256);
+    A.thread = CreateThread(NULL, 0, AudThread, NULL, 0, NULL);
+    if (A.thread) WaitForSingleObject(A.started, 3000);   // cihazlar açılıp yakalama başlayana kadar bekle
+    return A.thread != NULL;
+}
+void AudStop(void) {
+    if (!A.thread) return;
+    A.stop = TRUE;
+    WaitForSingleObject(A.thread, 5000);
+    CloseHandle(A.thread);
+    if (A.started) { CloseHandle(A.started); A.started = NULL; }
+    A.thread = NULL;
+}

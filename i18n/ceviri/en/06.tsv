@@ -1,0 +1,132 @@
+dadbdb0 ●  START RECORDING  (F9)
+b114b50 RECORDING...
+f8398ea ■  STOP RECORDING  (F9)
+50881e1 ▶  RESUME  (F10)
+50cff67 ❚❚  PAUSE  (F10)
+b03eea1 Drag with the mouse to select the area to record.  (Esc or right-click to cancel)
+e4f237a Screen %d  (%dx%d)
+f532616 (no open windows)
+617cee8 Full screen
+615b2d7 A window
+7c7282f Select an area on the screen...
+55c5aee Full screen %d (%dx%d)
+9c43f28 Window: %.80s
+0ac575c Area (%dx%d)
+1563f97 (no microphone found)
+efb27d6 %s %s  —  VideoDownloader
+4792b24 ● REC
+d498bad ❚❚ PAUSED
+815f5df %s  ·  %s  ·  F9 to stop
+05418aa PAUSED
+8d3b1a1 RECORDING
+9b0ff93 VideoDownloader recording
+7ba6c9a PAUSE
+49f9ac9 STOP
+31d7592 Pause / resume (F10)
+ecddd27 Stop recording (F9)
+f839706 RESUME
+0055601 Choosing the smoothest recording method for this computer (first recording only, a few seconds)...
+f801976 Instant replay is off.\n\nTo turn it on, choose \"Instant replay\" in the Quality menu of the Screen recorder tab. Then press F8 in a game to save the last 30 seconds.
+da3d0e7 Instant replay %04d-%02d-%02d %02d.%02d.%02d.mp4
+797bf95 The window you chose is no longer open. Choose the source again.
+c98ba25 Could not start recording.
+1ae8286 Recording. Press F9 to stop (F10 to pause).
+3448484 Recording paused. Press F10 to resume.
+5b3d3fa Could not resume recording.
+429c951 Recording resumed.
+92bde8e Recording %04d-%02d-%02d %02d.%02d.%02d.mp4
+77010b8 Where should the recording be saved?
+3f8b83a Preparing the recording file...
+f06ea30 ■  STOP
+4c6700e SHOW RECORDINGS
+df147c9 Start recording (F9). A small control panel appears while recording
+839629f Pause / resume recording (F10)
+1869599 Stop recording and save the file (F9)
+6917c9a Full screen, one monitor, a selected area or a single window
+acfd3fe Frames per second: 60 is smooth, 30 gives a smaller file
+097cf0f Picture quality: higher quality means a bigger file
+914357d Show the mouse cursor in the video?
+c9468b4 Record the sound coming from the computer
+a9f864e Record the microphone
+18fa4ee Which microphone to use
+75005fd Folder where recordings are saved
+a420748 Ask where and under what name to save the file when recording ends?
+21dcac7 Minimize the program when recording starts?
+bf57451 Show recordings in the Library
+e16809b VIDEO
+6c42550 AUDIO
+be00347 RECORDING
+3d7711e Intel Quick Sync (smooth 60 FPS)
+76731e7 NVIDIA NVENC (smooth 60 FPS)
+5359d1f AMD (smooth 60 FPS)
+efe5ed2 graphics card capture
+fa72684 classic (GDI)
+1c33d71 Recording method: chosen for this computer on the first recording
+26bbcd8 Recording method: classic (GDI)%s
+c9d1222  + NVIDIA encoding
+22dc0be Recording method: %s + %s, %s
+7e5509d Desktop Duplication
+6cca0cd NVIDIA encoding
+fddeb3c If both are on, the sounds are mixed.
+c76368b Computer sound: games, videos, music, etc.
+fe621f0 F9: start / stop recording      F10: pause / resume      F8: save the last 30 seconds (instant replay)\nInstant replay: %s\nBy default, recordings are collected in the \"Recordings\" section of the library. The shortcuts also work while the program is minimized and in games.
+d740c15 ON – ready in the background
+606031e on, starting...
+f2190c6 off (you can turn it on from the Quality menu)
+4fed9d9 Low – smallest file (scales down to 720p)
+2ac2384 Medium – recommended (good picture, small file)
+c494088 High – sharp picture (bigger file)
+b0b4e8c Very high – closest to the original, no blur even in fast scenes (big file)
+55b5fb0 File format: automatic – smallest file (HEVC/AV1, recommended)
+d47819a File format: H.264 – opens on every device (about 2× bigger)
+9ee4cc2 Instant replay: press F8 in a game to save the last 30 seconds (always ready in the background)
+5a75525 Shrink further after recording (AV1, in the background; waits during recording/games)
+5f727ad Instant replay is on: press F8 in a game to save the last 30 seconds to the Recordings folder.
+8dbc291 Instant replay turned off.
+1ee47ea Could not create the recording.\n\nDetails:\n%.1100s
+7f0f4bb Could not create the recording.
+8845bb8 Saved the last %d seconds: %s
+bb53da5 Could not save the instant replay.
+927ddbc Recording saved: %s
+a1b046e This recording method is not supported; recording with another method.
+3548a6e Graphics card capture stopped; recording continues with the classic method. (Putting the game in \"borderless window\" mode gives the best result.)
+fc472ee The video source changed (e.g. the game went full screen); recording continues where it left off.
+af860dd %.240s (share).mp4
+04615f0 %.240s (share %d).mp4
+a6ff4c2 Preparing a share copy (H.264 MP4)... %d%%
+020ac5b Shrinking videos (AV1): %d / %d  ·  %d%%   –  in the background, without slowing the computer
+34345c4 Shrinking the video (AV1)... %d%%   –  in the background, without slowing the computer
+e64456c The share copy is ready and copied to the clipboard: paste it into WhatsApp, Discord or an email with Ctrl+V. It opens on any computer without extra setup.
+d5dee40 Shrinking finished. Space saved: %s. %d files could not be shrunk (they may be open).
+8fe59ab Shrinking finished. Space saved: %s.
+369eafc The files are already efficiently compressed; nothing was changed.
+8287de3 Could not download the AI model. It will resume where it left off when you try again.
+cc7f8a0 The AI model was downloaded but could not be opened.
+f0bf397 Could not read the video.
+946aea2 Could not write to the temporary folder.
+89ac879 Could not take frames from the video.
+8867fad AI upscaling did not work (the graphics card may not support Vulkan).\n\n%.200s
+67761c7 Could not encode the 4K video.
+e65b625 Could not join the parts.
+e89ad7f Downloading the AI model (Real-ESRGAN, first time only)... %d%%
+6236a36 Upscaling to 4K (AI)... %d%%  ·  about %d h %d min left
+a57fb88 Upscaling to 4K (AI)... %d%%  ·  about %d min left
+08406b1 Joining the 4K video...
+dc35870 4K upscaling stopped.
+218b512 4K upscaling failed.
+d09a9dc The 4K video is ready: saved next to the original with \"(4K)\" in its name.
+74b9469 Another video is being upscaled to 4K right now. Wait for it to finish, or stop it from the right-click menu.
+675fe4c This video is already 4K or larger.
+665a639 about %d hours
+e4f2853 about %d minutes
+7995f1b %ls  (%dx%d, %d frames)\nEstimated time: %ls (depends on the graphics card)\n\nThe AI (Real-ESRGAN) enlarges every frame one by one and sharpens it by predicting the details. The result is saved as a separate file next to the original with \"(4K)\" in its name; the original is not changed.\n\n%ls\n\nThis uses the graphics card heavily and can take a long time; progress and time left appear in the status bar at the bottom. It waits automatically during games or screen recording.%ls\n\nStart now?
+b9ae189 Mode: Best quality. Gives the most natural result on real footage, but is very slow. Recommended for short videos.
+e9523d4 Mode: Fast. Several times faster; very good for cartoons and game footage, may look a bit \"painted\" on real footage.
+a761f1f \n\nOn first use, the AI model is downloaded once (about 45 MB).
+8eee428 Starting 4K upscaling...
+7198c83 Downloading the AI model (first time only)...
+1ed819d YES
+5c9345d SHOW
+2dfaaf8 OK
+90d6947 NO
+63293a3 HIDE

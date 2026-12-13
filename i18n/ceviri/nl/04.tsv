@@ -1,0 +1,140 @@
+1f47bd2 Sneltoetsen van de speler
+72e825a Spatie\tAfspelen / pauzeren
+7b694e6 ← / →\t10 seconden terug / vooruit (60 seconden met Shift)
+bc113e8 ↑ / ↓\tVolume 5 hoger / lager
+8217fd6 [ / ]  of  - / +\tLangzamer / sneller
+10d3ea8 Backspace\tSnelheid terug naar 1x
+f76520d F  ·  Esc\tVolledig scherm  ·  volledig scherm sluiten
+d4182ee N  ·  P\tVolgende  ·  vorige video
+b2d6522 M  ·  R  ·  L  ·  V\tDempen  ·  herhalen  ·  lijst tonen/verbergen  ·  ondertitels
+60c1dfa Schermopname
+aa6d496 Een schermrecorder in de stijl van Bandicam. Opnamen gebruiken de hardware-encoder van je videokaart: vloeiende 60 fps, kleine bestanden. Bij de eerste opname kiest het programma zelf de beste methode voor je computer.
+5f110ef Bron\tVolledig scherm (welke, bij meerdere monitoren), één venster of een gebied dat je met de muis kiest.
+3fdd62d FPS\t60 voor vloeiend beeld, 30 voor kleinere bestanden.
+1155f4b Kwaliteit\tLaag (verkleint naar 720p, kleinste bestand), Gemiddeld (aanbevolen), Hoog (scherpst).
+9e28c5a Geluid\tComputergeluid en microfoon zet je los van elkaar aan en uit; de microfoon kies je uit de lijst.
+c122bf2 F9\tOpname starten / stoppen. Werkt ook als het programma geminimaliseerd is.
+bbf5854 F10\tPauzeren / hervatten. Gepauzeerde delen komen niet in de video.
+d243e41 Tijdens het opnemen toont een klein paneel bovenaan het scherm de tijd en bestandsgrootte. Na afloop staat het bestand in Bibliotheek > Opnamen.
+427c154 Games opnemen
+7cc1884 Games worden vastgelegd met Windows Graphics Capture (de methode van OBS). Ook als de game naar volledig scherm gaat of de resolutie of HDR-instelling wijzigt, stopt de opname niet; het beeld hapert even en gaat verder in hetzelfde bestand.
+2ff2ade Zet voor het beste resultaat de weergavemodus van de game op \"Randloos venster\" (Borderless). In GTA 5: Instellingen > Graphics > Schermtype > Randloos venster.
+7ac2822 Wil je alleen de game opnemen, kies dan het gamevenster bij Bron > Een venster; meldingen en het bureaublad komen niet in de opname.
+61a5684 Editor
+91e8a4f Een editor in de stijl van Camtasia met vier sporen: Tekst, Laag (logo, afbeelding, kleine video), Video en Muziek. Je kunt ook beginnen door in de bibliotheek met rechts op een video te klikken en \"Aan editor toevoegen\" te kiezen.
+b9035f4 Toevoegen\tMet de knoppen Video, Muziek, Tekst en Laag bovenaan voeg je bestanden of tekst toe.
+7029efd Bewerken\tSleep clips in de tijdlijn; pak de randen vast om in te korten. De rode lijn is de afspeelpositie; klik in de tijdlijn om hem te verplaatsen.
+672e368 Eigenschappen\tSelecteer een clip en het paneel rechts toont instellingen in tabbladen: snelheid, volume, vervagen, kleur, bijsnijden, positie, grootte, lettertype en meer. Wijzigingen zie je meteen in het voorbeeld.
+54fcb7f Rechtsklik\tOp een clip: knippen, kopiëren, plakken, dupliceren, geluid loskoppelen, beeld bevriezen, verwijderen. Op de liniaal: markering zetten, hele project passend maken.
+336a143 Project\tSla het project op en open het later weer waar je gebleven was.
+da82e75 Exporteren\tMP4 (1080p, 720p, 4K), H.265 (half zo groot), AV1, GIF of alleen MP3. Met een videokaart gaat exporteren veel sneller. Bij knippen zonder effecten slaat \"Verliesvrij en direct\" in seconden op zonder kwaliteitsverlies.
+c8970ab Beweging\tKies op het tabblad Beeld van de clip Beweging = \"Aangepast\" en stel zoom/verschuiving aan het begin en eind in (keyframes).
+e86e87e Greenscreen\tKlik op de laag en zet \"Achtergrond verwijderen\" = Greenscreen. Bij pauze toont het voorbeeld het echte resultaat.
+f83af3f Professionele editor (Shotcut)
+3e3c4cd Voor grotere projecten is het gratis opensourceprogramma Shotcut gekoppeld: onbeperkt video- en audiosporen, keyframes op elke instelling, honderden effecten, kleurcorrectie en automatische ondertiteling uit spraak. Kies in het Project-menu \"Openen in professionele editor\" en je project hier (clips, muziek, lagen, teksten) gaat naar Shotcut. Je kunt het ook openen via rechtsklik op een video in de bibliotheek. Het wordt bij het eerste gebruik eenmalig gedownload (ongeveer 190 MB). Voor automatische ondertiteling in Shotcut gebruik je Ondertitels > Spraak naar tekst (Speech to Text).
+2f6a210 Sneltoetsen van de editor
+0ac36d2 S  ·  T  ·  M\tKnippen bij rode lijn  ·  tekst toevoegen  ·  markering zetten
+b7ae02f Delete\tGeselecteerde clip verwijderen
+4da423d Ctrl+Z  ·  Ctrl+Y\tOngedaan maken  ·  opnieuw
+6b79e9a Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\tKopiëren  ·  plakken  ·  dupliceren
+b2a08c7 Ctrl+S\tProject opslaan
+0b44f0b ← / →\t1 seconde (5 seconden met Shift, 1 beeld met Ctrl)
+781c0bc ,  ·  .\tEén beeld terug  ·  vooruit
+c2eb844 Home  ·  End  ·  Z\tNaar begin  ·  naar eind  ·  hele project passend
+bda8208 Ctrl + scrollwiel\tTijdlijn in- / uitzoomen
+aad1b65 Waar staan de bestanden?
+66fdc2c Video's\t%V
+2fb1d47 Afspeellijsten\t%P
+ad05561 Schermopnamen\t%R  (te wijzigen in de Bibliotheek)
+dfda865 Editor-uitvoer\t%E
+7bff6b3 Het programma hoeft niet geïnstalleerd te worden; het is één .exe-bestand. Bij de eerste start pakt het de benodigde hulpmiddelen uit in een eigen map en zet het een snelkoppeling in het Startmenu.
+8c62415 Handleiding
+bc0cb71 Eerste start: hulpmiddelen van het programma worden gedownload... %d%%  (%d / %d MB). Dit gebeurt maar één keer.
+a3f37d6 Update-informatie niet bereikbaar (controleer je internetverbinding).
+922928d De nieuwe versie kon niet worden gedownload of kwam beschadigd binnen. Later wordt het opnieuw geprobeerd.
+54fef9f De nieuwe versie kon niet op schijf worden gezet (map alleen-lezen of schijf vol).
+18488a4 De nieuwe versie kon niet op schijf worden gezet.
+a602af0 De updatelocatie is nog niet ingesteld.
+ca2f141 Er wordt al naar updates gezocht...
+4071dc4 Zoeken naar updates...
+324ccc8 De nieuwe versie kon niet starten. Het programma probeert het bij de volgende start opnieuw.
+8e2b64b Het programma is bijgewerkt (versie %s).
+b7f3881 Zoeken naar updates is mislukt.
+3cae0a3 VideoDownloader %ls staat klaar. De nieuwe versie opent de volgende keer dat je het programma start.
+dd2fe01 Er staat een nieuwe versie van VideoDownloader klaar: %ls\n\n%ls%lsNu opnieuw starten en overstappen op de nieuwe versie?\n(Kies je Nee, dan gebeurt het bij de volgende start.)
+684a52b Rond eerst de opname, downloads of export af; daarna hoef je het programma alleen te sluiten en opnieuw te openen.
+14409b6 VideoDownloader is bijgewerkt naar versie %s.
+f6223bf De downloadlocatie is niet ingesteld.
+728cd5d Eerste start: hulpmiddelen van het programma worden gedownload...
+8a5e7bc Hulpmiddelen van het programma konden niet worden gedownload. Controleer je internetverbinding en open het programma opnieuw.
+0e17ca9 Pakketgegevens zijn ongeldig.
+ddf8cb7 Kon niet naar de tijdelijke map schrijven.
+68a8f1e Hulpmiddelen van het programma konden niet worden gedownload of kwamen beschadigd binnen. Controleer je internetverbinding en open het programma opnieuw.
+032ed29 Eerste start: hulpmiddelen van het programma worden uitgepakt...
+8daf748 Alles
+872c1fd Afspeellijsten
+996b155 Opnamen
+bf386a0 Bewerkt
+1d8f5a5 Datum toegevoegd
+94b6931 Naam
+6e8191e Er is geen video om af te spelen.
+c16bc15 Deze afspeellijst bevat geen video's.
+a16d876 %d video('s) verplaatst naar de lijst \"%.150s\".
+26e8bc1 Naam van de afspeellijst (bestaat die al, dan worden ze eraan toegevoegd):
+0069920 Selecteer eerst wat je wilt verwijderen.
+f1ea1a3 Afspeellijst \"%.200s\" en de %d video('s) erin verwijderen?\n\nZe gaan naar de Prullenbak.
+65b3c16 \"%.200s\" verwijderen?\n\nHet gaat naar de Prullenbak.
+552c962 De %d geselecteerde item(s) verwijderen?\n\nZe gaan naar de Prullenbak.
+fe1e4ff Verwijderd (in de Prullenbak).
+d5ee08f Sommige items konden niet worden verwijderd.
+1a86700 Nieuwe naam:
+61fc066 Er bestaat al een lijst met deze naam.
+b914e5e Naam wijzigen is mislukt.
+fd38f08 Afspeellijst: %s\n\nAantal video's: %d\nTotale duur: %s\nTotale grootte: %s\nLocatie: %s
+3425c06 %s\n\nDuur: %s\nGrootte: %s\nResolutie: %dx%d\nFramerate: %s fps\nCodec: %s\nKanaal: %s\nToegevoegd: %02d.%02d.%04d %02d:%02d\nBron: %s\nLocatie: %s
+58a377a Video (downloads)
+da83e5f + Nieuwe afspeellijst...
+9a6eb0d Het programma wordt nog voorbereid; probeer het over een paar seconden opnieuw.
+5f61ebd %d video('s) worden opnieuw gecomprimeerd in het efficiëntste formaat (AV1). Het beeld ziet er vrijwel hetzelfde uit en het bestand wordt meestal half zo groot of kleiner. Bestanden die al efficiënt zijn, blijven ongemoeid.\n\nDit gebeurt op de achtergrond met de laagste prioriteit; je kunt de computer gewoon blijven gebruiken. Start er een schermopname, dan wacht het verkleinen.\n\nDe originele bestanden gaan naar de Prullenbak (je kunt ze terugzetten).\n\nDoorgaan?
+d8ef591 Verkleinen in de wachtrij gezet. Het gebeurt op de achtergrond.
+1fffd9a Lijst openen
+d6075b4 Alles afspelen
+6025c18 Afspelen
+5d02e1b Alleen selectie afspelen
+22c2315 Selectie aan editor toevoegen
+03b3db7 Aan editor toevoegen
+16781c6 Openen in professionele editor (Shotcut)
+d1833c8 Selectie opslaan om te delen (opent op elke computer zonder extra instellingen)
+b0d22fc Opslaan om te delen (opent op elke computer zonder extra instellingen)
+66a5133 Opschalen naar 4K stoppen
+3f7d9c2 Snel (goed voor games, tekenfilms, schermopnamen)
+d09b8a8 Beste kwaliteit (alleen voor video's tot 720p; te traag voor deze video)
+b392f7b Beste kwaliteit (voor echte opnamen, erg traag)
+57b77c0 Opschalen naar 4K (AI)
+d778aa8 Selectie verkleinen (minder ruimte)
+32d72c2 Bestand verkleinen (minder ruimte)
+ed54db9 Details tonen
+e400a0e In map tonen
+3af9b25 Map openen
+5e0cd6f Linkadres kopiëren
+6636513 Link openen in browser
+c2f94c7 Selectie samenvoegen tot één lijst
+ea23503 Samenvoegen met andere lijst
+4d6d2d0 Selectie naar lijst verplaatsen
+b26ddf0 Naar afspeellijst verplaatsen
+d06298c Naam wijzigen...
+9cc1899 Selectie verwijderen
+08762e7 Verwijderen...
+81702d3 Deelkopie wordt gemaakt (H.264 MP4)... Daarna wordt het bestand in de map getoond en naar het klembord gekopieerd.
+a27195f Link naar het klembord gekopieerd.
+74112cd Nieuwe lijst
+3bc1c98 Sorteren: %s  ▾
+e5cd992 Niets komt overeen met je zoekopdracht.
+7157cef Deze lijst bevat geen video's.
+cd36945 Nog geen opnamen. Je schermopnamen komen hier te staan.
+3a45aeb Nog geen bewerkte video's.
+16e2b54 Hier staat nog niets. Kopieer een videolink in je browser en druk op \"Link plakken\" (of Ctrl+V).
+c535802 In wachtrij
+0cf0c04 Gepauzeerd
+c1679e0 Fout: %s
+3d8519b Starten...

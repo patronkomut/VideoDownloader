@@ -1,0 +1,140 @@
+04c7ee8 Automatisch erkennen
+fc74322 Keine Verbindung zum Internet.
+437be53 Die Datei konnte nicht geschrieben werden.
+0fccf71 Das Spracherkennungsmodell konnte nicht heruntergeladen werden. Beim nächsten Versuch geht es dort weiter, wo es aufgehört hat.
+806eba8 Der Ton des Videos konnte nicht gelesen werden.
+eec42f8 Die Sprache konnte nicht transkribiert werden (Code %d).
+6741b6a Im Video wurde keine verständliche Sprache gefunden.
+ac0f336 Spracherkennungsmodell wird heruntergeladen (nur beim ersten Mal)... %d %%
+011c194 Automatische Untertitel: Ton wird vorbereitet...
+fe5c13d Automatische Untertitel: Sprache wird transkribiert... %d %%
+e9c415d Automatische Untertitel gestoppt.
+89bffa6 Automatische Untertitel fehlgeschlagen.
+304351d Automatische Untertitel hinzugefügt: %d Zeilen auf einer eigenen Textspur. Klicke auf einen Untertitel, um falsche Wörter zu korrigieren.
+c950547 Füge der Zeitleiste zuerst ein Video mit Sprache hinzu.
+113ab05 Automatische Untertitel funktionieren mit der professionellen Video-Engine. Aktiviere im Projekt-Menü \"Professionelle Video-Engine\".
+a7e618f Automatische Untertitel wandeln Sprache auf diesem Computer in Text um (nichts wird ins Internet gesendet). Über 90 Sprachen werden erkannt.\n\nDazu wird einmalig ein Spracherkennungsmodell heruntergeladen (etwa %d MB).%s\n\nJetzt herunterladen?
+e7daed2 \nDies ist das genaueste Modell; bei langsamer Verbindung kann es dauern.
+b7d7073 Temporäre Datei konnte nicht geschrieben werden.
+278b9e5 Automatische Untertitel gestartet...
+40e9832 Mikrofon
+4c926cd Beste
+cbabb7d Keine
+9550c2d Englisch
+9274d5a Typ:  %s  ▾
+16cf970 Playlist
+e3aa80f Einzelnes Video
+6820af0 Format:  %s  ▾
+c012823 Audio (MP3)
+dfbe2b0 Video (MP4)
+62fa86c Qualität:  %s  ▾
+bc198e7 Untertitel:  %s  ▾
+201c793 Speicherort:  %.60s  ▾
+8fbab61 Optionen  ▾
+54df88e   Link einfügen
+93df6ce Lädt den Videolink herunter, den du im Browser kopiert hast: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo und über 1800 weitere Seiten (Strg+V)
+a67c7e2 Nach dem Download verkleinern, Werbeabschnitte entfernen, Seiten mit Anmeldung, gleichzeitige Downloads
+2be79d4 Wenn der Link in einer Playlist ist: nur dieses Video oder die ganze Playlist
+4a2a6d9 Video (MP4) oder nur Audio (MP3)
+4e3fbb0 Beste: höchste Auflösung des Videos und 60 fps. Eine niedrigere Wahl ergibt eine kleinere Datei
+0a71131 Untertitel in deiner Sprache und/oder Englisch mit herunterladen, falls vorhanden
+d69d658 Ordner, in dem heruntergeladene Dateien gespeichert werden
+b36be45 Einzelnes Video  (nur dieses Video, auch wenn der Link eine Playlist enthält)
+665c7e9 Playlist  (die ganze Liste)
+2f3d8ee Nur Audio (MP3)
+f38bdec Nach dem Download verkleinern (im kompatiblen Format aus: AV1 öffnet sich evtl. nicht auf diesem oder anderen Computern)
+2d86f87 Nach dem Download verkleinern – kleinste Datei (AV1, im Hintergrund; bereits effiziente Dateien bleiben unverändert)
+987b1bc Automatisch (dieser Computer kann AV1 abspielen: kleinste Datei)
+640e846 Automatisch (dieser Computer kann kein AV1 abspielen: H.264, öffnet sich überall)
+7535667 Öffnet sich auf jedem Computer (H.264 + AAC, wenn du es weitergibst)
+4b605ab Immer am kleinsten (AV1; manche Computer brauchen eine Erweiterung)
+807ace3 Kostenlose AV1-Unterstützung zu Windows hinzufügen (Microsoft Store)...
+5276f20 Videoformat
+fd1d65e YouTube: Sponsor-/Werbeabschnitte aus dem Video entfernen (SponsorBlock)
+f9c2598 Gespeicherte Anmeldung für Seiten mit Login verwenden (In-App-Anmeldung, Firefox, Edge, Chrome)
+253549a Bei einer Seite anmelden (In-App-Browser)...
+5caaaf7 Cookie-Datei laden (cookies.txt)...
+2b36709 Gespeicherte Anmeldungen vergessen
+f7f0010 1 Download gleichzeitig (nacheinander)
+a58c879 %d Downloads gleichzeitig
+c4116ad Programm automatisch aktualisieren
+9577d3a Jetzt nach Updates suchen  (Version %s)
+1a69769 Anmeldung gespeichert. Videos, die einen Login erfordern, werden jetzt mit dieser Sitzung heruntergeladen.
+10d9d9f Cookie-Datei (*.txt)\0*.txt\0Alle Dateien\0*.*\0
+ad45062 Cookie-Datei geladen.
+ab8c93c Die Datei konnte nicht kopiert werden.
+f2118a5 Gespeicherte Cookie-Datei gelöscht. (Im Anmeldefenster kannst du dich auch von der Seite abmelden, um diese Sitzung zu beenden.)
+8293802 Aktuell: %s
+6465585 Ordner öffnen
+5286b95 Anderen Ordner wählen...
+62fc6e7 Auf Standard zurücksetzen (Videos\\VideoDownloader)
+ea1533c Ordner für einzelne Videos und Audiodateien wählen:
+09245a9 %s%d %%  ·  %.24s  ·  noch %.24s
+119f4ca Wird in MP3 umgewandelt...
+470bb66 Bild und Ton werden zusammengeführt...
+b808882 Unter dieser Adresse gibt es kein Video (Seite nicht gefunden). Prüfe den Link.
+8d9846d Dieses Video erfordert eine Anmeldung. Melde dich in dem Browser, in dem du es ansiehst, bei der Seite an (am besten Firefox), schließe den Browser und drücke ERNEUT VERSUCHEN.
+cb3aa93 Auf dieser Seite wurde kein herunterladbares Video gefunden. Versuche den Link der eigenen Seite des Videos.
+8f57a00 Die Seite hat den Download blockiert. Drücke etwas später ERNEUT VERSUCHEN.
+203ea3d Dieses Video ist in deinem Land nicht verfügbar.
+63edc65 Verbindung unterbrochen. Prüfe deine Internetverbindung.
+58fdd2d Dieses Video ist kopiergeschützt (DRM). Es darf nicht heruntergeladen werden; auch eine Bildschirmaufnahme zeigt geschützte Videos schwarz.
+b5a86bc Du bist nicht mit dem Internet verbunden.
+2bbec63 Downloader wird aktualisiert...
+5948839 Der Downloader konnte nicht gestartet werden. Möglicherweise blockiert ihn ein Virenschutz.
+ba72be0 Die Seite ist geschützt, Verbindung wie ein Browser...
+3e3caef In-App-Anmeldung
+88991b9 Anmeldung erforderlich: deine %s-Sitzung wird versucht...
+7a4bb28 Playlist heruntergeladen, aber einige Videos konnten nicht heruntergeladen werden (%.200s).
+aa9a5db Download abgeschlossen: %.200s
+aca01f0 Download abgebrochen.
+3194bd3 Dieses Video erfordert eine Anmeldung.\n\nMöchtest du dich direkt im Programm bei der Seite anmelden? Melde dich im neuen Fenster mit deinem eigenen Konto an und drücke dann \"Ich bin angemeldet\"; der Download startet von selbst neu.\n\n(Edge und Chrome sperren ihre Sitzungsdaten, solange sie geöffnet sind, daher können diese nicht direkt gelesen werden. Dieses Fenster arbeitet unabhängig von jedem Browser; du musst dich nur einmal anmelden.)
+8fef892 Anmeldung gespeichert. Download wird erneut versucht.
+fb21be4 Ein Download konnte nicht abgeschlossen werden. Mit \"ERNEUT VERSUCHEN\" in seiner Zeile kannst du es noch einmal versuchen.
+8f7bb38 Das ist kein Videolink.\n\nKopiere im Browser den Link aus der Adressleiste des Videos (beginnt mit https://).
+1be4f01 Es sind zu viele Downloads in der Warteschlange. Bitte warte kurz.
+2fdcb4d Dieser Link ist keine Playlist.\n\nUm ein einzelnes Video herunterzuladen, wähle im Menü \"Typ\" die Option \"Einzelnes Video\".
+c413ba9 Das ist ein Playlist-Link.\n\nUm die ganze Liste herunterzuladen, wähle im Menü \"Typ\" die Option \"Playlist\".
+1820b4d Download zur Warteschlange hinzugefügt.
+9861a62 Das Programm wird noch vorbereitet, warte ein paar Sekunden.
+4c2cab1 In der Zwischenablage ist kein Videolink.\n\nKopiere im Browser den Link aus der Adressleiste des Videos (Strg+C) und drücke dann \"Link einfügen\".
+d0ea5dd Weiß
+e436489 Gelb
+b277684 Rot
+8b21dae Grün
+6461184 Blau
+b95ff2a Schwarz
+21bce35 Oben links
+a845a5e Oben Mitte
+d5a18d5 Oben rechts
+f964648 Mitte links
+e3ee141 Mitte
+757ada1 Mitte rechts
+6be87ae Unten links
+4bd7ca9 Unten Mitte
+3e4b5c2 Unten rechts
+b6328e4 Überblenden
+74c583d Abblenden zu Schwarz
+458a28b Abblenden zu Weiß
+72d10b2 Auflösen
+8b0e55d Wischen nach links
+b4b5a58 Wischen nach rechts
+13f925f Schieben nach links
+c795b27 Schieben nach rechts
+dd44f78 Schieben nach oben
+19d80ca Kreis öffnen
+7cecd24 Hineinzoomen
+dbb679c Radiales Wischen
+d73ab71 Weich nach links
+c4f7488 Schwarzweiß
+5d87473 Sepia
+d2acb3c Filmisch
+4bdbc2a Lebendig
+eceabee Vintage
+80292b4 Warm
+6841b68 Kühl
+222b07e Dramatisch
+196598a Cross-Prozess
+0c1f961 Arial (fett)
+9c56200 Verdana (fett)
+130c156 Times (fett)

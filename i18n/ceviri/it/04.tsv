@@ -1,0 +1,140 @@
+1f47bd2 Scorciatoie del lettore
+72e825a Spazio\tRiproduci / pausa
+7b694e6 ← / →\tIndietro / avanti di 10 secondi (60 secondi con Maiusc)
+bc113e8 ↑ / ↓\tAlza / abbassa il volume di 5
+8217fd6 [ / ]  oppure  - / +\tRallenta / accelera
+10d3ea8 Backspace\tRiporta la velocità a 1x
+f76520d F  ·  Esc\tSchermo intero  ·  esci dallo schermo intero
+d4182ee N  ·  P\tVideo successivo  ·  precedente
+b2d6522 M  ·  R  ·  L  ·  V\tMuto  ·  ripetizione  ·  mostra/nascondi lista  ·  sottotitoli
+60c1dfa Registrazione schermo
+aa6d496 Un registratore dello schermo in stile Bandicam. Le registrazioni usano l'encoder hardware della scheda video: 60 fps fluidi e file piccoli. Alla prima registrazione il programma sceglie da solo il metodo migliore per il tuo computer.
+5f110ef Sorgente\tSchermo intero (quale, se hai più monitor), una singola finestra o un'area scelta con il mouse.
+3fdd62d FPS\t60 per un'immagine fluida, 30 per file più piccoli.
+1155f4b Qualità\tBassa (riduce a 720p, file più piccolo), Media (consigliata), Alta (la più nitida).
+9e28c5a Audio\tL'audio del computer e il microfono si attivano separatamente; scegli il microfono dall'elenco.
+c122bf2 F9\tAvvia / ferma la registrazione. Funziona anche con il programma ridotto a icona.
+bbf5854 F10\tPausa / riprendi. Le parti in pausa non finiscono nel video.
+d243e41 Durante la registrazione un piccolo pannello in alto mostra il tempo e la dimensione del file. Alla fine il file compare in Libreria > Registrazioni.
+427c154 Registrare giochi
+7cc1884 I giochi vengono catturati con Windows Graphics Capture (il metodo usato da OBS). Anche se il gioco passa a schermo intero o cambia risoluzione o impostazione HDR, la registrazione non si interrompe; l'immagine si ferma un istante e continua nello stesso file.
+2ff2ade Per il risultato migliore imposta la modalità schermo del gioco su \"Finestra senza bordi\" (Borderless). In GTA 5: Impostazioni > Grafica > Tipo di schermo > Finestra senza bordi.
+7ac2822 Per registrare solo il gioco, scegli la sua finestra da Sorgente > Una finestra; notifiche e desktop restano fuori dalla registrazione.
+61a5684 Editor
+91e8a4f Un editor in stile Camtasia con quattro tracce: Testo, Livello (logo, immagine, piccolo video), Video e Musica. Puoi anche iniziare facendo clic destro su un video nella libreria e scegliendo \"Aggiungi all'editor\".
+b9035f4 Aggiunta\tCon i pulsanti Video, Musica, Testo e Livello in alto aggiungi file o testo.
+7029efd Modifica\tTrascina i clip nella timeline; prendili dai bordi per tagliarli. La linea rossa è la posizione di riproduzione; fai clic sulla timeline per spostarla.
+672e368 Proprietà\tSelezionando un clip, il pannello a destra apre le impostazioni in schede: velocità, volume, dissolvenze, colore, ritaglio, posizione, dimensione, carattere e altro. Le modifiche si vedono subito nell'anteprima.
+54fcb7f Clic destro\tSu un clip: dividi, copia, incolla, duplica, separa l'audio, fermo immagine, elimina. Sul righello: metti un indicatore, adatta tutto il progetto.
+336a143 Progetto\tSalva il progetto e riaprilo più tardi da dove avevi lasciato.
+da82e75 Esporta\tMP4 (1080p, 720p, 4K), H.265 (metà dimensione), AV1, GIF o solo MP3. Con una scheda video l'esportazione è molto più veloce. Per tagli senza effetti, \"Senza perdita e istantaneo\" salva in pochi secondi senza perdere qualità.
+c8970ab Movimento\tNella scheda Immagine del clip scegli Movimento = \"Personalizzato\" e regola zoom/spostamento all'inizio e alla fine (fotogrammi chiave).
+e86e87e Green screen\tFai clic sul livello e imposta \"Rimuovi lo sfondo\" = Green screen. In pausa l'anteprima mostra il risultato reale.
+f83af3f Editor professionale (Shotcut)
+3e3c4cd Per progetti più grandi è collegato Shotcut, gratuito e open source: tracce video e audio illimitate, fotogrammi chiave su ogni impostazione, centinaia di effetti, correzione colore e sottotitoli automatici dal parlato. Con \"Apri nell'editor professionale\" dal menu Progetto, il tuo progetto (clip, musica, livelli, testi) passa a Shotcut. Puoi aprirlo anche con clic destro su un video della libreria. Viene scaricato una sola volta al primo uso (circa 190 MB). Per i sottotitoli automatici in Shotcut usa Sottotitoli > Da voce a testo (Speech to Text).
+2f6a210 Scorciatoie dell'editor
+0ac36d2 S  ·  T  ·  M\tDividi alla linea rossa  ·  aggiungi testo  ·  metti indicatore
+b7ae02f Canc\tElimina il clip selezionato
+4da423d Ctrl+Z  ·  Ctrl+Y\tAnnulla  ·  ripeti
+6b79e9a Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\tCopia  ·  incolla  ·  duplica
+b2a08c7 Ctrl+S\tSalva progetto
+0b44f0b ← / →\t1 secondo (5 secondi con Maiusc, 1 fotogramma con Ctrl)
+781c0bc ,  ·  .\tUn fotogramma indietro  ·  avanti
+c2eb844 Home  ·  Fine  ·  Z\tAll'inizio  ·  alla fine  ·  adatta tutto il progetto
+bda8208 Ctrl + rotellina\tIngrandisci / riduci la timeline
+aad1b65 Dove sono i file?
+66fdc2c Video\t%V
+2fb1d47 Playlist\t%P
+ad05561 Registrazioni schermo\t%R  (modificabile nella Libreria)
+dfda865 File dell'editor\t%E
+7bff6b3 Il programma non richiede installazione; è un unico file .exe. Al primo avvio estrae gli strumenti necessari nella propria cartella e aggiunge un collegamento al menu Start.
+8c62415 Guida
+bc0cb71 Primo avvio: download degli strumenti del programma... %d%%  (%d / %d MB). Succede una sola volta.
+a3f37d6 Impossibile ottenere le informazioni di aggiornamento (controlla la connessione a Internet).
+922928d La nuova versione non è stata scaricata o è arrivata danneggiata. Riproverà più tardi.
+54fef9f Impossibile scrivere la nuova versione su disco (cartella protetta da scrittura o disco pieno).
+18488a4 Impossibile scrivere la nuova versione su disco.
+a602af0 L'origine degli aggiornamenti non è ancora impostata.
+ca2f141 Controllo aggiornamenti già in corso...
+4071dc4 Controllo aggiornamenti...
+324ccc8 Impossibile avviare la nuova versione. Il programma riproverà al prossimo avvio.
+8e2b64b Il programma è aggiornato (versione %s).
+b7f3881 Impossibile controllare gli aggiornamenti.
+3cae0a3 VideoDownloader %ls è pronto. La nuova versione si aprirà al prossimo avvio del programma.
+dd2fe01 È pronta una nuova versione di VideoDownloader: %ls\n\n%ls%lsRiavviare ora e passare alla nuova versione?\n(Se scegli No, il passaggio avverrà al prossimo avvio.)
+684a52b Prima termina la registrazione, i download o l'esportazione; poi basta chiudere e riaprire il programma.
+14409b6 VideoDownloader è stato aggiornato alla versione %s.
+f6223bf L'origine del download non è impostata.
+728cd5d Primo avvio: download degli strumenti del programma...
+8a5e7bc Impossibile scaricare gli strumenti del programma. Controlla la connessione a Internet e riapri il programma.
+0e17ca9 Informazioni del pacchetto non valide.
+ddf8cb7 Impossibile scrivere nella cartella temporanea.
+68a8f1e Gli strumenti del programma non sono stati scaricati o sono arrivati danneggiati. Controlla la connessione a Internet e riapri il programma.
+032ed29 Primo avvio: estrazione degli strumenti del programma...
+8daf748 Tutti
+872c1fd Playlist
+996b155 Registrazioni
+bf386a0 Modificati
+1d8f5a5 Data di aggiunta
+94b6931 Nome
+6e8191e Nessun video da riprodurre.
+c16bc15 Questa playlist non contiene video.
+a16d876 %d video spostati nella lista \"%.150s\".
+26e8bc1 Nome della playlist (se esiste già, vengono aggiunti lì):
+0069920 Seleziona prima gli elementi da eliminare.
+f1ea1a3 Eliminare la playlist \"%.200s\" e i suoi %d video?\n\nVerranno spostati nel Cestino.
+65b3c16 Eliminare \"%.200s\"?\n\nVerrà spostato nel Cestino.
+552c962 Eliminare i %d elementi selezionati?\n\nVerranno spostati nel Cestino.
+fe1e4ff Eliminato (nel Cestino).
+d5ee08f Alcuni elementi non sono stati eliminati.
+1a86700 Nuovo nome:
+61fc066 Esiste già una lista con questo nome.
+b914e5e Impossibile rinominare.
+fd38f08 Playlist: %s\n\nNumero di video: %d\nDurata totale: %s\nDimensione totale: %s\nPosizione: %s
+3425c06 %s\n\nDurata: %s\nDimensione: %s\nRisoluzione: %dx%d\nFrequenza fotogrammi: %s fps\nCodec: %s\nCanale: %s\nAggiunto: %02d.%02d.%04d %02d:%02d\nOrigine: %s\nPosizione: %s
+58a377a Video (scaricati)
+da83e5f + Nuova playlist...
+9a6eb0d Il programma si sta ancora preparando, riprova tra qualche secondo.
+5f61ebd %d video verranno ricompressi nel formato più efficiente (AV1). L'immagine resta quasi identica e il file di solito si dimezza o più. I file già efficienti non vengono toccati.\n\nL'operazione avviene in background con la priorità più bassa; puoi continuare a usare il computer. Se parte una registrazione dello schermo, la compressione aspetta.\n\nI file originali vanno nel Cestino (puoi ripristinarli se vuoi).\n\nContinuare?
+d8ef591 Compressione in coda. Avverrà in background.
+1fffd9a Apri lista
+d6075b4 Riproduci tutto
+6025c18 Riproduci
+5d02e1b Riproduci solo i selezionati
+22c2315 Aggiungi i selezionati all'editor
+03b3db7 Aggiungi all'editor
+16781c6 Apri nell'editor professionale (Shotcut)
+d1833c8 Salva i selezionati per la condivisione (si aprono su ogni computer senza impostazioni)
+b0d22fc Salva per la condivisione (si apre su ogni computer senza impostazioni)
+66a5133 Ferma l'upscaling a 4K
+3f7d9c2 Veloce (buono per giochi, cartoni, registrazioni dello schermo)
+d09b8a8 Qualità migliore (solo per video fino a 720p; troppo lento per questo video)
+b392f7b Qualità migliore (per riprese reali, molto lento)
+57b77c0 Porta a 4K (IA)
+d778aa8 Comprimi i selezionati (occupano meno spazio)
+32d72c2 Comprimi il file (occupa meno spazio)
+ed54db9 Mostra dettagli
+e400a0e Mostra nella cartella
+3af9b25 Apri la sua cartella
+5e0cd6f Copia l'indirizzo del link
+6636513 Apri il link nel browser
+c2f94c7 Unisci i selezionati in una lista
+ea23503 Unisci con un'altra lista
+4d6d2d0 Sposta i selezionati in una lista
+b26ddf0 Sposta nella playlist
+d06298c Rinomina...
+9cc1899 Elimina i selezionati
+08762e7 Elimina...
+81702d3 Preparazione della copia da condividere (H.264 MP4)... Al termine il file viene mostrato nella cartella e copiato negli appunti.
+a27195f Link copiato negli appunti.
+74112cd Nuova lista
+3bc1c98 Ordina: %s  ▾
+e5cd992 Nessun risultato per la ricerca.
+7157cef Questa lista non contiene video.
+cd36945 Ancora nessuna registrazione. Le tue registrazioni dello schermo verranno raccolte qui.
+3a45aeb Ancora nessun video modificato.
+16e2b54 Qui è vuoto. Copia il link di un video dal browser e premi \"Incolla link\" (o Ctrl+V).
+c535802 In coda
+0cf0c04 In pausa
+c1679e0 Errore: %s
+3d8519b Avvio...

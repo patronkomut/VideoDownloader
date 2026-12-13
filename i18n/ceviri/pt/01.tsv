@@ -1,0 +1,140 @@
+04c7ee8 Detectar automaticamente
+fc74322 Não foi possível conectar à internet.
+437be53 Não foi possível gravar o arquivo.
+0fccf71 Não foi possível baixar o modelo de reconhecimento de fala. Ele continuará de onde parou quando você tentar de novo.
+806eba8 Não foi possível ler o áudio do vídeo.
+eec42f8 Não foi possível transcrever a fala (código %d).
+6741b6a Nenhuma fala clara foi encontrada no vídeo.
+ac0f336 Baixando o modelo de reconhecimento de fala (só na primeira vez)... %d%%
+011c194 Legendas automáticas: preparando o áudio...
+fe5c13d Legendas automáticas: transcrevendo a fala... %d%%
+e9c415d Legendas automáticas interrompidas.
+89bffa6 Não foi possível gerar as legendas automáticas.
+304351d Legendas automáticas adicionadas: %d linhas, em uma faixa de texto separada. Clique em uma legenda para corrigir palavras erradas.
+c950547 Primeiro adicione à linha do tempo um vídeo com fala.
+113ab05 As legendas automáticas funcionam com o motor de vídeo profissional. Ative \"Motor de vídeo profissional\" no menu Projeto.
+a7e618f As legendas automáticas transcrevem a fala neste computador (nada é enviado para a internet). Mais de 90 idiomas são reconhecidos.\n\nPara isso, um modelo de reconhecimento de fala é baixado uma única vez (cerca de %d MB).%s\n\nBaixar agora?
+e7daed2 \nEste é o modelo mais preciso; pode demorar em uma conexão lenta.
+b7d7073 Não foi possível gravar um arquivo temporário.
+278b9e5 Legendas automáticas iniciadas...
+40e9832 Microfone
+4c926cd Melhor
+cbabb7d Nenhuma
+9550c2d Inglês
+9274d5a Tipo:  %s  ▾
+16cf970 Playlist
+e3aa80f Vídeo único
+6820af0 Formato:  %s  ▾
+c012823 Áudio (MP3)
+dfbe2b0 Vídeo (MP4)
+62fa86c Qualidade:  %s  ▾
+bc198e7 Legendas:  %s  ▾
+201c793 Salvar em:  %.60s  ▾
+8fbab61 Opções  ▾
+54df88e   Colar link
+93df6ce Baixa o link de vídeo que você copiou no navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e mais de 1800 sites (Ctrl+V)
+a67c7e2 Compactar após baixar, remover anúncios, sites que exigem login, downloads simultâneos
+2be79d4 Se o link estiver em uma playlist: só este vídeo ou a playlist inteira
+4a2a6d9 Vídeo (MP4) ou só áudio (MP3)
+4e3fbb0 Melhor: a maior resolução do vídeo e 60 fps. Uma opção menor gera um arquivo menor
+0a71131 Baixar também as legendas no seu idioma e/ou em inglês, se houver
+d69d658 Pasta onde os arquivos baixados são salvos
+b36be45 Vídeo único  (só esse vídeo, mesmo que o link tenha uma playlist)
+665c7e9 Playlist  (a lista inteira)
+2f3d8ee Só áudio (MP3)
+f38bdec Compactar após baixar (desativado no formato compatível: o AV1 pode não abrir neste ou em outro computador)
+2d86f87 Compactar após baixar – menor arquivo (AV1, em segundo plano; não mexe nos que já são eficientes)
+987b1bc Automático (este computador reproduz AV1: menor arquivo)
+640e846 Automático (este computador não reproduz AV1: H.264, abre em qualquer lugar)
+7535667 Abrir em qualquer computador (H.264 + AAC, se for enviar para outras pessoas)
+4b605ab Sempre o menor (AV1; alguns computadores precisam de um complemento)
+807ace3 Adicionar suporte gratuito a AV1 no Windows (Microsoft Store)...
+5276f20 Formato de vídeo
+fd1d65e YouTube: remover do vídeo trechos de patrocínio/anúncios (SponsorBlock)
+f9c2598 Usar logins salvos em sites que exigem login (login integrado, Firefox, Edge, Chrome)
+253549a Entrar em um site (navegador integrado)...
+5caaaf7 Carregar arquivo de cookies (cookies.txt)...
+2b36709 Esquecer logins salvos
+f7f0010 1 download por vez (um após o outro)
+a58c879 %d downloads por vez
+c4116ad Atualizar o programa automaticamente
+9577d3a Verificar atualizações agora  (versão %s)
+1a69769 Login salvo. Vídeos que exigem login agora serão baixados com esta sessão.
+10d9d9f Arquivo de cookies (*.txt)\0*.txt\0Todos os arquivos\0*.*\0
+ad45062 Arquivo de cookies carregado.
+ab8c93c Não foi possível copiar o arquivo.
+f2118a5 Arquivo de cookies salvo excluído. (Você também pode sair do site na janela de login para encerrar aquela sessão.)
+8293802 Atual: %s
+6465585 Abrir pasta
+5286b95 Escolher outra pasta...
+62fc6e7 Voltar ao padrão (Vídeos\\VideoDownloader)
+ea1533c Escolha a pasta para vídeos e áudios avulsos:
+09245a9 %s%d%%  ·  %.24s  ·  faltam %.24s
+119f4ca Convertendo para MP3...
+470bb66 Juntando imagem e som...
+b808882 Não há vídeo neste endereço (página não encontrada). Verifique o link.
+8d9846d Este vídeo exige login. Entre no site pelo navegador em que você o assiste (o Firefox funciona melhor), feche o navegador e clique em TENTAR NOVAMENTE.
+cb3aa93 Nenhum vídeo baixável foi encontrado nesta página. Tente o link da página do próprio vídeo.
+8f57a00 O site bloqueou o download. Clique em TENTAR NOVAMENTE daqui a pouco.
+203ea3d Este vídeo não está disponível no seu país.
+63edc65 A conexão caiu. Verifique sua internet.
+58fdd2d Este vídeo tem proteção contra cópia (DRM). Ele não pode ser baixado legalmente; a gravação de tela também mostra o vídeo protegido em preto.
+b5a86bc Você não está conectado à internet.
+2bbec63 Atualizando o baixador...
+5948839 Não foi possível iniciar o baixador. Um antivírus pode estar bloqueando.
+ba72be0 O site é protegido, conectando como um navegador...
+3e3caef login integrado
+88991b9 Login necessário: tentando sua sessão do %s...
+7a4bb28 Playlist baixada, mas alguns vídeos não puderam ser baixados (%.200s).
+aa9a5db Download concluído: %.200s
+aca01f0 Download cancelado.
+3194bd3 Este vídeo exige login.\n\nDeseja entrar no site pelo próprio programa? Entre com sua conta na janela que vai abrir e depois clique em \"Já entrei\"; o download recomeça sozinho.\n\n(O Edge e o Chrome bloqueiam os dados de sessão enquanto estão abertos, então eles não podem ser lidos diretamente. Esta janela funciona de forma independente de qualquer navegador; basta entrar uma vez.)
+8fef892 Login salvo. Tentando baixar novamente.
+fb21be4 Um download não pôde ser concluído. Você pode tentar de novo com \"TENTAR NOVAMENTE\" na linha dele.
+8f7bb38 Isto não é um link de vídeo.\n\nNo navegador, copie o link da barra de endereços do vídeo (começa com https://).
+1be4f01 Há downloads demais na fila. Aguarde um pouco.
+2fdcb4d Este link não é uma playlist.\n\nPara baixar um único vídeo, escolha \"Vídeo único\" no menu \"Tipo\".
+c413ba9 Este é um link de playlist.\n\nPara baixar a lista inteira, escolha \"Playlist\" no menu \"Tipo\".
+1820b4d Download adicionado à fila.
+9861a62 O programa ainda está se preparando, aguarde alguns segundos.
+4c2cab1 Não há link de vídeo na área de transferência.\n\nNo navegador, copie o link da barra de endereços do vídeo (Ctrl+C) e depois clique em \"Colar link\".
+d0ea5dd Branco
+e436489 Amarelo
+b277684 Vermelho
+8b21dae Verde
+6461184 Azul
+b95ff2a Preto
+21bce35 Superior esquerdo
+a845a5e Superior central
+d5a18d5 Superior direito
+f964648 Centro esquerdo
+e3ee141 Centro
+757ada1 Centro direito
+6be87ae Inferior esquerdo
+4bd7ca9 Inferior central
+3e4b5c2 Inferior direito
+b6328e4 Transição cruzada
+74c583d Esmaecer para preto
+458a28b Esmaecer para branco
+72d10b2 Dissolver
+8b0e55d Limpar para a esquerda
+b4b5a58 Limpar para a direita
+13f925f Deslizar para a esquerda
+c795b27 Deslizar para a direita
+dd44f78 Deslizar para cima
+19d80ca Abertura circular
+7cecd24 Aproximar
+dbb679c Limpeza radial
+d73ab71 Suave para a esquerda
+c4f7488 Preto e branco
+5d87473 Sépia
+d2acb3c Cinematográfico
+4bdbc2a Vívido
+eceabee Vintage
+80292b4 Quente
+6841b68 Frio
+222b07e Dramático
+196598a Processo cruzado
+0c1f961 Arial (negrito)
+9c56200 Verdana (negrito)
+130c156 Times (negrito)

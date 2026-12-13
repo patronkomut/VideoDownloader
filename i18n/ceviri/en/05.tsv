@@ -1,0 +1,140 @@
+3756873 Pause
+555367e Retry
+1b63a28 Resume
+d38bc7b Remove
+85e2d08 Cancel
+fb23dc1 Playlist · %d videos · %s · %s
+beff8a1 Playlist · %d videos · %s
+a3adf15  · 4K Video Downloader+
+6f79b9a  · %dp
+9d3321a  · %dfps
+c5af8be Search the library...
+d77ddf9 Sort: Date added  ▾
+6f30370   New list
+9950d18   Change recording folder
+67a3660   Open folder
+7530d77   Back
+bfbe160   Play all
+4c3a6d7 Everything downloaded and recorded
+d68e8f0 Videos only
+e0171fb Audio files only (MP3 etc.)
+d720a19 Playlists (including 4K Video Downloader+ lists)
+268756d Screen recordings
+e2f55d7 Videos exported from the editor
+cb14387 Search by name; the list filters as you type
+39bcfdc Choose how to sort
+0f952d0 Create an empty playlist; right-click videos to add them to it
+0745cb2 Change the folder where screen recordings are saved
+c6b7aa7 Open this section's folder in File Explorer
+0a67693 Back to playlists (Backspace)
+de5b535 Play all videos in the list in order
+e6ae000 Double-click: play · Arrow on a list: open it · Right-click or ⋮: rename, delete, add to list, open in editor
+1b2e51e %d items · %s · %s
+13afb82 %d items · %s
+ba5c13a There is no video to play in this section.
+387ba5a Back to default (Videos\\VideoDownloader\\Recordings)
+8881df4 Choose the folder where screen recordings are saved:
+b8570a9 Recording folder changed.
+4dcc666 Recording folder reset to default.
+9287a23 The Microsoft Edge WebView2 component needed for the sign-in window was not found.\n\nIt is normally installed on Windows 10 and 11. To install it: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+bd0f9b4 Sign in to a site – VideoDownloader
+3af6000 Sign in to the site below with your own account (open the video's page if needed). When done, press the green button. Your sign-in stays only on this computer.
+5819778 Go
+353b687   I'm signed in
+14d2482 Cancel
+975b928 Could not open the sign-in window (WebView2 could not start).
+7f66401 VideoDownloader - download, watch, record and edit videos
+001fecf The program's language was changed. Restart the program now?\n\n(If you choose No, it takes effect next time you open it.)
+490f4a4   Library
+09e3b63   Screen recorder
+25e1c20   Editor
+5118e63 Downloading, downloaded videos, playlists and recordings
+301be53 Record the screen or a window with sound (like Bandicam)
+8f7c3f4 Cut and join videos, add text/music/logos and export
+dddae25   Guide
+5e3ca26 A guide to every feature of the program, plus shortcuts
+9b459ac Program language
+afd7106 Ready. Copy a video link from your browser and press \"Paste link\" (or Ctrl+V).
+d533601 Could not prepare the program files. An antivirus may have blocked them; reopen the program.
+f4da495 A recording is in progress. Stop recording and exit?\n\n(If you choose No, the program stays open.)
+41b8f9d Downloads are still running. Exit anyway?\n\n(Later, open the program and use \"RESUME\" to continue where they stopped.)
+fd4e7fe An export is running in the editor. Exit anyway?
+3df12bd You are not connected to the internet. You can still watch the videos you downloaded.
+4ead9c6 You are not connected to the internet.\n\nConnect to the internet to download new videos or playlists.\nYou can watch videos you already downloaded offline.
+65b3084 Getting ready, please wait...
+6cc3ac5   Loop: Off
+0d3ece0   Loop: This video
+f4959a6   Loop: Whole list
+a3557f4 
+90a1b37 
+7a32b80   All
+40b7313   Window
+8ad1d31   Full screen
+ca98923   List
+f21f8de   Subtitles on
+34ec7f3   Subtitles
+743c2cb   RTX
+1992ee7   Sharpen (RTX)
+cc9f83b   Playlist · %d videos
+83ed081 %s / %s   (%s left)
+ee8f4ac Space: pause · ← →: 10 s · ↑ ↓: volume · [ ]: speed · F: full screen · R: loop · V: subtitles · Backspace: 1x
+ddbca01 %s — VideoDownloader
+b32f6b3 −10 s
+d792e2e +10 s
+78c2f6a Previous video (P)
+d977756 Back 10 seconds (←, Shift+← for 60 s)
+0579b26 Play / pause (Space, or click the video)
+23f3c9d Forward 10 seconds (→, Shift+→ for 60 s)
+20adcd7 Next video (N)
+7bc7b20 Slow down ([ or -)
+972a5e4 Speed up (] or +)
+71fd372 Loop: off → this video → whole list (R)
+66fe71e Mute / unmute (M)
+a69206e Show / hide the playlist (L)
+9cc0e00 Full screen (F or double-click the video, Esc to exit)
+27d8ed2 Switch subtitles (V)
+81b16a1 AI sharpening: NVIDIA RTX Video Super Resolution (the graphics card smartly upscales the video to the window size) (Y)
+10a3f28 Playback speed (Backspace: back to 1x)
+20c9620 Type a speed (e.g. 2.63) and press Enter
+551662f Type a volume (0–150) and press Enter
+66f5fed Could not load the player engine (libmpv). An antivirus may have blocked it; reopen the program.
+7a68873 Could not start the player.
+4e15483 Could not start the player (the video engine could not open). Try closing and reopening the program.
+b01171a Could not prepare the playlist.
+44241a4 Could not find Shotcut's download link (GitHub unreachable).
+363269b The Shotcut download could not finish (the connection dropped too many times). It will resume where it left off when you try again.
+d1e8911 Shotcut was downloaded but could not be opened.
+7dd3c0b Downloading the professional editor (Shotcut)... %d%%   –  first time only
+d6893a1 Downloading the professional editor (Shotcut)... %d MB
+800d850 Installing the professional editor (unpacking files)...
+0df3d07 Could not prepare the professional editor.
+e071be1 The professional video engine is ready.
+b3d8e51 The professional editor is ready. Opening...
+c08fc1a Opening the professional editor (Shotcut)...
+6c8e9ae The professional editor is still downloading; it will open by itself when done.
+f3d43b6 The professional editor uses the free and open-source Shotcut.\n\nIt has multiple tracks, keyframes, green screen, auto subtitles and hundreds of effects.\nIt is downloaded once on first use (about 190 MB) and kept on this computer.\n\nDownload it now?
+93ac4c7 Downloading the professional editor (Shotcut)...
+ffa1377 The professional engine is still downloading...
+2c02bd0 The editor can use Shotcut's professional video engine (MLT):\nthe preview matches the exported video exactly, green screen is transparent in the preview too,\nand multiple tracks and advanced effects become available.\n\nThe engine is downloaded once on first use (about 190 MB). Download it now?
+282953f Downloading the professional video engine...
+7f6c289 Default microphone
+5bbb7ac Full screen (%dx%d)
+ffcd8ee Source:  %.120s  ▾
+1bead62 Frame rate:  %d FPS  ▾
+c496d50 Low
+e979e2e Medium
+978d3b1 High
+988d12f Very high
+4b1a552 Quality:  %s%s  ▾
+5b881f6 Mouse cursor: SHOW
+9ba8f35 Mouse cursor: HIDE
+6fdad8d Computer sound: ON
+44952a3 Computer sound: OFF
+9ad69ef Microphone: ON
+3d705f3 Microphone: OFF
+36b9866 Microphone:  %.80s  ▾
+ef1871b Save to:  %.80s  ▾
+86a8162 ASK where to save when finished
+a5045e2 Auto-save to the recording folder
+2897fcd Minimize when recording starts: YES
+64ed41f Minimize when recording starts: NO

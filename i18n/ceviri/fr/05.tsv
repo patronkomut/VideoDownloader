@@ -1,0 +1,140 @@
+3756873 Pause
+555367e Réessayer
+1b63a28 Reprendre
+d38bc7b Retirer
+85e2d08 Annuler
+fb23dc1 Playlist · %d vidéos · %s · %s
+beff8a1 Playlist · %d vidéos · %s
+a3adf15  · 4K Video Downloader+
+6f79b9a  · %dp
+9d3321a  · %dfps
+c5af8be Rechercher dans la bibliothèque...
+d77ddf9 Trier : Date d'ajout  ▾
+6f30370   Nouvelle liste
+9950d18   Changer le dossier d'enregistrement
+67a3660   Ouvrir le dossier
+7530d77   Retour
+bfbe160   Tout lire
+4c3a6d7 Tout ce qui a été téléchargé et enregistré
+d68e8f0 Vidéos uniquement
+e0171fb Fichiers audio uniquement (MP3, etc.)
+d720a19 Playlists (y compris celles de 4K Video Downloader+)
+268756d Enregistrements d'écran
+e2f55d7 Vidéos exportées depuis l'éditeur
+cb14387 Rechercher par nom ; la liste se filtre pendant la saisie
+39bcfdc Choisir le critère de tri
+0f952d0 Créer une playlist vide ; ajoute des vidéos par clic droit
+0745cb2 Changer le dossier où sont enregistrés les enregistrements d'écran
+c6b7aa7 Ouvrir le dossier de cette section dans l'Explorateur de fichiers
+0a67693 Revenir aux playlists (Retour arrière)
+de5b535 Lire toutes les vidéos de la liste dans l'ordre
+e6ae000 Double-clic : lire · Flèche sur une liste : l'ouvrir · Clic droit ou ⋮ : renommer, supprimer, ajouter à une liste, ouvrir dans l'éditeur
+1b2e51e %d éléments · %s · %s
+13afb82 %d éléments · %s
+ba5c13a Aucune vidéo à lire dans cette section.
+387ba5a Revenir au dossier par défaut (Vidéos\\VideoDownloader\\Recordings)
+8881df4 Choisis le dossier des enregistrements d'écran :
+b8570a9 Dossier d'enregistrement modifié.
+4dcc666 Dossier d'enregistrement remis par défaut.
+9287a23 Le composant Microsoft Edge WebView2 nécessaire à la fenêtre de connexion est introuvable.\n\nIl est normalement installé sous Windows 10 et 11. Pour l'installer : https://go.microsoft.com/fwlink/p/?LinkId=2124703
+bd0f9b4 Se connecter à un site – VideoDownloader
+3af6000 Connecte-toi au site ci-dessous avec ton propre compte (ouvre la page de la vidéo si besoin). Ensuite, appuie sur le bouton vert. Tes identifiants restent uniquement sur cet ordinateur.
+5819778 Aller
+353b687   Je suis connecté
+14d2482 Annuler
+975b928 Impossible d'ouvrir la fenêtre de connexion (WebView2 n'a pas démarré).
+7f66401 VideoDownloader - télécharger, regarder, enregistrer et monter des vidéos
+001fecf La langue du programme a été changée. Redémarrer le programme maintenant ?\n\n(Si tu réponds Non, elle s'appliquera au prochain lancement.)
+490f4a4   Bibliothèque
+09e3b63   Enregistreur d'écran
+25e1c20   Éditeur
+5118e63 Téléchargement, vidéos téléchargées, playlists et enregistrements
+301be53 Enregistrer l'écran ou une fenêtre avec le son (comme Bandicam)
+8f7c3f4 Couper, assembler, ajouter texte/musique/logo et exporter
+dddae25   Guide
+5e3ca26 Guide de toutes les fonctions du programme et raccourcis
+9b459ac Langue du programme (Language)
+afd7106 Prêt. Copie un lien vidéo dans ton navigateur et appuie sur \"Coller le lien\" (ou Ctrl+V).
+d533601 Impossible de préparer les fichiers du programme. Un antivirus les a peut-être bloqués ; rouvre le programme.
+f4da495 Un enregistrement est en cours. L'arrêter et quitter ?\n\n(Si tu réponds Non, le programme reste ouvert.)
+41b8f9d Des téléchargements sont en cours. Quitter quand même ?\n\n(Plus tard, rouvre le programme et utilise \"REPRENDRE\" pour continuer là où ils se sont arrêtés.)
+fd4e7fe Une exportation est en cours dans l'éditeur. Quitter quand même ?
+3df12bd Tu n'es pas connecté à Internet. Tu peux quand même regarder les vidéos téléchargées.
+4ead9c6 Tu n'es pas connecté à Internet.\n\nConnecte-toi pour télécharger de nouvelles vidéos ou playlists.\nLes vidéos déjà téléchargées se regardent hors ligne.
+65b3084 Préparation, merci de patienter...
+6cc3ac5   Boucle : désactivée
+0d3ece0   Boucle : cette vidéo
+f4959a6   Boucle : toute la liste
+a3557f4 
+90a1b37 
+7a32b80   Tout
+40b7313   Fenêtre
+8ad1d31   Plein écran
+ca98923   Liste
+f21f8de   Sous-titres activés
+34ec7f3   Sous-titres
+743c2cb   RTX
+1992ee7   Netteté (RTX)
+cc9f83b   Playlist · %d vidéos
+83ed081 %s / %s   (reste %s)
+ee8f4ac Espace : pause · ← → : 10 s · ↑ ↓ : volume · [ ] : vitesse · F : plein écran · R : boucle · V : sous-titres · Retour arrière : 1x
+ddbca01 %s — VideoDownloader
+b32f6b3 −10 s
+d792e2e +10 s
+78c2f6a Vidéo précédente (P)
+d977756 Reculer de 10 secondes (←, Maj+← pour 60 s)
+0579b26 Lecture / pause (Espace ou clic sur la vidéo)
+23f3c9d Avancer de 10 secondes (→, Maj+→ pour 60 s)
+20adcd7 Vidéo suivante (N)
+7bc7b20 Ralentir ([ ou -)
+972a5e4 Accélérer (] ou +)
+71fd372 Boucle : désactivée → cette vidéo → toute la liste (R)
+66fe71e Couper / rétablir le son (M)
+a69206e Afficher / masquer la playlist (L)
+9cc0e00 Plein écran (F ou double-clic sur la vidéo, Échap pour quitter)
+27d8ed2 Changer de sous-titres (V)
+81b16a1 Netteté par IA : NVIDIA RTX Video Super Resolution (la carte graphique agrandit intelligemment la vidéo à la taille de la fenêtre) (Y)
+10a3f28 Vitesse de lecture (Retour arrière : revenir à 1x)
+20c9620 Tape une vitesse (ex. 2.63) et appuie sur Entrée
+551662f Tape un volume (0–150) et appuie sur Entrée
+66f5fed Impossible de charger le moteur du lecteur (libmpv). Un antivirus l'a peut-être bloqué ; rouvre le programme.
+7a68873 Impossible de démarrer le lecteur.
+4e15483 Impossible de démarrer le lecteur (le moteur vidéo ne s'est pas ouvert). Essaie de fermer puis rouvrir le programme.
+b01171a Impossible de préparer la playlist.
+44241a4 Lien de téléchargement de Shotcut introuvable (GitHub injoignable).
+363269b Le téléchargement de Shotcut n'a pas pu se terminer (connexion coupée trop souvent). Il reprendra là où il s'est arrêté au prochain essai.
+d1e8911 Shotcut a été téléchargé mais n'a pas pu s'ouvrir.
+7dd3c0b Téléchargement de l'éditeur professionnel (Shotcut)... %d %%   –  la première fois seulement
+d6893a1 Téléchargement de l'éditeur professionnel (Shotcut)... %d Mo
+800d850 Installation de l'éditeur professionnel (extraction des fichiers)...
+0df3d07 Impossible de préparer l'éditeur professionnel.
+e071be1 Le moteur vidéo professionnel est prêt.
+b3d8e51 L'éditeur professionnel est prêt. Ouverture...
+c08fc1a Ouverture de l'éditeur professionnel (Shotcut)...
+6c8e9ae L'éditeur professionnel est encore en téléchargement ; il s'ouvrira tout seul à la fin.
+f3d43b6 L'éditeur professionnel utilise Shotcut, gratuit et open source.\n\nIl offre plusieurs pistes, des images clés, le fond vert, les sous-titres automatiques et des centaines d'effets.\nIl est téléchargé une seule fois (environ 190 Mo) et conservé sur cet ordinateur.\n\nLe télécharger maintenant ?
+93ac4c7 Téléchargement de l'éditeur professionnel (Shotcut)...
+ffa1377 Le moteur professionnel est encore en téléchargement...
+2c02bd0 L'éditeur peut utiliser le moteur vidéo professionnel de Shotcut (MLT) :\nl'aperçu est identique à la vidéo exportée, le fond vert est transparent aussi dans l'aperçu,\net plusieurs pistes et des effets avancés deviennent disponibles.\n\nLe moteur est téléchargé une seule fois (environ 190 Mo). Le télécharger maintenant ?
+282953f Téléchargement du moteur vidéo professionnel...
+7f6c289 Micro par défaut
+5bbb7ac Plein écran (%dx%d)
+ffcd8ee Source :  %.120s  ▾
+1bead62 Images/s :  %d FPS  ▾
+c496d50 Basse
+e979e2e Moyenne
+978d3b1 Haute
+988d12f Très haute
+4b1a552 Qualité :  %s%s  ▾
+5b881f6 Curseur de la souris: AFFICHER
+9ba8f35 Curseur de la souris: MASQUER
+6fdad8d Son de l'ordinateur: ACTIVÉ
+44952a3 Son de l'ordinateur: DÉSACTIVÉ
+9ad69ef Micro: ACTIVÉ
+3d705f3 Micro: DÉSACTIVÉ
+36b9866 Micro :  %.80s  ▾
+ef1871b Enregistrer dans :  %.80s  ▾
+86a8162 DEMANDER où enregistrer à la fin
+a5045e2 Sauver automatiquement dans le dossier
+2897fcd Réduire la fenêtre en enregistrant: OUI
+64ed41f Réduire la fenêtre en enregistrant: NON

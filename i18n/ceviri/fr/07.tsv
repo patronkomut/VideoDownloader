@@ -1,0 +1,20 @@
+d10bbf5 VideoDownloader s'est fermé de manière inattendue.
+bd894bd VideoDownloader n'a pas répondu pendant un moment.
+6f347fc Signaler cette erreur au développeur ?
+3ec6e22 Des erreurs de la session précédente n'ont pas été signalées.
+cf96816 Envoyer un rapport technique au développeur pour qu'il puisse corriger le problème ?\n\nLe rapport contient la version du programme, des infos sur Windows et la carte graphique, ainsi que l'état du programme au moment de l'erreur ; il peut aussi inclure des noms de fichiers et des liens de vidéos. Tes vidéos et tes fichiers personnels ne sont pas envoyés.
+6a23eb2 Envoyer
+fdc891a Ne pas envoyer
+613ba97 Ne plus demander (retenir mon choix)
+a855aee Masquer le rapport
+112a1d0 Que contient le rapport ?
+1815b49 \n+ un petit extrait de la mémoire du programme au moment de l'erreur (minidump)
+87d6353 Rapports non envoyés : %d
+c48681e Demander avant d'envoyer
+c5bd8b8 Envoyer sans demander
+bd95619 Ouvrir le dossier des rapports d'erreur
+61e1836 Rapports d'erreur
+f74d02a Netteté IA activée (NVIDIA RTX) : %dp → %dp
+34d1d65 Netteté IA activée (NVIDIA RTX)
+d2e183b Netteté activée (carte graphique)
+4d96a93 Netteté désactivée

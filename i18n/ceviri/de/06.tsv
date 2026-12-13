@@ -1,0 +1,132 @@
+dadbdb0 ●  AUFNAHME STARTEN  (F9)
+b114b50 WIRD AUFGENOMMEN...
+f8398ea ■  AUFNAHME BEENDEN  (F9)
+50881e1 ▶  FORTSETZEN  (F10)
+50cff67 ❚❚  PAUSE  (F10)
+b03eea1 Ziehe mit der Maus den Bereich auf, der aufgenommen werden soll.  (Esc oder Rechtsklick zum Abbrechen)
+e4f237a Bildschirm %d  (%dx%d)
+f532616 (keine offenen Fenster)
+617cee8 Vollbild
+615b2d7 Ein Fenster
+7c7282f Bereich auf dem Bildschirm wählen...
+55c5aee Vollbild %d (%dx%d)
+9c43f28 Fenster: %.80s
+0ac575c Bereich (%dx%d)
+1563f97 (kein Mikrofon gefunden)
+efb27d6 %s %s  —  VideoDownloader
+4792b24 ● AUFNAHME
+d498bad ❚❚ PAUSIERT
+815f5df %s  ·  %s  ·  F9 beenden
+05418aa PAUSIERT
+8d3b1a1 AUFNAHME LÄUFT
+9b0ff93 VideoDownloader-Aufnahme
+7ba6c9a PAUSE
+49f9ac9 BEENDEN
+31d7592 Pausieren / fortsetzen (F10)
+ecddd27 Aufnahme beenden (F9)
+f839706 WEITER
+0055601 Die flüssigste Aufnahmemethode für diesen Computer wird gewählt (nur bei der ersten Aufnahme, wenige Sekunden)...
+f801976 Sofortwiederholung ist aus.\n\nZum Einschalten im Tab Bildschirmaufnahme im Menü Qualität \"Sofortwiederholung\" wählen. Danach speichert F8 im Spiel die letzten 30 Sekunden.
+da3d0e7 Sofortwiederholung %04d-%02d-%02d %02d.%02d.%02d.mp4
+797bf95 Das gewählte Fenster ist nicht mehr geöffnet. Wähle die Quelle erneut.
+c98ba25 Aufnahme konnte nicht gestartet werden.
+1ae8286 Aufnahme läuft. Mit F9 beenden (mit F10 pausieren).
+3448484 Aufnahme pausiert. Mit F10 fortsetzen.
+5b3d3fa Aufnahme konnte nicht fortgesetzt werden.
+429c951 Aufnahme wird fortgesetzt.
+92bde8e Aufnahme %04d-%02d-%02d %02d.%02d.%02d.mp4
+77010b8 Wo soll die Aufnahme gespeichert werden?
+3f8b83a Aufnahmedatei wird vorbereitet...
+f06ea30 ■  BEENDEN
+4c6700e AUFNAHMEN ZEIGEN
+df147c9 Aufnahme starten (F9). Während der Aufnahme erscheint ein kleines Bedienfeld
+839629f Aufnahme pausieren / fortsetzen (F10)
+1869599 Aufnahme beenden und Datei speichern (F9)
+6917c9a Vollbild, ein Monitor, ein gewählter Bereich oder ein einzelnes Fenster
+acfd3fe Bilder pro Sekunde: 60 ist flüssig, 30 ergibt kleinere Dateien
+097cf0f Bildqualität: höhere Qualität bedeutet größere Dateien
+914357d Soll der Mauszeiger im Video zu sehen sein?
+c9468b4 Ton vom Computer aufnehmen
+a9f864e Mikrofon aufnehmen
+18fa4ee Welches Mikrofon verwendet werden soll
+75005fd Ordner, in dem Aufnahmen gespeichert werden
+a420748 Am Ende der Aufnahme fragen, wo und unter welchem Namen gespeichert wird?
+21dcac7 Programm beim Start der Aufnahme minimieren?
+bf57451 Aufnahmen in der Bibliothek zeigen
+e16809b BILD
+6c42550 TON
+be00347 AUFNAHME
+3d7711e Intel Quick Sync (flüssige 60 FPS)
+76731e7 NVIDIA NVENC (flüssige 60 FPS)
+5359d1f AMD (flüssige 60 FPS)
+efe5ed2 Aufnahme über die Grafikkarte
+fa72684 klassisch (GDI)
+1c33d71 Aufnahmemethode: wird bei der ersten Aufnahme für diesen Computer gewählt
+26bbcd8 Aufnahmemethode: klassisch (GDI)%s
+c9d1222  + NVIDIA-Kodierung
+22dc0be Aufnahmemethode: %s + %s, %s
+7e5509d Desktopduplizierung
+6cca0cd NVIDIA-Kodierung
+fddeb3c Sind beide an, werden die Töne gemischt.
+c76368b Computerton: Spiele, Videos, Musik usw.
+fe621f0 F9: Aufnahme starten / beenden      F10: pausieren / fortsetzen      F8: letzte 30 Sekunden speichern (Sofortwiederholung)\nSofortwiederholung: %s\nAufnahmen landen standardmäßig im Bereich \"Aufnahmen\" der Bibliothek. Die Tastenkürzel funktionieren auch, wenn das Programm minimiert ist, und im Spiel.
+d740c15 AN – im Hintergrund bereit
+606031e an, wird gestartet...
+f2190c6 aus (im Menü Qualität einschaltbar)
+4fed9d9 Niedrig – kleinste Datei (verkleinert auf 720p)
+2ac2384 Mittel – empfohlen (gutes Bild, kleine Datei)
+c494088 Hoch – scharfes Bild (größere Datei)
+b0b4e8c Sehr hoch – am nächsten am Original, auch in schnellen Szenen nicht verschwommen (große Datei)
+55b5fb0 Dateiformat: automatisch – kleinste Datei (HEVC/AV1, empfohlen)
+d47819a Dateiformat: H.264 – läuft auf jedem Gerät (etwa 2× größer)
+9ee4cc2 Sofortwiederholung: F8 im Spiel speichert die letzten 30 Sekunden (immer im Hintergrund bereit)
+5a75525 Nach der Aufnahme weiter verkleinern (AV1, im Hintergrund; wartet während Aufnahme/Spiel)
+5f727ad Sofortwiederholung ist an: F8 im Spiel speichert die letzten 30 Sekunden im Ordner Aufnahmen.
+8dbc291 Sofortwiederholung ausgeschaltet.
+1ee47ea Aufnahme konnte nicht erstellt werden.\n\nDetails:\n%.1100s
+7f0f4bb Aufnahme konnte nicht erstellt werden.
+8845bb8 Letzte %d Sekunden gespeichert: %s
+bb53da5 Sofortwiederholung konnte nicht gespeichert werden.
+927ddbc Aufnahme gespeichert: %s
+a1b046e Diese Aufnahmemethode wird nicht unterstützt; es wird mit einer anderen Methode aufgenommen.
+3548a6e Die Aufnahme über die Grafikkarte ist abgebrochen; die Aufnahme läuft mit der klassischen Methode weiter. (Das Spiel im Modus \"Randloses Fenster\" liefert das beste Ergebnis.)
+fc472ee Die Bildquelle hat sich geändert (z. B. Spiel in Vollbild gewechselt); die Aufnahme läuft dort weiter, wo sie war.
+af860dd %.240s (Teilen).mp4
+04615f0 %.240s (Teilen %d).mp4
+a6ff4c2 Kopie zum Teilen wird erstellt (H.264 MP4)... %d %%
+020ac5b Videos werden verkleinert (AV1): %d / %d  ·  %d %%   –  im Hintergrund, ohne den Computer zu bremsen
+34345c4 Video wird verkleinert (AV1)... %d %%   –  im Hintergrund, ohne den Computer zu bremsen
+e64456c Die Kopie zum Teilen ist fertig und in der Zwischenablage: Mit Strg+V in WhatsApp, Discord oder eine E-Mail einfügen. Sie läuft auf jedem Computer ohne weitere Einstellungen.
+d5dee40 Verkleinern fertig. Gesparter Platz: %s. %d Dateien konnten nicht verkleinert werden (eventuell geöffnet).
+8fe59ab Verkleinern fertig. Gesparter Platz: %s.
+369eafc Die Dateien sind bereits effizient komprimiert; nichts wurde geändert.
+8287de3 Das KI-Modell konnte nicht heruntergeladen werden. Beim nächsten Versuch geht es dort weiter, wo es aufgehört hat.
+cc7f8a0 Das KI-Modell wurde heruntergeladen, konnte aber nicht geöffnet werden.
+f0bf397 Das Video konnte nicht gelesen werden.
+946aea2 In den temporären Ordner konnte nicht geschrieben werden.
+89ac879 Aus dem Video konnten keine Bilder gelesen werden.
+8867fad Die KI-Hochskalierung hat nicht funktioniert (die Grafikkarte unterstützt eventuell kein Vulkan).\n\n%.200s
+67761c7 Das 4K-Video konnte nicht kodiert werden.
+e65b625 Die Teile konnten nicht zusammengefügt werden.
+e89ad7f KI-Modell wird heruntergeladen (Real-ESRGAN, nur beim ersten Mal)... %d %%
+6236a36 Hochskalierung auf 4K (KI)... %d %%  ·  noch etwa %d Std. %d Min.
+a57fb88 Hochskalierung auf 4K (KI)... %d %%  ·  noch etwa %d Min.
+08406b1 4K-Video wird zusammengefügt...
+dc35870 4K-Hochskalierung angehalten.
+218b512 4K-Hochskalierung fehlgeschlagen.
+d09a9dc Das 4K-Video ist fertig: neben dem Original mit \"(4K)\" im Namen gespeichert.
+74b9469 Gerade wird schon ein anderes Video auf 4K hochskaliert. Warte, bis es fertig ist, oder halte es über das Rechtsklickmenü an.
+675fe4c Dieses Video ist bereits 4K oder größer.
+665a639 etwa %d Stunden
+e4f2853 etwa %d Minuten
+7995f1b %ls  (%dx%d, %d Bilder)\nGeschätzte Dauer: %ls (abhängig von der Grafikkarte)\n\nDie KI (Real-ESRGAN) vergrößert jedes Bild einzeln und schärft es, indem sie Details vorhersagt. Das Ergebnis wird als eigene Datei neben dem Original mit \"(4K)\" im Namen gespeichert; das Original bleibt unverändert.\n\n%ls\n\nDas belastet die Grafikkarte stark und kann lange dauern; Fortschritt und Restzeit stehen unten in der Statusleiste. Während Spielen oder Bildschirmaufnahmen wartet es automatisch.%ls\n\nJetzt starten?
+b9ae189 Modus: Beste Qualität. Liefert bei echten Aufnahmen das natürlichste Ergebnis, ist aber sehr langsam. Für kurze Videos empfohlen.
+e9523d4 Modus: Schnell. Mehrfach schneller; sehr gut bei Zeichentrick und Spielszenen, bei echten Aufnahmen evtl. etwas \"gemalt\".
+a761f1f \n\nBei der ersten Nutzung wird das KI-Modell einmalig heruntergeladen (etwa 45 MB).
+8eee428 4K-Hochskalierung startet...
+7198c83 KI-Modell wird heruntergeladen (nur beim ersten Mal)...
+1ed819d JA
+5c9345d ZEIGEN
+2dfaaf8 OK
+90d6947 NEIN
+63293a3 AUSBLENDEN

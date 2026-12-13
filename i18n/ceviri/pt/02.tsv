@@ -1,0 +1,140 @@
+1ead624 Automático (pelo primeiro clipe)
+b70fa3f 16:9 horizontal (YouTube)
+52db199 9:16 vertical (Reels, TikTok, Shorts)
+efd6b31 1:1 quadrado
+358ba4d 4:5 (post do Instagram)
+9914fed 21:9 cinema
+bde7aa2 Ajustar (bordas pretas)
+6ddf1d6 Fundo desfocado
+8033e98 Preencher (cortar bordas)
+6786696 Desligado
+2eb9cba Tela verde
+417f35e Tela azul
+adc11c5 Aproximar
+05b1511 Afastar
+0770fa9 Personalizado: do início ao fim (quadro-chave)
+7c27ffa Surgir
+e88db93 Deslizar de baixo
+52500d2 Girar matiz
+047e843 Cor
+420941c Gira todas as cores no círculo cromático.
+4d0ce18 Vibração
+d69c5f7 Aviva cores apagadas sem exagerar o tom de pele.
+a14684b Dessaturar (preto e branco)
+b3a4572 Quanto maior a intensidade, mais a imagem fica preto e branco.
+004edc9 Reduzir o ruído da imagem
+ad47bde Nitidez
+f98d110 Limpa o granulado em cenas escuras.
+cdfbfea Nitidez inteligente
+120b886 Realça os detalhes sem criar halos nas bordas (AMD CAS).
+ffc94f3 Grão de filme
+820cfc2 Estilo
+2304232 Adiciona grão em movimento como em filme de cinema.
+ffd41f2 Contornos de desenho
+4984227 Realça as bordas com linhas escuras de desenho animado.
+1bab6f4 Pixelizar
+6a74cad Divide a imagem em quadrados grandes (também para ocultar rostos/placas).
+eec1494 Deslocamento de cor (glitch)
+b14b01e Desloca os canais vermelho e azul.
+7250268 Lente (olho de peixe)
+e5c2faa Curva a imagem como uma câmera de ação.
+097058e Não foi possível iniciar o motor profissional; usando a prévia simples. (%s)
+213e6b1 Não foi possível preparar a prévia: %s
+c92ec3f   Pausar
+7f8e0a0   Reproduzir
+2ff7c1a Não foi possível abrir este arquivo:\n%s
+8eded03 Este arquivo não tem imagem. Você pode adicionar arquivos de áudio com \"Música\".
+b9f6bd6 Este arquivo não tem áudio ou não pôde ser aberto.
+a6a0dd0 Não foi possível adicionar este arquivo como camada (sem imagem ou não abriu).
+aebf7d1 Digite seu texto aqui
+e55147b Arquivos de áudio e vídeo\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\0Todos os arquivos\0*.*\0\0
+9bc79f2 Vídeos e fotos\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\0Todos os arquivos\0*.*\0\0
+7d1ce69 Adicionar música
+e04d625 Adicionar camada (logo, imagem ou vídeo pequeno)
+74ebead Adicionar vídeo ou foto
+3573d96 Para dividir, leve a linha vermelha até o meio de um clipe.
+1eaab71 Para excluir, clique primeiro em um clipe na linha do tempo.
+4f840cc Clipe copiado. Ctrl+V para colar.
+77b2819 Este clipe não tem áudio.
+848e928 Não é possível separar o áudio de clipes com velocidade alterada ou invertidos. Ajuste a velocidade para 1x primeiro.
+c1757c4 Áudio separado: agora você pode cortá-lo e movê-lo sozinho na faixa de música.
+ef8bdcb Clipes de foto não precisam de congelar quadro; basta aumentar a duração.
+1f6eced Não foi possível capturar o quadro.
+867b291 Música
+4295254 Texto
+76aee13 Camada
+bc17c1f Vídeo
+3273351 + nova faixa
+7cff012   ·  %d.%02dx
+f3cd8f2   ·  invertido
+8e4db68 %.100s  ·  tamanho %d%%
+9b6ae11 Para começar, clique no botão \"Vídeo\" ou clique com o botão direito em um vídeo da biblioteca e escolha \"Adicionar ao editor\".
+759ef51 Colocar marcador aqui  (M)
+bf725ad Limpar todos os marcadores
+5c0a064 Ajustar o projeto inteiro  (Z)
+f8a9492 Dividir na linha vermelha\tS
+b40dc35 Copiar\tCtrl+C
+740b41d Colar\tCtrl+V
+76d0c1e Duplicar\tCtrl+D
+5c3715d Separar o áudio
+d593c2f Congelar quadro (2 s)
+b2fc419 Excluir\tDelete
+4be05dc Imagem
+a400edf Efeito
+e8bff35 Áudio
+7263b83 Transição
+2c8a418 Texto
+8173539 Duração
+c3ecef8 s
+425657d Velocidade
+52a2e0a Reproduzir ao contrário
+3868d97 Girar
+32d0150 Espelhar
+eb6d5d2 Enquadramento
+a672691 Movimento
+7c38b54 Zoom inicial
+3741157 Zoom
+410c40b Horizontal inicial
+177fe62 Mover na horizontal
+7f73c59 Vertical inicial
+e40c5b7 Mover na vertical
+0797e19 Zoom final
+c457858 Horizontal final
+4ff5516 Vertical final
+da2e173 Acelerar / desacelerar suave
+a12ceef Adicionar / remover efeito…
+9b759d6 Filtro
+28e4aa7 Brilho
+4074042 Contraste
+5e35e54 Saturação
+7537261 Temperatura
+1c287ae Nitidez
+2db706d Desfoque
+dab7d08 Vinheta
+1f4f8aa Redefinir as cores
+60dc9cf Mudo
+711e49c Melhorar o áudio (reduzir ruído)
+f84e4e6 Aumentar aos poucos
+a53463c Diminuir aos poucos
+d70e1cb Transição para o próximo
+704825a Duração da transição
+898492f Congelar o quadro da linha vermelha
+5873081 Início
+721686a Surgir
+fa6465c Sumir
+c40d2c3 Animação
+47bc88d Fonte
+0ed2de0 Tamanho
+141e669 Posição
+47dd7e3 Caixa de fundo
+db32149 Posição horizontal
+90ffa6e Posição vertical
+67e55db Opacidade
+52dfec1 Remover o fundo
+0406910 Sensibilidade
+117ba24 LIGADO
+86fc112 DESLIGADO
+d32d474 Remover: %s
+d71715d Um clipe pode ter no máximo 4 efeitos
+ea89208 %s adicionado. Ajuste a intensidade com o controle deslizante; use ◆ para mudá-la ao longo do tempo.
+73ae847 CLIPE DE FOTO

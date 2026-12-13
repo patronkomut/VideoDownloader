@@ -1,0 +1,140 @@
+3756873 Pausar
+555367e Tentar de novo
+1b63a28 Continuar
+d38bc7b Remover
+85e2d08 Cancelar
+fb23dc1 Playlist · %d vídeos · %s · %s
+beff8a1 Playlist · %d vídeos · %s
+a3adf15  · 4K Video Downloader+
+6f79b9a  · %dp
+9d3321a  · %dfps
+c5af8be Buscar na biblioteca...
+d77ddf9 Ordenar: Data de inclusão  ▾
+6f30370   Nova lista
+9950d18   Mudar pasta de gravação
+67a3660   Abrir pasta
+7530d77   Voltar
+bfbe160   Reproduzir tudo
+4c3a6d7 Tudo o que foi baixado e gravado
+d68e8f0 Só vídeos
+e0171fb Só arquivos de áudio (MP3 etc.)
+d720a19 Playlists (incluindo as do 4K Video Downloader+)
+268756d Gravações de tela
+e2f55d7 Vídeos exportados do editor
+cb14387 Buscar por nome; a lista filtra enquanto você digita
+39bcfdc Escolher o critério de ordenação
+0f952d0 Criar uma playlist vazia; adicione vídeos com o botão direito
+0745cb2 Mudar a pasta onde as gravações de tela são salvas
+c6b7aa7 Abrir a pasta desta seção no Explorador de Arquivos
+0a67693 Voltar às playlists (Backspace)
+de5b535 Reproduzir todos os vídeos da lista em ordem
+e6ae000 Clique duplo: reproduzir · Seta na lista: abrir · Botão direito ou ⋮: renomear, excluir, adicionar à lista, abrir no editor
+1b2e51e %d itens · %s · %s
+13afb82 %d itens · %s
+ba5c13a Não há vídeo para reproduzir nesta seção.
+387ba5a Voltar ao padrão (Vídeos\\VideoDownloader\\Recordings)
+8881df4 Escolha a pasta onde as gravações de tela serão salvas:
+b8570a9 Pasta de gravação alterada.
+4dcc666 Pasta de gravação voltou ao padrão.
+9287a23 O componente Microsoft Edge WebView2 necessário para a janela de login não foi encontrado.\n\nEle normalmente vem instalado no Windows 10 e 11. Para instalar: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+bd0f9b4 Entrar em um site – VideoDownloader
+3af6000 Entre no site abaixo com sua própria conta (abra a página do vídeo se precisar). Ao terminar, clique no botão verde. Seus dados de login ficam só neste computador.
+5819778 Ir
+353b687   Já entrei
+14d2482 Cancelar
+975b928 Não foi possível abrir a janela de login (o WebView2 não iniciou).
+7f66401 VideoDownloader - baixe, assista, grave e edite vídeos
+001fecf O idioma do programa foi alterado. Reiniciar o programa agora?\n\n(Se escolher Não, vale na próxima abertura.)
+490f4a4   Biblioteca
+09e3b63   Gravador de tela
+25e1c20   Editor
+5118e63 Download, vídeos baixados, playlists e gravações
+301be53 Grave a tela ou uma janela com som (como o Bandicam)
+8f7c3f4 Corte e junte vídeos, adicione texto/música/logo e exporte
+dddae25   Guia
+5e3ca26 Guia de todos os recursos do programa e atalhos
+9b459ac Idioma do programa (Language)
+afd7106 Pronto. Copie um link de vídeo no navegador e clique em \"Colar link\" (ou Ctrl+V).
+d533601 Não foi possível preparar os arquivos do programa. Talvez um antivírus tenha bloqueado; abra o programa de novo.
+f4da495 Há uma gravação em andamento. Parar a gravação e sair?\n\n(Se escolher Não, o programa continua aberto.)
+41b8f9d Há downloads em andamento. Sair mesmo assim?\n\n(Depois, abra o programa e use \"CONTINUAR\" para retomar de onde pararam.)
+fd4e7fe Há uma exportação em andamento no editor. Sair mesmo assim?
+3df12bd Você não está conectado à internet. Ainda dá para assistir aos vídeos baixados.
+4ead9c6 Você não está conectado à internet.\n\nConecte-se para baixar novos vídeos ou playlists.\nOs vídeos que você já baixou podem ser vistos offline.
+65b3084 Preparando, aguarde...
+6cc3ac5   Repetição: Desligada
+0d3ece0   Repetição: Este vídeo
+f4959a6   Repetição: Lista inteira
+a3557f4 
+90a1b37 
+7a32b80   Tudo
+40b7313   Janela
+8ad1d31   Tela cheia
+ca98923   Lista
+f21f8de   Legendas ligadas
+34ec7f3   Legendas
+743c2cb   RTX
+1992ee7   Nitidez (RTX)
+cc9f83b   Playlist · %d vídeos
+83ed081 %s / %s   (faltam %s)
+ee8f4ac Espaço: pausar · ← →: 10 s · ↑ ↓: volume · [ ]: velocidade · F: tela cheia · R: repetição · V: legendas · Backspace: 1x
+ddbca01 %s — VideoDownloader
+b32f6b3 −10 s
+d792e2e +10 s
+78c2f6a Vídeo anterior (P)
+d977756 Voltar 10 segundos (←, Shift+← para 60 s)
+0579b26 Reproduzir / pausar (Espaço ou clique no vídeo)
+23f3c9d Avançar 10 segundos (→, Shift+→ para 60 s)
+20adcd7 Próximo vídeo (N)
+7bc7b20 Mais devagar ([ ou -)
+972a5e4 Mais rápido (] ou +)
+71fd372 Repetição: desligada → este vídeo → lista inteira (R)
+66fe71e Tirar / pôr o som (M)
+a69206e Mostrar / ocultar a playlist (L)
+9cc0e00 Tela cheia (F ou clique duplo no vídeo, Esc para sair)
+27d8ed2 Trocar de legenda (V)
+81b16a1 Nitidez com IA: NVIDIA RTX Video Super Resolution (a placa de vídeo amplia o vídeo de forma inteligente ao tamanho da janela) (Y)
+10a3f28 Velocidade de reprodução (Backspace: voltar a 1x)
+20c9620 Digite uma velocidade (ex.: 2.63) e tecle Enter
+551662f Digite um volume (0–150) e tecle Enter
+66f5fed Não foi possível carregar o motor do player (libmpv). Talvez um antivírus tenha bloqueado; abra o programa de novo.
+7a68873 Não foi possível iniciar o player.
+4e15483 Não foi possível iniciar o player (o motor de vídeo não abriu). Tente fechar e abrir o programa de novo.
+b01171a Não foi possível preparar a playlist.
+44241a4 O link de download do Shotcut não foi encontrado (GitHub inacessível).
+363269b O download do Shotcut não terminou (a conexão caiu vezes demais). Ao tentar de novo, ele continua de onde parou.
+d1e8911 O Shotcut foi baixado, mas não abriu.
+7dd3c0b Baixando o editor profissional (Shotcut)... %d%%   –  só na primeira vez
+d6893a1 Baixando o editor profissional (Shotcut)... %d MB
+800d850 Instalando o editor profissional (extraindo arquivos)...
+0df3d07 Não foi possível preparar o editor profissional.
+e071be1 O motor de vídeo profissional está pronto.
+b3d8e51 O editor profissional está pronto. Abrindo...
+c08fc1a Abrindo o editor profissional (Shotcut)...
+6c8e9ae O editor profissional ainda está sendo baixado; ele abrirá sozinho ao terminar.
+f3d43b6 O editor profissional usa o Shotcut, gratuito e de código aberto.\n\nEle tem várias faixas, quadros-chave, tela verde, legendas automáticas e centenas de efeitos.\nÉ baixado uma vez no primeiro uso (cerca de 190 MB) e fica neste computador.\n\nBaixar agora?
+93ac4c7 Baixando o editor profissional (Shotcut)...
+ffa1377 O motor profissional ainda está sendo baixado...
+2c02bd0 O editor pode usar o motor de vídeo profissional do Shotcut (MLT):\na prévia fica idêntica ao vídeo exportado, a tela verde aparece transparente também na prévia,\ne dá para usar várias faixas e efeitos avançados.\n\nO motor é baixado uma vez no primeiro uso (cerca de 190 MB). Baixar agora?
+282953f Baixando o motor de vídeo profissional...
+7f6c289 Microfone padrão
+5bbb7ac Tela cheia (%dx%d)
+ffcd8ee Fonte:  %.120s  ▾
+1bead62 Quadros/s:  %d FPS  ▾
+c496d50 Baixa
+e979e2e Média
+978d3b1 Alta
+988d12f Muito alta
+4b1a552 Qualidade:  %s%s  ▾
+5b881f6 Cursor do mouse: MOSTRAR
+9ba8f35 Cursor do mouse: OCULTAR
+6fdad8d Som do computador: LIGADO
+44952a3 Som do computador: DESLIGADO
+9ad69ef Microfone: LIGADO
+3d705f3 Microfone: DESLIGADO
+36b9866 Microfone:  %.80s  ▾
+ef1871b Salvar em:  %.80s  ▾
+86a8162 PERGUNTAR onde salvar ao terminar
+a5045e2 Salvar automaticamente em Gravações
+2897fcd Minimizar ao começar a gravar: SIM
+64ed41f Minimizar ao começar a gravar: NÃO

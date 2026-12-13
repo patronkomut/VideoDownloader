@@ -1,0 +1,140 @@
+3756873 Pauze
+555367e Opnieuw
+1b63a28 Hervatten
+d38bc7b Weghalen
+85e2d08 Annuleren
+fb23dc1 Afspeellijst · %d video's · %s · %s
+beff8a1 Afspeellijst · %d video's · %s
+a3adf15  · 4K Video Downloader+
+6f79b9a  · %dp
+9d3321a  · %dfps
+c5af8be Zoeken in bibliotheek...
+d77ddf9 Sorteren: Datum toegevoegd  ▾
+6f30370   Nieuwe lijst
+9950d18   Opnamemap wijzigen
+67a3660   Map openen
+7530d77   Terug
+bfbe160   Alles afspelen
+4c3a6d7 Alles wat is gedownload en opgenomen
+d68e8f0 Alleen video's
+e0171fb Alleen audiobestanden (MP3 enz.)
+d720a19 Afspeellijsten (ook die van 4K Video Downloader+)
+268756d Schermopnamen
+e2f55d7 Video's geëxporteerd uit de editor
+cb14387 Zoek op naam; de lijst filtert terwijl je typt
+39bcfdc Kies hoe je sorteert
+0f952d0 Maak een lege afspeellijst; voeg video's toe met rechtsklik
+0745cb2 Wijzig de map waarin schermopnamen worden opgeslagen
+c6b7aa7 Open de map van dit onderdeel in Verkenner
+0a67693 Terug naar afspeellijsten (Backspace)
+de5b535 Speel alle video's in de lijst op volgorde af
+e6ae000 Dubbelklik: afspelen · Pijl bij een lijst: openen · Rechtsklik of ⋮: naam wijzigen, verwijderen, aan lijst toevoegen, in editor openen
+1b2e51e %d items · %s · %s
+13afb82 %d items · %s
+ba5c13a In dit onderdeel is geen video om af te spelen.
+387ba5a Terug naar standaard (Video's\\VideoDownloader\\Recordings)
+8881df4 Kies de map waarin schermopnamen worden opgeslagen:
+b8570a9 Opnamemap gewijzigd.
+4dcc666 Opnamemap teruggezet naar standaard.
+9287a23 Het onderdeel Microsoft Edge WebView2 dat nodig is voor het inlogvenster is niet gevonden.\n\nOp Windows 10 en 11 is het normaal geïnstalleerd. Installeren: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+bd0f9b4 Inloggen op een site – VideoDownloader
+3af6000 Log hieronder in op de site met je eigen account (open zo nodig de pagina van de video). Druk daarna op de groene knop. Je inloggegevens blijven alleen op deze computer.
+5819778 Ga
+353b687   Ik ben ingelogd
+14d2482 Annuleren
+975b928 Inlogvenster kon niet worden geopend (WebView2 startte niet).
+7f66401 VideoDownloader - video's downloaden, bekijken, opnemen en bewerken
+001fecf De taal van het programma is gewijzigd. Het programma nu opnieuw starten?\n\n(Kies je Nee, dan geldt het bij de volgende start.)
+490f4a4   Bibliotheek
+09e3b63   Schermopname
+25e1c20   Editor
+5118e63 Downloaden, gedownloade video's, afspeellijsten en opnamen
+301be53 Neem het scherm of een venster op met geluid (zoals Bandicam)
+8f7c3f4 Video's knippen, samenvoegen, tekst/muziek/logo toevoegen en exporteren
+dddae25   Handleiding
+5e3ca26 Handleiding voor alle functies van het programma en sneltoetsen
+9b459ac Taal van het programma (Language)
+afd7106 Klaar. Kopieer een videolink in je browser en druk op \"Link plakken\" (of Ctrl+V).
+d533601 De programmabestanden konden niet worden voorbereid. Misschien heeft een virusscanner ze geblokkeerd; open het programma opnieuw.
+f4da495 Er loopt een opname. Opname stoppen en afsluiten?\n\n(Kies je Nee, dan blijft het programma open.)
+41b8f9d Er lopen nog downloads. Toch afsluiten?\n\n(Later kun je het programma openen en met \"HERVATTEN\" verdergaan waar ze gebleven waren.)
+fd4e7fe Er loopt een export in de editor. Toch afsluiten?
+3df12bd Je bent niet met internet verbonden. Gedownloade video's kun je wel bekijken.
+4ead9c6 Je bent niet met internet verbonden.\n\nMaak verbinding om nieuwe video's of afspeellijsten te downloaden.\nAl gedownloade video's kun je offline bekijken.
+65b3084 Bezig met voorbereiden, even geduld...
+6cc3ac5   Herhalen: Uit
+0d3ece0   Herhalen: Deze video
+f4959a6   Herhalen: Hele lijst
+a3557f4 
+90a1b37 
+7a32b80   Alles
+40b7313   Venster
+8ad1d31   Volledig scherm
+ca98923   Lijst
+f21f8de   Ondertitels aan
+34ec7f3   Ondertitels
+743c2cb   RTX
+1992ee7   Verscherpen (RTX)
+cc9f83b   Afspeellijst · %d video's
+83ed081 %s / %s   (nog %s)
+ee8f4ac Spatie: pauze · ← →: 10 s · ↑ ↓: volume · [ ]: snelheid · F: volledig scherm · R: herhalen · V: ondertitels · Backspace: 1x
+ddbca01 %s — VideoDownloader
+b32f6b3 −10 s
+d792e2e +10 s
+78c2f6a Vorige video (P)
+d977756 10 seconden terug (←, Shift+← voor 60 s)
+0579b26 Afspelen / pauzeren (Spatie of klik op de video)
+23f3c9d 10 seconden vooruit (→, Shift+→ voor 60 s)
+20adcd7 Volgende video (N)
+7bc7b20 Langzamer ([ of -)
+972a5e4 Sneller (] of +)
+71fd372 Herhalen: uit → deze video → hele lijst (R)
+66fe71e Geluid uit / aan (M)
+a69206e Afspeellijst tonen / verbergen (L)
+9cc0e00 Volledig scherm (F of dubbelklik op de video, Esc om te sluiten)
+27d8ed2 Ondertitels wisselen (V)
+81b16a1 AI-verscherping: NVIDIA RTX Video Super Resolution (de videokaart vergroot de video slim tot venstergrootte) (Y)
+10a3f28 Afspeelsnelheid (Backspace: terug naar 1x)
+20c9620 Typ een snelheid (bijv. 2.63) en druk op Enter
+551662f Typ een volume (0–150) en druk op Enter
+66f5fed De spelerengine (libmpv) kon niet worden geladen. Misschien heeft een virusscanner hem geblokkeerd; open het programma opnieuw.
+7a68873 Speler kon niet worden gestart.
+4e15483 Speler kon niet worden gestart (de video-engine ging niet open). Sluit het programma en open het opnieuw.
+b01171a Afspeellijst kon niet worden voorbereid.
+44241a4 Downloadlink van Shotcut niet gevonden (GitHub onbereikbaar).
+363269b De download van Shotcut is niet afgerond (verbinding te vaak verbroken). Bij een nieuwe poging gaat hij verder waar hij was.
+d1e8911 Shotcut is gedownload maar kon niet worden geopend.
+7dd3c0b Professionele editor (Shotcut) wordt gedownload... %d%%   –  alleen de eerste keer
+d6893a1 Professionele editor (Shotcut) wordt gedownload... %d MB
+800d850 Professionele editor wordt geïnstalleerd (bestanden uitpakken)...
+0df3d07 Professionele editor kon niet worden voorbereid.
+e071be1 De professionele video-engine is klaar.
+b3d8e51 Professionele editor is klaar. Wordt geopend...
+c08fc1a Professionele editor (Shotcut) wordt geopend...
+6c8e9ae De professionele editor wordt nog gedownload; hij opent vanzelf als hij klaar is.
+f3d43b6 Als professionele editor wordt het gratis opensourceprogramma Shotcut gebruikt.\n\nHet heeft meerdere sporen, keyframes, greenscreen, automatische ondertiteling en honderden effecten.\nHet wordt bij het eerste gebruik eenmalig gedownload (ongeveer 190 MB) en op deze computer bewaard.\n\nNu downloaden?
+93ac4c7 Professionele editor (Shotcut) wordt gedownload...
+ffa1377 De professionele engine wordt nog gedownload...
+2c02bd0 De editor kan werken met de professionele video-engine van Shotcut (MLT):\nhet voorbeeld is precies gelijk aan de geëxporteerde video, greenscreen is ook in het voorbeeld transparant,\nen meerdere sporen en geavanceerde effecten zijn te gebruiken.\n\nDe engine wordt bij het eerste gebruik eenmalig gedownload (ongeveer 190 MB). Nu downloaden?
+282953f Professionele video-engine wordt gedownload...
+7f6c289 Standaardmicrofoon
+5bbb7ac Volledig scherm (%dx%d)
+ffcd8ee Bron:  %.120s  ▾
+1bead62 Framerate:  %d FPS  ▾
+c496d50 Laag
+e979e2e Gemiddeld
+978d3b1 Hoog
+988d12f Zeer hoog
+4b1a552 Kwaliteit:  %s%s  ▾
+5b881f6 Muisaanwijzer: TONEN
+9ba8f35 Muisaanwijzer: VERBERGEN
+6fdad8d Computergeluid: AAN
+44952a3 Computergeluid: UIT
+9ad69ef Microfoon: AAN
+3d705f3 Microfoon: UIT
+36b9866 Microfoon:  %.80s  ▾
+ef1871b Opslaan in:  %.80s  ▾
+86a8162 Na afloop VRAGEN waar op te slaan
+a5045e2 Automatisch opslaan in de opnamemap
+2897fcd Venster minimaliseren bij start opname: JA
+64ed41f Venster minimaliseren bij start opname: NEE

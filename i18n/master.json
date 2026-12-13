@@ -1,0 +1,4262 @@
+[
+ {
+  "id": "04c7ee8",
+  "tr": "Otomatik algıla",
+  "at": "altyazi.c:16"
+ },
+ {
+  "id": "fc74322",
+  "tr": "İnternete bağlanılamadı.",
+  "at": "altyazi.c:71"
+ },
+ {
+  "id": "437be53",
+  "tr": "Dosya yazılamadı.",
+  "at": "altyazi.c:74"
+ },
+ {
+  "id": "0fccf71",
+  "tr": "Konuşma tanıma modeli indirilemedi. Tekrar denediğinde kaldığı yerden devam eder.",
+  "at": "altyazi.c:102"
+ },
+ {
+  "id": "806eba8",
+  "tr": "Videonun sesi alınamadı.",
+  "at": "altyazi.c:166"
+ },
+ {
+  "id": "eec42f8",
+  "tr": "Konuşma yazıya dökülemedi (kod %d).",
+  "at": "altyazi.c:177"
+ },
+ {
+  "id": "6741b6a",
+  "tr": "Videoda anlaşılır bir konuşma bulunamadı.",
+  "at": "altyazi.c:179"
+ },
+ {
+  "id": "ac0f336",
+  "tr": "Konuşma tanıma modeli indiriliyor (yalnızca ilk seferde)... %%%d",
+  "at": "altyazi.c:186"
+ },
+ {
+  "id": "011c194",
+  "tr": "Otomatik altyazı: ses hazırlanıyor...",
+  "at": "altyazi.c:187"
+ },
+ {
+  "id": "fe5c13d",
+  "tr": "Otomatik altyazı: konuşma yazıya dökülüyor... %%%d",
+  "at": "altyazi.c:188"
+ },
+ {
+  "id": "e9c415d",
+  "tr": "Otomatik altyazı durduruldu.",
+  "at": "altyazi.c:190"
+ },
+ {
+  "id": "89bffa6",
+  "tr": "Otomatik altyazı yapılamadı.",
+  "at": "altyazi.c:191"
+ },
+ {
+  "id": "304351d",
+  "tr": "Otomatik altyazı eklendi: %d satır, ayrı bir yazı izinde. Yanlış kelimeleri yazıya tıklayıp düzeltebilirsin.",
+  "at": "altyazi.c:204"
+ },
+ {
+  "id": "c950547",
+  "tr": "Önce zaman çizelgesine konuşma içeren bir video ekle.",
+  "at": "altyazi.c:212"
+ },
+ {
+  "id": "113ab05",
+  "tr": "Otomatik altyazı profesyonel video motoruyla çalışır. Proje menüsünden \\\"Profesyonel video motoru\\\"nu aç.",
+  "at": "altyazi.c:213"
+ },
+ {
+  "id": "a7e618f",
+  "tr": "Otomatik altyazı, konuşmayı bu bilgisayarda (internete göndermeden) yazıya döker. Türkçe dahil 90'dan fazla dili tanır.\\n\\nBunun için konuşma tanıma modeli bir kez indirilir (yaklaşık %d MB).%s\\n\\nŞimdi indirilsin mi?",
+  "at": "altyazi.c:217"
+ },
+ {
+  "id": "e7daed2",
+  "tr": "\\nBu en doğru modeldir; yavaş internette uzun sürebilir.",
+  "at": "altyazi.c:219"
+ },
+ {
+  "id": "b7d7073",
+  "tr": "Geçici dosya yazılamadı.",
+  "at": "altyazi.c:224"
+ },
+ {
+  "id": "278b9e5",
+  "tr": "Otomatik altyazı başladı...",
+  "at": "altyazi.c:228"
+ },
+ {
+  "id": "40e9832",
+  "tr": "Mikrofon",
+  "at": "audio.c:62"
+ },
+ {
+  "id": "4c926cd",
+  "tr": "En iyi",
+  "at": "download.c:16"
+ },
+ {
+  "id": "cbabb7d",
+  "tr": "Yok",
+  "at": "download.c:23"
+ },
+ {
+  "id": "9550c2d",
+  "tr": "İngilizce",
+  "at": "download.c:25"
+ },
+ {
+  "id": "9274d5a",
+  "tr": "Tür:  %s  ▾",
+  "at": "download.c:32"
+ },
+ {
+  "id": "16cf970",
+  "tr": "Oynatma listesi",
+  "at": "download.c:32"
+ },
+ {
+  "id": "e3aa80f",
+  "tr": "Tek video",
+  "at": "download.c:32"
+ },
+ {
+  "id": "6820af0",
+  "tr": "Biçim:  %s  ▾",
+  "at": "download.c:33"
+ },
+ {
+  "id": "c012823",
+  "tr": "Ses (MP3)",
+  "at": "download.c:33"
+ },
+ {
+  "id": "dfbe2b0",
+  "tr": "Video (MP4)",
+  "at": "download.c:33"
+ },
+ {
+  "id": "62fa86c",
+  "tr": "Kalite:  %s  ▾",
+  "at": "download.c:34"
+ },
+ {
+  "id": "bc198e7",
+  "tr": "Altyazı:  %s  ▾",
+  "at": "download.c:36"
+ },
+ {
+  "id": "201c793",
+  "tr": "Kayıt yeri:  %.60s  ▾",
+  "at": "download.c:38"
+ },
+ {
+  "id": "8fbab61",
+  "tr": "Seçenekler  ▾",
+  "at": "download.c:43"
+ },
+ {
+  "id": "54df88e",
+  "tr": "\\uE77F  Bağlantıyı yapıştır",
+  "at": "download.c:55"
+ },
+ {
+  "id": "93df6ce",
+  "tr": "Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site (Ctrl+V)",
+  "at": "download.c:62"
+ },
+ {
+  "id": "a67c7e2",
+  "tr": "İndirince küçültme, reklam bölümlerini çıkarma, giriş isteyen siteler, aynı anda kaç indirme",
+  "at": "download.c:63"
+ },
+ {
+  "id": "2be79d4",
+  "tr": "Bağlantı bir listedeyse: yalnızca bu video mu, bütün oynatma listesi mi",
+  "at": "download.c:64"
+ },
+ {
+  "id": "4a2a6d9",
+  "tr": "Video (MP4) ya da yalnızca ses (MP3)",
+  "at": "download.c:65"
+ },
+ {
+  "id": "4e3fbb0",
+  "tr": "En iyi: videonun en yüksek çözünürlüğü ve 60 fps. Düşük seçim daha küçük dosya demek",
+  "at": "download.c:66"
+ },
+ {
+  "id": "0a71131",
+  "tr": "Varsa Türkçe ve/veya İngilizce altyazıyı da indir",
+  "at": "download.c:67"
+ },
+ {
+  "id": "d69d658",
+  "tr": "İndirilen dosyaların kaydedileceği klasör",
+  "at": "download.c:68"
+ },
+ {
+  "id": "b36be45",
+  "tr": "Tek video  (linkte liste olsa bile sadece o video)",
+  "at": "download.c:98"
+ },
+ {
+  "id": "665c7e9",
+  "tr": "Oynatma listesi  (listenin tamamı)",
+  "at": "download.c:99"
+ },
+ {
+  "id": "2f3d8ee",
+  "tr": "Sadece ses (MP3)",
+  "at": "download.c:106"
+ },
+ {
+  "id": "f38bdec",
+  "tr": "İndirince küçült (uyumlu biçimde kapalı: AV1 bu bilgisayarda/başkasında açılmayabilir)",
+  "at": "download.c:124"
+ },
+ {
+  "id": "2d86f87",
+  "tr": "İndirince küçült – en küçük dosya (AV1, arka planda; zaten verimli olanlara dokunmaz)",
+  "at": "download.c:124"
+ },
+ {
+  "id": "987b1bc",
+  "tr": "Otomatik (bu bilgisayar AV1 açabiliyor: en küçük dosya)",
+  "at": "download.c:127"
+ },
+ {
+  "id": "640e846",
+  "tr": "Otomatik (bu bilgisayar AV1 açamıyor: her yerde açılan H.264)",
+  "at": "download.c:127"
+ },
+ {
+  "id": "7535667",
+  "tr": "Her bilgisayarda açılsın (H.264 + AAC, başkalarına göndereceksen)",
+  "at": "download.c:128"
+ },
+ {
+  "id": "4b605ab",
+  "tr": "Her zaman en küçük (AV1; bazı bilgisayarlarda eklenti ister)",
+  "at": "download.c:129"
+ },
+ {
+  "id": "807ace3",
+  "tr": "Windows'a ücretsiz AV1 desteği ekle (Microsoft Store)...",
+  "at": "download.c:130"
+ },
+ {
+  "id": "5276f20",
+  "tr": "Video biçimi",
+  "at": "download.c:131"
+ },
+ {
+  "id": "fd1d65e",
+  "tr": "YouTube: sponsor/reklam bölümlerini videodan çıkar (SponsorBlock)",
+  "at": "download.c:133"
+ },
+ {
+  "id": "f9c2598",
+  "tr": "Giriş isteyen sitelerde kayıtlı oturumu kullan (program içi giriş, Firefox, Edge, Chrome)",
+  "at": "download.c:134"
+ },
+ {
+  "id": "253549a",
+  "tr": "Siteye giriş yap (program içi tarayıcı)...",
+  "at": "download.c:135"
+ },
+ {
+  "id": "5caaaf7",
+  "tr": "Oturum dosyası yükle (cookies.txt)...",
+  "at": "download.c:136"
+ },
+ {
+  "id": "2b36709",
+  "tr": "Kayıtlı girişleri unut",
+  "at": "download.c:137"
+ },
+ {
+  "id": "f7f0010",
+  "tr": "Aynı anda 1 indirme (sırayla)",
+  "at": "download.c:139"
+ },
+ {
+  "id": "a58c879",
+  "tr": "Aynı anda %d indirme",
+  "at": "download.c:139"
+ },
+ {
+  "id": "c4116ad",
+  "tr": "Programı otomatik güncelle",
+  "at": "download.c:141"
+ },
+ {
+  "id": "9577d3a",
+  "tr": "Güncellemeleri şimdi denetle  (sürüm %s)",
+  "at": "download.c:142"
+ },
+ {
+  "id": "1a69769",
+  "tr": "Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.",
+  "at": "download.c:156"
+ },
+ {
+  "id": "10d9d9f",
+  "tr": "Çerez dosyası (*.txt)\\0*.txt\\0Tüm dosyalar\\0*.*\\0",
+  "at": "download.c:160"
+ },
+ {
+  "id": "ad45062",
+  "tr": "Oturum dosyası yüklendi.",
+  "at": "download.c:163"
+ },
+ {
+  "id": "ab8c93c",
+  "tr": "Dosya kopyalanamadı.",
+  "at": "download.c:164"
+ },
+ {
+  "id": "f2118a5",
+  "tr": "Kayıtlı oturum dosyası silindi. (Giriş penceresinde siteden çıkış yaparak oradaki girişi de kapatabilirsin.)",
+  "at": "download.c:167"
+ },
+ {
+  "id": "8293802",
+  "tr": "Şu an: %s",
+  "at": "download.c:172"
+ },
+ {
+  "id": "6465585",
+  "tr": "Klasörü aç",
+  "at": "download.c:175"
+ },
+ {
+  "id": "5286b95",
+  "tr": "Başka bir klasör seç...",
+  "at": "download.c:176"
+ },
+ {
+  "id": "62fc6e7",
+  "tr": "Varsayılana dön (Videolar\\\\VideoDownloader)",
+  "at": "download.c:177"
+ },
+ {
+  "id": "ea1533c",
+  "tr": "Tek videoların ve seslerin indirileceği klasörü seç:",
+  "at": "download.c:181"
+ },
+ {
+  "id": "09245a9",
+  "tr": "%s%%%d  ·  %.24s  ·  kalan %.24s",
+  "at": "download.c:270"
+ },
+ {
+  "id": "119f4ca",
+  "tr": "MP3'e dönüştürülüyor...",
+  "at": "download.c:273"
+ },
+ {
+  "id": "470bb66",
+  "tr": "Görüntü ve ses birleştiriliyor...",
+  "at": "download.c:273"
+ },
+ {
+  "id": "b808882",
+  "tr": "Bu adreste video yok (sayfa bulunamadı). Bağlantıyı kontrol et.",
+  "at": "download.c:278"
+ },
+ {
+  "id": "8d9846d",
+  "tr": "Bu video giriş gerektiriyor. Videoyu izlediğin tarayıcıda (en iyi Firefox) siteye giriş yap, tarayıcıyı kapat ve TEKRAR DENE'ye bas.",
+  "at": "download.c:280"
+ },
+ {
+  "id": "cb3aa93",
+  "tr": "Bu sayfada indirilebilir video bulunamadı. Videonun kendi sayfasının bağlantısını dene.",
+  "at": "download.c:282"
+ },
+ {
+  "id": "8f57a00",
+  "tr": "Site indirmeyi engelledi. Biraz sonra TEKRAR DENE'ye bas.",
+  "at": "download.c:288"
+ },
+ {
+  "id": "203ea3d",
+  "tr": "Bu video bulunduğun ülkede yayınlanmıyor.",
+  "at": "download.c:289"
+ },
+ {
+  "id": "63edc65",
+  "tr": "Bağlantı koptu. İnternetini kontrol et.",
+  "at": "download.c:290"
+ },
+ {
+  "id": "58fdd2d",
+  "tr": "Bu video kopya korumalı (DRM). Yasal olarak indirilemez; ekran kaydı da korumalı görüntüyü siyah alır.",
+  "at": "download.c:291"
+ },
+ {
+  "id": "b5a86bc",
+  "tr": "İnternete bağlı değilsin.",
+  "at": "download.c:298"
+ },
+ {
+  "id": "2bbec63",
+  "tr": "İndirici güncelleniyor...",
+  "at": "download.c:299"
+ },
+ {
+  "id": "5948839",
+  "tr": "İndirici başlatılamadı. Antivirüs engelliyor olabilir.",
+  "at": "download.c:317"
+ },
+ {
+  "id": "ba72be0",
+  "tr": "Site korumalı, tarayıcı gibi bağlanılıyor...",
+  "at": "download.c:343"
+ },
+ {
+  "id": "3e3caef",
+  "tr": "program içi giriş",
+  "at": "download.c:347"
+ },
+ {
+  "id": "88991b9",
+  "tr": "Giriş gerekiyor: %s oturumun deneniyor...",
+  "at": "download.c:348"
+ },
+ {
+  "id": "7a4bb28",
+  "tr": "Liste indirildi, ancak bazı videolar indirilemedi (%.200s).",
+  "at": "download.c:391"
+ },
+ {
+  "id": "aa9a5db",
+  "tr": "İndirme tamamlandı: %.200s",
+  "at": "download.c:395"
+ },
+ {
+  "id": "aca01f0",
+  "tr": "İndirme iptal edildi.",
+  "at": "download.c:398"
+ },
+ {
+  "id": "3194bd3",
+  "tr": "Bu video giriş istiyor.\\n\\nSiteye program içinden giriş yapmak ister misin? Açılacak pencerede kendi hesabınla giriş yap, sonra \\\"Girişi tamamladım\\\"a bas; indirme kendiliğinden yeniden başlar.\\n\\n(Edge ve Chrome açıkken oturum bilgilerini kilitlediği için doğrudan okunamıyor. Bu pencere her tarayıcıdan bağımsız çalışır, girişin bir kez yapılması yeter.)",
+  "at": "download.c:401"
+ },
+ {
+  "id": "8fef892",
+  "tr": "Giriş kaydedildi. İndirme yeniden deneniyor.",
+  "at": "download.c:405"
+ },
+ {
+  "id": "fb21be4",
+  "tr": "Bir indirme tamamlanamadı. Satırdaki \\\"TEKRAR DENE\\\" ile yeniden deneyebilirsin.",
+  "at": "download.c:406"
+ },
+ {
+  "id": "8f7bb38",
+  "tr": "Bu bir video bağlantısı değil.\\n\\nTarayıcıda videonun adres çubuğundaki bağlantıyı (https:// ile başlayan) kopyala.",
+  "at": "download.c:423"
+ },
+ {
+  "id": "1be4f01",
+  "tr": "Kuyrukta çok fazla indirme var. Biraz bekle.",
+  "at": "download.c:424"
+ },
+ {
+  "id": "2fdcb4d",
+  "tr": "Bu bağlantı bir oynatma listesi değil.\\n\\nTek video indirmek için \\\"Tür\\\" menüsünden \\\"Tek video\\\"yu seç.",
+  "at": "download.c:428"
+ },
+ {
+  "id": "c413ba9",
+  "tr": "Bu bir oynatma listesi bağlantısı.\\n\\nListenin tamamını indirmek için \\\"Tür\\\" menüsünden \\\"Oynatma listesi\\\"ni seç.",
+  "at": "download.c:432"
+ },
+ {
+  "id": "1820b4d",
+  "tr": "İndirme kuyruğa eklendi.",
+  "at": "download.c:441"
+ },
+ {
+  "id": "9861a62",
+  "tr": "Program hâlâ hazırlanıyor, birkaç saniye bekle.",
+  "at": "download.c:446"
+ },
+ {
+  "id": "4c2cab1",
+  "tr": "Panoda bir video bağlantısı yok.\\n\\nTarayıcıda videonun adres çubuğundaki bağlantıyı kopyala (Ctrl+C), sonra \\\"Bağlantıyı Yapıştır\\\"a bas.",
+  "at": "download.c:460"
+ },
+ {
+  "id": "d0ea5dd",
+  "tr": "Beyaz",
+  "at": "editor.c:79"
+ },
+ {
+  "id": "e436489",
+  "tr": "Sarı",
+  "at": "editor.c:79"
+ },
+ {
+  "id": "b277684",
+  "tr": "Kırmızı",
+  "at": "editor.c:79"
+ },
+ {
+  "id": "8b21dae",
+  "tr": "Yeşil",
+  "at": "editor.c:79"
+ },
+ {
+  "id": "6461184",
+  "tr": "Mavi",
+  "at": "editor.c:79"
+ },
+ {
+  "id": "b95ff2a",
+  "tr": "Siyah",
+  "at": "editor.c:79"
+ },
+ {
+  "id": "21bce35",
+  "tr": "Sol üst",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "a845a5e",
+  "tr": "Üst orta",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "d5a18d5",
+  "tr": "Sağ üst",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "f964648",
+  "tr": "Sol orta",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "e3ee141",
+  "tr": "Tam orta",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "757ada1",
+  "tr": "Sağ orta",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "6be87ae",
+  "tr": "Sol alt",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "4bd7ca9",
+  "tr": "Alt orta",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "3e4b5c2",
+  "tr": "Sağ alt",
+  "at": "editor.c:81"
+ },
+ {
+  "id": "b6328e4",
+  "tr": "Çapraz geçiş",
+  "at": "editor.c:83"
+ },
+ {
+  "id": "74c583d",
+  "tr": "Siyaha geçiş",
+  "at": "editor.c:83"
+ },
+ {
+  "id": "458a28b",
+  "tr": "Beyaza geçiş",
+  "at": "editor.c:83"
+ },
+ {
+  "id": "72d10b2",
+  "tr": "Erime",
+  "at": "editor.c:83"
+ },
+ {
+  "id": "8b0e55d",
+  "tr": "Sola sil",
+  "at": "editor.c:83"
+ },
+ {
+  "id": "b4b5a58",
+  "tr": "Sağa sil",
+  "at": "editor.c:83"
+ },
+ {
+  "id": "13f925f",
+  "tr": "Sola kaydır",
+  "at": "editor.c:84"
+ },
+ {
+  "id": "c795b27",
+  "tr": "Sağa kaydır",
+  "at": "editor.c:84"
+ },
+ {
+  "id": "dd44f78",
+  "tr": "Yukarı kaydır",
+  "at": "editor.c:84"
+ },
+ {
+  "id": "19d80ca",
+  "tr": "Daire açılım",
+  "at": "editor.c:84"
+ },
+ {
+  "id": "7cecd24",
+  "tr": "Yakınlaşma",
+  "at": "editor.c:84"
+ },
+ {
+  "id": "dbb679c",
+  "tr": "Dairesel sil",
+  "at": "editor.c:84"
+ },
+ {
+  "id": "d73ab71",
+  "tr": "Yumuşak sola",
+  "at": "editor.c:84"
+ },
+ {
+  "id": "c4f7488",
+  "tr": "Siyah-beyaz",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "5d87473",
+  "tr": "Sepya",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "d2acb3c",
+  "tr": "Sinematik",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "4bdbc2a",
+  "tr": "Canlı",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "eceabee",
+  "tr": "Vintage",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "80292b4",
+  "tr": "Sıcak",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "6841b68",
+  "tr": "Soğuk",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "222b07e",
+  "tr": "Dramatik",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "196598a",
+  "tr": "Çapraz işlem",
+  "at": "editor.c:88"
+ },
+ {
+  "id": "0c1f961",
+  "tr": "Arial (kalın)",
+  "at": "editor.c:94"
+ },
+ {
+  "id": "9c56200",
+  "tr": "Verdana (kalın)",
+  "at": "editor.c:94"
+ },
+ {
+  "id": "130c156",
+  "tr": "Times (kalın)",
+  "at": "editor.c:94"
+ },
+ {
+  "id": "1ead624",
+  "tr": "Otomatik (ilk klibe göre)",
+  "at": "editor.c:98"
+ },
+ {
+  "id": "b70fa3f",
+  "tr": "16:9 yatay (YouTube)",
+  "at": "editor.c:98"
+ },
+ {
+  "id": "52db199",
+  "tr": "9:16 dikey (Reels, TikTok, Shorts)",
+  "at": "editor.c:98"
+ },
+ {
+  "id": "efd6b31",
+  "tr": "1:1 kare",
+  "at": "editor.c:98"
+ },
+ {
+  "id": "358ba4d",
+  "tr": "4:5 (Instagram gönderisi)",
+  "at": "editor.c:98"
+ },
+ {
+  "id": "9914fed",
+  "tr": "21:9 sinema",
+  "at": "editor.c:98"
+ },
+ {
+  "id": "bde7aa2",
+  "tr": "Sığdır (siyah kenar)",
+  "at": "editor.c:99"
+ },
+ {
+  "id": "6ddf1d6",
+  "tr": "Bulanık arka plan",
+  "at": "editor.c:99"
+ },
+ {
+  "id": "8033e98",
+  "tr": "Doldur (kenarları kırp)",
+  "at": "editor.c:99"
+ },
+ {
+  "id": "6786696",
+  "tr": "Kapalı",
+  "at": "editor.c:100"
+ },
+ {
+  "id": "2eb9cba",
+  "tr": "Yeşil ekran",
+  "at": "editor.c:100"
+ },
+ {
+  "id": "417f35e",
+  "tr": "Mavi ekran",
+  "at": "editor.c:100"
+ },
+ {
+  "id": "adc11c5",
+  "tr": "Yakınlaş",
+  "at": "editor.c:101"
+ },
+ {
+  "id": "05b1511",
+  "tr": "Uzaklaş",
+  "at": "editor.c:101"
+ },
+ {
+  "id": "0770fa9",
+  "tr": "Özel: başlangıçtan bitişe (anahtar kare)",
+  "at": "editor.c:101"
+ },
+ {
+  "id": "7c27ffa",
+  "tr": "Belirerek",
+  "at": "editor.c:103"
+ },
+ {
+  "id": "e88db93",
+  "tr": "Aşağıdan kayarak",
+  "at": "editor.c:103"
+ },
+ {
+  "id": "52500d2",
+  "tr": "Renk tonunu çevir",
+  "at": "editor.c:353"
+ },
+ {
+  "id": "047e843",
+  "tr": "Renk",
+  "at": "editor.c:353"
+ },
+ {
+  "id": "420941c",
+  "tr": "Tüm renkleri renk çemberinde döndürür.",
+  "at": "editor.c:353"
+ },
+ {
+  "id": "4d0ce18",
+  "tr": "Canlılık",
+  "at": "editor.c:354"
+ },
+ {
+  "id": "d69c5f7",
+  "tr": "Soluk renkleri canlandırır, ten rengini fazla bozmaz.",
+  "at": "editor.c:354"
+ },
+ {
+  "id": "a14684b",
+  "tr": "Renkleri soldur (siyah-beyaz)",
+  "at": "editor.c:355"
+ },
+ {
+  "id": "b3a4572",
+  "tr": "Yoğunluk arttıkça görüntü siyah-beyaza döner.",
+  "at": "editor.c:355"
+ },
+ {
+  "id": "004edc9",
+  "tr": "Görüntü gürültüsünü azalt",
+  "at": "editor.c:356"
+ },
+ {
+  "id": "ad47bde",
+  "tr": "Netlik",
+  "at": "editor.c:356"
+ },
+ {
+  "id": "f98d110",
+  "tr": "Karanlık sahnelerdeki karıncalanmayı temizler.",
+  "at": "editor.c:356"
+ },
+ {
+  "id": "cdfbfea",
+  "tr": "Akıllı netleştirme",
+  "at": "editor.c:357"
+ },
+ {
+  "id": "120b886",
+  "tr": "Ayrıntıları keskinleştirir, kenarlarda hale oluşturmaz (AMD CAS).",
+  "at": "editor.c:357"
+ },
+ {
+  "id": "ffc94f3",
+  "tr": "Film greni",
+  "at": "editor.c:358"
+ },
+ {
+  "id": "820cfc2",
+  "tr": "Stil",
+  "at": "editor.c:358"
+ },
+ {
+  "id": "2304232",
+  "tr": "Sinema filmi gibi hareketli gren ekler.",
+  "at": "editor.c:358"
+ },
+ {
+  "id": "ffd41f2",
+  "tr": "Çizgi film kenarları",
+  "at": "editor.c:359"
+ },
+ {
+  "id": "4984227",
+  "tr": "Kenarları çizgi film gibi koyu çizgilerle belirginleştirir.",
+  "at": "editor.c:359"
+ },
+ {
+  "id": "1bab6f4",
+  "tr": "Pikselleştir",
+  "at": "editor.c:360"
+ },
+ {
+  "id": "6a74cad",
+  "tr": "Görüntüyü büyük karelere böler (yüz/plaka gizleme için de).",
+  "at": "editor.c:360"
+ },
+ {
+  "id": "eec1494",
+  "tr": "Renk kayması (glitch)",
+  "at": "editor.c:361"
+ },
+ {
+  "id": "b14b01e",
+  "tr": "Kırmızı ve mavi kanalları kaydırır.",
+  "at": "editor.c:361"
+ },
+ {
+  "id": "7250268",
+  "tr": "Mercek (balık gözü)",
+  "at": "editor.c:362"
+ },
+ {
+  "id": "e5c2faa",
+  "tr": "Görüntüyü aksiyon kamerası gibi büker.",
+  "at": "editor.c:362"
+ },
+ {
+  "id": "097058e",
+  "tr": "Profesyonel motor açılamadı, basit önizleme kullanılıyor. (%s)",
+  "at": "editor.c:598"
+ },
+ {
+  "id": "213e6b1",
+  "tr": "Önizleme hazırlanamadı: %s",
+  "at": "editor.c:658"
+ },
+ {
+  "id": "c92ec3f",
+  "tr": "  Duraklat",
+  "at": "editor.c:889"
+ },
+ {
+  "id": "7f8e0a0",
+  "tr": "  Oynat",
+  "at": "editor.c:889"
+ },
+ {
+  "id": "2ff7c1a",
+  "tr": "Bu dosya açılamadı:\\n%s",
+  "at": "editor.c:962"
+ },
+ {
+  "id": "8eded03",
+  "tr": "Bu dosyada görüntü yok. Ses dosyalarını \\\"Müzik\\\" ile ekleyebilirsin.",
+  "at": "editor.c:963"
+ },
+ {
+  "id": "b9f6bd6",
+  "tr": "Bu dosyada ses yok ya da açılamadı.",
+  "at": "editor.c:975"
+ },
+ {
+  "id": "a6a0dd0",
+  "tr": "Bu dosya katman olarak eklenemedi (görüntü yok ya da açılamadı).",
+  "at": "editor.c:987"
+ },
+ {
+  "id": "aebf7d1",
+  "tr": "Yazınızı buraya girin",
+  "at": "editor.c:1004"
+ },
+ {
+  "id": "e55147b",
+  "tr": "Ses ve video dosyaları\\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\\0Tüm dosyalar\\0*.*\\0\\0",
+  "at": "editor.c:1015"
+ },
+ {
+  "id": "9bc79f2",
+  "tr": "Video ve fotoğraflar\\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\\0Tüm dosyalar\\0*.*\\0\\0",
+  "at": "editor.c:1016"
+ },
+ {
+  "id": "7d1ce69",
+  "tr": "Müzik ekle",
+  "at": "editor.c:1018"
+ },
+ {
+  "id": "e04d625",
+  "tr": "Katman ekle (logo, resim ya da küçük video)",
+  "at": "editor.c:1018"
+ },
+ {
+  "id": "74ebead",
+  "tr": "Video veya fotoğraf ekle",
+  "at": "editor.c:1018"
+ },
+ {
+  "id": "3573d96",
+  "tr": "Bölmek için kırmızı çizgiyi bir klibin ortasına getir.",
+  "at": "editor.c:1047"
+ },
+ {
+  "id": "1eaab71",
+  "tr": "Silmek için önce zaman çizelgesinde bir klibe tıkla.",
+  "at": "editor.c:1072"
+ },
+ {
+  "id": "4f840cc",
+  "tr": "Klip kopyalandı. Yapıştırmak için Ctrl+V.",
+  "at": "editor.c:1082"
+ },
+ {
+  "id": "77b2819",
+  "tr": "Bu klipte ses yok.",
+  "at": "editor.c:1115"
+ },
+ {
+  "id": "848e928",
+  "tr": "Hızı değiştirilmiş ya da ters oynatılan kliplerin sesi ayrılamaz. Önce hızı 1x yap.",
+  "at": "editor.c:1116"
+ },
+ {
+  "id": "c1757c4",
+  "tr": "Ses ayrıldı: artık müzik izinde ayrı olarak kırpabilir, taşıyabilirsin.",
+  "at": "editor.c:1122"
+ },
+ {
+  "id": "ef8bdcb",
+  "tr": "Fotoğraf kliplerinde kare dondurmaya gerek yok; süresini uzatman yeterli.",
+  "at": "editor.c:1129"
+ },
+ {
+  "id": "1f6eced",
+  "tr": "Kare alınamadı.",
+  "at": "editor.c:1138"
+ },
+ {
+  "id": "867b291",
+  "tr": "Müzik",
+  "at": "editor.c:1298"
+ },
+ {
+  "id": "4295254",
+  "tr": "Yazı",
+  "at": "editor.c:1298"
+ },
+ {
+  "id": "76aee13",
+  "tr": "Katman",
+  "at": "editor.c:1298"
+ },
+ {
+  "id": "bc17c1f",
+  "tr": "Video",
+  "at": "editor.c:1304"
+ },
+ {
+  "id": "3273351",
+  "tr": "+ yeni iz",
+  "at": "editor.c:1318"
+ },
+ {
+  "id": "7cff012",
+  "tr": "  ·  %d.%02dx",
+  "at": "editor.c:1340"
+ },
+ {
+  "id": "f3cd8f2",
+  "tr": "  ·  ters",
+  "at": "editor.c:1341"
+ },
+ {
+  "id": "8e4db68",
+  "tr": "%.100s  ·  boyut %%%d",
+  "at": "editor.c:1382"
+ },
+ {
+  "id": "9b6ae11",
+  "tr": "Başlamak için \\\"Video\\\" düğmesine bas ya da kitaplıkta bir videoya sağ tıklayıp \\\"Editöre ekle\\\"yi seç.",
+  "at": "editor.c:1418"
+ },
+ {
+  "id": "759ef51",
+  "tr": "Buraya işaret koy  (M)",
+  "at": "editor.c:1464"
+ },
+ {
+  "id": "bf725ad",
+  "tr": "Tüm işaretleri temizle",
+  "at": "editor.c:1465"
+ },
+ {
+  "id": "5c0a064",
+  "tr": "Tüm projeyi sığdır  (Z)",
+  "at": "editor.c:1467"
+ },
+ {
+  "id": "f8a9492",
+  "tr": "Kırmızı çizgide böl\\tS",
+  "at": "editor.c:1497"
+ },
+ {
+  "id": "b40dc35",
+  "tr": "Kopyala\\tCtrl+C",
+  "at": "editor.c:1498"
+ },
+ {
+  "id": "740b41d",
+  "tr": "Yapıştır\\tCtrl+V",
+  "at": "editor.c:1499"
+ },
+ {
+  "id": "76d0c1e",
+  "tr": "Çoğalt\\tCtrl+D",
+  "at": "editor.c:1500"
+ },
+ {
+  "id": "5c3715d",
+  "tr": "Sesi ayrı parçaya al",
+  "at": "editor.c:1503"
+ },
+ {
+  "id": "d593c2f",
+  "tr": "Kareyi dondur (2 sn)",
+  "at": "editor.c:1504"
+ },
+ {
+  "id": "b2fc419",
+  "tr": "Sil\\tDelete",
+  "at": "editor.c:1507"
+ },
+ {
+  "id": "4be05dc",
+  "tr": "Görüntü",
+  "at": "editor.c:1616"
+ },
+ {
+  "id": "a400edf",
+  "tr": "Efekt",
+  "at": "editor.c:1616"
+ },
+ {
+  "id": "e8bff35",
+  "tr": "Ses",
+  "at": "editor.c:1616"
+ },
+ {
+  "id": "7263b83",
+  "tr": "Geçiş",
+  "at": "editor.c:1616"
+ },
+ {
+  "id": "2c8a418",
+  "tr": "Metin",
+  "at": "editor.c:1618"
+ },
+ {
+  "id": "8173539",
+  "tr": "Süre",
+  "at": "editor.c:1717"
+ },
+ {
+  "id": "c3ecef8",
+  "tr": "sn",
+  "at": "editor.c:1717"
+ },
+ {
+  "id": "425657d",
+  "tr": "Hız",
+  "at": "editor.c:1718"
+ },
+ {
+  "id": "52a2e0a",
+  "tr": "Ters oynat",
+  "at": "editor.c:1718"
+ },
+ {
+  "id": "3868d97",
+  "tr": "Döndür",
+  "at": "editor.c:1719"
+ },
+ {
+  "id": "32d0150",
+  "tr": "Aynala",
+  "at": "editor.c:1720"
+ },
+ {
+  "id": "eb6d5d2",
+  "tr": "Çerçeveye",
+  "at": "editor.c:1721"
+ },
+ {
+  "id": "a672691",
+  "tr": "Hareket",
+  "at": "editor.c:1722"
+ },
+ {
+  "id": "7c38b54",
+  "tr": "Başta yakınlaştır",
+  "at": "editor.c:1724"
+ },
+ {
+  "id": "3741157",
+  "tr": "Yakınlaştır",
+  "at": "editor.c:1724"
+ },
+ {
+  "id": "410c40b",
+  "tr": "Başta yatay",
+  "at": "editor.c:1725"
+ },
+ {
+  "id": "177fe62",
+  "tr": "Yatay kaydır",
+  "at": "editor.c:1725"
+ },
+ {
+  "id": "7f73c59",
+  "tr": "Başta dikey",
+  "at": "editor.c:1725"
+ },
+ {
+  "id": "e40c5b7",
+  "tr": "Dikey kaydır",
+  "at": "editor.c:1725"
+ },
+ {
+  "id": "0797e19",
+  "tr": "Sonda yakınlaştır",
+  "at": "editor.c:1727"
+ },
+ {
+  "id": "c457858",
+  "tr": "Sonda yatay",
+  "at": "editor.c:1728"
+ },
+ {
+  "id": "4ff5516",
+  "tr": "Sonda dikey",
+  "at": "editor.c:1728"
+ },
+ {
+  "id": "da2e173",
+  "tr": "Yumuşak hızlan / yavaşla",
+  "at": "editor.c:1729"
+ },
+ {
+  "id": "a12ceef",
+  "tr": "Efekt ekle / kaldır…",
+  "at": "editor.c:1732"
+ },
+ {
+  "id": "9b759d6",
+  "tr": "Filtre",
+  "at": "editor.c:1734"
+ },
+ {
+  "id": "28e4aa7",
+  "tr": "Parlaklık",
+  "at": "editor.c:1735"
+ },
+ {
+  "id": "4074042",
+  "tr": "Kontrast",
+  "at": "editor.c:1735"
+ },
+ {
+  "id": "5e35e54",
+  "tr": "Doygunluk",
+  "at": "editor.c:1736"
+ },
+ {
+  "id": "7537261",
+  "tr": "Sıcaklık",
+  "at": "editor.c:1736"
+ },
+ {
+  "id": "1c287ae",
+  "tr": "Keskinlik",
+  "at": "editor.c:1737"
+ },
+ {
+  "id": "2db706d",
+  "tr": "Bulanıklık",
+  "at": "editor.c:1737"
+ },
+ {
+  "id": "dab7d08",
+  "tr": "Vinyet",
+  "at": "editor.c:1737"
+ },
+ {
+  "id": "1f4f8aa",
+  "tr": "Renk ayarlarını sıfırla",
+  "at": "editor.c:1738"
+ },
+ {
+  "id": "60dc9cf",
+  "tr": "Sessiz",
+  "at": "editor.c:1740"
+ },
+ {
+  "id": "711e49c",
+  "tr": "Sesi iyileştir (gürültü azalt)",
+  "at": "editor.c:1740"
+ },
+ {
+  "id": "f84e4e6",
+  "tr": "Yavaş belir",
+  "at": "editor.c:1743"
+ },
+ {
+  "id": "a53463c",
+  "tr": "Yavaş kaybol",
+  "at": "editor.c:1743"
+ },
+ {
+  "id": "d70e1cb",
+  "tr": "Sonrakine geçiş",
+  "at": "editor.c:1744"
+ },
+ {
+  "id": "704825a",
+  "tr": "Geçiş süresi",
+  "at": "editor.c:1744"
+ },
+ {
+  "id": "898492f",
+  "tr": "Kırmızı çizgideki kareyi dondur",
+  "at": "editor.c:1745"
+ },
+ {
+  "id": "5873081",
+  "tr": "Başlangıç",
+  "at": "editor.c:1748"
+ },
+ {
+  "id": "721686a",
+  "tr": "Yavaş açılış",
+  "at": "editor.c:1749"
+ },
+ {
+  "id": "fa6465c",
+  "tr": "Yavaş kapanış",
+  "at": "editor.c:1749"
+ },
+ {
+  "id": "c40d2c3",
+  "tr": "Animasyon",
+  "at": "editor.c:1751"
+ },
+ {
+  "id": "47bc88d",
+  "tr": "Yazı tipi",
+  "at": "editor.c:1752"
+ },
+ {
+  "id": "0ed2de0",
+  "tr": "Boyut",
+  "at": "editor.c:1752"
+ },
+ {
+  "id": "141e669",
+  "tr": "Konum",
+  "at": "editor.c:1753"
+ },
+ {
+  "id": "47dd7e3",
+  "tr": "Arka plan kutusu",
+  "at": "editor.c:1753"
+ },
+ {
+  "id": "db32149",
+  "tr": "Yatay konum",
+  "at": "editor.c:1758"
+ },
+ {
+  "id": "90ffa6e",
+  "tr": "Dikey konum",
+  "at": "editor.c:1758"
+ },
+ {
+  "id": "67e55db",
+  "tr": "Opaklık",
+  "at": "editor.c:1759"
+ },
+ {
+  "id": "52dfec1",
+  "tr": "Arka planı kaldır",
+  "at": "editor.c:1760"
+ },
+ {
+  "id": "0406910",
+  "tr": "Hassasiyet",
+  "at": "editor.c:1761"
+ },
+ {
+  "id": "117ba24",
+  "tr": "AÇIK",
+  "at": "editor.c:1806"
+ },
+ {
+  "id": "86fc112",
+  "tr": "KAPALI",
+  "at": "editor.c:1806"
+ },
+ {
+  "id": "d32d474",
+  "tr": "Kaldır: %s",
+  "at": "editor.c:1872"
+ },
+ {
+  "id": "d71715d",
+  "tr": "Bir klipte en fazla 4 efekt olabilir",
+  "at": "editor.c:1874"
+ },
+ {
+  "id": "ea89208",
+  "tr": "%s eklendi. Yoğunluğunu kaydırıcıyla ayarla; ◆ ile zaman içinde değiştirebilirsin.",
+  "at": "editor.c:1879"
+ },
+ {
+  "id": "73ae847",
+  "tr": "FOTOĞRAF KLİBİ",
+  "at": "editor.c:1934"
+ },
+ {
+  "id": "af7be66",
+  "tr": "VİDEO KLİBİ",
+  "at": "editor.c:1934"
+ },
+ {
+  "id": "c076519",
+  "tr": "MÜZİK",
+  "at": "editor.c:1934"
+ },
+ {
+  "id": "ad09bb3",
+  "tr": "YAZI",
+  "at": "editor.c:1934"
+ },
+ {
+  "id": "2366994",
+  "tr": "KATMAN",
+  "at": "editor.c:1934"
+ },
+ {
+  "id": "179e7ae",
+  "tr": "ÖZELLİKLER",
+  "at": "editor.c:1934"
+ },
+ {
+  "id": "02393f8",
+  "tr": "Zaman çizelgesinde bir klibe tıkla; ayarları burada görünür.\\n\\nKenarı sürükle: kırp  ·  Klibi sürükle: taşı\\nS: böl  ·  Delete: sil  ·  Ctrl+C / V / D\\nBoşluk veya K / L: duraklat / oynat\\nJ: 1 sn geri  ·  , ve . : kare kare\\nM: işaret  ·  Z: tümünü sığdır\\nCtrl + tekerlek: yakınlaştır\\nCtrl+Z / Ctrl+Y: geri al / yinele\\nCtrl+S: projeyi kaydet",
+  "at": "editor.c:1939"
+ },
+ {
+  "id": "b92f262",
+  "tr": "Ekranda %s",
+  "at": "editor.c:1955"
+ },
+ {
+  "id": "d2edfd9",
+  "tr": "Kaynaktan %s – %s  ·  %s",
+  "at": "editor.c:1955"
+ },
+ {
+  "id": "386da6f",
+  "tr": "%s anında başlar  ·  %s",
+  "at": "editor.c:1956"
+ },
+ {
+  "id": "dbcb4c3",
+  "tr": "Ekranda %s – %s",
+  "at": "editor.c:1957"
+ },
+ {
+  "id": "152ed71",
+  "tr": "Anahtar kare: kırmızı çizginin olduğu anda bu ayarın değerini kaydeder. Başka bir anda değeri değiştirince ayar iki kare arasında yavaşça değişir. Tekrar tıklayınca kare silinir.",
+  "at": "editor.c:2050"
+ },
+ {
+  "id": "a71f137",
+  "tr": "Önce zaman çizelgesine en az bir video veya fotoğraf ekle.",
+  "at": "editor.c:2447"
+ },
+ {
+  "id": "9d86abe",
+  "tr": "ilk klibe göre",
+  "at": "editor.c:2451"
+ },
+ {
+  "id": "8291cac",
+  "tr": "MP4 – kaynak kalitesi (%dx%d)",
+  "at": "editor.c:2453"
+ },
+ {
+  "id": "ff15720",
+  "tr": "MP4 – 1080p (YouTube, Instagram, TikTok)",
+  "at": "editor.c:2457"
+ },
+ {
+  "id": "966e141",
+  "tr": "MP4 – 720p (küçük dosya)",
+  "at": "editor.c:2458"
+ },
+ {
+  "id": "b480deb",
+  "tr": "MP4 – H.265 (yarı boyut, yeni cihazlar)",
+  "at": "editor.c:2462"
+ },
+ {
+  "id": "df63b75",
+  "tr": "Kaynak kalitesi",
+  "at": "editor.c:2463"
+ },
+ {
+  "id": "f00cfcf",
+  "tr": "MP4 – AV1 (en küçük dosya; YouTube'a yüklemeye uygun, dışa aktarma daha uzun sürer)",
+  "at": "editor.c:2466"
+ },
+ {
+  "id": "0ee84ec",
+  "tr": "Kayıpsız ve anında – yeniden kodlamadan (kalite hiç düşmez; kesimler en yakın anahtar kareye denk gelir)",
+  "at": "editor.c:2469"
+ },
+ {
+  "id": "4845def",
+  "tr": "Kayıpsız ve anında – yalnızca efektsiz kesme/birleştirme projelerinde",
+  "at": "editor.c:2470"
+ },
+ {
+  "id": "a05cfb8",
+  "tr": "GIF (sessiz, kısa klipler için)",
+  "at": "editor.c:2472"
+ },
+ {
+  "id": "a7310d2",
+  "tr": "Sadece ses – MP3",
+  "at": "editor.c:2473"
+ },
+ {
+  "id": "449a649",
+  "tr": "Yüksek (büyük dosya)",
+  "at": "editor.c:2475"
+ },
+ {
+  "id": "c69f6e1",
+  "tr": "Normal (önerilen)",
+  "at": "editor.c:2476"
+ },
+ {
+  "id": "d2a85f7",
+  "tr": "Küçük dosya",
+  "at": "editor.c:2477"
+ },
+ {
+  "id": "f11a646",
+  "tr": "Video kalitesi",
+  "at": "editor.c:2478"
+ },
+ {
+  "id": "4e8a743",
+  "tr": "Kesilmiş video %04d-%02d-%02d %02d.%02d",
+  "at": "editor.c:2487"
+ },
+ {
+  "id": "8a6299e",
+  "tr": "Dosyanın adı (\\\"Düzenlenenler\\\" bölümüne kaydedilir):",
+  "at": "editor.c:2488"
+ },
+ {
+  "id": "a2620e0",
+  "tr": "  Kaydediliyor...",
+  "at": "editor.c:2495"
+ },
+ {
+  "id": "d96697a",
+  "tr": "Kayıpsız kaydediliyor (yeniden kodlama yok)...",
+  "at": "editor.c:2496"
+ },
+ {
+  "id": "f90c6a0",
+  "tr": "Düzenlenmiş ses %04d-%02d-%02d %02d.%02d",
+  "at": "editor.c:2507"
+ },
+ {
+  "id": "4504c16",
+  "tr": "Düzenlenmiş video %04d-%02d-%02d %02d.%02d",
+  "at": "editor.c:2507"
+ },
+ {
+  "id": "43cf010",
+  "tr": "  İptal  (%0)",
+  "at": "editor.c:2519"
+ },
+ {
+  "id": "b0a49e9",
+  "tr": "Dışa aktarılıyor...",
+  "at": "editor.c:2520"
+ },
+ {
+  "id": "5fb7807",
+  "tr": "  İptal  (%%%d)",
+  "at": "editor.c:2530"
+ },
+ {
+  "id": "fdc9299",
+  "tr": "Dışa aktarılıyor... %%%d",
+  "at": "editor.c:2531"
+ },
+ {
+  "id": "0235cd9",
+  "tr": "  Dışa aktar  ▾",
+  "at": "editor.c:2534"
+ },
+ {
+  "id": "1c8999b",
+  "tr": "Hazır: %s",
+  "at": "editor.c:2536"
+ },
+ {
+  "id": "b76a65f",
+  "tr": "Dosya hazır ve \\\"Düzenlenenler\\\" bölümüne kaydedildi.\\n\\nŞimdi açmak ister misin?",
+  "at": "editor.c:2541"
+ },
+ {
+  "id": "5f6ee55",
+  "tr": "Dışa aktarma iptal edildi.",
+  "at": "editor.c:2552"
+ },
+ {
+  "id": "36fcdde",
+  "tr": "Dışa aktarma başarısız oldu.",
+  "at": "editor.c:2552"
+ },
+ {
+  "id": "bd7b0cd",
+  "tr": "Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.",
+  "at": "editor.c:2553"
+ },
+ {
+  "id": "9af249f",
+  "tr": "Dışa aktarılamadı. Kliplerden biri bozuk ya da silinmiş olabilir.\\n\\nAyrıntı:\\n%s",
+  "at": "editor.c:2559"
+ },
+ {
+  "id": "24947ba",
+  "tr": "(bilgi yok)",
+  "at": "editor.c:2559"
+ },
+ {
+  "id": "92ad54c",
+  "tr": "Proje kaydedildi.",
+  "at": "editor.c:2568"
+ },
+ {
+  "id": "8abf466",
+  "tr": "Projem.vdproje",
+  "at": "editor.c:2570"
+ },
+ {
+  "id": "defff07",
+  "tr": "VideoDownloader projesi\\0*.vdproje\\0\\0",
+  "at": "editor.c:2571"
+ },
+ {
+  "id": "5108525",
+  "tr": "Projeyi kaydet",
+  "at": "editor.c:2573"
+ },
+ {
+  "id": "791b51d",
+  "tr": "Yeni proje",
+  "at": "editor.c:2579"
+ },
+ {
+  "id": "e557e8e",
+  "tr": "Proje aç...",
+  "at": "editor.c:2580"
+ },
+ {
+  "id": "29cee93",
+  "tr": "Projeyi kaydet\\tCtrl+S",
+  "at": "editor.c:2581"
+ },
+ {
+  "id": "51cab17",
+  "tr": "Farklı kaydet...",
+  "at": "editor.c:2582"
+ },
+ {
+  "id": "475781c",
+  "tr": "Görüntü oranı",
+  "at": "editor.c:2585"
+ },
+ {
+  "id": "9f8c870",
+  "tr": "Ses seviyesini eşitle (YouTube standardı, -14 LUFS)",
+  "at": "editor.c:2586"
+ },
+ {
+  "id": "47ac7b2",
+  "tr": "Konuşma olunca müziği otomatik kıs (profesyonel motor kapalıyken)",
+  "at": "editor.c:2587"
+ },
+ {
+  "id": "0fd3da1",
+  "tr": "Konuşma olunca müziği otomatik kıs",
+  "at": "editor.c:2587"
+ },
+ {
+  "id": "000d5d3",
+  "tr": "Ses ayarları (dışa aktarmada)",
+  "at": "editor.c:2588"
+ },
+ {
+  "id": "c925e02",
+  "tr": "Otomatik altyazıyı durdur",
+  "at": "editor.c:2590"
+ },
+ {
+  "id": "96fe27d",
+  "tr": "En doğru (önerilen, ilk kullanımda ~550 MB model iner)",
+  "at": "editor.c:2593"
+ },
+ {
+  "id": "17a79ea",
+  "tr": "Hızlı (ilk kullanımda ~180 MB model iner)",
+  "at": "editor.c:2594"
+ },
+ {
+  "id": "3bfab76",
+  "tr": "Konuşma dili: %s",
+  "at": "editor.c:2596"
+ },
+ {
+  "id": "f5dce2b",
+  "tr": "Otomatik altyazı (konuşmayı yazıya dök)",
+  "at": "editor.c:2597"
+ },
+ {
+  "id": "831387b",
+  "tr": "Önizlemedeki kareyi resim olarak kaydet (PNG)",
+  "at": "editor.c:2600"
+ },
+ {
+  "id": "f554446",
+  "tr": "Profesyonel video motoru (Shotcut motoru: önizleme = dışa aktarma, saydam yeşil ekran)",
+  "at": "editor.c:2602"
+ },
+ {
+  "id": "0a7e50a",
+  "tr": "Shotcut'ta aç (çoklu iz, anahtar kare, otomatik altyazı...)",
+  "at": "editor.c:2603"
+ },
+ {
+  "id": "763459d",
+  "tr": "Zaman çizelgesi temizlensin mi?\\n\\n(Videoların silinmez; Geri al ile geri getirebilirsin.)",
+  "at": "editor.c:2608"
+ },
+ {
+  "id": "83850c8",
+  "tr": "Proje aç",
+  "at": "editor.c:2615"
+ },
+ {
+  "id": "8732979",
+  "tr": "Proje açıldı.",
+  "at": "editor.c:2618"
+ },
+ {
+  "id": "fcc6e5f",
+  "tr": "Basit önizleme kullanılıyor.",
+  "at": "editor.c:2626"
+ },
+ {
+  "id": "27eace8",
+  "tr": "Önizlemede gösterilen bir kare yok.",
+  "at": "editor.c:2635"
+ },
+ {
+  "id": "b596983",
+  "tr": "Kare %04d-%02d-%02d %02d.%02d.%02d.png",
+  "at": "editor.c:2637"
+ },
+ {
+  "id": "a863387",
+  "tr": "Kare kaydedildi: %s",
+  "at": "editor.c:2642"
+ },
+ {
+  "id": "e4b9c95",
+  "tr": "Kare kaydedilemedi.",
+  "at": "editor.c:2645"
+ },
+ {
+  "id": "3db2453",
+  "tr": "  Video",
+  "at": "editor.c:2761"
+ },
+ {
+  "id": "e1e9053",
+  "tr": "  Müzik",
+  "at": "editor.c:2761"
+ },
+ {
+  "id": "302ba59",
+  "tr": "  Yazı",
+  "at": "editor.c:2761"
+ },
+ {
+  "id": "a3af19a",
+  "tr": "  Katman",
+  "at": "editor.c:2761"
+ },
+ {
+  "id": "6f6dfac",
+  "tr": "  Böl",
+  "at": "editor.c:2761"
+ },
+ {
+  "id": "4ea3e25",
+  "tr": "  Sil",
+  "at": "editor.c:2761"
+ },
+ {
+  "id": "832ac01",
+  "tr": "  Proje  ▾",
+  "at": "editor.c:2762"
+ },
+ {
+  "id": "0fa4c62",
+  "tr": "Ana video izine video veya fotoğraf ekle",
+  "at": "editor.c:2766"
+ },
+ {
+  "id": "11952a4",
+  "tr": "Arka plan müziği ya da ses ekle",
+  "at": "editor.c:2766"
+ },
+ {
+  "id": "c00708a",
+  "tr": "Yazı ekle (T)",
+  "at": "editor.c:2767"
+ },
+ {
+  "id": "fc6e37d",
+  "tr": "Logo, resim ya da küçük video ekle (resim içinde resim)",
+  "at": "editor.c:2767"
+ },
+ {
+  "id": "23c4787",
+  "tr": "Kırmızı çizginin olduğu yerden böl (S)",
+  "at": "editor.c:2768"
+ },
+ {
+  "id": "338571e",
+  "tr": "Seçili klibi sil (Delete)",
+  "at": "editor.c:2768"
+ },
+ {
+  "id": "5befedf",
+  "tr": "Geri al (Ctrl+Z)",
+  "at": "editor.c:2769"
+ },
+ {
+  "id": "01adba1",
+  "tr": "Yinele (Ctrl+Y)",
+  "at": "editor.c:2769"
+ },
+ {
+  "id": "4038715",
+  "tr": "Yakınlaştır (Ctrl + tekerlek)",
+  "at": "editor.c:2769"
+ },
+ {
+  "id": "b3ea112",
+  "tr": "Uzaklaştır",
+  "at": "editor.c:2769"
+ },
+ {
+  "id": "adce344",
+  "tr": "Yapışma: klipler birbirine, işaretlere ve kırmızı çizgiye yapışır",
+  "at": "editor.c:2770"
+ },
+ {
+  "id": "fba99ba",
+  "tr": "Önizlemeyi oynat / duraklat (Boşluk)",
+  "at": "editor.c:2771"
+ },
+ {
+  "id": "dcf4c34",
+  "tr": "Yeni proje, proje aç, kaydet",
+  "at": "editor.c:2772"
+ },
+ {
+  "id": "d17f462",
+  "tr": "Videoyu MP4 (H.264/H.265), GIF ya da MP3 olarak kaydet",
+  "at": "editor.c:2773"
+ },
+ {
+  "id": "7942a44",
+  "tr": "Zaman çizelgesi: klipleri sürükle, kenarlarından kırp, kırmızı çizgiyi tıklayarak konumlan",
+  "at": "editor.c:2774"
+ },
+ {
+  "id": "acc9313",
+  "tr": "Oran: otomatik",
+  "at": "editor.c:2841"
+ },
+ {
+  "id": "bb64294",
+  "tr": "Oran: %s",
+  "at": "editor.c:2841"
+ },
+ {
+  "id": "feee217",
+  "tr": "Shotcut projeleri",
+  "at": "editor.c:2953"
+ },
+ {
+  "id": "0ba7104",
+  "tr": "Proje %04d-%02d-%02d %02d.%02d",
+  "at": "editor.c:2955"
+ },
+ {
+  "id": "a117de3",
+  "tr": "Proje dosyası yazılamadı.",
+  "at": "editor.c:2957"
+ },
+ {
+  "id": "2a87b9c",
+  "tr": "Motor işlevi bulunamadı: %S",
+  "at": "engine.c:72"
+ },
+ {
+  "id": "8c61b46",
+  "tr": "Motor kurulu değil.",
+  "at": "engine.c:79"
+ },
+ {
+  "id": "77748aa",
+  "tr": "Motor yüklenemedi (hata %lu).",
+  "at": "engine.c:96"
+ },
+ {
+  "id": "b7d6633",
+  "tr": "Motor başlatılamadı.",
+  "at": "engine.c:111"
+ },
+ {
+  "id": "d7a6911",
+  "tr": "Proje motorda açılamadı.",
+  "at": "engine.c:150"
+ },
+ {
+  "id": "3eadb7c",
+  "tr": "Ses çıkışı açılamadı.",
+  "at": "engine.c:154"
+ },
+ {
+  "id": "cdb4622",
+  "tr": "Önizleme başlatılamadı.",
+  "at": "engine.c:168"
+ },
+ {
+  "id": "2632108",
+  "tr": "Hızlı başlangıç",
+  "at": "guide.c:8"
+ },
+ {
+  "id": "95f0171",
+  "tr": "VideoDownloader dört bölümden oluşur: Kitaplık (indirme ve izleme), Ekran kaydı, Editör ve bu Rehber. Bölümler arasında üstteki sekmelerle geçersin. Herhangi bir düğmenin üstünde fareyi biraz beklettiğinde ne işe yaradığını anlatan kısa bir not çıkar.",
+  "at": "guide.c:9"
+ },
+ {
+  "id": "26dcc2d",
+  "tr": "Tarayıcıda videonun adresini kopyala. YouTube'un yanında Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit ve 1800'den fazla site desteklenir. Listede olmayan sitelerde de sayfadaki video bulunmaya çalışılır.",
+  "at": "guide.c:10"
+ },
+ {
+  "id": "ce82ae9",
+  "tr": "Giriş isteyen bir videoda (ör. özel Instagram gönderisi) program, bilgisayarındaki tarayıcının oturumunu otomatik dener. En sorunsuz Firefox ile çalışır: siteye Firefox'ta giriş yap, Firefox'u kapat ve TEKRAR DENE'ye bas.",
+  "at": "guide.c:11"
+ },
+ {
+  "id": "bf63b45",
+  "tr": "Seçenekler > \\\"İndirince küçült\\\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir.",
+  "at": "guide.c:12"
+ },
+ {
+  "id": "1319b98",
+  "tr": "Kitaplık sekmesinde \\\"Bağlantıyı yapıştır\\\"a bas (ya da Ctrl+V). İndirme hemen başlar ve listenin en üstünde ilerlemesi görünür.",
+  "at": "guide.c:13"
+ },
+ {
+  "id": "e045947",
+  "tr": "İndirme bitince videoya çift tıkla: oynatıcı açılır.",
+  "at": "guide.c:14"
+ },
+ {
+  "id": "3c407c4",
+  "tr": "Video ve oynatma listesi indirme",
+  "at": "guide.c:16"
+ },
+ {
+  "id": "99ffbc9",
+  "tr": "Bağlantı düğmesinin yanındaki açılır seçenekler bir sonraki indirmeyi belirler. Seçimlerin hatırlanır.",
+  "at": "guide.c:17"
+ },
+ {
+  "id": "1c32582",
+  "tr": "Kapsam\\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır.",
+  "at": "guide.c:18"
+ },
+ {
+  "id": "7e68ff5",
+  "tr": "Biçim\\tVideo (MP4) ya da yalnızca ses (MP3).",
+  "at": "guide.c:19"
+ },
+ {
+  "id": "1ea1481",
+  "tr": "Kalite\\t\\\"En iyi\\\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur.",
+  "at": "guide.c:20"
+ },
+ {
+  "id": "7f4330c",
+  "tr": "Altyazı\\tVarsa Türkçe, İngilizce ya da ikisini birden indirir. Oynatıcıda V tuşuyla açıp kapatırsın.",
+  "at": "guide.c:21"
+ },
+ {
+  "id": "d913c54",
+  "tr": "Klasör\\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\\\VideoDownloader.",
+  "at": "guide.c:22"
+ },
+ {
+  "id": "cf31f7e",
+  "tr": "İndirme satırındaki düğmelerle duraklatıp devam ettirebilir ya da iptal edebilirsin. Program kapanırsa yarım kalan indirmeyi daha sonra \\\"Devam\\\" ile kaldığı yerden sürdürürsün.",
+  "at": "guide.c:23"
+ },
+ {
+  "id": "e150e0a",
+  "tr": "Kitaplık",
+  "at": "guide.c:25"
+ },
+ {
+  "id": "3eb321e",
+  "tr": "İndirdiğin, kaydettiğin ve editörde hazırladığın her şey burada listelenir. 4K Video Downloader+ ile indirdiğin videolar ve oynatma listeleri de otomatik olarak burada görünür; yeniden indirmen gerekmez.",
+  "at": "guide.c:26"
+ },
+ {
+  "id": "1c04cd8",
+  "tr": "Sekmeler\\tTümü, Video, Ses, Oynatma listeleri, Kayıtlar ve Düzenlenenler.",
+  "at": "guide.c:27"
+ },
+ {
+  "id": "48756ca",
+  "tr": "Arama\\tArama kutusuna yazdıkça liste süzülür.",
+  "at": "guide.c:28"
+ },
+ {
+  "id": "b26c1a3",
+  "tr": "Sırala\\tEklenme tarihi, ad, boyut ya da süre.",
+  "at": "guide.c:29"
+ },
+ {
+  "id": "25d3a47",
+  "tr": "Oynatma listesi\\tSatıra çift tıkla ya da sağdaki oka bir kez tıkla: liste açılır. \\\"Geri\\\" (ya da Backspace) ile dönersin. Liste içindeki videolar YouTube'daki sırasıyla gösterilir.",
+  "at": "guide.c:30"
+ },
+ {
+  "id": "c2bc31e",
+  "tr": "Seçenekler\\tBir satıra sağ tıkla ya da sağdaki ⋮ simgesine bas: oynat, editöre ekle, dosyayı küçült, klasörde göster, bağlantıyı kopyala, oynatma listesine taşı, yeniden adlandır, sil.",
+  "at": "guide.c:31"
+ },
+ {
+  "id": "0ce39e0",
+  "tr": "Çoklu seçim\\tCtrl ya da Shift ile birden çok satır seç; Ctrl+A hepsini seçer. Delete seçilenleri siler, Enter oynatır.",
+  "at": "guide.c:32"
+ },
+ {
+  "id": "34c912f",
+  "tr": "Yeni liste\\tBoş bir oynatma listesi açar. Videoları sağ tık > \\\"Oynatma listesine taşı\\\" ile içine alırsın.",
+  "at": "guide.c:33"
+ },
+ {
+  "id": "92b1602",
+  "tr": "Oynatıcı",
+  "at": "guide.c:35"
+ },
+ {
+  "id": "e8f5021",
+  "tr": "Oynatıcı kendi penceresinde, programdan bağımsız çalışır: ana programı kapatsan da video oynamaya devam eder. Kitaplıktan yeni bir video açtığında aynı oynatıcı penceresi kullanılır.",
+  "at": "guide.c:36"
+ },
+ {
+  "id": "ba69130",
+  "tr": "Videoya tıkla\\tDuraklat / devam et.",
+  "at": "guide.c:37"
+ },
+ {
+  "id": "3963d6c",
+  "tr": "Videoya çift tıkla\\tTam ekran ile pencere arasında geç.",
+  "at": "guide.c:38"
+ },
+ {
+  "id": "bfa3c5b",
+  "tr": "Kontrol paneli\\tVideo oynarken fare 2,5 saniye hareket etmezse alttaki panel ve imleç gizlenir; fareyi oynatınca geri gelir. Video duraklatıldığında panel açık kalır.",
+  "at": "guide.c:39"
+ },
+ {
+  "id": "8c63ddb",
+  "tr": "Hız\\t0,25x ile 4x arası hazır düğmeler, ya da kutuya istediğin değeri yaz (ör. 2.63) ve Enter'a bas. 0,05x ile 16x arası desteklenir; ses perdesi bozulmaz.",
+  "at": "guide.c:40"
+ },
+ {
+  "id": "2497099",
+  "tr": "Ses\\tKaydırıcıyı sürükle, fare tekerleğini çevir ya da kutuya 0–150 arası bir değer yaz.",
+  "at": "guide.c:41"
+ },
+ {
+  "id": "4d975e4",
+  "tr": "Döngü\\tKapalı → bu videoyu tekrarla → bütün listeyi tekrarla.",
+  "at": "guide.c:42"
+ },
+ {
+  "id": "1f47bd2",
+  "tr": "Oynatıcı kısayolları",
+  "at": "guide.c:43"
+ },
+ {
+  "id": "72e825a",
+  "tr": "Boşluk\\tOynat / duraklat",
+  "at": "guide.c:44"
+ },
+ {
+  "id": "7b694e6",
+  "tr": "← / →\\t10 saniye geri / ileri (Shift ile 60 saniye)",
+  "at": "guide.c:45"
+ },
+ {
+  "id": "bc113e8",
+  "tr": "↑ / ↓\\tSesi 5 artır / azalt",
+  "at": "guide.c:46"
+ },
+ {
+  "id": "8217fd6",
+  "tr": "[ / ]  ya da  - / +\\tYavaşlat / hızlandır",
+  "at": "guide.c:47"
+ },
+ {
+  "id": "10d3ea8",
+  "tr": "Backspace\\tHızı 1x'e döndür",
+  "at": "guide.c:48"
+ },
+ {
+  "id": "f76520d",
+  "tr": "F  ·  Esc\\tTam ekran  ·  tam ekrandan çık",
+  "at": "guide.c:49"
+ },
+ {
+  "id": "d4182ee",
+  "tr": "N  ·  P\\tSonraki  ·  önceki video",
+  "at": "guide.c:50"
+ },
+ {
+  "id": "b2d6522",
+  "tr": "M  ·  R  ·  L  ·  V\\tSessiz  ·  döngü  ·  listeyi göster/gizle  ·  altyazı",
+  "at": "guide.c:51"
+ },
+ {
+  "id": "60c1dfa",
+  "tr": "Ekran kaydı",
+  "at": "guide.c:53"
+ },
+ {
+  "id": "aa6d496",
+  "tr": "Bandicam benzeri ekran kaydedici. Kayıtlar ekran kartının donanım kodlayıcısıyla alınır: 60 fps akıcı görüntü, küçük dosya. Program bilgisayarına en uygun yöntemi ilk kayıtta kendisi seçer.",
+  "at": "guide.c:54"
+ },
+ {
+  "id": "5f110ef",
+  "tr": "Kaynak\\tTam ekran (birden çok monitör varsa hangisi), tek bir pencere ya da fareyle seçtiğin bir bölge.",
+  "at": "guide.c:55"
+ },
+ {
+  "id": "3fdd62d",
+  "tr": "FPS\\t60 akıcı görüntü için, 30 daha küçük dosya için.",
+  "at": "guide.c:56"
+ },
+ {
+  "id": "1155f4b",
+  "tr": "Kalite\\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net).",
+  "at": "guide.c:57"
+ },
+ {
+  "id": "9e28c5a",
+  "tr": "Ses\\tBilgisayar sesi ve mikrofon ayrı ayrı açılıp kapatılır; mikrofonu listeden seçersin.",
+  "at": "guide.c:58"
+ },
+ {
+  "id": "c122bf2",
+  "tr": "F9\\tKaydı başlat / bitir. Program küçültülmüşken de çalışır.",
+  "at": "guide.c:59"
+ },
+ {
+  "id": "bbf5854",
+  "tr": "F10\\tDuraklat / devam et. Duraklatılan kısımlar videoya girmez.",
+  "at": "guide.c:60"
+ },
+ {
+  "id": "d243e41",
+  "tr": "Kayıt sırasında ekranın üstünde küçük bir panel süreyi ve dosya boyutunu gösterir. Kayıt bitince dosya Kitaplık > Kayıtlar sekmesine düşer.",
+  "at": "guide.c:61"
+ },
+ {
+  "id": "427c154",
+  "tr": "Oyun kaydı",
+  "at": "guide.c:62"
+ },
+ {
+  "id": "7cc1884",
+  "tr": "Oyunlar Windows Graphics Capture ile yakalanır (OBS'nin kullandığı yöntem). Oyun tam ekrana geçse, çözünürlüğünü ya da HDR ayarını değiştirse bile kayıt kesilmez; görüntü kısa bir an duraksayıp aynı dosyada sürer.",
+  "at": "guide.c:63"
+ },
+ {
+  "id": "2ff2ade",
+  "tr": "En iyi sonuç için oyunun görüntü ayarını \\\"Kenarlıksız pencere\\\" (Borderless) yap. GTA 5'te: Ayarlar > Grafik > Ekran Türü (Screen Type) > Kenarlıksız pencere.",
+  "at": "guide.c:64"
+ },
+ {
+  "id": "7ac2822",
+  "tr": "Yalnızca oyunu kaydetmek için Kaynak > Bir pencere menüsünden oyunun penceresini seç; bildirimler ve masaüstü kayda girmez.",
+  "at": "guide.c:65"
+ },
+ {
+  "id": "61a5684",
+  "tr": "Editör",
+  "at": "guide.c:67"
+ },
+ {
+  "id": "91e8a4f",
+  "tr": "Camtasia benzeri, dört izli bir düzenleyici: Yazı, Katman (logo, resim, küçük video), Video ve Müzik. Kitaplıkta bir videoya sağ tıklayıp \\\"Editöre ekle\\\" ile de başlayabilirsin.",
+  "at": "guide.c:68"
+ },
+ {
+  "id": "b9035f4",
+  "tr": "Ekleme\\tÜstteki Video, Müzik, Yazı ve Katman düğmeleriyle dosya ya da yazı eklersin.",
+  "at": "guide.c:69"
+ },
+ {
+  "id": "7029efd",
+  "tr": "Düzenleme\\tKlipleri zaman çizelgesinde sürükle; kenarlarından tutup kırp. Kırmızı çizgi oynatma konumudur; çizelgeye tıklayarak taşırsın.",
+  "at": "guide.c:70"
+ },
+ {
+  "id": "672e368",
+  "tr": "Özellikler\\tBir klibi seçince sağdaki panelde hız, ses, solma, renk, kırpma, konum, boyut, yazı tipi gibi ayarlar sekmeler halinde açılır. Değişiklik önizlemede anında görünür.",
+  "at": "guide.c:71"
+ },
+ {
+  "id": "54fcb7f",
+  "tr": "Sağ tık\\tKlip üzerinde: böl, kopyala, yapıştır, çoğalt, sesi ayrı parçaya al, kareyi dondur, sil. Cetvel üzerinde: işaret koy, tüm projeyi sığdır.",
+  "at": "guide.c:72"
+ },
+ {
+  "id": "336a143",
+  "tr": "Proje\\tProjeyi kaydedip sonra kaldığın yerden açarsın.",
+  "at": "guide.c:73"
+ },
+ {
+  "id": "da82e75",
+  "tr": "Dışa aktar\\tMP4 (1080p, 720p, 4K), H.265 (yarı boyut), AV1, GIF ya da yalnızca MP3. Ekran kartı varsa onunla çok daha hızlı aktarılır. Efektsiz kesimlerde \\\"Kayıpsız ve anında\\\" seçeneği kaliteyi hiç düşürmeden saniyeler içinde kaydeder.",
+  "at": "guide.c:74"
+ },
+ {
+  "id": "c8970ab",
+  "tr": "Hareket\\tKlibin Görüntü sekmesinde Hareket = \\\"Özel\\\" seçip baştaki ve sondaki yakınlaştırma/kaydırmayı ayarlarsın (anahtar kare).",
+  "at": "guide.c:75"
+ },
+ {
+  "id": "e86e87e",
+  "tr": "Yeşil ekran\\tKatmana tıkla, \\\"Arka planı kaldır\\\" = Yeşil ekran. Durdurunca önizleme gerçek sonucu gösterir.",
+  "at": "guide.c:76"
+ },
+ {
+  "id": "f83af3f",
+  "tr": "Profesyonel editör (Shotcut)",
+  "at": "guide.c:77"
+ },
+ {
+  "id": "3e3c4cd",
+  "tr": "Daha büyük projeler için ücretsiz ve açık kaynaklı Shotcut bağlıdır: sınırsız video ve ses izi, her ayarda anahtar kare, yüzlerce efekt, renk düzeltme ve konuşmadan otomatik altyazı. Proje menüsünden \\\"Profesyonel editörde aç\\\" dediğinde buradaki projen (klipler, müzik, katmanlar, yazılar) Shotcut'a aktarılır. Kitaplıkta bir videoya sağ tıklayıp da açabilirsin. İlk kullanımda bir kez indirilir (yaklaşık 190 MB). Otomatik altyazı için Shotcut'ta Altyazılar > Konuşmayı yazıya dök (Speech to Text) kullanılır.",
+  "at": "guide.c:78"
+ },
+ {
+  "id": "2f6a210",
+  "tr": "Editör kısayolları",
+  "at": "guide.c:79"
+ },
+ {
+  "id": "0ac36d2",
+  "tr": "S  ·  T  ·  M\\tKırmızı çizgide böl  ·  yazı ekle  ·  işaret koy",
+  "at": "guide.c:81"
+ },
+ {
+  "id": "b7ae02f",
+  "tr": "Delete\\tSeçili klibi sil",
+  "at": "guide.c:82"
+ },
+ {
+  "id": "4da423d",
+  "tr": "Ctrl+Z  ·  Ctrl+Y\\tGeri al  ·  yinele",
+  "at": "guide.c:83"
+ },
+ {
+  "id": "6b79e9a",
+  "tr": "Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\\tKopyala  ·  yapıştır  ·  çoğalt",
+  "at": "guide.c:84"
+ },
+ {
+  "id": "b2a08c7",
+  "tr": "Ctrl+S\\tProjeyi kaydet",
+  "at": "guide.c:85"
+ },
+ {
+  "id": "0b44f0b",
+  "tr": "← / →\\t1 saniye (Shift ile 5 saniye, Ctrl ile 1 kare)",
+  "at": "guide.c:86"
+ },
+ {
+  "id": "781c0bc",
+  "tr": ",  ·  .\\tBir kare geri  ·  ileri",
+  "at": "guide.c:87"
+ },
+ {
+  "id": "c2eb844",
+  "tr": "Home  ·  End  ·  Z\\tBaşa  ·  sona  ·  tüm projeyi sığdır",
+  "at": "guide.c:88"
+ },
+ {
+  "id": "bda8208",
+  "tr": "Ctrl + tekerlek\\tZaman çizelgesini yakınlaştır / uzaklaştır",
+  "at": "guide.c:89"
+ },
+ {
+  "id": "aad1b65",
+  "tr": "Dosyalar nerede?",
+  "at": "guide.c:91"
+ },
+ {
+  "id": "66fdc2c",
+  "tr": "Videolar\\t%V",
+  "at": "guide.c:92"
+ },
+ {
+  "id": "2fb1d47",
+  "tr": "Oynatma listeleri\\t%P",
+  "at": "guide.c:93"
+ },
+ {
+  "id": "ad05561",
+  "tr": "Ekran kayıtları\\t%R  (Kitaplık'ta değiştirilebilir)",
+  "at": "guide.c:94"
+ },
+ {
+  "id": "dfda865",
+  "tr": "Editör çıktıları\\t%E",
+  "at": "guide.c:95"
+ },
+ {
+  "id": "7bff6b3",
+  "tr": "Program kurulum gerektirmez; tek bir .exe dosyasıdır. İlk açılışta gerekli araçları kendi klasörüne çıkarır ve Başlat menüsüne kısayol ekler.",
+  "at": "guide.c:96"
+ },
+ {
+  "id": "8c62415",
+  "tr": "Rehber",
+  "at": "guide.c:223"
+ },
+ {
+  "id": "bc0cb71",
+  "tr": "İlk açılış: program araçları indiriliyor... %%%d  (%d / %d MB). Bu yalnızca bir kez yapılır.",
+  "at": "guncelle.c:61"
+ },
+ {
+  "id": "a3f37d6",
+  "tr": "Güncelleme bilgisine ulaşılamadı (internet bağlantısını kontrol et).",
+  "at": "guncelle.c:145"
+ },
+ {
+  "id": "922928d",
+  "tr": "Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek.",
+  "at": "guncelle.c:173"
+ },
+ {
+  "id": "54fef9f",
+  "tr": "Yeni sürüm diske yazılamadı (klasör yazmaya kapalı ya da disk dolu olabilir).",
+  "at": "guncelle.c:175"
+ },
+ {
+  "id": "18488a4",
+  "tr": "Yeni sürüm diske yazılamadı.",
+  "at": "guncelle.c:190"
+ },
+ {
+  "id": "a602af0",
+  "tr": "Güncelleme yeri henüz ayarlanmadı.",
+  "at": "guncelle.c:211"
+ },
+ {
+  "id": "ca2f141",
+  "tr": "Güncelleme zaten denetleniyor...",
+  "at": "guncelle.c:218"
+ },
+ {
+  "id": "4071dc4",
+  "tr": "Güncelleme denetleniyor...",
+  "at": "guncelle.c:220"
+ },
+ {
+  "id": "324ccc8",
+  "tr": "Yeni sürüm başlatılamadı. Program bir dahaki açılışta tekrar dener.",
+  "at": "guncelle.c:229"
+ },
+ {
+  "id": "8e2b64b",
+  "tr": "Program güncel (sürüm %s).",
+  "at": "guncelle.c:239"
+ },
+ {
+  "id": "b7f3881",
+  "tr": "Güncelleme denetlenemedi.",
+  "at": "guncelle.c:240"
+ },
+ {
+  "id": "3cae0a3",
+  "tr": "VideoDownloader %ls hazır. Programı bir dahaki açışında yeni sürüm açılacak.",
+  "at": "guncelle.c:244"
+ },
+ {
+  "id": "dd2fe01",
+  "tr": "VideoDownloader'ın yeni sürümü hazır: %ls\\n\\n%ls%lsŞimdi yeniden başlatılıp yeni sürüme geçilsin mi?\\n(Hayır dersen bir dahaki açılışta geçilir.)",
+  "at": "guncelle.c:250"
+ },
+ {
+  "id": "684a52b",
+  "tr": "Önce kaydı, indirmeleri ya da dışa aktarmayı bitir; sonra programı kapatıp açman yeterli.",
+  "at": "guncelle.c:253"
+ },
+ {
+  "id": "14409b6",
+  "tr": "VideoDownloader %s sürümüne güncellendi.",
+  "at": "guncelle.c:308"
+ },
+ {
+  "id": "f6223bf",
+  "tr": "İndirme yeri ayarlı değil.",
+  "at": "guncelle.c:317"
+ },
+ {
+  "id": "728cd5d",
+  "tr": "İlk açılış: program araçları indiriliyor...",
+  "at": "guncelle.c:320"
+ },
+ {
+  "id": "8a5e7bc",
+  "tr": "Program araçları indirilemedi. İnternet bağlantını kontrol edip programı yeniden aç.",
+  "at": "guncelle.c:321"
+ },
+ {
+  "id": "0e17ca9",
+  "tr": "Paket bilgisi hatalı.",
+  "at": "guncelle.c:335"
+ },
+ {
+  "id": "ddf8cb7",
+  "tr": "Geçici klasöre yazılamadı.",
+  "at": "guncelle.c:338"
+ },
+ {
+  "id": "68a8f1e",
+  "tr": "Program araçları indirilemedi ya da bozuk geldi. İnternet bağlantını kontrol edip programı yeniden aç.",
+  "at": "guncelle.c:353"
+ },
+ {
+  "id": "032ed29",
+  "tr": "İlk açılış: program araçları açılıyor...",
+  "at": "guncelle.c:354"
+ },
+ {
+  "id": "8daf748",
+  "tr": "Tümü",
+  "at": "library.c:27"
+ },
+ {
+  "id": "872c1fd",
+  "tr": "Oynatma listeleri",
+  "at": "library.c:27"
+ },
+ {
+  "id": "996b155",
+  "tr": "Kayıtlar",
+  "at": "library.c:27"
+ },
+ {
+  "id": "bf386a0",
+  "tr": "Düzenlenenler",
+  "at": "library.c:27"
+ },
+ {
+  "id": "1d8f5a5",
+  "tr": "Eklenme tarihi",
+  "at": "library.c:28"
+ },
+ {
+  "id": "94b6931",
+  "tr": "Ad",
+  "at": "library.c:28"
+ },
+ {
+  "id": "6e8191e",
+  "tr": "Oynatılacak video yok.",
+  "at": "library.c:307"
+ },
+ {
+  "id": "c16bc15",
+  "tr": "Bu oynatma listesinde video yok.",
+  "at": "library.c:322"
+ },
+ {
+  "id": "a16d876",
+  "tr": "%d video \\\"%.150s\\\" listesine taşındı.",
+  "at": "library.c:397"
+ },
+ {
+  "id": "26e8bc1",
+  "tr": "Oynatma listesinin adı (var olan bir adsa ona eklenir):",
+  "at": "library.c:403"
+ },
+ {
+  "id": "0069920",
+  "tr": "Önce silmek istediğin öğeleri seç.",
+  "at": "library.c:409"
+ },
+ {
+  "id": "f1ea1a3",
+  "tr": "\\\"%.200s\\\" oynatma listesi ve içindeki %d video silinsin mi?\\n\\nGeri dönüşüm kutusuna taşınır.",
+  "at": "library.c:412"
+ },
+ {
+  "id": "65b3c16",
+  "tr": "\\\"%.200s\\\" silinsin mi?\\n\\nGeri dönüşüm kutusuna taşınır.",
+  "at": "library.c:413"
+ },
+ {
+  "id": "552c962",
+  "tr": "Seçilen %d öğe silinsin mi?\\n\\nGeri dönüşüm kutusuna taşınır.",
+  "at": "library.c:414"
+ },
+ {
+  "id": "fe1e4ff",
+  "tr": "Silindi (geri dönüşüm kutusunda).",
+  "at": "library.c:420"
+ },
+ {
+  "id": "d5ee08f",
+  "tr": "Bazı öğeler silinemedi.",
+  "at": "library.c:420"
+ },
+ {
+  "id": "1a86700",
+  "tr": "Yeni ad:",
+  "at": "library.c:425"
+ },
+ {
+  "id": "61fc066",
+  "tr": "Bu adda bir liste zaten var.",
+  "at": "library.c:427"
+ },
+ {
+  "id": "b914e5e",
+  "tr": "Yeniden adlandırılamadı.",
+  "at": "library.c:431"
+ },
+ {
+  "id": "fd38f08",
+  "tr": "Oynatma listesi: %s\\n\\nVideo sayısı: %d\\nToplam süre: %s\\nToplam boyut: %s\\nKonum: %s",
+  "at": "library.c:445"
+ },
+ {
+  "id": "3425c06",
+  "tr": "%s\\n\\nSüre: %s\\nBoyut: %s\\nÇözünürlük: %dx%d\\nKare hızı: %s fps\\nKodek: %s\\nKanal: %s\\nEklenme: %02d.%02d.%04d %02d:%02d\\nKaynak: %s\\nKonum: %s",
+  "at": "library.c:450"
+ },
+ {
+  "id": "58a377a",
+  "tr": "Video (indirilenler)",
+  "at": "library.c:460"
+ },
+ {
+  "id": "da83e5f",
+  "tr": "+ Yeni oynatma listesi...",
+  "at": "library.c:476"
+ },
+ {
+  "id": "9a6eb0d",
+  "tr": "Program hâlâ hazırlanıyor, birkaç saniye sonra tekrar dene.",
+  "at": "library.c:488"
+ },
+ {
+  "id": "5f61ebd",
+  "tr": "%d video en verimli biçimle (AV1) yeniden sıkıştırılacak. Görüntü kalitesi gözle neredeyse aynı kalır, dosya genelde yarı yarıya ya da daha fazla küçülür. Zaten verimli olan dosyalara dokunulmaz.\\n\\nİşlem arka planda, en düşük öncelikte yapılır; bilgisayarı kullanmaya devam edebilirsin. Ekran kaydı başlarsa küçültme bekler.\\n\\nOrijinal dosyalar Geri Dönüşüm Kutusu'na gönderilir (istersen geri alabilirsin).\\n\\nDevam edilsin mi?",
+  "at": "library.c:490"
+ },
+ {
+  "id": "d8ef591",
+  "tr": "Küçültme sıraya alındı. Arka planda yapılacak.",
+  "at": "library.c:496"
+ },
+ {
+  "id": "1fffd9a",
+  "tr": "Listeyi aç",
+  "at": "library.c:506"
+ },
+ {
+  "id": "d6075b4",
+  "tr": "Tümünü oynat",
+  "at": "library.c:507"
+ },
+ {
+  "id": "6025c18",
+  "tr": "Oynat",
+  "at": "library.c:509"
+ },
+ {
+  "id": "5d02e1b",
+  "tr": "Sadece seçilenleri oynat",
+  "at": "library.c:510"
+ },
+ {
+  "id": "22c2315",
+  "tr": "Seçilenleri editöre ekle",
+  "at": "library.c:512"
+ },
+ {
+  "id": "03b3db7",
+  "tr": "Editöre ekle",
+  "at": "library.c:512"
+ },
+ {
+  "id": "16781c6",
+  "tr": "Profesyonel editörde aç (Shotcut)",
+  "at": "library.c:513"
+ },
+ {
+  "id": "d1833c8",
+  "tr": "Seçilenleri paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)",
+  "at": "library.c:514"
+ },
+ {
+  "id": "b0d22fc",
+  "tr": "Paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)",
+  "at": "library.c:514"
+ },
+ {
+  "id": "66a5133",
+  "tr": "4K'ya yükseltmeyi durdur",
+  "at": "library.c:516"
+ },
+ {
+  "id": "3f7d9c2",
+  "tr": "Hızlı (oyun, çizgi film, ekran kaydı için iyi)",
+  "at": "library.c:519"
+ },
+ {
+  "id": "d09b8a8",
+  "tr": "En iyi kalite (yalnızca 720p ve altı videolar için; bu video için çok yavaş olur)",
+  "at": "library.c:520"
+ },
+ {
+  "id": "b392f7b",
+  "tr": "En iyi kalite (gerçek çekimler için, çok yavaş)",
+  "at": "library.c:520"
+ },
+ {
+  "id": "57b77c0",
+  "tr": "4K'ya yükselt (yapay zeka)",
+  "at": "library.c:521"
+ },
+ {
+  "id": "d778aa8",
+  "tr": "Seçilenleri küçült (daha az yer kaplasın)",
+  "at": "library.c:523"
+ },
+ {
+  "id": "32d72c2",
+  "tr": "Dosyayı küçült (daha az yer kaplasın)",
+  "at": "library.c:523"
+ },
+ {
+  "id": "ed54db9",
+  "tr": "Detayları göster",
+  "at": "library.c:524"
+ },
+ {
+  "id": "e400a0e",
+  "tr": "Klasörde göster",
+  "at": "library.c:526"
+ },
+ {
+  "id": "3af9b25",
+  "tr": "Klasörünü aç",
+  "at": "library.c:527"
+ },
+ {
+  "id": "5e0cd6f",
+  "tr": "Bağlantı adresini kopyala",
+  "at": "library.c:529"
+ },
+ {
+  "id": "6636513",
+  "tr": "Bağlantıyı tarayıcıda aç",
+  "at": "library.c:530"
+ },
+ {
+  "id": "c2f94c7",
+  "tr": "Seçilenleri tek listede birleştir",
+  "at": "library.c:535"
+ },
+ {
+  "id": "ea23503",
+  "tr": "Başka listeyle birleştir",
+  "at": "library.c:535"
+ },
+ {
+  "id": "4d6d2d0",
+  "tr": "Seçilenleri listeye taşı",
+  "at": "library.c:536"
+ },
+ {
+  "id": "b26ddf0",
+  "tr": "Oynatma listesine taşı",
+  "at": "library.c:536"
+ },
+ {
+  "id": "d06298c",
+  "tr": "Yeniden adlandır...",
+  "at": "library.c:537"
+ },
+ {
+  "id": "9cc1899",
+  "tr": "Seçilenleri sil",
+  "at": "library.c:539"
+ },
+ {
+  "id": "08762e7",
+  "tr": "Sil...",
+  "at": "library.c:539"
+ },
+ {
+  "id": "81702d3",
+  "tr": "Paylaşım kopyası hazırlanıyor (H.264 MP4)... Bitince dosya klasörde gösterilir ve panoya kopyalanır.",
+  "at": "library.c:562"
+ },
+ {
+  "id": "a27195f",
+  "tr": "Bağlantı panoya kopyalandı.",
+  "at": "library.c:573"
+ },
+ {
+  "id": "74112cd",
+  "tr": "Yeni liste",
+  "at": "library.c:577"
+ },
+ {
+  "id": "3bc1c98",
+  "tr": "Sırala: %s  ▾",
+  "at": "library.c:589"
+ },
+ {
+  "id": "e5cd992",
+  "tr": "Aramaya uyan bir şey yok.",
+  "at": "library.c:692"
+ },
+ {
+  "id": "7157cef",
+  "tr": "Bu listede video yok.",
+  "at": "library.c:693"
+ },
+ {
+  "id": "cd36945",
+  "tr": "Henüz kayıt yok. Ekran kayıtların burada toplanacak.",
+  "at": "library.c:694"
+ },
+ {
+  "id": "3a45aeb",
+  "tr": "Henüz düzenlenmiş video yok.",
+  "at": "library.c:695"
+ },
+ {
+  "id": "16e2b54",
+  "tr": "Burası boş. Tarayıcıdan bir video bağlantısı kopyala ve \\\"Bağlantıyı yapıştır\\\"a bas (ya da Ctrl+V).",
+  "at": "library.c:696"
+ },
+ {
+  "id": "c535802",
+  "tr": "Sırada bekliyor",
+  "at": "library.c:728"
+ },
+ {
+  "id": "0cf0c04",
+  "tr": "Duraklatıldı",
+  "at": "library.c:728"
+ },
+ {
+  "id": "c1679e0",
+  "tr": "Hata: %s",
+  "at": "library.c:730"
+ },
+ {
+  "id": "3d8519b",
+  "tr": "Başlatılıyor...",
+  "at": "library.c:732"
+ },
+ {
+  "id": "3756873",
+  "tr": "Duraklat",
+  "at": "library.c:735"
+ },
+ {
+  "id": "555367e",
+  "tr": "Tekrar dene",
+  "at": "library.c:735"
+ },
+ {
+  "id": "1b63a28",
+  "tr": "Devam",
+  "at": "library.c:735"
+ },
+ {
+  "id": "d38bc7b",
+  "tr": "Kaldır",
+  "at": "library.c:736"
+ },
+ {
+  "id": "85e2d08",
+  "tr": "İptal",
+  "at": "library.c:736"
+ },
+ {
+  "id": "fb23dc1",
+  "tr": "Oynatma listesi · %d video · %s · %s",
+  "at": "library.c:751"
+ },
+ {
+  "id": "beff8a1",
+  "tr": "Oynatma listesi · %d video · %s",
+  "at": "library.c:751"
+ },
+ {
+  "id": "a3adf15",
+  "tr": " · 4K Video Downloader+",
+  "at": "library.c:752"
+ },
+ {
+  "id": "6f79b9a",
+  "tr": " · %dp",
+  "at": "library.c:771"
+ },
+ {
+  "id": "9d3321a",
+  "tr": " · %dfps",
+  "at": "library.c:774"
+ },
+ {
+  "id": "c5af8be",
+  "tr": "Kitaplıkta ara...",
+  "at": "library.c:803"
+ },
+ {
+  "id": "d77ddf9",
+  "tr": "Sırala: Eklenme tarihi  ▾",
+  "at": "library.c:804"
+ },
+ {
+  "id": "6f30370",
+  "tr": "\\uE710  Yeni liste",
+  "at": "library.c:805"
+ },
+ {
+  "id": "9950d18",
+  "tr": "\\uE8B7  Kayıt klasörünü değiştir",
+  "at": "library.c:806"
+ },
+ {
+  "id": "67a3660",
+  "tr": "\\uE838  Klasörü aç",
+  "at": "library.c:807"
+ },
+ {
+  "id": "7530d77",
+  "tr": "\\uE72B  Geri",
+  "at": "library.c:808"
+ },
+ {
+  "id": "bfbe160",
+  "tr": "\\uE768  Tümünü oynat",
+  "at": "library.c:809"
+ },
+ {
+  "id": "4c3a6d7",
+  "tr": "İndirilen ve kaydedilen her şey",
+  "at": "library.c:811"
+ },
+ {
+  "id": "d68e8f0",
+  "tr": "Yalnızca videolar",
+  "at": "library.c:811"
+ },
+ {
+  "id": "e0171fb",
+  "tr": "Yalnızca ses dosyaları (MP3 vb.)",
+  "at": "library.c:811"
+ },
+ {
+  "id": "d720a19",
+  "tr": "Oynatma listeleri (4K Video Downloader+ listeleri dahil)",
+  "at": "library.c:812"
+ },
+ {
+  "id": "268756d",
+  "tr": "Ekran kayıtları",
+  "at": "library.c:812"
+ },
+ {
+  "id": "e2f55d7",
+  "tr": "Editörden dışa aktarılan videolar",
+  "at": "library.c:812"
+ },
+ {
+  "id": "cb14387",
+  "tr": "Ada göre ara; yazdıkça liste süzülür",
+  "at": "library.c:814"
+ },
+ {
+  "id": "39bcfdc",
+  "tr": "Sıralama ölçütünü seç",
+  "at": "library.c:815"
+ },
+ {
+  "id": "0f952d0",
+  "tr": "Boş bir oynatma listesi oluştur; videoları sağ tıklayıp listeye ekleyebilirsin",
+  "at": "library.c:816"
+ },
+ {
+  "id": "0745cb2",
+  "tr": "Ekran kayıtlarının kaydedileceği klasörü değiştir",
+  "at": "library.c:817"
+ },
+ {
+  "id": "c6b7aa7",
+  "tr": "Bu bölümün klasörünü Dosya Gezgini'nde aç",
+  "at": "library.c:818"
+ },
+ {
+  "id": "0a67693",
+  "tr": "Oynatma listelerine geri dön (Backspace)",
+  "at": "library.c:819"
+ },
+ {
+  "id": "de5b535",
+  "tr": "Listedeki bütün videoları sırayla oynat",
+  "at": "library.c:820"
+ },
+ {
+  "id": "e6ae000",
+  "tr": "Çift tıkla: oynat · Listedeki ok: listeyi aç · Sağ tık ya da ⋮: yeniden adlandır, sil, listeye ekle, editörde aç",
+  "at": "library.c:825"
+ },
+ {
+  "id": "1b2e51e",
+  "tr": "%d öğe · %s · %s",
+  "at": "library.c:880"
+ },
+ {
+  "id": "13afb82",
+  "tr": "%d öğe · %s",
+  "at": "library.c:880"
+ },
+ {
+  "id": "ba5c13a",
+  "tr": "Bu bölümde oynatılacak video yok.",
+  "at": "library.c:908"
+ },
+ {
+  "id": "387ba5a",
+  "tr": "Varsayılana dön (Videolar\\\\VideoDownloader\\\\Kayıtlar)",
+  "at": "library.c:915"
+ },
+ {
+  "id": "8881df4",
+  "tr": "Ekran kayıtlarının kaydedileceği klasörü seç:",
+  "at": "library.c:919"
+ },
+ {
+  "id": "b8570a9",
+  "tr": "Kayıt klasörü değiştirildi.",
+  "at": "library.c:919"
+ },
+ {
+  "id": "4dcc666",
+  "tr": "Kayıt klasörü varsayılana döndü.",
+  "at": "library.c:920"
+ },
+ {
+  "id": "9287a23",
+  "tr": "Program içi giriş penceresi için Microsoft Edge WebView2 bileşeni bulunamadı.\\n\\nWindows 10 ve 11'de normalde yüklüdür. Yüklemek için: https://go.microsoft.com/fwlink/p/?LinkId=2124703",
+  "at": "login.c:181"
+ },
+ {
+  "id": "bd0f9b4",
+  "tr": "Siteye giriş yap – VideoDownloader",
+  "at": "login.c:195"
+ },
+ {
+  "id": "3af6000",
+  "tr": "Aşağıda siteye kendi hesabınla giriş yap (gerekirse videonun sayfasını aç). Bitince yeşil düğmeye bas. Giriş bilgilerin yalnızca bu bilgisayarda kalır.",
+  "at": "login.c:197"
+ },
+ {
+  "id": "5819778",
+  "tr": "Git",
+  "at": "login.c:201"
+ },
+ {
+  "id": "353b687",
+  "tr": "  Girişi tamamladım",
+  "at": "login.c:202"
+ },
+ {
+  "id": "14d2482",
+  "tr": "Vazgeç",
+  "at": "login.c:203"
+ },
+ {
+  "id": "975b928",
+  "tr": "Giriş penceresi açılamadı (WebView2 başlatılamadı).",
+  "at": "login.c:213"
+ },
+ {
+  "id": "7f66401",
+  "tr": "VideoDownloader - video indir, izle, kaydet, düzenle",
+  "at": "main.c:189"
+ },
+ {
+  "id": "001fecf",
+  "tr": "Programın dili değiştirildi. Program şimdi yeniden başlatılsın mı?\\n\\n(Hayır dersen bir dahaki açılışta geçerli olur.)",
+  "at": "main.c:264"
+ },
+ {
+  "id": "490f4a4",
+  "tr": "\\uE8F1  Kitaplık",
+  "at": "main.c:274"
+ },
+ {
+  "id": "09e3b63",
+  "tr": "\\uE7C8  Ekran kaydı",
+  "at": "main.c:275"
+ },
+ {
+  "id": "25e1c20",
+  "tr": "\\uE70F  Editör",
+  "at": "main.c:276"
+ },
+ {
+  "id": "5118e63",
+  "tr": "İndirme, indirilen videolar, oynatma listeleri ve kayıtlar",
+  "at": "main.c:277"
+ },
+ {
+  "id": "301be53",
+  "tr": "Ekranı ya da bir pencereyi sesli kaydet (Bandicam benzeri)",
+  "at": "main.c:278"
+ },
+ {
+  "id": "8f7c3f4",
+  "tr": "Videoları kes, birleştir, yazı/müzik/logo ekle ve dışa aktar",
+  "at": "main.c:279"
+ },
+ {
+  "id": "dddae25",
+  "tr": "\\uE897  Rehber",
+  "at": "main.c:280"
+ },
+ {
+  "id": "5e3ca26",
+  "tr": "Programın her özelliğinin nasıl kullanıldığını anlatan rehber ve kısayollar",
+  "at": "main.c:281"
+ },
+ {
+  "id": "9b459ac",
+  "tr": "Programın dili",
+  "at": "main.c:283"
+ },
+ {
+  "id": "afd7106",
+  "tr": "Hazır. Tarayıcıdan bir video bağlantısı kopyala ve \\\"Bağlantıyı Yapıştır\\\"a bas (ya da Ctrl+V).",
+  "at": "main.c:317"
+ },
+ {
+  "id": "d533601",
+  "tr": "Program dosyaları hazırlanamadı. Antivirüs engellemiş olabilir; programı yeniden aç.",
+  "at": "main.c:318"
+ },
+ {
+  "id": "f4da495",
+  "tr": "Kayıt devam ediyor. Kaydı bitirip çıkmak istiyor musun?\\n\\n(Hayır dersen program açık kalır.)",
+  "at": "main.c:338"
+ },
+ {
+  "id": "41b8f9d",
+  "tr": "Devam eden indirmeler var. Yine de çıkılsın mı?\\n\\n(Sonra programı açıp \\\"DEVAM\\\" ile kaldığı yerden sürdürebilirsin.)",
+  "at": "main.c:339"
+ },
+ {
+  "id": "fd4e7fe",
+  "tr": "Editörde dışa aktarma sürüyor. Yine de çıkılsın mı?",
+  "at": "main.c:340"
+ },
+ {
+  "id": "3df12bd",
+  "tr": "İnternete bağlı değilsin. İndirdiğin videoları yine de izleyebilirsin.",
+  "at": "main.c:347"
+ },
+ {
+  "id": "4ead9c6",
+  "tr": "İnternete bağlı değilsin.\\n\\nYeni video veya oynatma listesi indirmek için internete bağlan.\\nDaha önce indirdiğin videoları internetsiz izleyebilirsin.",
+  "at": "main.c:348"
+ },
+ {
+  "id": "65b3084",
+  "tr": "Hazırlanıyor, lütfen bekleyin...",
+  "at": "main.c:432"
+ },
+ {
+  "id": "6cc3ac5",
+  "tr": "\\uE8EE  Döngü: Kapalı",
+  "at": "player.c:74"
+ },
+ {
+  "id": "0d3ece0",
+  "tr": "\\uE8ED  Döngü: Bu video",
+  "at": "player.c:74"
+ },
+ {
+  "id": "f4959a6",
+  "tr": "\\uE8EE  Döngü: Tüm liste",
+  "at": "player.c:74"
+ },
+ {
+  "id": "a3557f4",
+  "tr": "\\uE8EE",
+  "at": "player.c:75"
+ },
+ {
+  "id": "90a1b37",
+  "tr": "\\uE8ED",
+  "at": "player.c:75"
+ },
+ {
+  "id": "7a32b80",
+  "tr": "\\uE8EE  Tümü",
+  "at": "player.c:75"
+ },
+ {
+  "id": "40b7313",
+  "tr": "\\uE73F  Pencere",
+  "at": "player.c:78"
+ },
+ {
+  "id": "8ad1d31",
+  "tr": "\\uE740  Tam ekran",
+  "at": "player.c:78"
+ },
+ {
+  "id": "ca98923",
+  "tr": "\\uE8FD  Liste",
+  "at": "player.c:79"
+ },
+ {
+  "id": "f21f8de",
+  "tr": "\\uE7F0  Altyazı açık",
+  "at": "player.c:80"
+ },
+ {
+  "id": "34ec7f3",
+  "tr": "\\uE7F0  Altyazı",
+  "at": "player.c:80"
+ },
+ {
+  "id": "743c2cb",
+  "tr": "\\uE9F5  RTX",
+  "at": "player.c:81"
+ },
+ {
+  "id": "1992ee7",
+  "tr": "\\uE9F5  Netleştir (RTX)",
+  "at": "player.c:81"
+ },
+ {
+  "id": "cc9f83b",
+  "tr": "  Oynatma listesi · %d video",
+  "at": "player.c:160"
+ },
+ {
+  "id": "83ed081",
+  "tr": "%s / %s   (%s kaldı)",
+  "at": "player.c:202"
+ },
+ {
+  "id": "ee8f4ac",
+  "tr": "Boşluk: duraklat · ← →: 10 sn · ↑ ↓: ses · [ ]: hız · F: tam ekran · R: döngü · V: altyazı · Backspace: 1x",
+  "at": "player.c:231"
+ },
+ {
+  "id": "ddbca01",
+  "tr": "%s — VideoDownloader",
+  "at": "player.c:403"
+ },
+ {
+  "id": "b32f6b3",
+  "tr": "−10 sn",
+  "at": "player.c:545"
+ },
+ {
+  "id": "d792e2e",
+  "tr": "+10 sn",
+  "at": "player.c:545"
+ },
+ {
+  "id": "78c2f6a",
+  "tr": "Önceki video (P)",
+  "at": "player.c:557"
+ },
+ {
+  "id": "d977756",
+  "tr": "10 saniye geri (←, Shift+← ile 60 sn)",
+  "at": "player.c:557"
+ },
+ {
+  "id": "0579b26",
+  "tr": "Oynat / duraklat (Boşluk ya da videoya tıkla)",
+  "at": "player.c:557"
+ },
+ {
+  "id": "23f3c9d",
+  "tr": "10 saniye ileri (→, Shift+→ ile 60 sn)",
+  "at": "player.c:558"
+ },
+ {
+  "id": "20adcd7",
+  "tr": "Sonraki video (N)",
+  "at": "player.c:558"
+ },
+ {
+  "id": "7bc7b20",
+  "tr": "Yavaşlat ([ ya da -)",
+  "at": "player.c:558"
+ },
+ {
+  "id": "972a5e4",
+  "tr": "Hızlandır (] ya da +)",
+  "at": "player.c:558"
+ },
+ {
+  "id": "71fd372",
+  "tr": "Döngü: kapalı → bu video → tüm liste (R)",
+  "at": "player.c:559"
+ },
+ {
+  "id": "66fe71e",
+  "tr": "Sesi kapat / aç (M)",
+  "at": "player.c:559"
+ },
+ {
+  "id": "a69206e",
+  "tr": "Oynatma listesini göster / gizle (L)",
+  "at": "player.c:559"
+ },
+ {
+  "id": "9cc0e00",
+  "tr": "Tam ekran (F ya da videoya çift tıkla, çıkmak için Esc)",
+  "at": "player.c:560"
+ },
+ {
+  "id": "27d8ed2",
+  "tr": "Altyazılar arasında geç (V)",
+  "at": "player.c:560"
+ },
+ {
+  "id": "81b16a1",
+  "tr": "Yapay zeka ile netleştir: NVIDIA RTX Video Super Resolution (ekran kartı videoyu pencere boyutuna akıllıca büyütür) (Y)",
+  "at": "player.c:561"
+ },
+ {
+  "id": "10a3f28",
+  "tr": "Oynatma hızı (Backspace: 1x'e dön)",
+  "at": "player.c:564"
+ },
+ {
+  "id": "20c9620",
+  "tr": "Hızı elle yaz (ör. 2.63) ve Enter'a bas",
+  "at": "player.c:565"
+ },
+ {
+  "id": "551662f",
+  "tr": "Ses seviyesini elle yaz (0–150) ve Enter'a bas",
+  "at": "player.c:566"
+ },
+ {
+  "id": "66f5fed",
+  "tr": "Oynatıcı motoru (libmpv) yüklenemedi. Antivirüs engellemiş olabilir; programı yeniden aç.",
+  "at": "player.c:654"
+ },
+ {
+  "id": "7a68873",
+  "tr": "Oynatıcı başlatılamadı.",
+  "at": "player.c:678"
+ },
+ {
+  "id": "4e15483",
+  "tr": "Oynatıcı başlatılamadı (video motoru açılamadı). Programı kapatıp yeniden açmayı dene.",
+  "at": "player.c:710"
+ },
+ {
+  "id": "b01171a",
+  "tr": "Oynatma listesi hazırlanamadı.",
+  "at": "player.c:844"
+ },
+ {
+  "id": "44241a4",
+  "tr": "Shotcut'un indirme bağlantısı bulunamadı (GitHub'a ulaşılamadı).",
+  "at": "pro.c:75"
+ },
+ {
+  "id": "363269b",
+  "tr": "Shotcut indirmesi tamamlanamadı (bağlantı çok kez koptu). Tekrar denediğinde kaldığı yerden devam eder.",
+  "at": "pro.c:112"
+ },
+ {
+  "id": "d1e8911",
+  "tr": "Shotcut indirildi ama açılamadı.",
+  "at": "pro.c:128"
+ },
+ {
+  "id": "7dd3c0b",
+  "tr": "Profesyonel editör (Shotcut) indiriliyor... %%%d   –  yalnızca ilk seferde",
+  "at": "pro.c:138"
+ },
+ {
+  "id": "d6893a1",
+  "tr": "Profesyonel editör (Shotcut) indiriliyor... %d MB",
+  "at": "pro.c:139"
+ },
+ {
+  "id": "800d850",
+  "tr": "Profesyonel editör kuruluyor (dosyalar açılıyor)...",
+  "at": "pro.c:142"
+ },
+ {
+  "id": "0df3d07",
+  "tr": "Profesyonel editör hazırlanamadı.",
+  "at": "pro.c:145"
+ },
+ {
+  "id": "e071be1",
+  "tr": "Profesyonel video motoru hazır.",
+  "at": "pro.c:146"
+ },
+ {
+  "id": "b3d8e51",
+  "tr": "Profesyonel editör hazır. Açılıyor...",
+  "at": "pro.c:147"
+ },
+ {
+  "id": "c08fc1a",
+  "tr": "Profesyonel editör (Shotcut) açılıyor...",
+  "at": "pro.c:155"
+ },
+ {
+  "id": "6c8e9ae",
+  "tr": "Profesyonel editör hâlâ indiriliyor, bitince kendiliğinden açılacak.",
+  "at": "pro.c:156"
+ },
+ {
+  "id": "f3d43b6",
+  "tr": "Profesyonel editör için ücretsiz ve açık kaynaklı Shotcut kullanılır.\\n\\nÇoklu iz, anahtar kare, yeşil ekran, otomatik altyazı ve yüzlerce efekt içerir.\\nİlk kullanımda bir kez indirilir (yaklaşık 190 MB) ve bu bilgisayarda saklanır.\\n\\nŞimdi indirilsin mi?",
+  "at": "pro.c:157"
+ },
+ {
+  "id": "93ac4c7",
+  "tr": "Profesyonel editör (Shotcut) indiriliyor...",
+  "at": "pro.c:164"
+ },
+ {
+  "id": "ffa1377",
+  "tr": "Profesyonel motor hâlâ indiriliyor...",
+  "at": "pro.c:170"
+ },
+ {
+  "id": "2c02bd0",
+  "tr": "Editör, Shotcut'ın profesyonel video motoruyla (MLT) çalışabilir:\\nönizleme dışa aktarılan videoyla birebir aynı olur, yeşil ekran önizlemede de saydam görünür,\\nçoklu iz ve gelişmiş efektler kullanılabilir.\\n\\nMotor ilk kullanımda bir kez indirilir (yaklaşık 190 MB). Şimdi indirilsin mi?",
+  "at": "pro.c:171"
+ },
+ {
+  "id": "282953f",
+  "tr": "Profesyonel video motoru indiriliyor...",
+  "at": "pro.c:179"
+ },
+ {
+  "id": "7f6c289",
+  "tr": "Varsayılan mikrofon",
+  "at": "recorder.c:103"
+ },
+ {
+  "id": "5bbb7ac",
+  "tr": "Tam ekran (%dx%d)",
+  "at": "recorder.c:112"
+ },
+ {
+  "id": "ffcd8ee",
+  "tr": "Kaynak:  %.120s  ▾",
+  "at": "recorder.c:116"
+ },
+ {
+  "id": "1bead62",
+  "tr": "Kare hızı:  %d FPS  ▾",
+  "at": "recorder.c:117"
+ },
+ {
+  "id": "c496d50",
+  "tr": "Düşük",
+  "at": "recorder.c:118"
+ },
+ {
+  "id": "e979e2e",
+  "tr": "Orta",
+  "at": "recorder.c:118"
+ },
+ {
+  "id": "978d3b1",
+  "tr": "Yüksek",
+  "at": "recorder.c:118"
+ },
+ {
+  "id": "988d12f",
+  "tr": "Çok yüksek",
+  "at": "recorder.c:118"
+ },
+ {
+  "id": "4b1a552",
+  "tr": "Kalite:  %s%s  ▾",
+  "at": "recorder.c:119"
+ },
+ {
+  "id": "5b881f6",
+  "tr": "Fare imleci: GÖSTER",
+  "at": "recorder.c:120"
+ },
+ {
+  "id": "9ba8f35",
+  "tr": "Fare imleci: GİZLE",
+  "at": "recorder.c:120"
+ },
+ {
+  "id": "6fdad8d",
+  "tr": "Bilgisayar sesi: AÇIK",
+  "at": "recorder.c:121"
+ },
+ {
+  "id": "44952a3",
+  "tr": "Bilgisayar sesi: KAPALI",
+  "at": "recorder.c:121"
+ },
+ {
+  "id": "9ad69ef",
+  "tr": "Mikrofon: AÇIK",
+  "at": "recorder.c:122"
+ },
+ {
+  "id": "3d705f3",
+  "tr": "Mikrofon: KAPALI",
+  "at": "recorder.c:122"
+ },
+ {
+  "id": "36b9866",
+  "tr": "Mikrofon:  %.80s  ▾",
+  "at": "recorder.c:123"
+ },
+ {
+  "id": "ef1871b",
+  "tr": "Kayıt yeri:  %.80s  ▾",
+  "at": "recorder.c:125"
+ },
+ {
+  "id": "86a8162",
+  "tr": "Bitince nereye kaydedileceğini SOR",
+  "at": "recorder.c:126"
+ },
+ {
+  "id": "a5045e2",
+  "tr": "Bitince kayıt yerine otomatik kaydet",
+  "at": "recorder.c:126"
+ },
+ {
+  "id": "2897fcd",
+  "tr": "Kayıt başlayınca pencereyi küçült: EVET",
+  "at": "recorder.c:127"
+ },
+ {
+  "id": "64ed41f",
+  "tr": "Kayıt başlayınca pencereyi küçült: HAYIR",
+  "at": "recorder.c:127"
+ },
+ {
+  "id": "dadbdb0",
+  "tr": "●  KAYDI BAŞLAT  (F9)",
+  "at": "recorder.c:133"
+ },
+ {
+  "id": "b114b50",
+  "tr": "KAYDEDİLİYOR...",
+  "at": "recorder.c:133"
+ },
+ {
+  "id": "f8398ea",
+  "tr": "■  KAYDI BİTİR  (F9)",
+  "at": "recorder.c:133"
+ },
+ {
+  "id": "50881e1",
+  "tr": "▶  DEVAM ET  (F10)",
+  "at": "recorder.c:135"
+ },
+ {
+  "id": "50cff67",
+  "tr": "❚❚  DURAKLAT  (F10)",
+  "at": "recorder.c:135"
+ },
+ {
+  "id": "b03eea1",
+  "tr": "Kaydedilecek alanı fareyle sürükleyerek seç.  (Vazgeçmek için Esc veya sağ tık)",
+  "at": "recorder.c:253"
+ },
+ {
+  "id": "e4f237a",
+  "tr": "Ekran %d  (%dx%d)",
+  "at": "recorder.c:298"
+ },
+ {
+  "id": "f532616",
+  "tr": "(açık pencere yok)",
+  "at": "recorder.c:309"
+ },
+ {
+  "id": "617cee8",
+  "tr": "Tam ekran",
+  "at": "recorder.c:310"
+ },
+ {
+  "id": "615b2d7",
+  "tr": "Bir pencere",
+  "at": "recorder.c:311"
+ },
+ {
+  "id": "7c7282f",
+  "tr": "Ekranda bir bölge seç...",
+  "at": "recorder.c:312"
+ },
+ {
+  "id": "55c5aee",
+  "tr": "Tam ekran %d (%dx%d)",
+  "at": "recorder.c:318"
+ },
+ {
+  "id": "9c43f28",
+  "tr": "Pencere: %.80s",
+  "at": "recorder.c:321"
+ },
+ {
+  "id": "0ac575c",
+  "tr": "Bölge (%dx%d)",
+  "at": "recorder.c:328"
+ },
+ {
+  "id": "1563f97",
+  "tr": "(mikrofon bulunamadı)",
+  "at": "recorder.c:339"
+ },
+ {
+  "id": "efb27d6",
+  "tr": "%s %s  —  VideoDownloader",
+  "at": "recorder.c:502"
+ },
+ {
+  "id": "4792b24",
+  "tr": "● KAYIT",
+  "at": "recorder.c:502"
+ },
+ {
+  "id": "d498bad",
+  "tr": "❚❚ DURAKLATILDI",
+  "at": "recorder.c:502"
+ },
+ {
+  "id": "815f5df",
+  "tr": "%s  ·  %s  ·  F9 bitir",
+  "at": "recorder.c:621"
+ },
+ {
+  "id": "05418aa",
+  "tr": "DURAKLATILDI",
+  "at": "recorder.c:621"
+ },
+ {
+  "id": "8d3b1a1",
+  "tr": "KAYDEDİLİYOR",
+  "at": "recorder.c:621"
+ },
+ {
+  "id": "9b0ff93",
+  "tr": "VideoDownloader kayıt",
+  "at": "recorder.c:639"
+ },
+ {
+  "id": "7ba6c9a",
+  "tr": "DURAKLAT",
+  "at": "recorder.c:644"
+ },
+ {
+  "id": "49f9ac9",
+  "tr": "BİTİR",
+  "at": "recorder.c:645"
+ },
+ {
+  "id": "31d7592",
+  "tr": "Duraklat / sürdür (F10)",
+  "at": "recorder.c:646"
+ },
+ {
+  "id": "ecddd27",
+  "tr": "Kaydı bitir (F9)",
+  "at": "recorder.c:646"
+ },
+ {
+  "id": "f839706",
+  "tr": "DEVAM ET",
+  "at": "recorder.c:654"
+ },
+ {
+  "id": "0055601",
+  "tr": "Bu bilgisayar için en akıcı kayıt yöntemi seçiliyor (yalnızca ilk kayıtta, birkaç saniye)...",
+  "at": "recorder.c:664"
+ },
+ {
+  "id": "f801976",
+  "tr": "Anlık tekrar kapalı.\\n\\nAçmak için Ekran kaydı sekmesinde Kalite menüsünden \\\"Anlık tekrar\\\"ı seç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir.",
+  "at": "recorder.c:724"
+ },
+ {
+  "id": "da3d0e7",
+  "tr": "Anlık tekrar %04d-%02d-%02d %02d.%02d.%02d.mp4",
+  "at": "recorder.c:730"
+ },
+ {
+  "id": "797bf95",
+  "tr": "Seçtiğin pencere artık açık değil. Kaynağı yeniden seç.",
+  "at": "recorder.c:743"
+ },
+ {
+  "id": "c98ba25",
+  "tr": "Kayıt başlatılamadı.",
+  "at": "recorder.c:753"
+ },
+ {
+  "id": "1ae8286",
+  "tr": "Kayıt yapılıyor. Bitirmek için F9'a bas (duraklatmak için F10).",
+  "at": "recorder.c:758"
+ },
+ {
+  "id": "3448484",
+  "tr": "Kayıt duraklatıldı. Devam etmek için F10.",
+  "at": "recorder.c:761"
+ },
+ {
+  "id": "5b3d3fa",
+  "tr": "Kayda devam edilemedi.",
+  "at": "recorder.c:763"
+ },
+ {
+  "id": "429c951",
+  "tr": "Kayda devam ediliyor.",
+  "at": "recorder.c:764"
+ },
+ {
+  "id": "92bde8e",
+  "tr": "Kayıt %04d-%02d-%02d %02d.%02d.%02d.mp4",
+  "at": "recorder.c:776"
+ },
+ {
+  "id": "77010b8",
+  "tr": "Kaydı nereye kaydedeyim?",
+  "at": "recorder.c:785"
+ },
+ {
+  "id": "3f8b83a",
+  "tr": "Kayıt dosyası hazırlanıyor...",
+  "at": "recorder.c:788"
+ },
+ {
+  "id": "f06ea30",
+  "tr": "■  BİTİR",
+  "at": "recorder.c:798"
+ },
+ {
+  "id": "4c6700e",
+  "tr": "KAYITLARI GÖSTER",
+  "at": "recorder.c:809"
+ },
+ {
+  "id": "df147c9",
+  "tr": "Kaydı başlat (F9). Kayıt sırasında küçük bir kontrol paneli görünür",
+  "at": "recorder.c:810"
+ },
+ {
+  "id": "839629f",
+  "tr": "Kaydı duraklat / sürdür (F10)",
+  "at": "recorder.c:811"
+ },
+ {
+  "id": "1869599",
+  "tr": "Kaydı bitir ve dosyayı kaydet (F9)",
+  "at": "recorder.c:812"
+ },
+ {
+  "id": "6917c9a",
+  "tr": "Tam ekran, bir monitör, seçilen bölge ya da tek pencere",
+  "at": "recorder.c:813"
+ },
+ {
+  "id": "acfd3fe",
+  "tr": "Saniyedeki kare sayısı: 60 akıcı görüntü, 30 daha küçük dosya",
+  "at": "recorder.c:814"
+ },
+ {
+  "id": "097cf0f",
+  "tr": "Görüntü kalitesi: yüksek kalite daha büyük dosya",
+  "at": "recorder.c:815"
+ },
+ {
+  "id": "914357d",
+  "tr": "Fare imleci videoda görünsün mü",
+  "at": "recorder.c:816"
+ },
+ {
+  "id": "c9468b4",
+  "tr": "Bilgisayardan çıkan sesi kaydet",
+  "at": "recorder.c:817"
+ },
+ {
+  "id": "a9f864e",
+  "tr": "Mikrofonu kaydet",
+  "at": "recorder.c:818"
+ },
+ {
+  "id": "18fa4ee",
+  "tr": "Hangi mikrofonun kullanılacağı",
+  "at": "recorder.c:819"
+ },
+ {
+  "id": "75005fd",
+  "tr": "Kayıtların kaydedileceği klasör",
+  "at": "recorder.c:820"
+ },
+ {
+  "id": "a420748",
+  "tr": "Kayıt bitince dosyanın nereye ve hangi adla kaydedileceği sorulsun mu",
+  "at": "recorder.c:821"
+ },
+ {
+  "id": "21dcac7",
+  "tr": "Kayıt başlayınca program simge durumuna küçülsün mü",
+  "at": "recorder.c:822"
+ },
+ {
+  "id": "bf57451",
+  "tr": "Kayıtları Kitaplık'ta göster",
+  "at": "recorder.c:823"
+ },
+ {
+  "id": "e16809b",
+  "tr": "GÖRÜNTÜ",
+  "at": "recorder.c:869"
+ },
+ {
+  "id": "6c42550",
+  "tr": "SES",
+  "at": "recorder.c:869"
+ },
+ {
+  "id": "be00347",
+  "tr": "KAYIT",
+  "at": "recorder.c:869"
+ },
+ {
+  "id": "3d7711e",
+  "tr": "Intel Quick Sync (akıcı 60 FPS)",
+  "at": "recorder.c:876"
+ },
+ {
+  "id": "76731e7",
+  "tr": "NVIDIA NVENC (akıcı 60 FPS)",
+  "at": "recorder.c:876"
+ },
+ {
+  "id": "5359d1f",
+  "tr": "AMD (akıcı 60 FPS)",
+  "at": "recorder.c:876"
+ },
+ {
+  "id": "efe5ed2",
+  "tr": "ekran kartıyla yakalama",
+  "at": "recorder.c:877"
+ },
+ {
+  "id": "fa72684",
+  "tr": "klasik (GDI)",
+  "at": "recorder.c:877"
+ },
+ {
+  "id": "1c33d71",
+  "tr": "Kayıt yöntemi: ilk kayıtta bu bilgisayara göre seçilir",
+  "at": "recorder.c:880"
+ },
+ {
+  "id": "26bbcd8",
+  "tr": "Kayıt yöntemi: klasik (GDI)%s",
+  "at": "recorder.c:881"
+ },
+ {
+  "id": "c9d1222",
+  "tr": " + NVIDIA kodlama",
+  "at": "recorder.c:881"
+ },
+ {
+  "id": "22dc0be",
+  "tr": "Kayıt yöntemi: %s + %s, %s",
+  "at": "recorder.c:885"
+ },
+ {
+  "id": "7e5509d",
+  "tr": "Masaüstü Çoğaltma",
+  "at": "recorder.c:885"
+ },
+ {
+  "id": "6cca0cd",
+  "tr": "NVIDIA kodlama",
+  "at": "recorder.c:886"
+ },
+ {
+  "id": "fddeb3c",
+  "tr": "İkisi birden açıksa sesler karıştırılır.",
+  "at": "recorder.c:889"
+ },
+ {
+  "id": "c76368b",
+  "tr": "Bilgisayar sesi: oyun, video, müzik vb.",
+  "at": "recorder.c:890"
+ },
+ {
+  "id": "fe621f0",
+  "tr": "F9: kaydı başlat / bitir      F10: duraklat / devam et      F8: son 30 saniyeyi kaydet (anlık tekrar)\\nAnlık tekrar: %s\\nKayıtlar varsayılan olarak kitaplıktaki \\\"Kayıtlar\\\" bölümünde toplanır. Kısayollar program küçültülmüşken ve oyun içindeyken de çalışır.",
+  "at": "recorder.c:895"
+ },
+ {
+  "id": "d740c15",
+  "tr": "AÇIK – arka planda hazır bekliyor",
+  "at": "recorder.c:898"
+ },
+ {
+  "id": "606031e",
+  "tr": "açık, başlatılıyor...",
+  "at": "recorder.c:898"
+ },
+ {
+  "id": "f2190c6",
+  "tr": "kapalı (Kalite menüsünden açabilirsin)",
+  "at": "recorder.c:898"
+ },
+ {
+  "id": "4fed9d9",
+  "tr": "Düşük – en küçük dosya (720p'ye küçültür)",
+  "at": "recorder.c:922"
+ },
+ {
+  "id": "2ac2384",
+  "tr": "Orta – önerilen (iyi görüntü, küçük dosya)",
+  "at": "recorder.c:923"
+ },
+ {
+  "id": "c494088",
+  "tr": "Yüksek – net görüntü (daha büyük dosya)",
+  "at": "recorder.c:924"
+ },
+ {
+  "id": "b0b4e8c",
+  "tr": "Çok yüksek – orijinale en yakın, hızlı sahnelerde bile bulanıklaşmaz (büyük dosya)",
+  "at": "recorder.c:925"
+ },
+ {
+  "id": "55b5fb0",
+  "tr": "Dosya biçimi: otomatik – en küçük dosya (HEVC/AV1, önerilen)",
+  "at": "recorder.c:927"
+ },
+ {
+  "id": "d47819a",
+  "tr": "Dosya biçimi: H.264 – her cihazda açılır (yaklaşık 2 kat büyük)",
+  "at": "recorder.c:928"
+ },
+ {
+  "id": "9ee4cc2",
+  "tr": "Anlık tekrar: oyunda F8'e basınca son 30 saniyeyi kaydet (arka planda sürekli hazır bekler)",
+  "at": "recorder.c:930"
+ },
+ {
+  "id": "5a75525",
+  "tr": "Kayıt bitince daha da küçült (AV1, arka planda; kayıt/oyun sırasında bekler)",
+  "at": "recorder.c:931"
+ },
+ {
+  "id": "5f727ad",
+  "tr": "Anlık tekrar açık: oyunda F8'e basınca son 30 saniye Kayıtlar klasörüne kaydedilir.",
+  "at": "recorder.c:935"
+ },
+ {
+  "id": "8dbc291",
+  "tr": "Anlık tekrar kapatıldı.",
+  "at": "recorder.c:935"
+ },
+ {
+  "id": "1ee47ea",
+  "tr": "Kayıt oluşturulamadı.\\n\\nAyrıntı:\\n%.1100s",
+  "at": "recorder.c:964"
+ },
+ {
+  "id": "7f0f4bb",
+  "tr": "Kayıt oluşturulamadı.",
+  "at": "recorder.c:965"
+ },
+ {
+  "id": "8845bb8",
+  "tr": "Son %d saniye kaydedildi: %s",
+  "at": "recorder.c:971"
+ },
+ {
+  "id": "bb53da5",
+  "tr": "Anlık tekrar kaydedilemedi.",
+  "at": "recorder.c:972"
+ },
+ {
+  "id": "927ddbc",
+  "tr": "Kayıt kaydedildi: %s",
+  "at": "recorder.c:978"
+ },
+ {
+  "id": "a1b046e",
+  "tr": "Bu kayıt yöntemi desteklenmedi; başka bir yöntemle kaydediliyor.",
+  "at": "recorder.c:1034"
+ },
+ {
+  "id": "3548a6e",
+  "tr": "Ekran kartıyla yakalama koptu; kayıt klasik yöntemle sürüyor. (Oyunu \\\"kenarlıksız pencere\\\" moduna almak en iyi sonucu verir.)",
+  "at": "recorder.c:1044"
+ },
+ {
+  "id": "fc472ee",
+  "tr": "Görüntü kaynağı değişti (ör. oyun tam ekrana geçti); kayıt kaldığı yerden sürüyor.",
+  "at": "recorder.c:1045"
+ },
+ {
+  "id": "af860dd",
+  "tr": "%.240s (paylaşım).mp4",
+  "at": "shrink.c:198"
+ },
+ {
+  "id": "04615f0",
+  "tr": "%.240s (paylaşım %d).mp4",
+  "at": "shrink.c:199"
+ },
+ {
+  "id": "a6ff4c2",
+  "tr": "Paylaşım kopyası hazırlanıyor (H.264 MP4)... %%%d",
+  "at": "shrink.c:287"
+ },
+ {
+  "id": "020ac5b",
+  "tr": "Videolar küçültülüyor (AV1): %d / %d  ·  %%%d   –  arka planda, bilgisayarı yavaşlatmadan",
+  "at": "shrink.c:288"
+ },
+ {
+  "id": "34345c4",
+  "tr": "Video küçültülüyor (AV1)... %%%d   –  arka planda, bilgisayarı yavaşlatmadan",
+  "at": "shrink.c:289"
+ },
+ {
+  "id": "e64456c",
+  "tr": "Paylaşım kopyası hazır ve panoya kopyalandı: WhatsApp, Discord ya da e-postaya Ctrl+V ile yapıştırabilirsin. Her bilgisayarda ek ayar gerekmeden açılır.",
+  "at": "shrink.c:303"
+ },
+ {
+  "id": "d5dee40",
+  "tr": "Küçültme bitti. Kazanılan yer: %s. %d dosya küçültülemedi (açık olabilir).",
+  "at": "shrink.c:308"
+ },
+ {
+  "id": "8fe59ab",
+  "tr": "Küçültme bitti. Kazanılan yer: %s.",
+  "at": "shrink.c:309"
+ },
+ {
+  "id": "369eafc",
+  "tr": "Dosyalar zaten verimli sıkıştırılmış, değiştirilmedi.",
+  "at": "shrink.c:310"
+ },
+ {
+  "id": "8287de3",
+  "tr": "Yapay zeka modeli indirilemedi. Tekrar denediğinde kaldığı yerden devam eder.",
+  "at": "upscale.c:113"
+ },
+ {
+  "id": "cc7f8a0",
+  "tr": "Yapay zeka modeli indirildi ama açılamadı.",
+  "at": "upscale.c:122"
+ },
+ {
+  "id": "f0bf397",
+  "tr": "Video okunamadı.",
+  "at": "upscale.c:157"
+ },
+ {
+  "id": "946aea2",
+  "tr": "Geçici klasör yazılamadı.",
+  "at": "upscale.c:176"
+ },
+ {
+  "id": "89ac879",
+  "tr": "Videodan kare alınamadı.",
+  "at": "upscale.c:212"
+ },
+ {
+  "id": "8867fad",
+  "tr": "Yapay zeka büyütmesi çalışmadı (ekran kartı Vulkan desteklemiyor olabilir).\\n\\n%.200s",
+  "at": "upscale.c:219"
+ },
+ {
+  "id": "67761c7",
+  "tr": "4K video kodlanamadı.",
+  "at": "upscale.c:232"
+ },
+ {
+  "id": "e65b625",
+  "tr": "Parçalar birleştirilemedi.",
+  "at": "upscale.c:256"
+ },
+ {
+  "id": "e89ad7f",
+  "tr": "Yapay zeka modeli indiriliyor (Real-ESRGAN, yalnızca ilk seferde)... %%%d",
+  "at": "upscale.c:271"
+ },
+ {
+  "id": "6236a36",
+  "tr": "4K'ya yükseltiliyor (yapay zeka)... %%%d  ·  kalan yaklaşık %d sa %d dk",
+  "at": "upscale.c:274"
+ },
+ {
+  "id": "a57fb88",
+  "tr": "4K'ya yükseltiliyor (yapay zeka)... %%%d  ·  kalan yaklaşık %d dk",
+  "at": "upscale.c:275"
+ },
+ {
+  "id": "08406b1",
+  "tr": "4K video birleştiriliyor...",
+  "at": "upscale.c:278"
+ },
+ {
+  "id": "dc35870",
+  "tr": "4K'ya yükseltme durduruldu.",
+  "at": "upscale.c:280"
+ },
+ {
+  "id": "218b512",
+  "tr": "4K'ya yükseltme yapılamadı.",
+  "at": "upscale.c:281"
+ },
+ {
+  "id": "d09a9dc",
+  "tr": "4K video hazır: orijinalin yanına \\\"(4K)\\\" adıyla kaydedildi.",
+  "at": "upscale.c:285"
+ },
+ {
+  "id": "74b9469",
+  "tr": "Şu anda başka bir video 4K'ya yükseltiliyor. Bitmesini bekle ya da sağ tık menüsünden durdur.",
+  "at": "upscale.c:290"
+ },
+ {
+  "id": "675fe4c",
+  "tr": "Bu video zaten 4K ya da daha büyük.",
+  "at": "upscale.c:294"
+ },
+ {
+  "id": "665a639",
+  "tr": "yaklaşık %d saat",
+  "at": "upscale.c:302"
+ },
+ {
+  "id": "e4f2853",
+  "tr": "yaklaşık %d dakika",
+  "at": "upscale.c:302"
+ },
+ {
+  "id": "7995f1b",
+  "tr": "%ls  (%dx%d, %d kare)\\nTahmini süre: %ls (ekran kartına göre değişir)\\n\\nYapay zeka (Real-ESRGAN) her kareyi tek tek büyütür ve ayrıntıları tahmin ederek netleştirir. Sonuç orijinalin yanına \\\"(4K)\\\" adıyla ayrı bir dosya olarak kaydedilir; orijinal değişmez.\\n\\n%ls\\n\\nBu iş ekran kartını yoğun kullanır ve uzun sürebilir; ilerleme ve kalan süre alttaki durum çubuğunda görünür. Oyun ya da ekran kaydı sırasında kendiliğinden bekler.%ls\\n\\nBaşlatılsın mı?",
+  "at": "upscale.c:304"
+ },
+ {
+  "id": "b9ae189",
+  "tr": "Mod: En iyi kalite. Gerçek çekimlerde en doğal sonucu verir ama çok yavaştır. Kısa videolar için önerilir.",
+  "at": "upscale.c:311"
+ },
+ {
+  "id": "e9523d4",
+  "tr": "Mod: Hızlı. Birkaç kat daha hızlıdır; çizgi film ve oyun görüntülerinde çok iyi, gerçek çekimlerde biraz \\\"boyanmış\\\" görünebilir.",
+  "at": "upscale.c:312"
+ },
+ {
+  "id": "a761f1f",
+  "tr": "\\n\\nİlk kullanımda yapay zeka modeli bir kez indirilir (yaklaşık 45 MB).",
+  "at": "upscale.c:313"
+ },
+ {
+  "id": "8eee428",
+  "tr": "4K'ya yükseltme başlıyor...",
+  "at": "upscale.c:319"
+ },
+ {
+  "id": "7198c83",
+  "tr": "Yapay zeka modeli indiriliyor (yalnızca ilk seferde)...",
+  "at": "upscale.c:319"
+ },
+ {
+  "id": "1ed819d",
+  "tr": "EVET",
+  "at": "util.c:275"
+ },
+ {
+  "id": "5c9345d",
+  "tr": "GÖSTER",
+  "at": "util.c:275"
+ },
+ {
+  "id": "2dfaaf8",
+  "tr": "Tamam",
+  "at": "util.c:382"
+ },
+ {
+  "id": "90d6947",
+  "tr": "HAYIR",
+  "at": "util.c:382"
+ },
+ {
+  "id": "63293a3",
+  "tr": "GİZLE",
+  "at": "util.c:382"
+ },
+ {
+  "id": "d10bbf5",
+  "tr": "VideoDownloader beklenmedik şekilde kapandı.",
+  "at": "hata.c"
+ },
+ {
+  "id": "bd894bd",
+  "tr": "VideoDownloader bir süre yanıt vermedi.",
+  "at": "hata.c"
+ },
+ {
+  "id": "6f347fc",
+  "tr": "Bu hatayı geliştiriciye bildirelim mi?",
+  "at": "hata.c"
+ },
+ {
+  "id": "3ec6e22",
+  "tr": "Önceki oturumda bildirilmemiş hatalar var.",
+  "at": "hata.c"
+ },
+ {
+  "id": "cf96816",
+  "tr": "Sorunu düzeltebilmemiz için geliştiriciye teknik bir rapor gönderilsin mi?\\n\\nRaporda program sürümü, Windows ve ekran kartı bilgisi ile hata anındaki program durumu bulunur; dosya adları ve video bağlantıları da yer alabilir. Videoların ve kişisel dosyaların gönderilmez.",
+  "at": "hata.c"
+ },
+ {
+  "id": "6a23eb2",
+  "tr": "Gönder",
+  "at": "hata.c"
+ },
+ {
+  "id": "fdc891a",
+  "tr": "Gönderme",
+  "at": "hata.c"
+ },
+ {
+  "id": "613ba97",
+  "tr": "Bu soruyu bir daha sorma (seçimim hatırlansın)",
+  "at": "hata.c"
+ },
+ {
+  "id": "a855aee",
+  "tr": "Raporu gizle",
+  "at": "hata.c"
+ },
+ {
+  "id": "112a1d0",
+  "tr": "Raporda ne var?",
+  "at": "hata.c"
+ },
+ {
+  "id": "1815b49",
+  "tr": "\\n+ hata anındaki program belleğinin küçük bir kesiti (minidump)",
+  "at": "hata.c"
+ },
+ {
+  "id": "87d6353",
+  "tr": "Gönderilmemiş rapor sayısı: %d",
+  "at": "hata.c"
+ },
+ {
+  "id": "c48681e",
+  "tr": "Göndermeden önce sor",
+  "at": "hata.c"
+ },
+ {
+  "id": "c5bd8b8",
+  "tr": "Sormadan gönder",
+  "at": "hata.c"
+ },
+ {
+  "id": "bd95619",
+  "tr": "Hata raporları klasörünü aç",
+  "at": "hata.c"
+ },
+ {
+  "id": "61e1836",
+  "tr": "Hata raporları",
+  "at": "hata.c"
+ },
+ {
+  "id": "f74d02a",
+  "tr": "Yapay zeka ile netleştirme açık (NVIDIA RTX): %dp → %dp",
+  "at": "player.c"
+ },
+ {
+  "id": "34d1d65",
+  "tr": "Yapay zeka ile netleştirme açık (NVIDIA RTX)",
+  "at": "player.c"
+ },
+ {
+  "id": "d2e183b",
+  "tr": "Netleştirme açık (ekran kartı)",
+  "at": "player.c"
+ },
+ {
+  "id": "4d96a93",
+  "tr": "Netleştirme kapalı",
+  "at": "player.c"
+ }
+]

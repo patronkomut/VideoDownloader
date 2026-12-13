@@ -1,0 +1,140 @@
+1f47bd2 Atajos del reproductor
+72e825a Espacio\tReproducir / pausar
+7b694e6 ← / →\tAtrás / adelante 10 segundos (60 segundos con Mayús)
+bc113e8 ↑ / ↓\tSubir / bajar el volumen 5
+8217fd6 [ / ]  o  - / +\tMás lento / más rápido
+10d3ea8 Retroceso\tVolver a velocidad 1x
+f76520d F  ·  Esc\tPantalla completa  ·  salir de pantalla completa
+d4182ee N  ·  P\tVideo siguiente  ·  anterior
+b2d6522 M  ·  R  ·  L  ·  V\tSilencio  ·  repetir  ·  mostrar/ocultar lista  ·  subtítulos
+60c1dfa Grabación de pantalla
+aa6d496 Un grabador de pantalla al estilo de Bandicam. Las grabaciones usan el codificador por hardware de tu tarjeta gráfica: 60 fps fluidos y archivos pequeños. En la primera grabación el programa elige solo el mejor método para tu equipo.
+5f110ef Fuente\tPantalla completa (cuál, si tienes varios monitores), una sola ventana o una zona que eliges con el ratón.
+3fdd62d FPS\t60 para imagen fluida, 30 para archivos más pequeños.
+1155f4b Calidad\tBaja (reduce a 720p, archivo más pequeño), Media (recomendada), Alta (la más nítida).
+9e28c5a Audio\tEl sonido del equipo y el micrófono se activan por separado; eliges el micrófono de la lista.
+c122bf2 F9\tIniciar / detener la grabación. Funciona aunque el programa esté minimizado.
+bbf5854 F10\tPausar / continuar. Las partes en pausa no entran en el video.
+d243e41 Durante la grabación, un pequeño panel arriba de la pantalla muestra el tiempo y el tamaño. Al terminar, el archivo aparece en Biblioteca > Grabaciones.
+427c154 Grabar juegos
+7cc1884 Los juegos se capturan con Windows Graphics Capture (el método que usa OBS). Aunque el juego pase a pantalla completa o cambie su resolución o el HDR, la grabación no se corta; la imagen se detiene un instante y sigue en el mismo archivo.
+2ff2ade Para el mejor resultado, pon el modo de pantalla del juego en \"Ventana sin bordes\" (Borderless). En GTA 5: Ajustes > Gráficos > Tipo de pantalla > Ventana sin bordes.
+7ac2822 Para grabar solo el juego, elige su ventana en Fuente > Una ventana; las notificaciones y el escritorio no salen en la grabación.
+61a5684 Editor
+91e8a4f Un editor al estilo de Camtasia con cuatro pistas: Texto, Capa (logo, imagen, video pequeño), Video y Música. También puedes empezar haciendo clic derecho en un video de la biblioteca y eligiendo \"Añadir al editor\".
+b9035f4 Añadir\tCon los botones Video, Música, Texto y Capa de arriba añades archivos o texto.
+7029efd Edición\tArrastra los clips en la línea de tiempo; tira de los bordes para recortar. La línea roja es la posición de reproducción; haz clic en la línea de tiempo para moverla.
+672e368 Propiedades\tAl seleccionar un clip, el panel derecho abre ajustes por pestañas: velocidad, volumen, fundidos, color, recorte, posición, tamaño, fuente y más. Los cambios se ven al instante en la vista previa.
+54fcb7f Clic derecho\tEn un clip: dividir, copiar, pegar, duplicar, separar el audio, congelar fotograma, eliminar. En la regla: poner marcador, ajustar todo el proyecto.
+336a143 Proyecto\tGuarda el proyecto y ábrelo más tarde donde lo dejaste.
+da82e75 Exportar\tMP4 (1080p, 720p, 4K), H.265 (mitad de tamaño), AV1, GIF o solo MP3. Con tarjeta gráfica la exportación es mucho más rápida. En cortes sin efectos, \"Sin pérdida e instantáneo\" guarda en segundos sin perder nada de calidad.
+c8970ab Movimiento\tEn la pestaña Imagen del clip, elige Movimiento = \"Personalizado\" y ajusta el zoom/desplazamiento al inicio y al final (fotogramas clave).
+e86e87e Pantalla verde\tHaz clic en la capa y pon \"Quitar el fondo\" = Pantalla verde. En pausa, la vista previa muestra el resultado real.
+f83af3f Editor profesional (Shotcut)
+3e3c4cd Para proyectos más grandes está conectado Shotcut, gratuito y de código abierto: pistas de video y audio ilimitadas, fotogramas clave en cada ajuste, cientos de efectos, corrección de color y subtítulos automáticos a partir del habla. Con \"Abrir en el editor profesional\" del menú Proyecto, tu proyecto (clips, música, capas, textos) pasa a Shotcut. También puedes abrirlo con clic derecho sobre un video de la biblioteca. Se descarga una sola vez (unos 190 MB). Para subtítulos automáticos en Shotcut usa Subtítulos > Voz a texto (Speech to Text).
+2f6a210 Atajos del editor
+0ac36d2 S  ·  T  ·  M\tDividir en la línea roja  ·  añadir texto  ·  poner marcador
+b7ae02f Supr\tEliminar el clip seleccionado
+4da423d Ctrl+Z  ·  Ctrl+Y\tDeshacer  ·  rehacer
+6b79e9a Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\tCopiar  ·  pegar  ·  duplicar
+b2a08c7 Ctrl+S\tGuardar proyecto
+0b44f0b ← / →\t1 segundo (5 segundos con Mayús, 1 fotograma con Ctrl)
+781c0bc ,  ·  .\tUn fotograma atrás  ·  adelante
+c2eb844 Inicio  ·  Fin  ·  Z\tAl principio  ·  al final  ·  ajustar todo el proyecto
+bda8208 Ctrl + rueda\tAcercar / alejar la línea de tiempo
+aad1b65 ¿Dónde están los archivos?
+66fdc2c Videos\t%V
+2fb1d47 Listas de reproducción\t%P
+ad05561 Grabaciones de pantalla\t%R  (se puede cambiar en la Biblioteca)
+dfda865 Salidas del editor\t%E
+7bff6b3 El programa no necesita instalación; es un único archivo .exe. En el primer inicio extrae las herramientas necesarias en su propia carpeta y añade un acceso directo al menú Inicio.
+8c62415 Guía
+bc0cb71 Primer inicio: descargando las herramientas del programa... %d%%  (%d / %d MB). Esto solo se hace una vez.
+a3f37d6 No se pudo obtener información de actualización (comprueba la conexión a internet).
+922928d No se pudo descargar la nueva versión o llegó dañada. Se volverá a intentar más tarde.
+54fef9f No se pudo escribir la nueva versión en el disco (la carpeta puede estar protegida o el disco lleno).
+18488a4 No se pudo escribir la nueva versión en el disco.
+a602af0 Todavía no se ha configurado el origen de las actualizaciones.
+ca2f141 Ya se están buscando actualizaciones...
+4071dc4 Buscando actualizaciones...
+324ccc8 No se pudo iniciar la nueva versión. El programa lo intentará de nuevo la próxima vez.
+8e2b64b El programa está actualizado (versión %s).
+b7f3881 No se pudieron buscar actualizaciones.
+3cae0a3 VideoDownloader %ls está listo. La nueva versión se abrirá la próxima vez que inicies el programa.
+dd2fe01 Hay una nueva versión de VideoDownloader lista: %ls\n\n%ls%ls¿Reiniciar ahora y pasar a la nueva versión?\n(Si dices No, se cambiará la próxima vez que lo abras.)
+684a52b Primero termina la grabación, las descargas o la exportación; después basta con cerrar y abrir el programa.
+14409b6 VideoDownloader se actualizó a la versión %s.
+f6223bf El origen de descarga no está configurado.
+728cd5d Primer inicio: descargando las herramientas del programa...
+8a5e7bc No se pudieron descargar las herramientas del programa. Comprueba la conexión a internet y vuelve a abrir el programa.
+0e17ca9 La información del paquete no es válida.
+ddf8cb7 No se pudo escribir en la carpeta temporal.
+68a8f1e Las herramientas del programa no se pudieron descargar o llegaron dañadas. Comprueba la conexión a internet y vuelve a abrir el programa.
+032ed29 Primer inicio: extrayendo las herramientas del programa...
+8daf748 Todo
+872c1fd Listas de reproducción
+996b155 Grabaciones
+bf386a0 Editados
+1d8f5a5 Fecha de alta
+94b6931 Nombre
+6e8191e No hay ningún video para reproducir.
+c16bc15 Esta lista de reproducción no tiene videos.
+a16d876 %d video(s) movido(s) a la lista \"%.150s\".
+26e8bc1 Nombre de la lista (si ya existe, se añaden a ella):
+0069920 Primero selecciona lo que quieres eliminar.
+f1ea1a3 ¿Eliminar la lista \"%.200s\" y sus %d video(s)?\n\nSe moverán a la Papelera de reciclaje.
+65b3c16 ¿Eliminar \"%.200s\"?\n\nSe moverá a la Papelera de reciclaje.
+552c962 ¿Eliminar los %d elemento(s) seleccionado(s)?\n\nSe moverán a la Papelera de reciclaje.
+fe1e4ff Eliminado (en la Papelera de reciclaje).
+d5ee08f Algunos elementos no se pudieron eliminar.
+1a86700 Nuevo nombre:
+61fc066 Ya existe una lista con ese nombre.
+b914e5e No se pudo cambiar el nombre.
+fd38f08 Lista de reproducción: %s\n\nNúmero de videos: %d\nDuración total: %s\nTamaño total: %s\nUbicación: %s
+3425c06 %s\n\nDuración: %s\nTamaño: %s\nResolución: %dx%d\nFotogramas por segundo: %s fps\nCódec: %s\nCanal: %s\nAñadido: %02d.%02d.%04d %02d:%02d\nOrigen: %s\nUbicación: %s
+58a377a Video (descargas)
+da83e5f + Nueva lista de reproducción...
+9a6eb0d El programa aún se está preparando; inténtalo de nuevo en unos segundos.
+5f61ebd %d video(s) se recomprimirán en el formato más eficiente (AV1). La imagen se ve casi igual y el archivo suele quedarse en la mitad o menos. Los archivos que ya son eficientes no se tocan.\n\nSe hace en segundo plano con la prioridad más baja; puedes seguir usando el equipo. Si empieza una grabación de pantalla, la compresión espera.\n\nLos archivos originales se envían a la Papelera de reciclaje (puedes recuperarlos si quieres).\n\n¿Continuar?
+d8ef591 Compresión en cola. Se hará en segundo plano.
+1fffd9a Abrir lista
+d6075b4 Reproducir todo
+6025c18 Reproducir
+5d02e1b Reproducir solo lo seleccionado
+22c2315 Añadir lo seleccionado al editor
+03b3db7 Añadir al editor
+16781c6 Abrir en el editor profesional (Shotcut)
+d1833c8 Guardar lo seleccionado para compartir (se abre en cualquier equipo sin ajustes)
+b0d22fc Guardar para compartir (se abre en cualquier equipo sin ajustes)
+66a5133 Detener el escalado a 4K
+3f7d9c2 Rápido (bueno para juegos, dibujos animados, grabaciones de pantalla)
+d09b8a8 Mejor calidad (solo para videos de 720p o menos; demasiado lento para este video)
+b392f7b Mejor calidad (para imágenes reales, muy lento)
+57b77c0 Escalar a 4K (IA)
+d778aa8 Comprimir lo seleccionado (ocupa menos espacio)
+32d72c2 Comprimir el archivo (ocupa menos espacio)
+ed54db9 Mostrar detalles
+e400a0e Mostrar en la carpeta
+3af9b25 Abrir su carpeta
+5e0cd6f Copiar la dirección del enlace
+6636513 Abrir el enlace en el navegador
+c2f94c7 Unir lo seleccionado en una lista
+ea23503 Unir con otra lista
+4d6d2d0 Mover lo seleccionado a una lista
+b26ddf0 Mover a lista de reproducción
+d06298c Cambiar nombre...
+9cc1899 Eliminar lo seleccionado
+08762e7 Eliminar...
+81702d3 Preparando una copia para compartir (H.264 MP4)... Al terminar, el archivo se muestra en su carpeta y se copia al portapapeles.
+a27195f Enlace copiado al portapapeles.
+74112cd Nueva lista
+3bc1c98 Ordenar: %s  ▾
+e5cd992 Nada coincide con la búsqueda.
+7157cef Esta lista no tiene videos.
+cd36945 Aún no hay grabaciones. Tus grabaciones de pantalla se reunirán aquí.
+3a45aeb Aún no hay videos editados.
+16e2b54 Aquí no hay nada. Copia un enlace de video en el navegador y pulsa \"Pegar enlace\" (o Ctrl+V).
+c535802 En cola
+0cf0c04 En pausa
+c1679e0 Error: %s
+3d8519b Iniciando...

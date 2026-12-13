@@ -1,0 +1,140 @@
+04c7ee8 Automatisch herkennen
+fc74322 Kan geen verbinding maken met internet.
+437be53 Kan het bestand niet schrijven.
+0fccf71 Kan het spraakherkenningsmodel niet downloaden. Bij een nieuwe poging gaat het verder waar het gebleven was.
+806eba8 Kan het geluid van de video niet lezen.
+eec42f8 Kan de spraak niet uitschrijven (code %d).
+6741b6a Er is geen duidelijke spraak in de video gevonden.
+ac0f336 Spraakherkenningsmodel downloaden (alleen de eerste keer)... %d%%
+011c194 Automatische ondertiteling: geluid voorbereiden...
+fe5c13d Automatische ondertiteling: spraak uitschrijven... %d%%
+e9c415d Automatische ondertiteling gestopt.
+89bffa6 Automatische ondertiteling mislukt.
+304351d Automatische ondertiteling toegevoegd: %d regels, op een aparte tekstspoor. Klik op een ondertitel om verkeerde woorden te verbeteren.
+c950547 Voeg eerst een video met spraak toe aan de tijdlijn.
+113ab05 Automatische ondertiteling werkt met de professionele video-engine. Zet \"Professionele video-engine\" aan in het menu Project.
+a7e618f Automatische ondertiteling schrijft spraak uit op deze computer (er wordt niets naar internet gestuurd). Meer dan 90 talen worden herkend.\n\nHiervoor wordt eenmalig een spraakherkenningsmodel gedownload (ongeveer %d MB).%s\n\nNu downloaden?
+e7daed2 \nDit is het nauwkeurigste model; bij een trage verbinding kan het even duren.
+b7d7073 Kan geen tijdelijk bestand schrijven.
+278b9e5 Automatische ondertiteling gestart...
+40e9832 Microfoon
+4c926cd Beste
+cbabb7d Geen
+9550c2d Engels
+9274d5a Type:  %s  ▾
+16cf970 Afspeellijst
+e3aa80f Losse video
+6820af0 Formaat:  %s  ▾
+c012823 Audio (MP3)
+dfbe2b0 Video (MP4)
+62fa86c Kwaliteit:  %s  ▾
+bc198e7 Ondertitels:  %s  ▾
+201c793 Opslaan in:  %.60s  ▾
+8fbab61 Opties  ▾
+54df88e   Link plakken
+93df6ce Downloadt de videolink die je in je browser hebt gekopieerd: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo en meer dan 1800 sites (Ctrl+V)
+a67c7e2 Verkleinen na download, reclame verwijderen, sites met inloggen, gelijktijdige downloads
+2be79d4 Als de link in een afspeellijst staat: alleen deze video of de hele afspeellijst
+4a2a6d9 Video (MP4) of alleen audio (MP3)
+4e3fbb0 Beste: de hoogste resolutie van de video en 60 fps. Een lagere keuze geeft een kleiner bestand
+0a71131 Download ook ondertitels in jouw taal en/of Engels, indien beschikbaar
+d69d658 Map waarin gedownloade bestanden worden opgeslagen
+b36be45 Losse video  (alleen die video, ook als de link een afspeellijst bevat)
+665c7e9 Afspeellijst  (de hele lijst)
+2f3d8ee Alleen audio (MP3)
+f38bdec Verkleinen na download (uit in compatibel formaat: AV1 opent mogelijk niet op deze of andere computers)
+2d86f87 Verkleinen na download – kleinste bestand (AV1, op de achtergrond; laat al efficiënte bestanden met rust)
+987b1bc Automatisch (deze computer kan AV1 afspelen: kleinste bestand)
+640e846 Automatisch (deze computer kan geen AV1 afspelen: H.264, opent overal)
+7535667 Opent op elke computer (H.264 + AAC, als je het naar anderen stuurt)
+4b605ab Altijd de kleinste (AV1; sommige computers hebben een extensie nodig)
+807ace3 Gratis AV1-ondersteuning aan Windows toevoegen (Microsoft Store)...
+5276f20 Videoformaat
+fd1d65e YouTube: sponsor-/reclamedelen uit de video verwijderen (SponsorBlock)
+f9c2598 Opgeslagen aanmelding gebruiken voor sites met inloggen (ingebouwd inloggen, Firefox, Edge, Chrome)
+253549a Inloggen op een site (ingebouwde browser)...
+5caaaf7 Cookiebestand laden (cookies.txt)...
+2b36709 Opgeslagen aanmeldingen vergeten
+f7f0010 1 download tegelijk (na elkaar)
+a58c879 %d downloads tegelijk
+c4116ad Programma automatisch bijwerken
+9577d3a Nu naar updates zoeken  (versie %s)
+1a69769 Aanmelding opgeslagen. Video's waarvoor je moet inloggen, worden nu met deze sessie gedownload.
+10d9d9f Cookiebestand (*.txt)\0*.txt\0Alle bestanden\0*.*\0
+ad45062 Cookiebestand geladen.
+ab8c93c Kan het bestand niet kopiëren.
+f2118a5 Opgeslagen cookiebestand verwijderd. (Je kunt ook uitloggen bij de site in het inlogvenster om die sessie te beëindigen.)
+8293802 Huidig: %s
+6465585 Map openen
+5286b95 Andere map kiezen...
+62fc6e7 Standaard herstellen (Video's\\VideoDownloader)
+ea1533c Kies de map voor losse video's en audio:
+09245a9 %s%d%%  ·  %.24s  ·  nog %.24s
+119f4ca Omzetten naar MP3...
+470bb66 Beeld en geluid samenvoegen...
+b808882 Op dit adres staat geen video (pagina niet gevonden). Controleer de link.
+8d9846d Voor deze video moet je inloggen. Log in op de site in de browser waarin je hem bekijkt (Firefox werkt het best), sluit de browser en druk op OPNIEUW.
+cb3aa93 Op deze pagina is geen downloadbare video gevonden. Probeer de link van de eigen pagina van de video.
+8f57a00 De site heeft de download geblokkeerd. Druk over een tijdje op OPNIEUW.
+203ea3d Deze video is niet beschikbaar in jouw land.
+63edc65 De verbinding is verbroken. Controleer je internet.
+58fdd2d Deze video is kopieerbeveiligd (DRM). Hij mag niet worden gedownload; ook een schermopname toont beveiligde video zwart.
+b5a86bc Je bent niet verbonden met internet.
+2bbec63 Downloader bijwerken...
+5948839 Kan de downloader niet starten. Mogelijk blokkeert een antivirusprogramma hem.
+ba72be0 De site is beveiligd, verbinden als een browser...
+3e3caef ingebouwd inloggen
+88991b9 Inloggen vereist: je %s-sessie wordt geprobeerd...
+7a4bb28 Afspeellijst gedownload, maar sommige video's konden niet worden gedownload (%.200s).
+aa9a5db Download voltooid: %.200s
+aca01f0 Download geannuleerd.
+3194bd3 Voor deze video moet je inloggen.\n\nWil je in het programma zelf inloggen op de site? Log in met je eigen account in het venster dat opent en druk dan op \"Ik ben ingelogd\"; de download start vanzelf opnieuw.\n\n(Edge en Chrome vergrendelen hun sessiegegevens zolang ze open zijn, dus die kunnen niet direct worden gelezen. Dit venster werkt los van elke browser; je hoeft maar één keer in te loggen.)
+8fef892 Aanmelding opgeslagen. Download wordt opnieuw geprobeerd.
+fb21be4 Een download kon niet worden voltooid. Je kunt het opnieuw proberen met \"OPNIEUW\" in de rij.
+8f7bb38 Dit is geen videolink.\n\nKopieer in je browser de link uit de adresbalk van de video (begint met https://).
+1be4f01 Er staan te veel downloads in de wachtrij. Wacht even.
+2fdcb4d Deze link is geen afspeellijst.\n\nKies \"Losse video\" in het menu \"Type\" om één video te downloaden.
+c413ba9 Dit is een afspeellijstlink.\n\nKies \"Afspeellijst\" in het menu \"Type\" om de hele lijst te downloaden.
+1820b4d Download toegevoegd aan de wachtrij.
+9861a62 Het programma wordt nog voorbereid, wacht een paar seconden.
+4c2cab1 Er staat geen videolink op het klembord.\n\nKopieer in je browser de link uit de adresbalk van de video (Ctrl+C) en druk dan op \"Link plakken\".
+d0ea5dd Wit
+e436489 Geel
+b277684 Rood
+8b21dae Groen
+6461184 Blauw
+b95ff2a Zwart
+21bce35 Linksboven
+a845a5e Midden boven
+d5a18d5 Rechtsboven
+f964648 Midden links
+e3ee141 Midden
+757ada1 Midden rechts
+6be87ae Linksonder
+4bd7ca9 Midden onder
+3e4b5c2 Rechtsonder
+b6328e4 Overvloeien
+74c583d Vervagen naar zwart
+458a28b Vervagen naar wit
+72d10b2 Oplossen
+8b0e55d Vegen naar links
+b4b5a58 Vegen naar rechts
+13f925f Schuiven naar links
+c795b27 Schuiven naar rechts
+dd44f78 Schuiven naar boven
+19d80ca Cirkel openen
+7cecd24 Inzoomen
+dbb679c Radiaal vegen
+d73ab71 Zacht naar links
+c4f7488 Zwart-wit
+5d87473 Sepia
+d2acb3c Filmisch
+4bdbc2a Levendig
+eceabee Vintage
+80292b4 Warm
+6841b68 Koel
+222b07e Dramatisch
+196598a Cross-proces
+0c1f961 Arial (vet)
+9c56200 Verdana (vet)
+130c156 Times (vet)

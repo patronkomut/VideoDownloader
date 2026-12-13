@@ -1,0 +1,140 @@
+af7be66 VIDEOCLIP
+c076519 MUZIEK
+ad09bb3 TEKST
+2366994 LAAG
+179e7ae EIGENSCHAPPEN
+02393f8 Klik op een clip in de tijdlijn; de instellingen verschijnen hier.\n\nRand slepen: inkorten  ·  Clip slepen: verplaatsen\nS: knippen  ·  Delete: verwijderen  ·  Ctrl+C / V / D\nSpatie of K / L: pauze / afspelen\nJ: 1 s terug  ·  , en . : beeld voor beeld\nM: markering  ·  Z: alles passend\nCtrl + scrollwiel: zoomen\nCtrl+Z / Ctrl+Y: ongedaan maken / opnieuw\nCtrl+S: project opslaan
+b92f262 In beeld %s
+d2edfd9 Uit de bron %s – %s  ·  %s
+386da6f Begint op %s  ·  %s
+dbcb4c3 In beeld %s – %s
+152ed71 Keyframe: slaat de waarde van deze instelling op bij de rode lijn. Verander je de waarde op een ander moment, dan loopt de instelling geleidelijk tussen beide keyframes. Klik nogmaals om de keyframe te wissen.
+a71f137 Voeg eerst minstens één video of foto toe aan de tijdlijn.
+9d86abe volgens de eerste clip
+8291cac MP4 – bronkwaliteit (%dx%d)
+ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
+966e141 MP4 – 720p (klein bestand)
+b480deb MP4 – H.265 (half zo groot, nieuwere apparaten)
+df63b75 Bronkwaliteit
+f00cfcf MP4 – AV1 (kleinste bestand; geschikt voor YouTube, exporteren duurt langer)
+0ee84ec Verliesvrij en direct – zonder hercoderen (geen kwaliteitsverlies; knippen valt op de dichtstbijzijnde keyframe)
+4845def Verliesvrij en direct – alleen bij knip-/plakprojecten zonder effecten
+a05cfb8 GIF (zonder geluid, voor korte clips)
+a7310d2 Alleen geluid – MP3
+449a649 Hoog (groot bestand)
+c69f6e1 Normaal (aanbevolen)
+d2a85f7 Klein bestand
+f11a646 Videokwaliteit
+4e8a743 Ingekorte video %04d-%02d-%02d %02d.%02d
+8a6299e Bestandsnaam (wordt opgeslagen in het onderdeel \"Bewerkt\"):
+a2620e0   Opslaan...
+d96697a Verliesvrij opslaan (zonder hercoderen)...
+f90c6a0 Bewerkte audio %04d-%02d-%02d %02d.%02d
+4504c16 Bewerkte video %04d-%02d-%02d %02d.%02d
+43cf010   Annuleren  (0%)
+b0a49e9 Exporteren...
+5fb7807   Annuleren  (%d%%)
+fdc9299 Exporteren... %d%%
+0235cd9   Exporteren  ▾
+1c8999b Klaar: %s
+b76a65f Het bestand is klaar en opgeslagen in het onderdeel \"Bewerkt\".\n\nNu openen?
+5f6ee55 Exporteren geannuleerd.
+36fcdde Exporteren mislukt.
+bd7b0cd Er staan te veel clips in de tijdlijn. Probeer het opnieuw met minder clips.
+9af249f Exporteren is niet gelukt. Een van de clips is mogelijk beschadigd of verwijderd.\n\nDetails:\n%s
+24947ba (geen informatie)
+92ad54c Project opgeslagen.
+8abf466 MijnProject.vdproje
+defff07 VideoDownloader-project\0*.vdproje\0\0
+5108525 Project opslaan
+791b51d Nieuw project
+e557e8e Project openen...
+29cee93 Project opslaan\tCtrl+S
+51cab17 Opslaan als...
+475781c Beeldverhouding
+9f8c870 Volume gelijktrekken (YouTube-norm, -14 LUFS)
+47ac7b2 Muziek automatisch zachter bij spraak (als de professionele engine uit staat)
+0fd3da1 Muziek automatisch zachter bij spraak
+000d5d3 Geluidsinstellingen (bij exporteren)
+c925e02 Automatische ondertiteling stoppen
+96fe27d Nauwkeurigst (aanbevolen, downloadt bij het eerste gebruik een model van ~550 MB)
+17a79ea Snel (downloadt bij het eerste gebruik een model van ~180 MB)
+3bfab76 Gesproken taal: %s
+f5dce2b Automatische ondertiteling (spraak uitschrijven)
+831387b Huidig voorbeeldbeeld opslaan als afbeelding (PNG)
+f554446 Professionele video-engine (Shotcut-engine: voorbeeld = export, transparant greenscreen)
+0a7e50a Openen in Shotcut (meerdere sporen, keyframes, automatische ondertiteling...)
+763459d Tijdlijn leegmaken?\n\n(Je video's worden niet verwijderd; met Ongedaan maken haal je alles terug.)
+83850c8 Project openen
+8732979 Project geopend.
+fcc6e5f Eenvoudig voorbeeld wordt gebruikt.
+27eace8 Er wordt geen beeld getoond in het voorbeeld.
+b596983 Beeld %04d-%02d-%02d %02d.%02d.%02d.png
+a863387 Beeld opgeslagen: %s
+e4b9c95 Beeld kon niet worden opgeslagen.
+3db2453   Video
+e1e9053   Muziek
+302ba59   Tekst
+a3af19a   Laag
+6f6dfac   Knippen
+4ea3e25   Verwijderen
+832ac01   Project  ▾
+0fa4c62 Video of foto toevoegen aan het hoofdvideospoor
+11952a4 Achtergrondmuziek of geluid toevoegen
+c00708a Tekst toevoegen (T)
+fc6e37d Logo, afbeelding of kleine video toevoegen (beeld-in-beeld)
+23c4787 Knippen bij de rode lijn (S)
+338571e Geselecteerde clip verwijderen (Delete)
+5befedf Ongedaan maken (Ctrl+Z)
+01adba1 Opnieuw (Ctrl+Y)
+4038715 Inzoomen (Ctrl + scrollwiel)
+b3ea112 Uitzoomen
+adce344 Uitlijnen: clips klikken vast aan elkaar, aan markeringen en aan de rode lijn
+fba99ba Voorbeeld afspelen / pauzeren (Spatie)
+dcf4c34 Nieuw project, project openen, opslaan
+d17f462 Video opslaan als MP4 (H.264/H.265), GIF of MP3
+7942a44 Tijdlijn: sleep clips, kort ze in aan de randen, klik om de rode lijn te plaatsen
+acc9313 Verhouding: automatisch
+bb64294 Verhouding: %s
+feee217 Shotcut-projecten
+0ba7104 Project %04d-%02d-%02d %02d.%02d
+a117de3 Projectbestand kon niet worden geschreven.
+2a87b9c Enginefunctie niet gevonden: %S
+8c61b46 De engine is niet geïnstalleerd.
+77748aa Engine kon niet worden geladen (fout %lu).
+b7d6633 Engine kon niet worden gestart.
+d7a6911 Project kon niet in de engine worden geopend.
+3eadb7c Geluidsuitvoer kon niet worden geopend.
+cdb4622 Voorbeeld kon niet worden gestart.
+2632108 Snel aan de slag
+95f0171 VideoDownloader bestaat uit vier onderdelen: Bibliotheek (downloaden en kijken), Schermopname, Editor en deze Handleiding. Wissel ertussen met de tabbladen bovenaan. Houd de muis even boven een knop: een korte notitie legt uit wat die doet.
+26dcc2d Kopieer het adres van de video in je browser. Naast YouTube worden Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit en meer dan 1800 sites ondersteund. Ook op sites die niet in de lijst staan probeert het programma de video op de pagina te vinden.
+ce82ae9 Bij een video waarvoor je moet inloggen (bijv. een privébericht op Instagram) probeert het programma automatisch de browsersessie op deze computer. Het werkt het best met Firefox: log in Firefox in op de site, sluit Firefox en druk op OPNIEUW.
+bf63b45 Als Opties > \"Verkleinen na download\" aan staat, worden inefficiënt gecomprimeerde video's (de H.264-video's van de meeste sites) na het downloaden op de achtergrond omgezet naar AV1 en meestal half zo groot. YouTube-video's worden al in het kleinste formaat (AV1/Opus) gedownload.
+1319b98 Druk op het tabblad Bibliotheek op \"Link plakken\" (of Ctrl+V). De download begint meteen en de voortgang verschijnt bovenaan de lijst.
+e045947 Als de download klaar is, dubbelklik je op de video: de speler opent.
+3c407c4 Video's en afspeellijsten downloaden
+99ffbc9 De keuzemenu's naast de linkknop bepalen de volgende download. Je keuzes worden onthouden.
+1c32582 Bereik\tAls de link in een lijst staat, kies je of alleen die video of de hele lijst wordt gedownload. Afspeellijsten komen in eigen mappen op het tabblad Afspeellijsten.
+7e68ff5 Formaat\tVideo (MP4) of alleen geluid (MP3).
+1ea1481 Kwaliteit\t\"Beste\" kiest de hoogste resolutie en framerate van de video (60 fps als die er is) en verkiest de codec die hetzelfde beeld in het kleinste bestand geeft. Met een limiet als 1080p of 720p wordt het bestand kleiner.
+7f4330c Ondertitels\tDownloadt, indien beschikbaar, ondertitels in jouw taal, in het Engels of allebei. In de speler zet je ze aan en uit met de V-toets.
+d913c54 Map\tWaar losse video's worden opgeslagen. Standaard: Video's\\VideoDownloader.
+cf31f7e Met de knoppen op de downloadregel kun je pauzeren, hervatten of annuleren. Sluit het programma, dan zet je een onafgemaakte download later voort waar hij gebleven was met \"Hervatten\".
+e150e0a Bibliotheek
+3eb321e Alles wat je downloadt, opneemt en in de editor maakt, staat hier. Video's en afspeellijsten die met 4K Video Downloader+ zijn gedownload, verschijnen hier ook automatisch; opnieuw downloaden is niet nodig.
+1c04cd8 Tabbladen\tAlles, Video, Audio, Afspeellijsten, Opnamen en Bewerkt.
+48756ca Zoeken\tDe lijst wordt gefilterd terwijl je in het zoekvak typt.
+b26c1a3 Sorteren\tDatum toegevoegd, naam, grootte of duur.
+25d3a47 Afspeellijst\tDubbelklik op de regel of klik één keer op de pijl rechts: de lijst opent. Ga terug met \"Terug\" (of Backspace). De video's staan in hun YouTube-volgorde.
+c2bc31e Opties\tKlik met rechts op een regel of op het ⋮-pictogram rechts: afspelen, aan editor toevoegen, bestand verkleinen, in map tonen, link kopiëren, naar afspeellijst verplaatsen, naam wijzigen, verwijderen.
+0ce39e0 Meerdere selecteren\tSelecteer meerdere regels met Ctrl of Shift; Ctrl+A selecteert alles. Delete verwijdert de selectie, Enter speelt ze af.
+34c912f Nieuwe lijst\tMaakt een lege afspeellijst. Zet er video's in met rechtsklik > \"Naar afspeellijst verplaatsen\".
+92b1602 Speler
+e8f5021 De speler draait in een eigen venster, los van het programma: de video speelt door, ook als je het hoofdprogramma sluit. Open je een andere video uit de bibliotheek, dan wordt hetzelfde spelervenster gebruikt.
+ba69130 Klik op de video\tPauze / verder.
+3963d6c Dubbelklik op de video\tWisselen tussen volledig scherm en venster.
+bfa3c5b Bedieningspaneel\tTijdens het afspelen verdwijnen het onderste paneel en de cursor als de muis 2,5 seconden stilstaat; beweeg de muis en ze komen terug. Bij een gepauzeerde video blijft het paneel zichtbaar.
+8c63ddb Snelheid\tKnoppen van 0,25x tot 4x, of typ een waarde in het vak (bijv. 2.63) en druk op Enter. Van 0,05x tot 16x; de toonhoogte blijft natuurlijk.
+2497099 Volume\tSleep de schuifregelaar, draai aan het scrollwiel of typ een waarde van 0 tot 150 in het vak.
+4d975e4 Herhalen\tUit → deze video herhalen → hele lijst herhalen.

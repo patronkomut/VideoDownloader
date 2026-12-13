@@ -1,0 +1,140 @@
+04c7ee8 Detectar automáticamente
+fc74322 No se pudo conectar a Internet.
+437be53 No se pudo escribir el archivo.
+0fccf71 No se pudo descargar el modelo de reconocimiento de voz. Continuará donde se quedó cuando lo intentes de nuevo.
+806eba8 No se pudo leer el audio del video.
+eec42f8 No se pudo transcribir el habla (código %d).
+6741b6a No se encontró habla clara en el video.
+ac0f336 Descargando el modelo de reconocimiento de voz (solo la primera vez)... %d%%
+011c194 Subtítulos automáticos: preparando el audio...
+fe5c13d Subtítulos automáticos: transcribiendo el habla... %d%%
+e9c415d Subtítulos automáticos detenidos.
+89bffa6 No se pudieron crear los subtítulos automáticos.
+304351d Subtítulos automáticos añadidos: %d líneas, en una pista de texto aparte. Haz clic en un subtítulo para corregir palabras erróneas.
+c950547 Primero añade a la línea de tiempo un video con habla.
+113ab05 Los subtítulos automáticos funcionan con el motor de video profesional. Activa \"Motor de video profesional\" en el menú Proyecto.
+a7e618f Los subtítulos automáticos transcriben el habla en este equipo (no se envía nada a Internet). Reconocen más de 90 idiomas.\n\nPara ello se descarga una sola vez un modelo de reconocimiento de voz (unos %d MB).%s\n\n¿Descargarlo ahora?
+e7daed2 \nEs el modelo más preciso; puede tardar con una conexión lenta.
+b7d7073 No se pudo escribir un archivo temporal.
+278b9e5 Subtítulos automáticos iniciados...
+40e9832 Micrófono
+4c926cd La mejor
+cbabb7d Ninguno
+9550c2d Inglés
+9274d5a Tipo:  %s  ▾
+16cf970 Lista de reproducción
+e3aa80f Video único
+6820af0 Formato:  %s  ▾
+c012823 Audio (MP3)
+dfbe2b0 Video (MP4)
+62fa86c Calidad:  %s  ▾
+bc198e7 Subtítulos:  %s  ▾
+201c793 Guardar en:  %.60s  ▾
+8fbab61 Opciones  ▾
+54df88e   Pegar enlace
+93df6ce Descarga el enlace de video que copiaste en el navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo y más de 1800 sitios (Ctrl+V)
+a67c7e2 Comprimir al descargar, quitar anuncios, sitios que piden inicio de sesión, descargas simultáneas
+2be79d4 Si el enlace está en una lista: solo este video o toda la lista de reproducción
+4a2a6d9 Video (MP4) o solo audio (MP3)
+4e3fbb0 La mejor: la resolución más alta del video y 60 fps. Una opción menor da un archivo más pequeño
+0a71131 Descargar también los subtítulos en tu idioma y/o en inglés, si existen
+d69d658 Carpeta donde se guardan los archivos descargados
+b36be45 Video único  (solo ese video, aunque el enlace tenga una lista)
+665c7e9 Lista de reproducción  (la lista completa)
+2f3d8ee Solo audio (MP3)
+f38bdec Comprimir al descargar (desactivado en formato compatible: el AV1 podría no abrirse en este u otro equipo)
+2d86f87 Comprimir al descargar – archivo más pequeño (AV1, en segundo plano; no toca los que ya son eficientes)
+987b1bc Automático (este equipo puede reproducir AV1: archivo más pequeño)
+640e846 Automático (este equipo no reproduce AV1: H.264, se abre en todas partes)
+7535667 Que se abra en cualquier equipo (H.264 + AAC, si lo vas a enviar a otros)
+4b605ab Siempre el más pequeño (AV1; algunos equipos necesitan un complemento)
+807ace3 Añadir compatibilidad gratuita con AV1 a Windows (Microsoft Store)...
+5276f20 Formato de video
+fd1d65e YouTube: quitar del video los segmentos de patrocinio/anuncios (SponsorBlock)
+f9c2598 Usar las sesiones guardadas en sitios que piden inicio de sesión (inicio integrado, Firefox, Edge, Chrome)
+253549a Iniciar sesión en un sitio (navegador integrado)...
+5caaaf7 Cargar archivo de cookies (cookies.txt)...
+2b36709 Olvidar las sesiones guardadas
+f7f0010 1 descarga a la vez (una tras otra)
+a58c879 %d descargas a la vez
+c4116ad Actualizar el programa automáticamente
+9577d3a Buscar actualizaciones ahora  (versión %s)
+1a69769 Sesión guardada. Los videos que piden inicio de sesión se descargarán ahora con esta sesión.
+10d9d9f Archivo de cookies (*.txt)\0*.txt\0Todos los archivos\0*.*\0
+ad45062 Archivo de cookies cargado.
+ab8c93c No se pudo copiar el archivo.
+f2118a5 Archivo de cookies guardado eliminado. (También puedes cerrar sesión en el sitio desde la ventana de inicio de sesión.)
+8293802 Actual: %s
+6465585 Abrir carpeta
+5286b95 Elegir otra carpeta...
+62fc6e7 Volver a la predeterminada (Videos\\VideoDownloader)
+ea1533c Elige la carpeta para videos y audios individuales:
+09245a9 %s%d%%  ·  %.24s  ·  quedan %.24s
+119f4ca Convirtiendo a MP3...
+470bb66 Uniendo imagen y sonido...
+b808882 No hay ningún video en esta dirección (página no encontrada). Revisa el enlace.
+8d9846d Este video requiere iniciar sesión. Inicia sesión en el sitio en el navegador donde lo ves (Firefox funciona mejor), cierra el navegador y pulsa REINTENTAR.
+cb3aa93 No se encontró ningún video descargable en esta página. Prueba con el enlace de la página propia del video.
+8f57a00 El sitio bloqueó la descarga. Pulsa REINTENTAR dentro de un rato.
+203ea3d Este video no está disponible en tu país.
+63edc65 Se cortó la conexión. Revisa tu Internet.
+58fdd2d Este video tiene protección anticopia (DRM). No se puede descargar legalmente; la grabación de pantalla también lo muestra en negro.
+b5a86bc No estás conectado a Internet.
+2bbec63 Actualizando el descargador...
+5948839 No se pudo iniciar el descargador. Puede que un antivirus lo esté bloqueando.
+ba72be0 El sitio está protegido, conectando como un navegador...
+3e3caef inicio de sesión integrado
+88991b9 Se requiere iniciar sesión: probando tu sesión de %s...
+7a4bb28 Lista descargada, pero algunos videos no se pudieron descargar (%.200s).
+aa9a5db Descarga completada: %.200s
+aca01f0 Descarga cancelada.
+3194bd3 Este video requiere iniciar sesión.\n\n¿Quieres iniciar sesión en el sitio desde el programa? Inicia sesión con tu propia cuenta en la ventana que se abrirá y luego pulsa \"Ya inicié sesión\"; la descarga se reiniciará sola.\n\n(Edge y Chrome bloquean sus datos de sesión mientras están abiertos, por eso no se pueden leer directamente. Esta ventana funciona sin depender de ningún navegador; basta con iniciar sesión una vez.)
+8fef892 Sesión guardada. Reintentando la descarga.
+fb21be4 Una descarga no se pudo completar. Puedes volver a intentarlo con \"REINTENTAR\" en su fila.
+8f7bb38 Esto no es un enlace de video.\n\nEn el navegador, copia el enlace de la barra de direcciones del video (empieza por https://).
+1be4f01 Hay demasiadas descargas en cola. Espera un poco.
+2fdcb4d Este enlace no es una lista de reproducción.\n\nPara descargar un solo video, elige \"Video único\" en el menú \"Tipo\".
+c413ba9 Este es un enlace de lista de reproducción.\n\nPara descargar toda la lista, elige \"Lista de reproducción\" en el menú \"Tipo\".
+1820b4d Descarga añadida a la cola.
+9861a62 El programa todavía se está preparando, espera unos segundos.
+4c2cab1 No hay ningún enlace de video en el portapapeles.\n\nEn el navegador, copia el enlace de la barra de direcciones del video (Ctrl+C) y luego pulsa \"Pegar enlace\".
+d0ea5dd Blanco
+e436489 Amarillo
+b277684 Rojo
+8b21dae Verde
+6461184 Azul
+b95ff2a Negro
+21bce35 Arriba a la izquierda
+a845a5e Arriba al centro
+d5a18d5 Arriba a la derecha
+f964648 Centro izquierda
+e3ee141 Centro
+757ada1 Centro derecha
+6be87ae Abajo a la izquierda
+4bd7ca9 Abajo al centro
+3e4b5c2 Abajo a la derecha
+b6328e4 Fundido cruzado
+74c583d Fundido a negro
+458a28b Fundido a blanco
+72d10b2 Disolver
+8b0e55d Barrido a la izquierda
+b4b5a58 Barrido a la derecha
+13f925f Deslizar a la izquierda
+c795b27 Deslizar a la derecha
+dd44f78 Deslizar hacia arriba
+19d80ca Apertura circular
+7cecd24 Acercar
+dbb679c Barrido radial
+d73ab71 Suave a la izquierda
+c4f7488 Blanco y negro
+5d87473 Sepia
+d2acb3c Cinemático
+4bdbc2a Vívido
+eceabee Vintage
+80292b4 Cálido
+6841b68 Frío
+222b07e Dramático
+196598a Proceso cruzado
+0c1f961 Arial (negrita)
+9c56200 Verdana (negrita)
+130c156 Times (negrita)

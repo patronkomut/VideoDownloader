@@ -1,0 +1,20 @@
+d10bbf5 VideoDownloader closed unexpectedly.
+bd894bd VideoDownloader stopped responding for a while.
+6f347fc Report this error to the developer?
+3ec6e22 There are unreported errors from the last session.
+cf96816 Send a technical report to the developer so the problem can be fixed?\n\nThe report contains the program version, Windows and graphics card details and the program's state at the time of the error; it may also include file names and video links. Your videos and personal files are not sent.
+6a23eb2 Send
+fdc891a Don't send
+613ba97 Don't ask again (remember my choice)
+a855aee Hide report
+112a1d0 What's in the report?
+1815b49 \n+ a small snapshot of the program's memory at the time of the error (minidump)
+87d6353 Unsent reports: %d
+c48681e Ask before sending
+c5bd8b8 Send without asking
+bd95619 Open error reports folder
+61e1836 Error reports
+f74d02a AI sharpening on (NVIDIA RTX): %dp → %dp
+34d1d65 AI sharpening on (NVIDIA RTX)
+d2e183b Sharpening on (graphics card)
+4d96a93 Sharpening off

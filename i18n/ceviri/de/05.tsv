@@ -1,0 +1,140 @@
+3756873 Pause
+555367e Erneut versuchen
+1b63a28 Fortsetzen
+d38bc7b Entfernen
+85e2d08 Abbrechen
+fb23dc1 Playlist · %d Videos · %s · %s
+beff8a1 Playlist · %d Videos · %s
+a3adf15  · 4K Video Downloader+
+6f79b9a  · %dp
+9d3321a  · %dfps
+c5af8be In der Bibliothek suchen...
+d77ddf9 Sortieren: Hinzugefügt am  ▾
+6f30370   Neue Liste
+9950d18   Aufnahmeordner ändern
+67a3660   Ordner öffnen
+7530d77   Zurück
+bfbe160   Alle abspielen
+4c3a6d7 Alles Heruntergeladene und Aufgenommene
+d68e8f0 Nur Videos
+e0171fb Nur Audiodateien (MP3 usw.)
+d720a19 Playlists (auch Listen von 4K Video Downloader+)
+268756d Bildschirmaufnahmen
+e2f55d7 Aus dem Editor exportierte Videos
+cb14387 Nach Name suchen; die Liste filtert beim Tippen
+39bcfdc Sortierung wählen
+0f952d0 Leere Playlist anlegen; Videos per Rechtsklick hinzufügen
+0745cb2 Ordner für Bildschirmaufnahmen ändern
+c6b7aa7 Ordner dieses Bereichs im Explorer öffnen
+0a67693 Zurück zu den Playlists (Rücktaste)
+de5b535 Alle Videos der Liste nacheinander abspielen
+e6ae000 Doppelklick: abspielen · Pfeil an einer Liste: öffnen · Rechtsklick oder ⋮: umbenennen, löschen, zur Liste hinzufügen, im Editor öffnen
+1b2e51e %d Elemente · %s · %s
+13afb82 %d Elemente · %s
+ba5c13a In diesem Bereich gibt es kein Video zum Abspielen.
+387ba5a Standard wiederherstellen (Videos\\VideoDownloader\\Recordings)
+8881df4 Ordner für Bildschirmaufnahmen wählen:
+b8570a9 Aufnahmeordner geändert.
+4dcc666 Aufnahmeordner auf Standard zurückgesetzt.
+9287a23 Für das Anmeldefenster wurde die Komponente Microsoft Edge WebView2 nicht gefunden.\n\nUnter Windows 10 und 11 ist sie normalerweise installiert. Zum Installieren: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+bd0f9b4 Bei einer Website anmelden – VideoDownloader
+3af6000 Melde dich unten mit deinem eigenen Konto bei der Website an (öffne bei Bedarf die Seite des Videos). Drücke danach die grüne Schaltfläche. Deine Anmeldedaten bleiben nur auf diesem Computer.
+5819778 Los
+353b687   Ich bin angemeldet
+14d2482 Abbrechen
+975b928 Anmeldefenster konnte nicht geöffnet werden (WebView2 startete nicht).
+7f66401 VideoDownloader - Videos herunterladen, ansehen, aufnehmen, bearbeiten
+001fecf Die Sprache des Programms wurde geändert. Programm jetzt neu starten?\n\n(Bei Nein gilt sie ab dem nächsten Start.)
+490f4a4   Bibliothek
+09e3b63   Bildschirmaufnahme
+25e1c20   Editor
+5118e63 Download, heruntergeladene Videos, Playlists und Aufnahmen
+301be53 Bildschirm oder ein Fenster mit Ton aufnehmen (wie Bandicam)
+8f7c3f4 Videos schneiden, zusammenfügen, Text/Musik/Logo hinzufügen und exportieren
+dddae25   Anleitung
+5e3ca26 Anleitung zu allen Funktionen des Programms und Tastenkürzel
+9b459ac Sprache des Programms (Language)
+afd7106 Bereit. Kopiere im Browser einen Videolink und drücke \"Link einfügen\" (oder Strg+V).
+d533601 Programmdateien konnten nicht vorbereitet werden. Möglicherweise hat ein Virenschutz sie blockiert; öffne das Programm erneut.
+f4da495 Eine Aufnahme läuft. Aufnahme beenden und schließen?\n\n(Bei Nein bleibt das Programm offen.)
+41b8f9d Es laufen noch Downloads. Trotzdem beenden?\n\n(Später kannst du das Programm öffnen und mit \"FORTSETZEN\" an derselben Stelle weitermachen.)
+fd4e7fe Im Editor läuft ein Export. Trotzdem beenden?
+3df12bd Keine Internetverbindung. Heruntergeladene Videos kannst du trotzdem ansehen.
+4ead9c6 Keine Internetverbindung.\n\nUm neue Videos oder Playlists herunterzuladen, verbinde dich mit dem Internet.\nBereits heruntergeladene Videos kannst du offline ansehen.
+65b3084 Wird vorbereitet, bitte warten...
+6cc3ac5   Wiederholen: Aus
+0d3ece0   Wiederholen: Dieses Video
+f4959a6   Wiederholen: Ganze Liste
+a3557f4 
+90a1b37 
+7a32b80   Alle
+40b7313   Fenster
+8ad1d31   Vollbild
+ca98923   Liste
+f21f8de   Untertitel an
+34ec7f3   Untertitel
+743c2cb   RTX
+1992ee7   Schärfen (RTX)
+cc9f83b   Playlist · %d Videos
+83ed081 %s / %s   (noch %s)
+ee8f4ac Leertaste: Pause · ← →: 10 s · ↑ ↓: Lautstärke · [ ]: Tempo · F: Vollbild · R: Wiederholen · V: Untertitel · Rücktaste: 1x
+ddbca01 %s — VideoDownloader
+b32f6b3 −10 s
+d792e2e +10 s
+78c2f6a Vorheriges Video (P)
+d977756 10 Sekunden zurück (←, Umschalt+← für 60 s)
+0579b26 Abspielen / Pause (Leertaste oder aufs Video klicken)
+23f3c9d 10 Sekunden vor (→, Umschalt+→ für 60 s)
+20adcd7 Nächstes Video (N)
+7bc7b20 Langsamer ([ oder -)
+972a5e4 Schneller (] oder +)
+71fd372 Wiederholen: aus → dieses Video → ganze Liste (R)
+66fe71e Ton aus / an (M)
+a69206e Playlist ein- / ausblenden (L)
+9cc0e00 Vollbild (F oder Doppelklick aufs Video, Esc zum Beenden)
+27d8ed2 Untertitel wechseln (V)
+81b16a1 KI-Schärfung: NVIDIA RTX Video Super Resolution (die Grafikkarte skaliert das Video intelligent auf Fenstergröße) (Y)
+10a3f28 Wiedergabetempo (Rücktaste: zurück auf 1x)
+20c9620 Tempo eintippen (z. B. 2.63) und Enter drücken
+551662f Lautstärke eintippen (0–150) und Enter drücken
+66f5fed Die Player-Engine (libmpv) konnte nicht geladen werden. Möglicherweise hat ein Virenschutz sie blockiert; öffne das Programm erneut.
+7a68873 Player konnte nicht gestartet werden.
+4e15483 Player konnte nicht gestartet werden (Video-Engine ließ sich nicht öffnen). Schließe das Programm und öffne es erneut.
+b01171a Playlist konnte nicht vorbereitet werden.
+44241a4 Download-Link von Shotcut nicht gefunden (GitHub nicht erreichbar).
+363269b Der Shotcut-Download wurde nicht fertig (Verbindung zu oft abgebrochen). Beim nächsten Versuch geht es an derselben Stelle weiter.
+d1e8911 Shotcut wurde heruntergeladen, ließ sich aber nicht öffnen.
+7dd3c0b Professioneller Editor (Shotcut) wird geladen... %d %%   –  nur beim ersten Mal
+d6893a1 Professioneller Editor (Shotcut) wird geladen... %d MB
+800d850 Professioneller Editor wird eingerichtet (Dateien werden entpackt)...
+0df3d07 Professioneller Editor konnte nicht vorbereitet werden.
+e071be1 Die professionelle Video-Engine ist bereit.
+b3d8e51 Professioneller Editor ist bereit. Wird geöffnet...
+c08fc1a Professioneller Editor (Shotcut) wird geöffnet...
+6c8e9ae Der professionelle Editor wird noch geladen und öffnet sich danach von selbst.
+f3d43b6 Als professioneller Editor dient das kostenlose Open-Source-Programm Shotcut.\n\nEs bietet mehrere Spuren, Keyframes, Greenscreen, automatische Untertitel und Hunderte Effekte.\nEs wird beim ersten Mal einmalig geladen (ca. 190 MB) und auf diesem Computer gespeichert.\n\nJetzt herunterladen?
+93ac4c7 Professioneller Editor (Shotcut) wird geladen...
+ffa1377 Die professionelle Engine wird noch geladen...
+2c02bd0 Der Editor kann mit der professionellen Video-Engine von Shotcut (MLT) arbeiten:\ndie Vorschau entspricht exakt dem exportierten Video, Greenscreen ist auch in der Vorschau transparent,\nund mehrere Spuren sowie erweiterte Effekte sind nutzbar.\n\nDie Engine wird beim ersten Mal einmalig geladen (ca. 190 MB). Jetzt herunterladen?
+282953f Professionelle Video-Engine wird geladen...
+7f6c289 Standardmikrofon
+5bbb7ac Vollbild (%dx%d)
+ffcd8ee Quelle:  %.120s  ▾
+1bead62 Bildrate:  %d FPS  ▾
+c496d50 Niedrig
+e979e2e Mittel
+978d3b1 Hoch
+988d12f Sehr hoch
+4b1a552 Qualität:  %s%s  ▾
+5b881f6 Mauszeiger: ZEIGEN
+9ba8f35 Mauszeiger: AUSBLENDEN
+6fdad8d Computerton: AN
+44952a3 Computerton: AUS
+9ad69ef Mikrofon: AN
+3d705f3 Mikrofon: AUS
+36b9866 Mikrofon:  %.80s  ▾
+ef1871b Speicherort:  %.80s  ▾
+86a8162 Am Ende FRAGEN, wo gespeichert wird
+a5045e2 Automatisch im Aufnahmeordner speichern
+2897fcd Fenster beim Aufnahmestart minimieren: JA
+64ed41f Fenster beim Aufnahmestart minimieren: NEIN

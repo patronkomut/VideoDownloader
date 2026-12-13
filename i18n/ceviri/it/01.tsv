@@ -1,0 +1,140 @@
+04c7ee8 Rileva automaticamente
+fc74322 Impossibile connettersi a Internet.
+437be53 Impossibile scrivere il file.
+0fccf71 Impossibile scaricare il modello di riconoscimento vocale. Al prossimo tentativo riprenderà da dove si era fermato.
+806eba8 Impossibile leggere l'audio del video.
+eec42f8 Impossibile trascrivere il parlato (codice %d).
+6741b6a Nel video non è stato trovato un parlato comprensibile.
+ac0f336 Download del modello di riconoscimento vocale (solo la prima volta)... %d%%
+011c194 Sottotitoli automatici: preparazione dell'audio...
+fe5c13d Sottotitoli automatici: trascrizione del parlato... %d%%
+e9c415d Sottotitoli automatici interrotti.
+89bffa6 Impossibile creare i sottotitoli automatici.
+304351d Sottotitoli automatici aggiunti: %d righe, su una traccia di testo separata. Fai clic su un sottotitolo per correggere le parole sbagliate.
+c950547 Prima aggiungi alla timeline un video con del parlato.
+113ab05 I sottotitoli automatici funzionano con il motore video professionale. Attiva \"Motore video professionale\" nel menu Progetto.
+a7e618f I sottotitoli automatici trascrivono il parlato su questo computer (niente viene inviato su Internet). Riconoscono oltre 90 lingue.\n\nServe un modello di riconoscimento vocale, scaricato una sola volta (circa %d MB).%s\n\nScaricarlo ora?
+e7daed2 \nÈ il modello più preciso; con una connessione lenta può richiedere tempo.
+b7d7073 Impossibile scrivere un file temporaneo.
+278b9e5 Sottotitoli automatici avviati...
+40e9832 Microfono
+4c926cd Migliore
+cbabb7d Nessuno
+9550c2d Inglese
+9274d5a Tipo:  %s  ▾
+16cf970 Playlist
+e3aa80f Video singolo
+6820af0 Formato:  %s  ▾
+c012823 Audio (MP3)
+dfbe2b0 Video (MP4)
+62fa86c Qualità:  %s  ▾
+bc198e7 Sottotitoli:  %s  ▾
+201c793 Salva in:  %.60s  ▾
+8fbab61 Opzioni  ▾
+54df88e   Incolla link
+93df6ce Scarica il link video copiato nel browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e oltre 1800 siti (Ctrl+V)
+a67c7e2 Compressione dopo il download, rimozione pubblicità, siti con accesso, download simultanei
+2be79d4 Se il link è in una playlist: solo questo video o l'intera playlist
+4a2a6d9 Video (MP4) o solo audio (MP3)
+4e3fbb0 Migliore: la risoluzione più alta del video e 60 fps. Una scelta inferiore dà un file più piccolo
+0a71131 Scarica anche i sottotitoli nella tua lingua e/o in inglese, se disponibili
+d69d658 Cartella in cui vengono salvati i file scaricati
+b36be45 Video singolo  (solo quel video, anche se il link contiene una playlist)
+665c7e9 Playlist  (l'intera lista)
+2f3d8ee Solo audio (MP3)
+f38bdec Comprimi dopo il download (disattivato nel formato compatibile: l'AV1 potrebbe non aprirsi su questo o altri computer)
+2d86f87 Comprimi dopo il download – file più piccolo (AV1, in background; non tocca i file già efficienti)
+987b1bc Automatico (questo computer riproduce l'AV1: file più piccolo)
+640e846 Automatico (questo computer non riproduce l'AV1: H.264, si apre ovunque)
+7535667 Si apre su ogni computer (H.264 + AAC, se lo invierai ad altri)
+4b605ab Sempre il più piccolo (AV1; alcuni computer richiedono un'estensione)
+807ace3 Aggiungi a Windows il supporto AV1 gratuito (Microsoft Store)...
+5276f20 Formato video
+fd1d65e YouTube: rimuovi dal video i segmenti sponsorizzati/pubblicitari (SponsorBlock)
+f9c2598 Usa gli accessi salvati per i siti che lo richiedono (accesso integrato, Firefox, Edge, Chrome)
+253549a Accedi a un sito (browser integrato)...
+5caaaf7 Carica file di cookie (cookies.txt)...
+2b36709 Dimentica gli accessi salvati
+f7f0010 1 download alla volta (uno dopo l'altro)
+a58c879 %d download alla volta
+c4116ad Aggiorna il programma automaticamente
+9577d3a Cerca aggiornamenti ora  (versione %s)
+1a69769 Accesso salvato. I video che richiedono l'accesso verranno ora scaricati con questa sessione.
+10d9d9f File di cookie (*.txt)\0*.txt\0Tutti i file\0*.*\0
+ad45062 File di cookie caricato.
+ab8c93c Impossibile copiare il file.
+f2118a5 File di cookie salvato eliminato. (Puoi anche disconnetterti dal sito nella finestra di accesso per chiudere quella sessione.)
+8293802 Attuale: %s
+6465585 Apri cartella
+5286b95 Scegli un'altra cartella...
+62fc6e7 Ripristina predefinita (Video\\VideoDownloader)
+ea1533c Scegli la cartella per i singoli video e audio:
+09245a9 %s%d%%  ·  %.24s  ·  mancano %.24s
+119f4ca Conversione in MP3...
+470bb66 Unione di video e audio...
+b808882 A questo indirizzo non c'è nessun video (pagina non trovata). Controlla il link.
+8d9846d Questo video richiede l'accesso. Accedi al sito nel browser in cui lo guardi (Firefox funziona meglio), chiudi il browser e premi RIPROVA.
+cb3aa93 In questa pagina non è stato trovato nessun video scaricabile. Prova il link della pagina del video stesso.
+8f57a00 Il sito ha bloccato il download. Premi RIPROVA tra poco.
+203ea3d Questo video non è disponibile nel tuo paese.
+63edc65 La connessione si è interrotta. Controlla Internet.
+58fdd2d Questo video è protetto da copia (DRM). Non può essere scaricato legalmente; anche la registrazione dello schermo lo mostra nero.
+b5a86bc Non sei connesso a Internet.
+2bbec63 Aggiornamento del downloader...
+5948839 Impossibile avviare il downloader. Potrebbe bloccarlo un antivirus.
+ba72be0 Il sito è protetto, connessione come un browser...
+3e3caef accesso integrato
+88991b9 Accesso richiesto: provo la tua sessione di %s...
+7a4bb28 Playlist scaricata, ma alcuni video non sono stati scaricati (%.200s).
+aa9a5db Download completato: %.200s
+aca01f0 Download annullato.
+3194bd3 Questo video richiede l'accesso.\n\nVuoi accedere al sito dall'interno del programma? Accedi con il tuo account nella finestra che si apre, poi premi \"Ho effettuato l'accesso\"; il download ripartirà da solo.\n\n(Edge e Chrome bloccano i dati di sessione mentre sono aperti, quindi non si possono leggere direttamente. Questa finestra funziona indipendentemente da qualsiasi browser; basta accedere una volta.)
+8fef892 Accesso salvato. Nuovo tentativo di download.
+fb21be4 Un download non è stato completato. Puoi riprovare con \"RIPROVA\" nella sua riga.
+8f7bb38 Questo non è un link video.\n\nNel browser, copia il link dalla barra degli indirizzi del video (inizia con https://).
+1be4f01 Ci sono troppi download in coda. Attendi un po'.
+2fdcb4d Questo link non è una playlist.\n\nPer scaricare un solo video, scegli \"Video singolo\" nel menu \"Tipo\".
+c413ba9 Questo è un link di playlist.\n\nPer scaricare l'intera lista, scegli \"Playlist\" nel menu \"Tipo\".
+1820b4d Download aggiunto alla coda.
+9861a62 Il programma si sta ancora preparando, attendi qualche secondo.
+4c2cab1 Negli appunti non c'è nessun link video.\n\nNel browser, copia il link dalla barra degli indirizzi del video (Ctrl+C), poi premi \"Incolla link\".
+d0ea5dd Bianco
+e436489 Giallo
+b277684 Rosso
+8b21dae Verde
+6461184 Blu
+b95ff2a Nero
+21bce35 In alto a sinistra
+a845a5e In alto al centro
+d5a18d5 In alto a destra
+f964648 Al centro a sinistra
+e3ee141 Al centro
+757ada1 Al centro a destra
+6be87ae In basso a sinistra
+4bd7ca9 In basso al centro
+3e4b5c2 In basso a destra
+b6328e4 Dissolvenza incrociata
+74c583d Dissolvenza al nero
+458a28b Dissolvenza al bianco
+72d10b2 Dissolvi
+8b0e55d Tendina a sinistra
+b4b5a58 Tendina a destra
+13f925f Scorri a sinistra
+c795b27 Scorri a destra
+dd44f78 Scorri in alto
+19d80ca Apertura circolare
+7cecd24 Zoom avanti
+dbb679c Tendina radiale
+d73ab71 Morbido a sinistra
+c4f7488 Bianco e nero
+5d87473 Seppia
+d2acb3c Cinematografico
+4bdbc2a Vivace
+eceabee Vintage
+80292b4 Caldo
+6841b68 Freddo
+222b07e Drammatico
+196598a Cross processing
+0c1f961 Arial (grassetto)
+9c56200 Verdana (grassetto)
+130c156 Times (grassetto)

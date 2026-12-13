@@ -1,0 +1,6 @@
+# build output
+src/app.exe
+src/app.pdb
+src/*.lib
+src/sqlite/sqlite3.o
+__pycache__/

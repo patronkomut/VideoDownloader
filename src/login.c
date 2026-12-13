@@ -1,0 +1,220 @@
+// VideoDownloader - program içi giriş penceresi (Microsoft Edge WebView2)
+// Kullanıcı siteye bu pencerede kendi hesabıyla giriş yapar; "Girişi tamamladım"a basınca bu pencerenin
+// çerezleri Netscape biçiminde <LOCALAPPDATA>\VideoDownloader\oturum\cookies.txt dosyasına yazılır ve
+// indirici (yt-dlp) giriş isteyen videolarda bu dosyayı kullanır. Oturum bilgileri yalnızca bu bilgisayarda kalır.
+#define COBJMACROS
+#include "common.h"
+#include "ui.h"
+#include "wv/WebView2.h"
+
+typedef HRESULT (STDAPICALLTYPE *CreateEnvFn)(PCWSTR, PCWSTR, ICoreWebView2EnvironmentOptions *, ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler *);
+enum { ID_LG_URL = 900, ID_LG_GO, ID_LG_DONE, ID_LG_CANCEL };
+static HWND L_wnd, L_url, L_go, L_done, L_cancel, L_info;
+static ICoreWebView2Controller *L_ctl;
+static ICoreWebView2 *L_wv;
+static volatile int L_result;     // 0 sürüyor, 1 tamam, 2 iptal
+static wchar_t L_dataDir[MAX_PATH];
+
+void LoginPaths(wchar_t *dataDir, wchar_t *cookieFile) {
+    wchar_t base[MAX_PATH] = L"";
+    wchar_t *la = NULL;
+    if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, NULL, &la))) { PathJoin(base, la, L"VideoDownloader\\oturum"); CoTaskMemFree(la); }
+    if (dataDir) lstrcpynW(dataDir, base, MAX_PATH);
+    if (cookieFile) PathJoin(cookieFile, base, L"cookies.txt");
+}
+
+// ---------- WebView2 yükleyici: programın içinden çıkarılır ----------
+static CreateEnvFn LoadWv(void) {
+    static CreateEnvFn fn = NULL;
+    if (fn) return fn;
+    wchar_t dll[MAX_PATH]; PathJoin(dll, g_tools, L"WebView2Loader.dll");
+    if (!FileExists(dll)) {
+        HRSRC r = FindResourceW(NULL, MAKEINTRESOURCEW(200), (LPCWSTR)RT_RCDATA);
+        if (!r) return NULL;
+        HGLOBAL g = LoadResource(NULL, r); DWORD n = SizeofResource(NULL, r); void *p = LockResource(g);
+        HANDLE f = CreateFileW(dll, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
+        if (f == INVALID_HANDLE_VALUE) return NULL;
+        DWORD wr; WriteFile(f, p, n, &wr, NULL); CloseHandle(f);
+    }
+    HMODULE m = LoadLibraryExW(dll, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
+    if (m) fn = (CreateEnvFn)(void *)GetProcAddress(m, "CreateCoreWebView2EnvironmentWithOptions");
+    return fn;
+}
+
+// ---------- COM geri çağırma nesneleri (sabit ömürlü) ----------
+static HRESULT STDMETHODCALLTYPE H_QI(void *This, REFIID riid, void **ppv) { (void)riid; *ppv = This; return S_OK; }
+static ULONG STDMETHODCALLTYPE H_Add(void *This) { (void)This; return 1; }
+static ULONG STDMETHODCALLTYPE H_Rel(void *This) { (void)This; return 1; }
+
+static void Layout(void) {
+    if (!L_wnd) return;
+    RECT r; GetClientRect(L_wnd, &r);
+    int top = S(100), x = S(16), y = S(52), h = S(34);
+    MoveWindow(L_info, x, S(12), r.right - 2 * x, S(32), TRUE);
+    int bw = S(200), cw = S(90), gw = S(60);
+    MoveWindow(L_cancel, r.right - x - cw, y, cw, h, TRUE);
+    MoveWindow(L_done, r.right - x - cw - S(8) - bw, y, bw, h, TRUE);
+    MoveWindow(L_go, r.right - x - cw - S(8) - bw - S(8) - gw, y, gw, h, TRUE);
+    MoveWindow(L_url, x, y + S(4), r.right - x - cw - S(8) - bw - S(8) - gw - S(8) - x, h - S(8), TRUE);
+    if (L_ctl) { RECT b = { 0, top, r.right, r.bottom }; ICoreWebView2Controller_put_Bounds(L_ctl, b); }
+}
+
+// adres değişince kutuyu güncelle
+static HRESULT STDMETHODCALLTYPE Src_Invoke(ICoreWebView2SourceChangedEventHandler *This, ICoreWebView2 *s, ICoreWebView2SourceChangedEventArgs *a) {
+    (void)This; (void)a;
+    LPWSTR u = NULL;
+    if (SUCCEEDED(ICoreWebView2_get_Source(s, &u)) && u) { SetWindowTextW(L_url, u); CoTaskMemFree(u); }
+    return S_OK;
+}
+static ICoreWebView2SourceChangedEventHandlerVtbl SrcVt = { (void *)H_QI, (void *)H_Add, (void *)H_Rel, Src_Invoke };
+static ICoreWebView2SourceChangedEventHandler SrcH = { &SrcVt };
+
+static wchar_t L_start[2048];
+static HRESULT STDMETHODCALLTYPE Ctl_Invoke(ICoreWebView2CreateCoreWebView2ControllerCompletedHandler *This, HRESULT hr, ICoreWebView2Controller *c) {
+    (void)This;
+    if (FAILED(hr) || !c || !L_wnd) { L_result = 3; return S_OK; }
+    L_ctl = c; ICoreWebView2Controller_AddRef(c);
+    ICoreWebView2Controller_get_CoreWebView2(c, &L_wv);
+    EventRegistrationToken t;
+    ICoreWebView2_add_SourceChanged(L_wv, &SrcH, &t);
+    Layout();
+    ICoreWebView2_Navigate(L_wv, L_start);
+    return S_OK;
+}
+static ICoreWebView2CreateCoreWebView2ControllerCompletedHandlerVtbl CtlVt = { (void *)H_QI, (void *)H_Add, (void *)H_Rel, Ctl_Invoke };
+static ICoreWebView2CreateCoreWebView2ControllerCompletedHandler CtlH = { &CtlVt };
+
+static HRESULT STDMETHODCALLTYPE Env_Invoke(ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler *This, HRESULT hr, ICoreWebView2Environment *e) {
+    (void)This;
+    if (FAILED(hr) || !e || !L_wnd) { L_result = 3; return S_OK; }
+    ICoreWebView2Environment_CreateCoreWebView2Controller(e, L_wnd, &CtlH);
+    return S_OK;
+}
+static ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandlerVtbl EnvVt = { (void *)H_QI, (void *)H_Add, (void *)H_Rel, Env_Invoke };
+static ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler EnvH = { &EnvVt };
+
+// çerezleri Netscape (cookies.txt) biçiminde yaz
+static int L_ncookies = -1;
+static HRESULT STDMETHODCALLTYPE Ck_Invoke(ICoreWebView2GetCookiesCompletedHandler *This, HRESULT hr, ICoreWebView2CookieList *list) {
+    (void)This;
+    L_ncookies = 0;
+    if (SUCCEEDED(hr) && list) {
+        wchar_t file[MAX_PATH], tmp[MAX_PATH]; LoginPaths(NULL, file);
+        lstrcpyW(tmp, file); wcscat(tmp, L".yeni");
+        HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
+        if (f != INVALID_HANDLE_VALUE) {
+            const char *hd = "# Netscape HTTP Cookie File\n# VideoDownloader giris penceresi\n\n"; DWORD wr; WriteFile(f, hd, (DWORD)strlen(hd), &wr, NULL);
+            UINT n = 0; ICoreWebView2CookieList_get_Count(list, &n);
+            for (UINT i = 0; i < n; i++) {
+                ICoreWebView2Cookie *c = NULL;
+                if (FAILED(ICoreWebView2CookieList_GetValueAtIndex(list, i, &c)) || !c) continue;
+                LPWSTR name = NULL, val = NULL, dom = NULL, path = NULL; double exp = 0; BOOL sec = FALSE, ho = FALSE, sess = FALSE;
+                ICoreWebView2Cookie_get_Name(c, &name); ICoreWebView2Cookie_get_Value(c, &val);
+                ICoreWebView2Cookie_get_Domain(c, &dom); ICoreWebView2Cookie_get_Path(c, &path);
+                ICoreWebView2Cookie_get_Expires(c, &exp); ICoreWebView2Cookie_get_IsSecure(c, &sec);
+                ICoreWebView2Cookie_get_IsHttpOnly(c, &ho); ICoreWebView2Cookie_get_IsSession(c, &sess);
+                if (name && dom) {
+                    char *u8n = ToUtf8(name), *u8v = ToUtf8(val ? val : L""), *u8d = ToUtf8(dom), *u8p = ToUtf8(path && path[0] ? path : L"/");
+                    char line[8192];
+                    int k = snprintf(line, sizeof(line), "%s%s\t%s\t%s\t%s\t%lld\t%s\t%s\n", ho ? "#HttpOnly_" : "", u8d, u8d[0] == '.' ? "TRUE" : "FALSE",
+                                     u8p, sec ? "TRUE" : "FALSE", (sess || exp <= 0) ? 0LL : (long long)exp, u8n, u8v);
+                    if (k > 0 && k < (int)sizeof(line)) { WriteFile(f, line, k, &wr, NULL); L_ncookies++; }
+                    free(u8n); free(u8v); free(u8d); free(u8p);
+                }
+                if (name) CoTaskMemFree(name); if (val) CoTaskMemFree(val); if (dom) CoTaskMemFree(dom); if (path) CoTaskMemFree(path);
+                ICoreWebView2Cookie_Release(c);
+            }
+            CloseHandle(f);
+            MoveFileExW(tmp, file, MOVEFILE_REPLACE_EXISTING);
+        }
+    }
+    L_result = 1;
+    return S_OK;
+}
+static ICoreWebView2GetCookiesCompletedHandlerVtbl CkVt = { (void *)H_QI, (void *)H_Add, (void *)H_Rel, Ck_Invoke };
+static ICoreWebView2GetCookiesCompletedHandler CkH = { &CkVt };
+
+static void Go(void) {
+    if (!L_wv) return;
+    wchar_t u[2048]; GetWindowTextW(L_url, u, 2048);
+    wchar_t full[2100];
+    if (wcsncmp(u, L"http://", 7) && wcsncmp(u, L"https://", 8)) wsprintfW(full, L"https://%s", u); else lstrcpyW(full, u);
+    ICoreWebView2_Navigate(L_wv, full);
+}
+static WNDPROC L_editOld;
+static LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    if (m == WM_KEYDOWN && w == VK_RETURN) { Go(); return 0; }
+    if (m == WM_CHAR && w == VK_RETURN) return 0;
+    return CallWindowProcW(L_editOld, h, m, w, l);
+}
+static LRESULT CALLBACK LoginProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    switch (m) {
+    case WM_SIZE: Layout(); return 0;
+    case WM_COMMAND:
+        if (LOWORD(w) == ID_LG_GO) Go();
+        else if (LOWORD(w) == ID_LG_CANCEL) L_result = 2;
+        else if (LOWORD(w) == ID_LG_DONE) {
+            if (!L_wv) { L_result = 2; return 0; }
+            ICoreWebView2_2 *w2 = NULL; ICoreWebView2CookieManager *cm = NULL;
+            if (SUCCEEDED(ICoreWebView2_QueryInterface(L_wv, &IID_ICoreWebView2_2, (void **)&w2)) && w2
+                && SUCCEEDED(ICoreWebView2_2_get_CookieManager(w2, &cm)) && cm) {
+                EnableWindow(L_done, FALSE);
+                ICoreWebView2CookieManager_GetCookies(cm, L"", &CkH);   // boş adres: bu penceredeki bütün sitelerin çerezleri
+                ICoreWebView2CookieManager_Release(cm);
+            } else L_result = 3;
+            if (w2) ICoreWebView2_2_Release(w2);
+        }
+        return 0;
+    case WM_DRAWITEM: DrawButton((DRAWITEMSTRUCT *)l); return TRUE;
+    case WM_CTLCOLOREDIT: SetTextColor((HDC)w, C_WHITE); SetBkColor((HDC)w, C_EDIT); return (LRESULT)g_brEdit;
+    case WM_CTLCOLORSTATIC: SetTextColor((HDC)w, C_WHITE); SetBkColor((HDC)w, C_BG); return (LRESULT)g_brBg;
+    case WM_ERASEBKGND: { RECT r; GetClientRect(h, &r); FillRect((HDC)w, &r, g_brBg); return 1; }
+    case WM_CLOSE: L_result = 2; return 0;
+    }
+    return DefWindowProcW(h, m, w, l);
+}
+
+// Pencereyi açar, kullanıcı bitirene kadar bekler. Dönüş: kaydedilen çerez sayısı (>0 başarı), 0 iptal, -1 WebView2 yok.
+int LoginWindow(const wchar_t *startUrl) {
+    CreateEnvFn create = LoadWv();
+    if (!create) {
+        Msg(NULL, TR(L"Program içi giriş penceresi için Microsoft Edge WebView2 bileşeni bulunamadı.\n\nWindows 10 ve 11'de normalde yüklüdür. "
+                  L"Yüklemek için: https://go.microsoft.com/fwlink/p/?LinkId=2124703"), MB_ICONWARNING);
+        return -1;
+    }
+    static BOOL reg = FALSE;
+    if (!reg) {
+        WNDCLASSW wc = { 0 }; wc.lpfnWndProc = LoginProc; wc.hInstance = GetModuleHandleW(NULL);
+        wc.lpszClassName = L"VDGiris"; wc.hCursor = LoadCursor(NULL, IDC_ARROW); wc.hIcon = LoadIconW(wc.hInstance, MAKEINTRESOURCEW(1));
+        RegisterClassW(&wc); reg = TRUE;
+    }
+    lstrcpynW(L_start, startUrl && startUrl[0] ? startUrl : L"https://www.google.com", 2048);
+    L_result = 0; L_ncookies = -1; L_ctl = NULL; L_wv = NULL;
+    RECT mr; GetWindowRect(g_hwnd, &mr);
+    int W = S(1100), H = S(780);
+    L_wnd = CreateWindowExW(0, L"VDGiris", TR(L"Siteye giriş yap – VideoDownloader"), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
+                            mr.left + (mr.right - mr.left - W) / 2, mr.top + S(30), W, H, g_hwnd, NULL, GetModuleHandleW(NULL), NULL);
+    L_info = CreateWindowW(L"STATIC", TR(L"Aşağıda siteye kendi hesabınla giriş yap (gerekirse videonun sayfasını aç). Bitince yeşil düğmeye bas. Giriş bilgilerin yalnızca bu bilgisayarda kalır."),
+                           WS_CHILD | WS_VISIBLE | SS_LEFT, 0, 0, 10, 10, L_wnd, NULL, NULL, NULL);
+    L_url = CreateWindowExW(0, L"EDIT", L_start, WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL, 0, 0, 10, 10, L_wnd, (HMENU)ID_LG_URL, NULL, NULL);
+    L_editOld = (WNDPROC)SetWindowLongPtrW(L_url, GWLP_WNDPROC, (LONG_PTR)EditProc);
+    L_go = Btn(L_wnd, TR(L"Git"), ID_LG_GO, 0, 0, 10, 10); BtnStyle(L_go, BST_GRAY, FALSE);
+    L_done = Btn(L_wnd, TR(L"  Girişi tamamladım"), ID_LG_DONE, 0, 0, 10, 10); BtnStyle(L_done, BST_GREEN, FALSE);
+    L_cancel = Btn(L_wnd, TR(L"Vazgeç"), ID_LG_CANCEL, 0, 0, 10, 10); BtnStyle(L_cancel, BST_GRAY, FALSE);
+    SendMessageW(L_info, WM_SETFONT, (WPARAM)g_fNorm, TRUE); SendMessageW(L_url, WM_SETFONT, (WPARAM)g_fNorm, TRUE);
+    Layout();
+    ShowWindow(L_wnd, SW_SHOW);
+    EnableWindow(g_hwnd, FALSE);
+    LoginPaths(L_dataDir, NULL); SHCreateDirectoryExW(NULL, L_dataDir, NULL);
+    wchar_t ud[MAX_PATH]; PathJoin(ud, L_dataDir, L"tarayici");
+    if (FAILED(create(NULL, ud, NULL, &EnvH))) L_result = 3;
+    MSG msg;
+    while (!L_result && GetMessageW(&msg, NULL, 0, 0)) { TranslateMessage(&msg); DispatchMessageW(&msg); }
+    if (L_result == 3) Msg(L_wnd, TR(L"Giriş penceresi açılamadı (WebView2 başlatılamadı)."), MB_ICONWARNING);
+    EnableWindow(g_hwnd, TRUE);
+    if (L_ctl) { ICoreWebView2Controller_Close(L_ctl); ICoreWebView2Controller_Release(L_ctl); L_ctl = NULL; }
+    if (L_wv) { ICoreWebView2_Release(L_wv); L_wv = NULL; }
+    DestroyWindow(L_wnd); L_wnd = NULL;
+    SetForegroundWindow(g_hwnd);
+    return L_result == 1 ? (L_ncookies > 0 ? L_ncookies : 0) : (L_result == 3 ? -1 : 0);
+}

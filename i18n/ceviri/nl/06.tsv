@@ -1,0 +1,132 @@
+dadbdb0 ●  OPNEMEN  (F9)
+b114b50 OPSLAAN...
+f8398ea ■  STOPPEN  (F9)
+50881e1 ▶  HERVATTEN  (F10)
+50cff67 ❚❚  PAUZE  (F10)
+b03eea1 Sleep met de muis om het gebied te kiezen dat je wilt opnemen.  (Esc of rechtsklik om te annuleren)
+e4f237a Scherm %d  (%dx%d)
+f532616 (geen open vensters)
+617cee8 Volledig scherm
+615b2d7 Een venster
+7c7282f Kies een gebied op het scherm...
+55c5aee Volledig scherm %d (%dx%d)
+9c43f28 Venster: %.80s
+0ac575c Gebied (%dx%d)
+1563f97 (geen microfoon gevonden)
+efb27d6 %s %s  —  VideoDownloader
+4792b24 ● OPN
+d498bad ❚❚ GEPAUZEERD
+815f5df %s  ·  %s  ·  F9 stoppen
+05418aa GEPAUZEERD
+8d3b1a1 OPNAME LOOPT
+9b0ff93 VideoDownloader-opname
+7ba6c9a PAUZE
+49f9ac9 STOPPEN
+31d7592 Pauzeren / hervatten (F10)
+ecddd27 Opname stoppen (F9)
+f839706 HERVAT
+0055601 De vloeiendste opnamemethode voor deze computer wordt gekozen (alleen bij de eerste opname, een paar seconden)...
+f801976 Direct terugkijken staat uit.\n\nZet het aan door in het tabblad Schermopname in het menu Kwaliteit \"Direct terugkijken\" te kiezen. Daarna slaat F8 in een game de laatste 30 seconden op.
+da3d0e7 Direct terugkijken %04d-%02d-%02d %02d.%02d.%02d.mp4
+797bf95 Het gekozen venster is niet meer open. Kies de bron opnieuw.
+c98ba25 Kan de opname niet starten.
+1ae8286 Opname loopt. Druk op F9 om te stoppen (F10 om te pauzeren).
+3448484 Opname gepauzeerd. Druk op F10 om te hervatten.
+5b3d3fa Kan de opname niet hervatten.
+429c951 Opname wordt hervat.
+92bde8e Opname %04d-%02d-%02d %02d.%02d.%02d.mp4
+77010b8 Waar moet de opname worden opgeslagen?
+3f8b83a Opnamebestand wordt voorbereid...
+f06ea30 ■  STOPPEN
+4c6700e OPNAMEN TONEN
+df147c9 Opname starten (F9). Tijdens de opname verschijnt een klein bedieningspaneel
+839629f Opname pauzeren / hervatten (F10)
+1869599 Opname stoppen en bestand opslaan (F9)
+6917c9a Volledig scherm, één monitor, een gekozen gebied of één venster
+acfd3fe Beelden per seconde: 60 is vloeiend, 30 geeft een kleiner bestand
+097cf0f Beeldkwaliteit: hogere kwaliteit betekent een groter bestand
+914357d Muisaanwijzer in de video tonen?
+c9468b4 Geluid van de computer opnemen
+a9f864e Microfoon opnemen
+18fa4ee Welke microfoon gebruikt wordt
+75005fd Map waarin opnamen worden opgeslagen
+a420748 Aan het einde van de opname vragen waar en onder welke naam het bestand wordt opgeslagen?
+21dcac7 Programma minimaliseren als de opname start?
+bf57451 Opnamen in de Bibliotheek tonen
+e16809b BEELD
+6c42550 GELUID
+be00347 OPNAME
+3d7711e Intel Quick Sync (vloeiend 60 FPS)
+76731e7 NVIDIA NVENC (vloeiend 60 FPS)
+5359d1f AMD (vloeiend 60 FPS)
+efe5ed2 opname via de videokaart
+fa72684 klassiek (GDI)
+1c33d71 Opnamemethode: wordt bij de eerste opname voor deze computer gekozen
+26bbcd8 Opnamemethode: klassiek (GDI)%s
+c9d1222  + NVIDIA-codering
+22dc0be Opnamemethode: %s + %s, %s
+7e5509d Bureaubladduplicatie
+6cca0cd NVIDIA-codering
+fddeb3c Staan beide aan, dan worden de geluiden gemengd.
+c76368b Computergeluid: games, video's, muziek enz.
+fe621f0 F9: opname starten / stoppen      F10: pauzeren / hervatten      F8: laatste 30 seconden opslaan (direct terugkijken)\nDirect terugkijken: %s\nOpnamen komen standaard in het onderdeel \"Opnamen\" van de bibliotheek. De sneltoetsen werken ook als het programma geminimaliseerd is en in games.
+d740c15 AAN – staat klaar op de achtergrond
+606031e aan, wordt gestart...
+f2190c6 uit (aan te zetten via het menu Kwaliteit)
+4fed9d9 Laag – kleinste bestand (verkleint naar 720p)
+2ac2384 Gemiddeld – aanbevolen (goed beeld, klein bestand)
+c494088 Hoog – scherp beeld (groter bestand)
+b0b4e8c Zeer hoog – het dichtst bij het origineel, ook bij snelle scènes niet wazig (groot bestand)
+55b5fb0 Bestandsformaat: automatisch – kleinste bestand (HEVC/AV1, aanbevolen)
+d47819a Bestandsformaat: H.264 – opent op elk apparaat (ongeveer 2× groter)
+9ee4cc2 Direct terugkijken: druk in een game op F8 om de laatste 30 seconden op te slaan (altijd klaar op de achtergrond)
+5a75525 Na de opname nog verder verkleinen (AV1, op de achtergrond; wacht tijdens opname/game)
+5f727ad Direct terugkijken staat aan: druk in een game op F8 om de laatste 30 seconden in de map Opnamen op te slaan.
+8dbc291 Direct terugkijken uitgezet.
+1ee47ea Kan de opname niet maken.\n\nDetails:\n%.1100s
+7f0f4bb Kan de opname niet maken.
+8845bb8 Laatste %d seconden opgeslagen: %s
+bb53da5 Kan het terugkijkfragment niet opslaan.
+927ddbc Opname opgeslagen: %s
+a1b046e Deze opnamemethode wordt niet ondersteund; er wordt met een andere methode opgenomen.
+3548a6e Opname via de videokaart is gestopt; de opname gaat verder met de klassieke methode. (Het spel in de modus \"randloos venster\" geeft het beste resultaat.)
+fc472ee De beeldbron is veranderd (bijv. de game ging naar volledig scherm); de opname gaat verder waar hij was.
+af860dd %.240s (delen).mp4
+04615f0 %.240s (delen %d).mp4
+a6ff4c2 Kopie om te delen wordt gemaakt (H.264 MP4)... %d%%
+020ac5b Video's worden verkleind (AV1): %d / %d  ·  %d%%   –  op de achtergrond, zonder de computer te vertragen
+34345c4 Video wordt verkleind (AV1)... %d%%   –  op de achtergrond, zonder de computer te vertragen
+e64456c De kopie om te delen is klaar en staat op het klembord: plak hem met Ctrl+V in WhatsApp, Discord of een e-mail. Hij opent op elke computer zonder extra instellingen.
+d5dee40 Verkleinen klaar. Ruimte bespaard: %s. %d bestanden konden niet worden verkleind (misschien geopend).
+8fe59ab Verkleinen klaar. Ruimte bespaard: %s.
+369eafc De bestanden zijn al efficiënt gecomprimeerd; er is niets veranderd.
+8287de3 Kan het AI-model niet downloaden. Bij een nieuwe poging gaat het verder waar het was.
+cc7f8a0 Het AI-model is gedownload, maar kan niet worden geopend.
+f0bf397 Kan de video niet lezen.
+946aea2 Kan niet naar de tijdelijke map schrijven.
+89ac879 Kan geen beelden uit de video halen.
+8867fad AI-opschaling werkte niet (de videokaart ondersteunt misschien geen Vulkan).\n\n%.200s
+67761c7 Kan de 4K-video niet coderen.
+e65b625 Kan de delen niet samenvoegen.
+e89ad7f AI-model wordt gedownload (Real-ESRGAN, alleen de eerste keer)... %d%%
+6236a36 Opschalen naar 4K (AI)... %d%%  ·  nog ongeveer %d u %d min
+a57fb88 Opschalen naar 4K (AI)... %d%%  ·  nog ongeveer %d min
+08406b1 4K-video wordt samengevoegd...
+dc35870 Opschalen naar 4K gestopt.
+218b512 Opschalen naar 4K is mislukt.
+d09a9dc De 4K-video is klaar: opgeslagen naast het origineel met \"(4K)\" in de naam.
+74b9469 Er wordt al een andere video naar 4K opgeschaald. Wacht tot die klaar is of stop hem via het rechtsklikmenu.
+675fe4c Deze video is al 4K of groter.
+665a639 ongeveer %d uur
+e4f2853 ongeveer %d minuten
+7995f1b %ls  (%dx%d, %d beelden)\nGeschatte tijd: %ls (hangt af van de videokaart)\n\nDe AI (Real-ESRGAN) vergroot elk beeld afzonderlijk en maakt het scherper door details te voorspellen. Het resultaat wordt als apart bestand naast het origineel opgeslagen met \"(4K)\" in de naam; het origineel blijft ongewijzigd.\n\n%ls\n\nDit belast de videokaart zwaar en kan lang duren; voortgang en resterende tijd staan onderaan in de statusbalk. Tijdens games of schermopnamen wacht het vanzelf.%ls\n\nNu starten?
+b9ae189 Modus: Beste kwaliteit. Geeft het natuurlijkste resultaat bij echte opnamen, maar is erg traag. Aanbevolen voor korte video's.
+e9523d4 Modus: Snel. Meerdere keren sneller; heel goed voor tekenfilms en gamebeelden, bij echte opnamen kan het wat \"geschilderd\" lijken.
+a761f1f \n\nBij het eerste gebruik wordt het AI-model één keer gedownload (ongeveer 45 MB).
+8eee428 Opschalen naar 4K start...
+7198c83 AI-model wordt gedownload (alleen de eerste keer)...
+1ed819d JA
+5c9345d TONEN
+2dfaaf8 OK
+90d6947 NEE
+63293a3 VERBERGEN

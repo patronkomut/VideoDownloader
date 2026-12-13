@@ -1,0 +1,132 @@
+dadbdb0 ●  REGISTRA  (F9)
+b114b50 SALVATAGGIO...
+f8398ea ■  FERMA  (F9)
+50881e1 ▶  RIPRENDI  (F10)
+50cff67 ❚❚  PAUSA  (F10)
+b03eea1 Trascina con il mouse per selezionare l'area da registrare.  (Esc o clic destro per annullare)
+e4f237a Schermo %d  (%dx%d)
+f532616 (nessuna finestra aperta)
+617cee8 Schermo intero
+615b2d7 Una finestra
+7c7282f Seleziona un'area dello schermo...
+55c5aee Schermo intero %d (%dx%d)
+9c43f28 Finestra: %.80s
+0ac575c Area (%dx%d)
+1563f97 (nessun microfono trovato)
+efb27d6 %s %s  —  VideoDownloader
+4792b24 ● REC
+d498bad ❚❚ IN PAUSA
+815f5df %s  ·  %s  ·  F9 per fermare
+05418aa IN PAUSA
+8d3b1a1 REGISTRAZIONE
+9b0ff93 Registrazione VideoDownloader
+7ba6c9a PAUSA
+49f9ac9 FERMA
+31d7592 Pausa / riprendi (F10)
+ecddd27 Ferma la registrazione (F9)
+f839706 RIPRENDI
+0055601 Scelta del metodo di registrazione più fluido per questo computer (solo alla prima registrazione, pochi secondi)...
+f801976 Il replay istantaneo è disattivato.\n\nPer attivarlo, scegli \"Replay istantaneo\" nel menu Qualità della scheda Registrazione schermo. Poi, premendo F8 nel gioco vengono salvati gli ultimi 30 secondi.
+da3d0e7 Replay istantaneo %04d-%02d-%02d %02d.%02d.%02d.mp4
+797bf95 La finestra scelta non è più aperta. Scegli di nuovo la sorgente.
+c98ba25 Impossibile avviare la registrazione.
+1ae8286 Registrazione in corso. Premi F9 per fermare (F10 per mettere in pausa).
+3448484 Registrazione in pausa. Premi F10 per riprendere.
+5b3d3fa Impossibile riprendere la registrazione.
+429c951 La registrazione riprende.
+92bde8e Registrazione %04d-%02d-%02d %02d.%02d.%02d.mp4
+77010b8 Dove salvo la registrazione?
+3f8b83a Preparazione del file di registrazione...
+f06ea30 ■  FERMA
+4c6700e MOSTRA REGISTRAZIONI
+df147c9 Avvia la registrazione (F9). Durante la registrazione compare un piccolo pannello di controllo
+839629f Metti in pausa / riprendi la registrazione (F10)
+1869599 Ferma la registrazione e salva il file (F9)
+6917c9a Schermo intero, un monitor, un'area scelta o una singola finestra
+acfd3fe Fotogrammi al secondo: 60 è fluido, 30 dà un file più piccolo
+097cf0f Qualità dell'immagine: più qualità significa file più grande
+914357d Mostrare il cursore del mouse nel video?
+c9468b4 Registra l'audio del computer
+a9f864e Registra il microfono
+18fa4ee Quale microfono usare
+75005fd Cartella in cui vengono salvate le registrazioni
+a420748 Chiedere dove e con quale nome salvare il file alla fine della registrazione?
+21dcac7 Ridurre a icona il programma all'avvio della registrazione?
+bf57451 Mostra le registrazioni nella Libreria
+e16809b VIDEO
+6c42550 AUDIO
+be00347 REGISTRAZIONE
+3d7711e Intel Quick Sync (60 FPS fluidi)
+76731e7 NVIDIA NVENC (60 FPS fluidi)
+5359d1f AMD (60 FPS fluidi)
+efe5ed2 cattura con la scheda video
+fa72684 classico (GDI)
+1c33d71 Metodo di registrazione: scelto per questo computer alla prima registrazione
+26bbcd8 Metodo di registrazione: classico (GDI)%s
+c9d1222  + codifica NVIDIA
+22dc0be Metodo di registrazione: %s + %s, %s
+7e5509d Duplicazione desktop
+6cca0cd codifica NVIDIA
+fddeb3c Se sono attivi entrambi, l'audio viene mixato.
+c76368b Audio del computer: giochi, video, musica ecc.
+fe621f0 F9: avvia / ferma la registrazione      F10: pausa / riprendi      F8: salva gli ultimi 30 secondi (replay istantaneo)\nReplay istantaneo: %s\nPer impostazione predefinita le registrazioni vengono raccolte nella sezione \"Registrazioni\" della libreria. Le scorciatoie funzionano anche con il programma ridotto a icona e nei giochi.
+d740c15 ATTIVO – pronto in background
+606031e attivo, avvio...
+f2190c6 disattivato (puoi attivarlo dal menu Qualità)
+4fed9d9 Bassa – file più piccolo (riduce a 720p)
+2ac2384 Media – consigliata (buona immagine, file piccolo)
+c494088 Alta – immagine nitida (file più grande)
+b0b4e8c Molto alta – la più vicina all'originale, niente sfocature nemmeno nelle scene veloci (file grande)
+55b5fb0 Formato file: automatico – file più piccolo (HEVC/AV1, consigliato)
+d47819a Formato file: H.264 – si apre su qualsiasi dispositivo (circa 2 volte più grande)
+9ee4cc2 Replay istantaneo: premi F8 nel gioco per salvare gli ultimi 30 secondi (sempre pronto in background)
+5a75525 Riduci ancora dopo la registrazione (AV1, in background; attende durante registrazione/gioco)
+5f727ad Replay istantaneo attivo: premi F8 nel gioco per salvare gli ultimi 30 secondi nella cartella Registrazioni.
+8dbc291 Replay istantaneo disattivato.
+1ee47ea Impossibile creare la registrazione.\n\nDettagli:\n%.1100s
+7f0f4bb Impossibile creare la registrazione.
+8845bb8 Ultimi %d secondi salvati: %s
+bb53da5 Impossibile salvare il replay istantaneo.
+927ddbc Registrazione salvata: %s
+a1b046e Questo metodo di registrazione non è supportato; si registra con un altro metodo.
+3548a6e La cattura con la scheda video si è interrotta; la registrazione continua con il metodo classico. (La modalità \"finestra senza bordi\" del gioco dà il risultato migliore.)
+fc472ee La sorgente video è cambiata (es. il gioco è passato a schermo intero); la registrazione continua da dove era.
+af860dd %.240s (condivisione).mp4
+04615f0 %.240s (condivisione %d).mp4
+a6ff4c2 Preparazione di una copia da condividere (H.264 MP4)... %d%%
+020ac5b Riduzione dei video (AV1): %d / %d  ·  %d%%   –  in background, senza rallentare il computer
+34345c4 Riduzione del video (AV1)... %d%%   –  in background, senza rallentare il computer
+e64456c La copia da condividere è pronta e copiata negli appunti: incollala in WhatsApp, Discord o in un'e-mail con Ctrl+V. Si apre su qualsiasi computer senza impostazioni aggiuntive.
+d5dee40 Riduzione completata. Spazio recuperato: %s. %d file non sono stati ridotti (potrebbero essere aperti).
+8fe59ab Riduzione completata. Spazio recuperato: %s.
+369eafc I file sono già compressi in modo efficiente; non è stato cambiato nulla.
+8287de3 Impossibile scaricare il modello di IA. Riprovando, riprenderà da dove si era fermato.
+cc7f8a0 Il modello di IA è stato scaricato ma non si è potuto aprire.
+f0bf397 Impossibile leggere il video.
+946aea2 Impossibile scrivere nella cartella temporanea.
+89ac879 Impossibile estrarre fotogrammi dal video.
+8867fad L'ingrandimento con IA non ha funzionato (la scheda video potrebbe non supportare Vulkan).\n\n%.200s
+67761c7 Impossibile codificare il video 4K.
+e65b625 Impossibile unire le parti.
+e89ad7f Download del modello di IA (Real-ESRGAN, solo la prima volta)... %d%%
+6236a36 Conversione in 4K (IA)... %d%%  ·  mancano circa %d h %d min
+a57fb88 Conversione in 4K (IA)... %d%%  ·  mancano circa %d min
+08406b1 Unione del video 4K...
+dc35870 Conversione in 4K interrotta.
+218b512 Conversione in 4K non riuscita.
+d09a9dc Il video 4K è pronto: salvato accanto all'originale con \"(4K)\" nel nome.
+74b9469 Un altro video è già in conversione in 4K. Attendi che finisca o fermalo dal menu del clic destro.
+675fe4c Questo video è già in 4K o superiore.
+665a639 circa %d ore
+e4f2853 circa %d minuti
+7995f1b %ls  (%dx%d, %d fotogrammi)\nTempo stimato: %ls (dipende dalla scheda video)\n\nL'IA (Real-ESRGAN) ingrandisce ogni fotogramma uno per uno e lo rende più nitido prevedendo i dettagli. Il risultato viene salvato come file separato accanto all'originale con \"(4K)\" nel nome; l'originale non cambia.\n\n%ls\n\nQuesto impegna molto la scheda video e può richiedere molto tempo; avanzamento e tempo rimanente compaiono nella barra di stato in basso. Durante i giochi o la registrazione dello schermo attende automaticamente.%ls\n\nAvviare?
+b9ae189 Modalità: Qualità migliore. Dà il risultato più naturale su riprese reali, ma è molto lenta. Consigliata per video brevi.
+e9523d4 Modalità: Veloce. Molte volte più veloce; ottima per cartoni animati e giochi, su riprese reali può sembrare un po' \"dipinta\".
+a761f1f \n\nAl primo utilizzo il modello di IA viene scaricato una volta (circa 45 MB).
+8eee428 Avvio della conversione in 4K...
+7198c83 Download del modello di IA (solo la prima volta)...
+1ed819d SÌ
+5c9345d MOSTRA
+2dfaaf8 OK
+90d6947 NO
+63293a3 NASCONDI

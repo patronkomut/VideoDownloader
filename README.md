@@ -26,6 +26,7 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 - [Error reports and privacy](#error-reports-and-privacy)
 - [System requirements](#system-requirements)
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
+- [Source code and building](#source-code-and-building)
 - [Responsible use](#responsible-use)
 - [Open-source components](#open-source-components)
 
@@ -231,6 +232,36 @@ Set the game to **Borderless window** and choose the game window under **Source 
 
 **The first start takes a while.**
 The video tools (about 140 MB) are downloaded once. This needs an internet connection.
+
+---
+
+## Source code and building
+
+The full source code of the program is in this repository:
+
+| Folder | What is inside |
+| --- | --- |
+| [`src/`](src) | The program, written in C with the plain Win32 API (no frameworks). One `.c` file per part: `main.c` (window, tabs, startup), `download.c` (yt-dlp downloads), `library.c` and `meta.c` (library), `player.c` (libmpv player), `recorder.c` and `audio.c` (screen and game recording), `editor.c`, `engine.c`, `mltw.c` and `altyazi.c` (editor, MLT engine, auto subtitles), `shrink.c` (AV1 compression), `upscale.c` (AI upscaling), `login.c` (sign-in window), `guncelle.c` (updates), `lang.c` (languages), `hata.c` (error reports), `test.c` (test build only). |
+| [`i18n/`](i18n) | Translations. `master.tsv` lists every Turkish UI text with its id, `ceviri/<language>/*.tsv` holds the translations, `dil_uret.py` checks them and generates `src/lang_data.h`. |
+| [`guncelleme/`](guncelleme) | Files the built-in updater downloads (`surum.txt`, `app.exe`, and the tool package parts). |
+
+Code comments and identifiers are mostly in Turkish.
+
+### Building
+
+You need Python 3 and the Zig toolchain from PyPI. No Visual Studio is needed, and you can build on Windows, Linux or macOS:
+
+```
+pip install ziglang
+sh src/derle.sh          # builds src/app.exe
+sh src/derle.sh test     # test build with remote test commands (-DVD_TEST)
+```
+
+On Windows, run the commands in Git Bash or WSL. The first build compiles SQLite once, which takes about a minute.
+
+The `app.exe` you build is the small program without its tools. When it starts, it downloads the tool package (yt-dlp, FFmpeg, libmpv) from this repository, exactly like the released `VideoDownloader.exe`.
+
+After changing or adding UI texts, run `python3 i18n/dil_uret.py`. It must report no errors and `eksik` (missing) 0 for every language.
 
 ---
 

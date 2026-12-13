@@ -1,0 +1,140 @@
+af7be66 CLIPE DE VÍDEO
+c076519 MÚSICA
+ad09bb3 TEXTO
+2366994 CAMADA
+179e7ae PROPRIEDADES
+02393f8 Clique em um clipe na linha do tempo; as configurações dele aparecem aqui.\n\nArrastar a borda: cortar  ·  Arrastar o clipe: mover\nS: dividir  ·  Delete: excluir  ·  Ctrl+C / V / D\nEspaço ou K / L: pausar / reproduzir\nJ: voltar 1 s  ·  , e . : quadro a quadro\nM: marcador  ·  Z: ajustar tudo\nCtrl + roda: zoom\nCtrl+Z / Ctrl+Y: desfazer / refazer\nCtrl+S: salvar projeto
+b92f262 Na tela %s
+d2edfd9 Da origem %s – %s  ·  %s
+386da6f Começa em %s  ·  %s
+dbcb4c3 Na tela %s – %s
+152ed71 Quadro-chave: salva o valor desta configuração na linha vermelha. Ao mudar o valor em outro momento, a configuração muda suavemente entre os dois quadros. Clique de novo para apagar o quadro-chave.
+a71f137 Primeiro adicione pelo menos um vídeo ou foto à linha do tempo.
+9d86abe pelo primeiro clipe
+8291cac MP4 – qualidade original (%dx%d)
+ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
+966e141 MP4 – 720p (arquivo pequeno)
+b480deb MP4 – H.265 (metade do tamanho, aparelhos novos)
+df63b75 Qualidade original
+f00cfcf MP4 – AV1 (menor arquivo; bom para enviar ao YouTube, a exportação demora mais)
+0ee84ec Sem perda e instantâneo – sem recodificar (sem perda de qualidade; os cortes caem no quadro-chave mais próximo)
+4845def Sem perda e instantâneo – só em projetos de cortar/juntar sem efeitos
+a05cfb8 GIF (sem som, para clipes curtos)
+a7310d2 Só áudio – MP3
+449a649 Alta (arquivo grande)
+c69f6e1 Normal (recomendada)
+d2a85f7 Arquivo pequeno
+f11a646 Qualidade do vídeo
+4e8a743 Vídeo cortado %04d-%02d-%02d %02d.%02d
+8a6299e Nome do arquivo (salvo na seção \"Editados\"):
+a2620e0   Salvando...
+d96697a Salvando sem perda (sem recodificar)...
+f90c6a0 Áudio editado %04d-%02d-%02d %02d.%02d
+4504c16 Vídeo editado %04d-%02d-%02d %02d.%02d
+43cf010   Cancelar  (0%)
+b0a49e9 Exportando...
+5fb7807   Cancelar  (%d%%)
+fdc9299 Exportando... %d%%
+0235cd9   Exportar  ▾
+1c8999b Pronto: %s
+b76a65f O arquivo está pronto e salvo na seção \"Editados\".\n\nQuer abrir agora?
+5f6ee55 Exportação cancelada.
+36fcdde A exportação falhou.
+bd7b0cd Há clipes demais na linha do tempo. Tente de novo com menos clipes.
+9af249f Não foi possível exportar. Um dos clipes pode estar danificado ou excluído.\n\nDetalhes:\n%s
+24947ba (sem informação)
+92ad54c Projeto salvo.
+8abf466 MeuProjeto.vdproje
+defff07 Projeto do VideoDownloader\0*.vdproje\0\0
+5108525 Salvar projeto
+791b51d Novo projeto
+e557e8e Abrir projeto...
+29cee93 Salvar projeto\tCtrl+S
+51cab17 Salvar como...
+475781c Proporção da tela
+9f8c870 Igualar o volume (padrão do YouTube, -14 LUFS)
+47ac7b2 Abaixar a música automaticamente quando houver fala (com o motor profissional desligado)
+0fd3da1 Abaixar a música automaticamente quando houver fala
+000d5d3 Configurações de áudio (na exportação)
+c925e02 Parar legendas automáticas
+96fe27d Mais preciso (recomendado, baixa um modelo de ~550 MB no primeiro uso)
+17a79ea Rápido (baixa um modelo de ~180 MB no primeiro uso)
+3bfab76 Idioma falado: %s
+f5dce2b Legendas automáticas (transcrever a fala)
+831387b Salvar o quadro da prévia como imagem (PNG)
+f554446 Motor de vídeo profissional (motor do Shotcut: prévia = exportação, tela verde transparente)
+0a7e50a Abrir no Shotcut (várias faixas, quadros-chave, legendas automáticas...)
+763459d Limpar a linha do tempo?\n\n(Seus vídeos não são excluídos; você pode recuperar com Desfazer.)
+83850c8 Abrir projeto
+8732979 Projeto aberto.
+fcc6e5f Usando a prévia simples.
+27eace8 Não há quadro exibido na prévia.
+b596983 Quadro %04d-%02d-%02d %02d.%02d.%02d.png
+a863387 Quadro salvo: %s
+e4b9c95 Não foi possível salvar o quadro.
+3db2453   Vídeo
+e1e9053   Música
+302ba59   Texto
+a3af19a   Camada
+6f6dfac   Dividir
+4ea3e25   Excluir
+832ac01   Projeto  ▾
+0fa4c62 Adicionar vídeo ou foto à faixa de vídeo principal
+11952a4 Adicionar música de fundo ou áudio
+c00708a Adicionar texto (T)
+fc6e37d Adicionar logo, imagem ou vídeo pequeno (picture-in-picture)
+23c4787 Dividir na linha vermelha (S)
+338571e Excluir o clipe selecionado (Delete)
+5befedf Desfazer (Ctrl+Z)
+01adba1 Refazer (Ctrl+Y)
+4038715 Aproximar (Ctrl + roda)
+b3ea112 Afastar
+adce344 Encaixe: os clipes se encaixam entre si, nos marcadores e na linha vermelha
+fba99ba Reproduzir / pausar a prévia (Espaço)
+dcf4c34 Novo projeto, abrir projeto, salvar
+d17f462 Salvar o vídeo como MP4 (H.264/H.265), GIF ou MP3
+7942a44 Linha do tempo: arraste os clipes, corte pelas bordas, clique para posicionar a linha vermelha
+acc9313 Proporção: automática
+bb64294 Proporção: %s
+feee217 Projetos do Shotcut
+0ba7104 Projeto %04d-%02d-%02d %02d.%02d
+a117de3 Não foi possível gravar o arquivo do projeto.
+2a87b9c Função do motor não encontrada: %S
+8c61b46 O motor não está instalado.
+77748aa Não foi possível carregar o motor (erro %lu).
+b7d6633 Não foi possível iniciar o motor.
+d7a6911 Não foi possível abrir o projeto no motor.
+3eadb7c Não foi possível abrir a saída de áudio.
+cdb4622 Não foi possível iniciar a prévia.
+2632108 Início rápido
+95f0171 O VideoDownloader tem quatro seções: Biblioteca (baixar e assistir), Gravador de tela, Editor e este Guia. Alterne entre elas pelas abas no topo. Ao deixar o mouse um instante sobre qualquer botão, aparece uma nota curta explicando para que ele serve.
+26dcc2d Copie o endereço do vídeo no navegador. Além do YouTube, são compatíveis Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit e mais de 1800 sites. Em sites fora da lista, o programa também tenta encontrar o vídeo da página.
+ce82ae9 Em vídeos que pedem login (ex.: post privado do Instagram), o programa tenta automaticamente a sessão do navegador deste computador. Funciona melhor com o Firefox: entre no site pelo Firefox, feche o Firefox e clique em TENTAR NOVAMENTE.
+bf63b45 Com Opções > \"Compactar após baixar\" ligado, vídeos comprimidos de forma ineficiente (os H.264 da maioria dos sites) são convertidos para AV1 em segundo plano depois de baixados e geralmente ficam com metade do tamanho. Os vídeos do YouTube já são baixados no menor formato (AV1/Opus).
+1319b98 Na aba Biblioteca, clique em \"Colar link\" (ou Ctrl+V). O download começa na hora e o progresso aparece no topo da lista.
+e045947 Quando o download terminar, clique duas vezes no vídeo: o player abre.
+3c407c4 Baixar vídeos e playlists
+99ffbc9 As opções ao lado do botão de link definem o próximo download. Suas escolhas ficam salvas.
+1c32582 Alcance\tSe o link estiver dentro de uma lista, você escolhe baixar só esse vídeo ou a lista inteira. As playlists ficam em pastas próprias na aba Playlists.
+7e68ff5 Formato\tVídeo (MP4) ou só áudio (MP3).
+1ea1481 Qualidade\t\"Melhor\" escolhe a maior resolução e taxa de quadros do vídeo (60 fps se houver) e prefere o codec que dá a mesma imagem no menor tamanho. Escolhendo um limite como 1080p ou 720p, o arquivo fica menor.
+7f4330c Legendas\tBaixa, se houver, legendas no seu idioma, em inglês ou ambas. No player, liga e desliga com a tecla V.
+d913c54 Pasta\tOnde os vídeos avulsos são salvos. Padrão: Vídeos\\VideoDownloader.
+cf31f7e Com os botões da linha de download você pausa, continua ou cancela. Se o programa fechar, depois você retoma o download incompleto de onde parou com \"Continuar\".
+e150e0a Biblioteca
+3eb321e Tudo o que você baixa, grava e prepara no editor aparece aqui. Vídeos e playlists baixados com o 4K Video Downloader+ também aparecem aqui automaticamente; não precisa baixar de novo.
+1c04cd8 Abas\tTudo, Vídeo, Áudio, Playlists, Gravações e Editados.
+48756ca Busca\tA lista é filtrada enquanto você digita na caixa de busca.
+b26c1a3 Ordenar\tData de inclusão, nome, tamanho ou duração.
+25d3a47 Playlist\tClique duas vezes na linha ou uma vez na seta à direita: a lista abre. Volte com \"Voltar\" (ou Backspace). Os vídeos aparecem na ordem do YouTube.
+c2bc31e Opções\tClique com o botão direito em uma linha ou no ícone ⋮ à direita: reproduzir, adicionar ao editor, compactar arquivo, mostrar na pasta, copiar link, mover para playlist, renomear, excluir.
+0ce39e0 Seleção múltipla\tSelecione várias linhas com Ctrl ou Shift; Ctrl+A seleciona tudo. Delete exclui os selecionados, Enter reproduz.
+34c912f Nova lista\tCria uma playlist vazia. Coloque vídeos nela com botão direito > \"Mover para playlist\".
+92b1602 Player
+e8f5021 O player roda em uma janela própria, independente do programa: o vídeo continua mesmo se você fechar o programa principal. Ao abrir outro vídeo da biblioteca, a mesma janela do player é usada.
+ba69130 Clique no vídeo\tPausar / continuar.
+3963d6c Clique duplo no vídeo\tAlternar entre tela cheia e janela.
+bfa3c5b Painel de controle\tDurante a reprodução, o painel de baixo e o cursor somem se o mouse ficar parado por 2,5 segundos; mexa o mouse para voltarem. Com o vídeo pausado, o painel fica visível.
+8c63ddb Velocidade\tBotões de 0,25x a 4x, ou digite qualquer valor na caixa (ex.: 2.63) e tecle Enter. Aceita de 0,05x a 16x; o tom da voz não muda.
+2497099 Volume\tArraste o controle, gire a roda do mouse ou digite um valor de 0 a 150 na caixa.
+4d975e4 Repetição\tDesligada → repetir este vídeo → repetir a lista inteira.

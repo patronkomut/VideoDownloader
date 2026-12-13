@@ -1,0 +1,140 @@
+04c7ee8 Détection automatique
+fc74322 Impossible de se connecter à Internet.
+437be53 Impossible d'écrire le fichier.
+0fccf71 Impossible de télécharger le modèle de reconnaissance vocale. Il reprendra là où il s'est arrêté au prochain essai.
+806eba8 Impossible de lire le son de la vidéo.
+eec42f8 Impossible de transcrire la parole (code %d).
+6741b6a Aucune parole compréhensible n'a été trouvée dans la vidéo.
+ac0f336 Téléchargement du modèle de reconnaissance vocale (première fois seulement)... %d %%
+011c194 Sous-titres automatiques : préparation du son...
+fe5c13d Sous-titres automatiques : transcription de la parole... %d %%
+e9c415d Sous-titres automatiques arrêtés.
+89bffa6 Échec des sous-titres automatiques.
+304351d Sous-titres automatiques ajoutés : %d lignes, sur une piste de texte séparée. Clique sur un sous-titre pour corriger les mots erronés.
+c950547 Ajoute d'abord à la timeline une vidéo contenant de la parole.
+113ab05 Les sous-titres automatiques fonctionnent avec le moteur vidéo professionnel. Active \"Moteur vidéo professionnel\" dans le menu Projet.
+a7e618f Les sous-titres automatiques transcrivent la parole sur cet ordinateur (rien n'est envoyé sur Internet). Plus de 90 langues sont reconnues.\n\nUn modèle de reconnaissance vocale doit être téléchargé une seule fois (environ %d Mo).%s\n\nLe télécharger maintenant ?
+e7daed2 \nC'est le modèle le plus précis ; cela peut prendre du temps avec une connexion lente.
+b7d7073 Impossible d'écrire un fichier temporaire.
+278b9e5 Sous-titres automatiques démarrés...
+40e9832 Microphone
+4c926cd Meilleure
+cbabb7d Aucun
+9550c2d Anglais
+9274d5a Type :  %s  ▾
+16cf970 Playlist
+e3aa80f Vidéo unique
+6820af0 Format :  %s  ▾
+c012823 Audio (MP3)
+dfbe2b0 Vidéo (MP4)
+62fa86c Qualité :  %s  ▾
+bc198e7 Sous-titres :  %s  ▾
+201c793 Enregistrer dans :  %.60s  ▾
+8fbab61 Options  ▾
+54df88e   Coller le lien
+93df6ce Télécharge le lien vidéo copié dans ton navigateur : YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo et plus de 1800 sites (Ctrl+V)
+a67c7e2 Compression après téléchargement, suppression des pubs, sites avec connexion, téléchargements simultanés
+2be79d4 Si le lien est dans une playlist : seulement cette vidéo ou toute la playlist
+4a2a6d9 Vidéo (MP4) ou audio seul (MP3)
+4e3fbb0 Meilleure : la plus haute résolution de la vidéo et 60 ips. Un choix plus bas donne un fichier plus petit
+0a71131 Télécharger aussi les sous-titres dans ta langue et/ou en anglais, s'ils existent
+d69d658 Dossier où les fichiers téléchargés sont enregistrés
+b36be45 Vidéo unique  (seulement cette vidéo, même si le lien contient une playlist)
+665c7e9 Playlist  (toute la liste)
+2f3d8ee Audio seul (MP3)
+f38bdec Compresser après téléchargement (désactivé en format compatible : l'AV1 peut ne pas s'ouvrir sur cet ordinateur ou un autre)
+2d86f87 Compresser après téléchargement – fichier le plus petit (AV1, en arrière-plan ; ne touche pas aux fichiers déjà efficaces)
+987b1bc Automatique (cet ordinateur lit l'AV1 : fichier le plus petit)
+640e846 Automatique (cet ordinateur ne lit pas l'AV1 : H.264, s'ouvre partout)
+7535667 S'ouvre sur tous les ordinateurs (H.264 + AAC, si tu l'envoies à d'autres)
+4b605ab Toujours le plus petit (AV1 ; certains ordinateurs demandent une extension)
+807ace3 Ajouter la prise en charge gratuite de l'AV1 à Windows (Microsoft Store)...
+5276f20 Format vidéo
+fd1d65e YouTube : retirer les segments sponsorisés/publicitaires de la vidéo (SponsorBlock)
+f9c2598 Utiliser les connexions enregistrées pour les sites qui l'exigent (connexion intégrée, Firefox, Edge, Chrome)
+253549a Se connecter à un site (navigateur intégré)...
+5caaaf7 Charger un fichier de cookies (cookies.txt)...
+2b36709 Oublier les connexions enregistrées
+f7f0010 1 téléchargement à la fois (l'un après l'autre)
+a58c879 %d téléchargements à la fois
+c4116ad Mettre à jour le programme automatiquement
+9577d3a Rechercher les mises à jour  (version %s)
+1a69769 Connexion enregistrée. Les vidéos qui exigent une connexion seront désormais téléchargées avec cette session.
+10d9d9f Fichier de cookies (*.txt)\0*.txt\0Tous les fichiers\0*.*\0
+ad45062 Fichier de cookies chargé.
+ab8c93c Impossible de copier le fichier.
+f2118a5 Fichier de cookies enregistré supprimé. (Tu peux aussi te déconnecter du site dans la fenêtre de connexion pour fermer cette session.)
+8293802 Actuel : %s
+6465585 Ouvrir le dossier
+5286b95 Choisir un autre dossier...
+62fc6e7 Revenir au dossier par défaut (Vidéos\\VideoDownloader)
+ea1533c Choisis le dossier des vidéos et sons individuels :
+09245a9 %s%d %%  ·  %.24s  ·  reste %.24s
+119f4ca Conversion en MP3...
+470bb66 Fusion de l'image et du son...
+b808882 Aucune vidéo à cette adresse (page introuvable). Vérifie le lien.
+8d9846d Cette vidéo exige une connexion. Connecte-toi au site dans le navigateur où tu la regardes (Firefox fonctionne le mieux), ferme le navigateur et appuie sur RÉESSAYER.
+cb3aa93 Aucune vidéo téléchargeable n'a été trouvée sur cette page. Essaie le lien de la page propre à la vidéo.
+8f57a00 Le site a bloqué le téléchargement. Appuie sur RÉESSAYER un peu plus tard.
+203ea3d Cette vidéo n'est pas disponible dans ton pays.
+63edc65 La connexion a été coupée. Vérifie ta connexion Internet.
+58fdd2d Cette vidéo est protégée contre la copie (DRM). Elle ne peut pas être téléchargée légalement ; l'enregistrement d'écran affiche aussi la vidéo protégée en noir.
+b5a86bc Tu n'es pas connecté à Internet.
+2bbec63 Mise à jour du téléchargeur...
+5948839 Impossible de démarrer le téléchargeur. Un antivirus le bloque peut-être.
+ba72be0 Le site est protégé, connexion comme un navigateur...
+3e3caef connexion intégrée
+88991b9 Connexion requise : essai de ta session %s...
+7a4bb28 Playlist téléchargée, mais certaines vidéos n'ont pas pu être téléchargées (%.200s).
+aa9a5db Téléchargement terminé : %.200s
+aca01f0 Téléchargement annulé.
+3194bd3 Cette vidéo exige une connexion.\n\nVeux-tu te connecter au site depuis le programme ? Connecte-toi avec ton propre compte dans la fenêtre qui s'ouvre, puis appuie sur \"Je suis connecté\" ; le téléchargement redémarre tout seul.\n\n(Edge et Chrome verrouillent leurs données de session tant qu'ils sont ouverts, elles ne peuvent donc pas être lues directement. Cette fenêtre fonctionne indépendamment de tout navigateur ; une seule connexion suffit.)
+8fef892 Connexion enregistrée. Nouvelle tentative de téléchargement.
+fb21be4 Un téléchargement n'a pas pu être terminé. Tu peux réessayer avec \"RÉESSAYER\" sur sa ligne.
+8f7bb38 Ce n'est pas un lien vidéo.\n\nDans ton navigateur, copie le lien de la barre d'adresse de la vidéo (commençant par https://).
+1be4f01 Il y a trop de téléchargements dans la file. Patiente un peu.
+2fdcb4d Ce lien n'est pas une playlist.\n\nPour télécharger une seule vidéo, choisis \"Vidéo unique\" dans le menu \"Type\".
+c413ba9 C'est un lien de playlist.\n\nPour télécharger toute la liste, choisis \"Playlist\" dans le menu \"Type\".
+1820b4d Téléchargement ajouté à la file.
+9861a62 Le programme se prépare encore, patiente quelques secondes.
+4c2cab1 Aucun lien vidéo dans le presse-papiers.\n\nDans ton navigateur, copie le lien de la barre d'adresse de la vidéo (Ctrl+C), puis appuie sur \"Coller le lien\".
+d0ea5dd Blanc
+e436489 Jaune
+b277684 Rouge
+8b21dae Vert
+6461184 Bleu
+b95ff2a Noir
+21bce35 En haut à gauche
+a845a5e En haut au centre
+d5a18d5 En haut à droite
+f964648 Au milieu à gauche
+e3ee141 Au centre
+757ada1 Au milieu à droite
+6be87ae En bas à gauche
+4bd7ca9 En bas au centre
+3e4b5c2 En bas à droite
+b6328e4 Fondu enchaîné
+74c583d Fondu au noir
+458a28b Fondu au blanc
+72d10b2 Dissolution
+8b0e55d Balayage à gauche
+b4b5a58 Balayage à droite
+13f925f Glisser à gauche
+c795b27 Glisser à droite
+dd44f78 Glisser vers le haut
+19d80ca Ouverture en cercle
+7cecd24 Zoom avant
+dbb679c Balayage radial
+d73ab71 Doux à gauche
+c4f7488 Noir et blanc
+5d87473 Sépia
+d2acb3c Cinématique
+4bdbc2a Éclatant
+eceabee Vintage
+80292b4 Chaud
+6841b68 Froid
+222b07e Dramatique
+196598a Traitement croisé
+0c1f961 Arial (gras)
+9c56200 Verdana (gras)
+130c156 Times (gras)

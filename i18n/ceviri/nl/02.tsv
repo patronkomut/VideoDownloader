@@ -1,0 +1,140 @@
+1ead624 Automatisch (volgens de eerste clip)
+b70fa3f 16:9 liggend (YouTube)
+52db199 9:16 staand (Reels, TikTok, Shorts)
+efd6b31 1:1 vierkant
+358ba4d 4:5 (Instagram-bericht)
+9914fed 21:9 bioscoop
+bde7aa2 Passend (zwarte randen)
+6ddf1d6 Vervaagde achtergrond
+8033e98 Vullen (randen bijsnijden)
+6786696 Uit
+2eb9cba Greenscreen
+417f35e Bluescreen
+adc11c5 Inzoomen
+05b1511 Uitzoomen
+0770fa9 Aangepast: van begin tot eind (keyframe)
+7c27ffa Invloeien
+e88db93 Van onderen inschuiven
+52500d2 Tint draaien
+047e843 Kleur
+420941c Draait alle kleuren rond op de kleurencirkel.
+4d0ce18 Levendigheid
+d69c5f7 Maakt fletse kleuren levendiger zonder huidtinten te overdrijven.
+a14684b Kleur eruit halen (zwart-wit)
+b3a4572 Hoe hoger de sterkte, hoe meer het beeld zwart-wit wordt.
+004edc9 Beeldruis verminderen
+ad47bde Helderheid
+f98d110 Verwijdert korrel in donkere scènes.
+cdfbfea Slim verscherpen
+120b886 Verscherpt details zonder halo's langs randen (AMD CAS).
+ffc94f3 Filmkorrel
+820cfc2 Stijl
+2304232 Voegt bewegende korrel toe zoals bij bioscoopfilm.
+ffd41f2 Stripranden
+4984227 Benadrukt randen met donkere stripachtige lijnen.
+1bab6f4 Pixeleren
+6a74cad Verdeelt het beeld in grote blokken (ook om gezichten/kentekens te verbergen).
+eec1494 Kleurverschuiving (glitch)
+b14b01e Verschuift het rode en blauwe kanaal.
+7250268 Lens (fisheye)
+e5c2faa Buigt het beeld zoals een actiecamera.
+097058e De professionele engine kon niet starten; eenvoudig voorbeeld wordt gebruikt. (%s)
+213e6b1 Voorbeeld kon niet worden voorbereid: %s
+c92ec3f   Pauze
+7f8e0a0   Afspelen
+2ff7c1a Dit bestand kon niet worden geopend:\n%s
+8eded03 Dit bestand bevat geen beeld. Audiobestanden kun je toevoegen met \"Muziek\".
+b9f6bd6 Dit bestand heeft geen geluid of kon niet worden geopend.
+a6a0dd0 Dit bestand kon niet als laag worden toegevoegd (geen beeld of niet te openen).
+aebf7d1 Typ hier je tekst
+e55147b Audio- en videobestanden\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\0Alle bestanden\0*.*\0\0
+9bc79f2 Video's en foto's\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\0Alle bestanden\0*.*\0\0
+7d1ce69 Muziek toevoegen
+e04d625 Laag toevoegen (logo, afbeelding of kleine video)
+74ebead Video of foto toevoegen
+3573d96 Om te knippen zet je de rode lijn midden in een clip.
+1eaab71 Om te verwijderen klik je eerst op een clip in de tijdlijn.
+4f840cc Clip gekopieerd. Ctrl+V om te plakken.
+77b2819 Deze clip heeft geen geluid.
+848e928 Het geluid van clips met gewijzigde snelheid of achteruit afspelen kan niet worden losgemaakt. Zet de snelheid eerst op 1x.
+c1757c4 Geluid losgemaakt: je kunt het nu apart bijsnijden en verplaatsen op het muziekspoor.
+ef8bdcb Fotoclips hebben geen stilstaand beeld nodig; maak ze gewoon langer.
+1f6eced Beeld kon niet worden vastgelegd.
+867b291 Muziek
+4295254 Tekst
+76aee13 Laag
+bc17c1f Video
+3273351 + nieuw spoor
+7cff012   ·  %d.%02dx
+f3cd8f2   ·  achteruit
+8e4db68 %.100s  ·  grootte %d%%
+9b6ae11 Druk om te beginnen op de knop \"Video\", of klik in de bibliotheek met rechts op een video en kies \"Aan editor toevoegen\".
+759ef51 Hier een markering zetten  (M)
+bf725ad Alle markeringen wissen
+5c0a064 Hele project passend maken  (Z)
+f8a9492 Knippen bij rode lijn\tS
+b40dc35 Kopiëren\tCtrl+C
+740b41d Plakken\tCtrl+V
+76d0c1e Dupliceren\tCtrl+D
+5c3715d Geluid loskoppelen
+d593c2f Beeld bevriezen (2 s)
+b2fc419 Verwijderen\tDelete
+4be05dc Beeld
+a400edf Effect
+e8bff35 Audio
+7263b83 Overgang
+2c8a418 Tekst
+8173539 Duur
+c3ecef8 s
+425657d Snelheid
+52a2e0a Achteruit afspelen
+3868d97 Draaien
+32d0150 Spiegelen
+eb6d5d2 In beeld passen
+a672691 Beweging
+7c38b54 Zoom bij begin
+3741157 Zoom
+410c40b Horizontaal bij begin
+177fe62 Horizontaal schuiven
+7f73c59 Verticaal bij begin
+e40c5b7 Verticaal schuiven
+0797e19 Zoom bij eind
+c457858 Horizontaal bij eind
+4ff5516 Verticaal bij eind
+da2e173 Zacht versnellen / vertragen
+a12ceef Effect toevoegen / verwijderen…
+9b759d6 Filter
+28e4aa7 Helderheid
+4074042 Contrast
+5e35e54 Verzadiging
+7537261 Temperatuur
+1c287ae Scherpte
+2db706d Vervaging
+dab7d08 Vignet
+1f4f8aa Kleurinstellingen herstellen
+60dc9cf Gedempt
+711e49c Geluid verbeteren (ruis verminderen)
+f84e4e6 Langzaam infaden
+a53463c Langzaam uitfaden
+d70e1cb Overgang naar volgende
+704825a Duur van overgang
+898492f Beeld bevriezen bij rode lijn
+5873081 Begin
+721686a Langzaam verschijnen
+fa6465c Langzaam verdwijnen
+c40d2c3 Animatie
+47bc88d Lettertype
+0ed2de0 Grootte
+141e669 Positie
+47dd7e3 Achtergrondvak
+db32149 Horizontale positie
+90ffa6e Verticale positie
+67e55db Dekking
+52dfec1 Achtergrond verwijderen
+0406910 Gevoeligheid
+117ba24 AAN
+86fc112 UIT
+d32d474 Verwijderen: %s
+d71715d Een clip kan maximaal 4 effecten hebben
+ea89208 %s toegevoegd. Stel de sterkte in met de schuifregelaar; met ◆ kun je die in de tijd laten veranderen.
+73ae847 FOTOCLIP

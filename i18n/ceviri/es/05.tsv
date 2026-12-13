@@ -1,0 +1,140 @@
+3756873 Pausar
+555367e Reintentar
+1b63a28 Reanudar
+d38bc7b Quitar
+85e2d08 Cancelar
+fb23dc1 Lista de reproducción · %d videos · %s · %s
+beff8a1 Lista de reproducción · %d videos · %s
+a3adf15  · 4K Video Downloader+
+6f79b9a  · %dp
+9d3321a  · %dfps
+c5af8be Buscar en la biblioteca...
+d77ddf9 Ordenar: Fecha de alta  ▾
+6f30370   Nueva lista
+9950d18   Cambiar carpeta de grabación
+67a3660   Abrir carpeta
+7530d77   Atrás
+bfbe160   Reproducir todo
+4c3a6d7 Todo lo descargado y grabado
+d68e8f0 Solo videos
+e0171fb Solo archivos de audio (MP3, etc.)
+d720a19 Listas de reproducción (incluidas las de 4K Video Downloader+)
+268756d Grabaciones de pantalla
+e2f55d7 Videos exportados desde el editor
+cb14387 Buscar por nombre; la lista se filtra mientras escribes
+39bcfdc Elegir el criterio de orden
+0f952d0 Crear una lista vacía; añade videos con clic derecho
+0745cb2 Cambiar la carpeta donde se guardan las grabaciones de pantalla
+c6b7aa7 Abrir la carpeta de esta sección en el Explorador de archivos
+0a67693 Volver a las listas de reproducción (Retroceso)
+de5b535 Reproducir en orden todos los videos de la lista
+e6ae000 Doble clic: reproducir · Flecha en una lista: abrirla · Clic derecho o ⋮: cambiar nombre, eliminar, añadir a lista, abrir en el editor
+1b2e51e %d elementos · %s · %s
+13afb82 %d elementos · %s
+ba5c13a No hay ningún video para reproducir en esta sección.
+387ba5a Volver a la predeterminada (Videos\\VideoDownloader\\Recordings)
+8881df4 Elige la carpeta donde se guardarán las grabaciones de pantalla:
+b8570a9 Carpeta de grabación cambiada.
+4dcc666 Carpeta de grabación restablecida.
+9287a23 No se encontró el componente Microsoft Edge WebView2 necesario para la ventana de inicio de sesión.\n\nNormalmente viene instalado en Windows 10 y 11. Para instalarlo: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+bd0f9b4 Iniciar sesión en un sitio – VideoDownloader
+3af6000 Inicia sesión abajo en el sitio con tu propia cuenta (abre la página del video si hace falta). Al terminar, pulsa el botón verde. Tus datos de acceso se quedan solo en este equipo.
+5819778 Ir
+353b687   Ya inicié sesión
+14d2482 Cancelar
+975b928 No se pudo abrir la ventana de inicio de sesión (WebView2 no arrancó).
+7f66401 VideoDownloader - descarga, mira, graba y edita videos
+001fecf Se cambió el idioma del programa. ¿Reiniciar el programa ahora?\n\n(Si dices No, se aplicará la próxima vez que lo abras.)
+490f4a4   Biblioteca
+09e3b63   Grabación de pantalla
+25e1c20   Editor
+5118e63 Descarga, videos descargados, listas de reproducción y grabaciones
+301be53 Graba la pantalla o una ventana con sonido (como Bandicam)
+8f7c3f4 Corta y une videos, añade texto/música/logo y exporta
+dddae25   Guía
+5e3ca26 Guía de todas las funciones del programa y atajos
+9b459ac Idioma del programa (Language)
+afd7106 Listo. Copia un enlace de video en el navegador y pulsa \"Pegar enlace\" (o Ctrl+V).
+d533601 No se pudieron preparar los archivos del programa. Puede que un antivirus los haya bloqueado; vuelve a abrir el programa.
+f4da495 Hay una grabación en curso. ¿Detenerla y salir?\n\n(Si dices No, el programa sigue abierto.)
+41b8f9d Hay descargas en curso. ¿Salir de todos modos?\n\n(Luego puedes abrir el programa y seguir donde quedaron con \"REANUDAR\".)
+fd4e7fe Hay una exportación en curso en el editor. ¿Salir de todos modos?
+3df12bd No estás conectado a internet. Aun así puedes ver los videos que descargaste.
+4ead9c6 No estás conectado a internet.\n\nConéctate para descargar videos o listas nuevas.\nLos videos que ya descargaste se pueden ver sin conexión.
+65b3084 Preparando, espera por favor...
+6cc3ac5   Repetir: Desactivado
+0d3ece0   Repetir: Este video
+f4959a6   Repetir: Toda la lista
+a3557f4 
+90a1b37 
+7a32b80   Todo
+40b7313   Ventana
+8ad1d31   Pantalla completa
+ca98923   Lista
+f21f8de   Subtítulos activados
+34ec7f3   Subtítulos
+743c2cb   RTX
+1992ee7   Nitidez (RTX)
+cc9f83b   Lista de reproducción · %d videos
+83ed081 %s / %s   (quedan %s)
+ee8f4ac Espacio: pausa · ← →: 10 s · ↑ ↓: volumen · [ ]: velocidad · F: pantalla completa · R: repetir · V: subtítulos · Retroceso: 1x
+ddbca01 %s — VideoDownloader
+b32f6b3 −10 s
+d792e2e +10 s
+78c2f6a Video anterior (P)
+d977756 Atrás 10 segundos (←, Mayús+← para 60 s)
+0579b26 Reproducir / pausar (Espacio o clic en el video)
+23f3c9d Adelante 10 segundos (→, Mayús+→ para 60 s)
+20adcd7 Video siguiente (N)
+7bc7b20 Más lento ([ o -)
+972a5e4 Más rápido (] o +)
+71fd372 Repetir: desactivado → este video → toda la lista (R)
+66fe71e Silenciar / activar sonido (M)
+a69206e Mostrar / ocultar la lista (L)
+9cc0e00 Pantalla completa (F o doble clic en el video, Esc para salir)
+27d8ed2 Cambiar de subtítulos (V)
+81b16a1 Nitidez con IA: NVIDIA RTX Video Super Resolution (la tarjeta gráfica amplía el video al tamaño de la ventana de forma inteligente) (Y)
+10a3f28 Velocidad de reproducción (Retroceso: volver a 1x)
+20c9620 Escribe una velocidad (p. ej. 2.63) y pulsa Intro
+551662f Escribe un volumen (0–150) y pulsa Intro
+66f5fed No se pudo cargar el motor del reproductor (libmpv). Puede que un antivirus lo haya bloqueado; vuelve a abrir el programa.
+7a68873 No se pudo iniciar el reproductor.
+4e15483 No se pudo iniciar el reproductor (no se abrió el motor de video). Prueba a cerrar y abrir el programa.
+b01171a No se pudo preparar la lista de reproducción.
+44241a4 No se encontró el enlace de descarga de Shotcut (GitHub no responde).
+363269b La descarga de Shotcut no terminó (la conexión se cortó demasiadas veces). Al reintentar seguirá donde quedó.
+d1e8911 Shotcut se descargó pero no se pudo abrir.
+7dd3c0b Descargando el editor profesional (Shotcut)... %d%%   –  solo la primera vez
+d6893a1 Descargando el editor profesional (Shotcut)... %d MB
+800d850 Instalando el editor profesional (extrayendo archivos)...
+0df3d07 No se pudo preparar el editor profesional.
+e071be1 El motor de video profesional está listo.
+b3d8e51 El editor profesional está listo. Abriendo...
+c08fc1a Abriendo el editor profesional (Shotcut)...
+6c8e9ae El editor profesional aún se está descargando; se abrirá solo al terminar.
+f3d43b6 El editor profesional usa Shotcut, gratuito y de código abierto.\n\nIncluye varias pistas, fotogramas clave, pantalla verde, subtítulos automáticos y cientos de efectos.\nSe descarga una sola vez en el primer uso (unos 190 MB) y se guarda en este equipo.\n\n¿Descargarlo ahora?
+93ac4c7 Descargando el editor profesional (Shotcut)...
+ffa1377 El motor profesional aún se está descargando...
+2c02bd0 El editor puede usar el motor de video profesional de Shotcut (MLT):\nla vista previa es idéntica al video exportado, la pantalla verde también se ve transparente en la vista previa,\ny se pueden usar varias pistas y efectos avanzados.\n\nEl motor se descarga una sola vez (unos 190 MB). ¿Descargarlo ahora?
+282953f Descargando el motor de video profesional...
+7f6c289 Micrófono predeterminado
+5bbb7ac Pantalla completa (%dx%d)
+ffcd8ee Fuente:  %.120s  ▾
+1bead62 Fotogramas:  %d FPS  ▾
+c496d50 Baja
+e979e2e Media
+978d3b1 Alta
+988d12f Muy alta
+4b1a552 Calidad:  %s%s  ▾
+5b881f6 Cursor del ratón: MOSTRAR
+9ba8f35 Cursor del ratón: OCULTAR
+6fdad8d Sonido del equipo: SÍ
+44952a3 Sonido del equipo: NO
+9ad69ef Micrófono: SÍ
+3d705f3 Micrófono: NO
+36b9866 Micrófono:  %.80s  ▾
+ef1871b Guardar en:  %.80s  ▾
+86a8162 PREGUNTAR dónde guardar al terminar
+a5045e2 Guardar automáticamente en Grabaciones
+2897fcd Minimizar al empezar a grabar: SÍ
+64ed41f Minimizar al empezar a grabar: NO

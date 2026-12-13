@@ -1,0 +1,140 @@
+1ead624 Automatic (from first clip)
+b70fa3f 16:9 landscape (YouTube)
+52db199 9:16 vertical (Reels, TikTok, Shorts)
+efd6b31 1:1 square
+358ba4d 4:5 (Instagram post)
+9914fed 21:9 cinema
+bde7aa2 Fit (black bars)
+6ddf1d6 Blurred background
+8033e98 Fill (crop edges)
+6786696 Off
+2eb9cba Green screen
+417f35e Blue screen
+adc11c5 Zoom in
+05b1511 Zoom out
+0770fa9 Custom: from start to end (keyframe)
+7c27ffa Fade in
+e88db93 Slide up from below
+52500d2 Hue shift
+047e843 Color
+420941c Rotates all colors around the color wheel.
+4d0ce18 Vibrance
+d69c5f7 Boosts dull colors without overdoing skin tones.
+a14684b Desaturate (black and white)
+b3a4572 The higher the strength, the closer the image gets to black and white.
+004edc9 Reduce image noise
+ad47bde Clarity
+f98d110 Cleans up grain in dark scenes.
+cdfbfea Smart sharpen
+120b886 Sharpens details without halos around edges (AMD CAS).
+ffc94f3 Film grain
+820cfc2 Style
+2304232 Adds moving grain like a cinema film.
+ffd41f2 Cartoon edges
+4984227 Outlines edges with dark cartoon-like lines.
+1bab6f4 Pixelate
+6a74cad Breaks the image into big squares (also for hiding faces/plates).
+eec1494 Color shift (glitch)
+b14b01e Shifts the red and blue channels.
+7250268 Lens (fisheye)
+e5c2faa Bends the image like an action camera.
+097058e The professional engine could not start; using the simple preview. (%s)
+213e6b1 Could not prepare the preview: %s
+c92ec3f   Pause
+7f8e0a0   Play
+2ff7c1a Could not open this file:\n%s
+8eded03 This file has no picture. You can add audio files with \"Music\".
+b9f6bd6 This file has no audio, or it could not be opened.
+a6a0dd0 This file could not be added as an overlay (no picture, or it could not be opened).
+aebf7d1 Type your text here
+e55147b Audio and video files\0*.mp3;*.m4a;*.wav;*.flac;*.ogg;*.opus;*.aac;*.mp4;*.mkv;*.webm;*.mov\0All files\0*.*\0\0
+9bc79f2 Videos and photos\0*.mp4;*.mkv;*.webm;*.mov;*.m4v;*.avi;*.jpg;*.jpeg;*.png;*.bmp;*.webp\0All files\0*.*\0\0
+7d1ce69 Add music
+e04d625 Add overlay (logo, image or small video)
+74ebead Add video or photo
+3573d96 To split, move the red line to the middle of a clip.
+1eaab71 To delete, first click a clip on the timeline.
+4f840cc Clip copied. Press Ctrl+V to paste.
+77b2819 This clip has no audio.
+848e928 Audio can't be detached from clips with changed speed or reversed playback. Set the speed to 1x first.
+c1757c4 Audio detached: you can now trim and move it separately on the music track.
+ef8bdcb Photo clips don't need a freeze frame; just make them longer.
+1f6eced Could not capture the frame.
+867b291 Music
+4295254 Text
+76aee13 Overlay
+bc17c1f Video
+3273351 + new track
+7cff012   ·  %d.%02dx
+f3cd8f2   ·  reversed
+8e4db68 %.100s  ·  size %d%%
+9b6ae11 To start, press the \"Video\" button, or right-click a video in the library and choose \"Add to editor\".
+759ef51 Add a marker here  (M)
+bf725ad Clear all markers
+5c0a064 Fit the whole project  (Z)
+f8a9492 Split at red line\tS
+b40dc35 Copy\tCtrl+C
+740b41d Paste\tCtrl+V
+76d0c1e Duplicate\tCtrl+D
+5c3715d Detach audio
+d593c2f Freeze frame (2 s)
+b2fc419 Delete\tDelete
+4be05dc Picture
+a400edf Effect
+e8bff35 Audio
+7263b83 Transition
+2c8a418 Text
+8173539 Duration
+c3ecef8 s
+425657d Speed
+52a2e0a Reverse
+3868d97 Rotate
+32d0150 Mirror
+eb6d5d2 Fit to frame
+a672691 Motion
+7c38b54 Start zoom
+3741157 Zoom
+410c40b Start horizontal
+177fe62 Pan horizontally
+7f73c59 Start vertical
+e40c5b7 Pan vertically
+0797e19 End zoom
+c457858 End horizontal
+4ff5516 End vertical
+da2e173 Ease in / ease out
+a12ceef Add / remove effect…
+9b759d6 Filter
+28e4aa7 Brightness
+4074042 Contrast
+5e35e54 Saturation
+7537261 Temperature
+1c287ae Sharpness
+2db706d Blur
+dab7d08 Vignette
+1f4f8aa Reset color settings
+60dc9cf Mute
+711e49c Enhance audio (reduce noise)
+f84e4e6 Fade in
+a53463c Fade out
+d70e1cb Transition to next
+704825a Transition length
+898492f Freeze frame at red line
+5873081 Start
+721686a Fade in
+fa6465c Fade out
+c40d2c3 Animation
+47bc88d Font
+0ed2de0 Size
+141e669 Position
+47dd7e3 Background box
+db32149 Horizontal position
+90ffa6e Vertical position
+67e55db Opacity
+52dfec1 Remove background
+0406910 Sensitivity
+117ba24 ON
+86fc112 OFF
+d32d474 Remove: %s
+d71715d A clip can have at most 4 effects
+ea89208 %s added. Set its strength with the slider; use ◆ to change it over time.
+73ae847 PHOTO CLIP

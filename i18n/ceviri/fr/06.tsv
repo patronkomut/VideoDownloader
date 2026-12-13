@@ -1,0 +1,132 @@
+dadbdb0 ●  ENREGISTRER  (F9)
+b114b50 ENREGISTREMENT...
+f8398ea ■  ARRÊTER  (F9)
+50881e1 ▶  REPRENDRE  (F10)
+50cff67 ❚❚  PAUSE  (F10)
+b03eea1 Fais glisser la souris pour sélectionner la zone à enregistrer.  (Échap ou clic droit pour annuler)
+e4f237a Écran %d  (%dx%d)
+f532616 (aucune fenêtre ouverte)
+617cee8 Plein écran
+615b2d7 Une fenêtre
+7c7282f Sélectionner une zone de l'écran...
+55c5aee Plein écran %d (%dx%d)
+9c43f28 Fenêtre : %.80s
+0ac575c Zone (%dx%d)
+1563f97 (aucun micro trouvé)
+efb27d6 %s %s  —  VideoDownloader
+4792b24 ● ENR
+d498bad ❚❚ EN PAUSE
+815f5df %s  ·  %s  ·  F9 pour arrêter
+05418aa EN PAUSE
+8d3b1a1 ENREGISTREMENT
+9b0ff93 Enregistrement VideoDownloader
+7ba6c9a PAUSE
+49f9ac9 ARRÊTER
+31d7592 Pause / reprendre (F10)
+ecddd27 Arrêter l'enregistrement (F9)
+f839706 REPRENDRE
+0055601 Choix de la méthode d'enregistrement la plus fluide pour cet ordinateur (premier enregistrement seulement, quelques secondes)...
+f801976 La relecture instantanée est désactivée.\n\nPour l'activer, choisis \"Relecture instantanée\" dans le menu Qualité de l'onglet Enregistreur d'écran. Ensuite, F8 en jeu enregistre les 30 dernières secondes.
+da3d0e7 Relecture instantanée %04d-%02d-%02d %02d.%02d.%02d.mp4
+797bf95 La fenêtre choisie n'est plus ouverte. Choisis à nouveau la source.
+c98ba25 Impossible de démarrer l'enregistrement.
+1ae8286 Enregistrement en cours. Appuie sur F9 pour arrêter (F10 pour mettre en pause).
+3448484 Enregistrement en pause. Appuie sur F10 pour reprendre.
+5b3d3fa Impossible de reprendre l'enregistrement.
+429c951 L'enregistrement reprend.
+92bde8e Enregistrement %04d-%02d-%02d %02d.%02d.%02d.mp4
+77010b8 Où enregistrer l'enregistrement ?
+3f8b83a Préparation du fichier d'enregistrement...
+f06ea30 ■  ARRÊTER
+4c6700e VOIR LES ENREGISTREMENTS
+df147c9 Démarrer l'enregistrement (F9). Un petit panneau de contrôle apparaît pendant l'enregistrement
+839629f Mettre en pause / reprendre l'enregistrement (F10)
+1869599 Arrêter l'enregistrement et sauvegarder le fichier (F9)
+6917c9a Plein écran, un moniteur, une zone choisie ou une seule fenêtre
+acfd3fe Images par seconde : 60 pour la fluidité, 30 pour un fichier plus petit
+097cf0f Qualité d'image : plus elle est élevée, plus le fichier est gros
+914357d Afficher le curseur de la souris dans la vidéo ?
+c9468b4 Enregistrer le son de l'ordinateur
+a9f864e Enregistrer le micro
+18fa4ee Micro à utiliser
+75005fd Dossier où sont sauvegardés les enregistrements
+a420748 Demander où et sous quel nom sauvegarder le fichier à la fin de l'enregistrement ?
+21dcac7 Réduire le programme au démarrage de l'enregistrement ?
+bf57451 Voir les enregistrements dans la Bibliothèque
+e16809b IMAGE
+6c42550 SON
+be00347 ENREGISTREMENT
+3d7711e Intel Quick Sync (60 FPS fluides)
+76731e7 NVIDIA NVENC (60 FPS fluides)
+5359d1f AMD (60 FPS fluides)
+efe5ed2 capture par la carte graphique
+fa72684 classique (GDI)
+1c33d71 Méthode d'enregistrement : choisie pour cet ordinateur au premier enregistrement
+26bbcd8 Méthode d'enregistrement : classique (GDI)%s
+c9d1222  + encodage NVIDIA
+22dc0be Méthode d'enregistrement : %s + %s, %s
+7e5509d Duplication du bureau
+6cca0cd encodage NVIDIA
+fddeb3c Si les deux sont activés, les sons sont mélangés.
+c76368b Son de l'ordinateur : jeux, vidéos, musique, etc.
+fe621f0 F9 : démarrer / arrêter      F10 : pause / reprendre      F8 : sauvegarder les 30 dernières secondes (relecture instantanée)\nRelecture instantanée : %s\nPar défaut, les enregistrements sont rangés dans la section \"Enregistrements\" de la bibliothèque. Les raccourcis fonctionnent aussi quand le programme est réduit et en jeu.
+d740c15 ACTIVÉE – prête en arrière-plan
+606031e activée, démarrage...
+f2190c6 désactivée (tu peux l'activer dans le menu Qualité)
+4fed9d9 Basse – fichier le plus petit (réduit en 720p)
+2ac2384 Moyenne – recommandée (bonne image, petit fichier)
+c494088 Haute – image nette (fichier plus gros)
+b0b4e8c Très haute – au plus près de l'original, pas de flou même dans les scènes rapides (gros fichier)
+55b5fb0 Format de fichier : automatique – fichier le plus petit (HEVC/AV1, recommandé)
+d47819a Format de fichier : H.264 – lisible sur tous les appareils (environ 2× plus gros)
+9ee4cc2 Relecture instantanée : F8 en jeu sauvegarde les 30 dernières secondes (toujours prête en arrière-plan)
+5a75525 Réduire encore après l'enregistrement (AV1, en arrière-plan ; attend pendant l'enregistrement ou le jeu)
+5f727ad Relecture instantanée activée : F8 en jeu sauvegarde les 30 dernières secondes dans le dossier Enregistrements.
+8dbc291 Relecture instantanée désactivée.
+1ee47ea Impossible de créer l'enregistrement.\n\nDétails :\n%.1100s
+7f0f4bb Impossible de créer l'enregistrement.
+8845bb8 Les %d dernières secondes ont été sauvegardées : %s
+bb53da5 Impossible de sauvegarder la relecture instantanée.
+927ddbc Enregistrement sauvegardé : %s
+a1b046e Cette méthode d'enregistrement n'est pas prise en charge ; enregistrement avec une autre méthode.
+3548a6e La capture par la carte graphique s'est interrompue ; l'enregistrement continue avec la méthode classique. (Le mode \"fenêtre sans bordure\" du jeu donne le meilleur résultat.)
+fc472ee La source d'image a changé (ex. le jeu est passé en plein écran) ; l'enregistrement continue là où il en était.
+af860dd %.240s (partage).mp4
+04615f0 %.240s (partage %d).mp4
+a6ff4c2 Préparation d'une copie à partager (H.264 MP4)... %d %%
+020ac5b Réduction des vidéos (AV1) : %d / %d  ·  %d %%   –  en arrière-plan, sans ralentir l'ordinateur
+34345c4 Réduction de la vidéo (AV1)... %d %%   –  en arrière-plan, sans ralentir l'ordinateur
+e64456c La copie à partager est prête et copiée dans le presse-papiers : colle-la dans WhatsApp, Discord ou un e-mail avec Ctrl+V. Elle s'ouvre sur tout ordinateur sans réglage.
+d5dee40 Réduction terminée. Espace gagné : %s. %d fichiers n'ont pas pu être réduits (peut-être ouverts).
+8fe59ab Réduction terminée. Espace gagné : %s.
+369eafc Les fichiers sont déjà compressés efficacement ; rien n'a été modifié.
+8287de3 Impossible de télécharger le modèle d'IA. Il reprendra là où il s'est arrêté au prochain essai.
+cc7f8a0 Le modèle d'IA a été téléchargé mais n'a pas pu être ouvert.
+f0bf397 Impossible de lire la vidéo.
+946aea2 Impossible d'écrire dans le dossier temporaire.
+89ac879 Impossible d'extraire des images de la vidéo.
+8867fad L'agrandissement par IA n'a pas fonctionné (la carte graphique ne prend peut-être pas en charge Vulkan).\n\n%.200s
+67761c7 Impossible d'encoder la vidéo 4K.
+e65b625 Impossible d'assembler les parties.
+e89ad7f Téléchargement du modèle d'IA (Real-ESRGAN, la première fois seulement)... %d %%
+6236a36 Passage en 4K (IA)... %d %%  ·  environ %d h %d min restantes
+a57fb88 Passage en 4K (IA)... %d %%  ·  environ %d min restantes
+08406b1 Assemblage de la vidéo 4K...
+dc35870 Passage en 4K arrêté.
+218b512 Le passage en 4K a échoué.
+d09a9dc La vidéo 4K est prête : sauvegardée à côté de l'original avec \"(4K)\" dans le nom.
+74b9469 Une autre vidéo est déjà en cours de passage en 4K. Attends la fin ou arrête-la depuis le menu du clic droit.
+675fe4c Cette vidéo est déjà en 4K ou plus.
+665a639 environ %d heures
+e4f2853 environ %d minutes
+7995f1b %ls  (%dx%d, %d images)\nDurée estimée : %ls (selon la carte graphique)\n\nL'IA (Real-ESRGAN) agrandit chaque image une à une et la rend plus nette en prédisant les détails. Le résultat est sauvegardé dans un fichier séparé à côté de l'original avec \"(4K)\" dans le nom ; l'original n'est pas modifié.\n\n%ls\n\nCela sollicite fortement la carte graphique et peut être long ; la progression et le temps restant s'affichent dans la barre d'état en bas. Le traitement attend automatiquement pendant les jeux ou les enregistrements d'écran.%ls\n\nDémarrer ?
+b9ae189 Mode : Meilleure qualité. Donne le résultat le plus naturel sur des images réelles, mais très lent. Recommandé pour les vidéos courtes.
+e9523d4 Mode : Rapide. Plusieurs fois plus rapide ; très bon pour les dessins animés et les jeux, peut sembler un peu \"peint\" sur des images réelles.
+a761f1f \n\nÀ la première utilisation, le modèle d'IA est téléchargé une fois (environ 45 Mo).
+8eee428 Démarrage du passage en 4K...
+7198c83 Téléchargement du modèle d'IA (la première fois seulement)...
+1ed819d OUI
+5c9345d AFFICHER
+2dfaaf8 OK
+90d6947 NON
+63293a3 MASQUER

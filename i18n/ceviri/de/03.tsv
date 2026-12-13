@@ -1,0 +1,140 @@
+af7be66 VIDEOCLIP
+c076519 MUSIK
+ad09bb3 TEXT
+2366994 EBENE
+179e7ae EIGENSCHAFTEN
+02393f8 Klicke auf einen Clip in der Zeitleiste; seine Einstellungen erscheinen hier.\n\nRand ziehen: kürzen  ·  Clip ziehen: verschieben\nS: teilen  ·  Entf: löschen  ·  Strg+C / V / D\nLeertaste oder K / L: Pause / Wiedergabe\nJ: 1 s zurück  ·  , und . : Bild für Bild\nM: Markierung  ·  Z: alles einpassen\nStrg + Mausrad: zoomen\nStrg+Z / Strg+Y: rückgängig / wiederholen\nStrg+S: Projekt speichern
+b92f262 Im Bild %s
+d2edfd9 Aus der Quelle %s – %s  ·  %s
+386da6f Beginnt bei %s  ·  %s
+dbcb4c3 Im Bild %s – %s
+152ed71 Keyframe: speichert den Wert dieser Einstellung an der roten Linie. Änderst du den Wert an einer anderen Stelle, geht die Einstellung zwischen beiden Keyframes sanft über. Erneut klicken löscht den Keyframe.
+a71f137 Füge zuerst mindestens ein Video oder Foto zur Zeitleiste hinzu.
+9d86abe nach dem ersten Clip
+8291cac MP4 – Quellqualität (%dx%d)
+ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
+966e141 MP4 – 720p (kleine Datei)
+b480deb MP4 – H.265 (halbe Größe, neuere Geräte)
+df63b75 Quellqualität
+f00cfcf MP4 – AV1 (kleinste Datei; gut zum Hochladen auf YouTube, Export dauert länger)
+0ee84ec Verlustfrei und sofort – ohne Neukodierung (kein Qualitätsverlust; Schnitte landen auf dem nächsten Keyframe)
+4845def Verlustfrei und sofort – nur bei Schnitt-/Verbinde-Projekten ohne Effekte
+a05cfb8 GIF (ohne Ton, für kurze Clips)
+a7310d2 Nur Ton – MP3
+449a649 Hoch (große Datei)
+c69f6e1 Normal (empfohlen)
+d2a85f7 Kleine Datei
+f11a646 Videoqualität
+4e8a743 Geschnittenes Video %04d-%02d-%02d %02d.%02d
+8a6299e Dateiname (wird im Bereich \"Bearbeitet\" gespeichert):
+a2620e0   Wird gespeichert...
+d96697a Verlustfrei speichern (ohne Neukodierung)...
+f90c6a0 Bearbeiteter Ton %04d-%02d-%02d %02d.%02d
+4504c16 Bearbeitetes Video %04d-%02d-%02d %02d.%02d
+43cf010   Abbrechen  (0 %)
+b0a49e9 Wird exportiert...
+5fb7807   Abbrechen  (%d %%)
+fdc9299 Wird exportiert... %d %%
+0235cd9   Exportieren  ▾
+1c8999b Fertig: %s
+b76a65f Die Datei ist fertig und im Bereich \"Bearbeitet\" gespeichert.\n\nJetzt öffnen?
+5f6ee55 Export abgebrochen.
+36fcdde Export fehlgeschlagen.
+bd7b0cd Zu viele Clips in der Zeitleiste. Versuche es mit weniger Clips.
+9af249f Export nicht möglich. Einer der Clips ist möglicherweise beschädigt oder gelöscht.\n\nDetails:\n%s
+24947ba (keine Angaben)
+92ad54c Projekt gespeichert.
+8abf466 MeinProjekt.vdproje
+defff07 VideoDownloader-Projekt\0*.vdproje\0\0
+5108525 Projekt speichern
+791b51d Neues Projekt
+e557e8e Projekt öffnen...
+29cee93 Projekt speichern\tStrg+S
+51cab17 Speichern unter...
+475781c Seitenverhältnis
+9f8c870 Lautstärke angleichen (YouTube-Standard, -14 LUFS)
+47ac7b2 Musik bei Sprache automatisch absenken (wenn die professionelle Engine aus ist)
+0fd3da1 Musik bei Sprache automatisch absenken
+000d5d3 Toneinstellungen (beim Export)
+c925e02 Automatische Untertitel stoppen
+96fe27d Am genauesten (empfohlen, lädt beim ersten Mal ein Modell von ~550 MB)
+17a79ea Schnell (lädt beim ersten Mal ein Modell von ~180 MB)
+3bfab76 Gesprochene Sprache: %s
+f5dce2b Automatische Untertitel (Sprache in Text umwandeln)
+831387b Aktuelles Vorschaubild als Bild speichern (PNG)
+f554446 Professionelle Video-Engine (Shotcut-Engine: Vorschau = Export, transparenter Greenscreen)
+0a7e50a In Shotcut öffnen (mehrere Spuren, Keyframes, automatische Untertitel...)
+763459d Zeitleiste leeren?\n\n(Deine Videos werden nicht gelöscht; mit Rückgängig holst du alles zurück.)
+83850c8 Projekt öffnen
+8732979 Projekt geöffnet.
+fcc6e5f Einfache Vorschau wird verwendet.
+27eace8 In der Vorschau wird kein Bild angezeigt.
+b596983 Bild %04d-%02d-%02d %02d.%02d.%02d.png
+a863387 Bild gespeichert: %s
+e4b9c95 Bild konnte nicht gespeichert werden.
+3db2453   Video
+e1e9053   Musik
+302ba59   Text
+a3af19a   Ebene
+6f6dfac   Teilen
+4ea3e25   Löschen
+832ac01   Projekt  ▾
+0fa4c62 Video oder Foto zur Hauptvideospur hinzufügen
+11952a4 Hintergrundmusik oder Ton hinzufügen
+c00708a Text hinzufügen (T)
+fc6e37d Logo, Bild oder kleines Video hinzufügen (Bild im Bild)
+23c4787 An der roten Linie teilen (S)
+338571e Ausgewählten Clip löschen (Entf)
+5befedf Rückgängig (Strg+Z)
+01adba1 Wiederholen (Strg+Y)
+4038715 Vergrößern (Strg + Mausrad)
+b3ea112 Verkleinern
+adce344 Einrasten: Clips rasten aneinander, an Markierungen und an der roten Linie ein
+fba99ba Vorschau abspielen / pausieren (Leertaste)
+dcf4c34 Neues Projekt, Projekt öffnen, speichern
+d17f462 Video als MP4 (H.264/H.265), GIF oder MP3 speichern
+7942a44 Zeitleiste: Clips ziehen, an den Rändern kürzen, klicken setzt die rote Linie
+acc9313 Format: automatisch
+bb64294 Format: %s
+feee217 Shotcut-Projekte
+0ba7104 Projekt %04d-%02d-%02d %02d.%02d
+a117de3 Projektdatei konnte nicht geschrieben werden.
+2a87b9c Engine-Funktion nicht gefunden: %S
+8c61b46 Die Engine ist nicht installiert.
+77748aa Engine konnte nicht geladen werden (Fehler %lu).
+b7d6633 Engine konnte nicht gestartet werden.
+d7a6911 Projekt konnte in der Engine nicht geöffnet werden.
+3eadb7c Audioausgabe konnte nicht geöffnet werden.
+cdb4622 Vorschau konnte nicht gestartet werden.
+2632108 Schnellstart
+95f0171 VideoDownloader besteht aus vier Bereichen: Bibliothek (herunterladen und ansehen), Bildschirmaufnahme, Editor und diese Anleitung. Zwischen ihnen wechselst du mit den Reitern oben. Bleibt die Maus kurz über einer Schaltfläche, erklärt ein kurzer Hinweis, was sie tut.
+26dcc2d Kopiere im Browser die Adresse des Videos. Neben YouTube werden Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit und über 1800 Websites unterstützt. Auch auf nicht gelisteten Seiten wird versucht, das Video zu finden.
+ce82ae9 Bei Videos, die eine Anmeldung erfordern (z. B. privater Instagram-Beitrag), probiert das Programm automatisch die Sitzung deines Browsers auf diesem Computer. Am besten klappt es mit Firefox: in Firefox auf der Website anmelden, Firefox schließen und ERNEUT VERSUCHEN drücken.
+bf63b45 Ist unter Optionen \"Nach dem Download verkleinern\" an, werden ineffizient komprimierte Videos (die H.264-Videos der meisten Seiten) nach dem Download im Hintergrund in AV1 umgewandelt und meist um die Hälfte kleiner. YouTube-Videos werden bereits im kleinsten Format (AV1/Opus) geladen.
+1319b98 Drücke im Reiter Bibliothek auf \"Link einfügen\" (oder Strg+V). Der Download startet sofort, der Fortschritt erscheint oben in der Liste.
+e045947 Wenn der Download fertig ist, doppelklicke auf das Video: der Player öffnet sich.
+3c407c4 Videos und Playlists herunterladen
+99ffbc9 Die Auswahlmenüs neben der Link-Schaltfläche legen den nächsten Download fest. Deine Auswahl wird gespeichert.
+1c32582 Umfang\tLiegt der Link in einer Liste, wählst du, ob nur dieses Video oder die ganze Liste geladen wird. Playlist-Downloads werden im Reiter Playlists in eigenen Ordnern gesammelt.
+7e68ff5 Format\tVideo (MP4) oder nur Ton (MP3).
+1ea1481 Qualität\t\"Beste\" wählt die höchste Auflösung und Bildrate des Videos (60 fps, falls vorhanden) und bevorzugt den Codec, der dasselbe Bild in der kleinsten Größe liefert. Mit einer Obergrenze wie 1080p oder 720p wird die Datei kleiner.
+7f4330c Untertitel\tLädt, falls vorhanden, Untertitel in deiner Sprache, auf Englisch oder beides. Im Player mit der Taste V ein- und ausschalten.
+d913c54 Ordner\tWo einzelne Videos gespeichert werden. Standard: Videos\\VideoDownloader.
+cf31f7e Mit den Schaltflächen in der Download-Zeile kannst du pausieren, fortsetzen oder abbrechen. Wird das Programm geschlossen, setzt du einen unfertigen Download später mit \"Fortsetzen\" an derselben Stelle fort.
+e150e0a Bibliothek
+3eb321e Alles, was du herunterlädst, aufnimmst und im Editor erstellst, steht hier. Mit 4K Video Downloader+ geladene Videos und Playlists erscheinen ebenfalls automatisch hier; du musst sie nicht erneut laden.
+1c04cd8 Reiter\tAlle, Video, Audio, Playlists, Aufnahmen und Bearbeitet.
+48756ca Suche\tDie Liste wird beim Tippen in das Suchfeld gefiltert.
+b26c1a3 Sortieren\tHinzugefügt am, Name, Größe oder Dauer.
+25d3a47 Playlist\tDoppelklick auf die Zeile oder einmal auf den Pfeil rechts: die Liste öffnet sich. Mit \"Zurück\" (oder Rücktaste) kehrst du zurück. Die Videos erscheinen in ihrer YouTube-Reihenfolge.
+c2bc31e Optionen\tRechtsklick auf eine Zeile oder auf das Symbol ⋮ rechts: abspielen, zum Editor hinzufügen, Datei verkleinern, im Ordner anzeigen, Link kopieren, in Playlist verschieben, umbenennen, löschen.
+0ce39e0 Mehrfachauswahl\tMit Strg oder Umschalt mehrere Zeilen wählen; Strg+A wählt alles. Entf löscht die Auswahl, Enter spielt sie ab.
+34c912f Neue Liste\tLegt eine leere Playlist an. Videos kommen per Rechtsklick > \"In Playlist verschieben\" hinein.
+92b1602 Player
+e8f5021 Der Player läuft in einem eigenen Fenster, unabhängig vom Programm: Das Video läuft weiter, auch wenn du das Hauptprogramm schließt. Öffnest du ein anderes Video aus der Bibliothek, wird dasselbe Player-Fenster verwendet.
+ba69130 Klick aufs Video\tPause / weiter.
+3963d6c Doppelklick aufs Video\tZwischen Vollbild und Fenster wechseln.
+bfa3c5b Bedienleiste\tWährend der Wiedergabe verschwinden Leiste und Mauszeiger, wenn sich die Maus 2,5 Sekunden nicht bewegt; Mausbewegung holt sie zurück. Im Pausenzustand bleibt die Leiste sichtbar.
+8c63ddb Tempo\tFeste Schaltflächen von 0,25x bis 4x, oder einen beliebigen Wert ins Feld tippen (z. B. 2.63) und Enter drücken. 0,05x bis 16x werden unterstützt; die Tonhöhe bleibt erhalten.
+2497099 Lautstärke\tRegler ziehen, Mausrad drehen oder einen Wert von 0 bis 150 ins Feld tippen.
+4d975e4 Wiederholen\tAus → dieses Video wiederholen → ganze Liste wiederholen.

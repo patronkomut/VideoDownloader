@@ -1,0 +1,140 @@
+1f47bd2 Atalhos do player
+72e825a Espaço\tReproduzir / pausar
+7b694e6 ← / →\tVoltar / avançar 10 segundos (60 segundos com Shift)
+bc113e8 ↑ / ↓\tAumentar / diminuir o volume em 5
+8217fd6 [ / ]  ou  - / +\tMais devagar / mais rápido
+10d3ea8 Backspace\tVoltar a velocidade para 1x
+f76520d F  ·  Esc\tTela cheia  ·  sair da tela cheia
+d4182ee N  ·  P\tPróximo  ·  vídeo anterior
+b2d6522 M  ·  R  ·  L  ·  V\tMudo  ·  repetição  ·  mostrar/ocultar lista  ·  legendas
+60c1dfa Gravador de tela
+aa6d496 Um gravador de tela no estilo do Bandicam. As gravações usam o codificador de hardware da placa de vídeo: 60 fps fluidos e arquivos pequenos. Na primeira gravação o programa escolhe sozinho o melhor método para o seu computador.
+5f110ef Fonte\tTela cheia (qual delas, se houver vários monitores), uma única janela ou uma área que você seleciona com o mouse.
+3fdd62d FPS\t60 para imagem fluida, 30 para arquivos menores.
+1155f4b Qualidade\tBaixa (reduz para 720p, menor arquivo), Média (recomendada), Alta (mais nítida).
+9e28c5a Áudio\tSom do computador e microfone são ligados e desligados separadamente; escolha o microfone na lista.
+c122bf2 F9\tIniciar / parar a gravação. Funciona mesmo com o programa minimizado.
+bbf5854 F10\tPausar / continuar. As partes pausadas não entram no vídeo.
+d243e41 Durante a gravação, um pequeno painel no topo da tela mostra o tempo e o tamanho do arquivo. Ao terminar, o arquivo aparece em Biblioteca > Gravações.
+427c154 Gravar jogos
+7cc1884 Os jogos são capturados com o Windows Graphics Capture (o método usado pelo OBS). Mesmo que o jogo vá para tela cheia ou mude a resolução ou o HDR, a gravação não para; a imagem dá uma breve pausa e continua no mesmo arquivo.
+2ff2ade Para o melhor resultado, coloque o modo de exibição do jogo em \"Janela sem bordas\" (Borderless). No GTA 5: Configurações > Gráficos > Tipo de tela > Janela sem bordas.
+7ac2822 Para gravar só o jogo, escolha a janela dele em Fonte > Uma janela; notificações e a área de trabalho ficam de fora.
+61a5684 Editor
+91e8a4f Um editor no estilo do Camtasia com quatro faixas: Texto, Camada (logo, imagem, vídeo pequeno), Vídeo e Música. Você também pode começar clicando com o botão direito em um vídeo da biblioteca e escolhendo \"Adicionar ao editor\".
+b9035f4 Adicionar\tOs botões Vídeo, Música, Texto e Camada no topo adicionam arquivos ou texto.
+7029efd Edição\tArraste os clipes na linha do tempo; puxe as bordas para cortar. A linha vermelha é a posição de reprodução; clique na linha do tempo para movê-la.
+672e368 Propriedades\tAo selecionar um clipe, o painel da direita abre configurações em abas: velocidade, volume, transições, cor, corte, posição, tamanho, fonte e mais. As mudanças aparecem na hora na prévia.
+54fcb7f Botão direito\tNo clipe: dividir, copiar, colar, duplicar, separar o áudio, congelar quadro, excluir. Na régua: colocar marcador, ajustar o projeto inteiro.
+336a143 Projeto\tSalve o projeto e abra depois de onde parou.
+da82e75 Exportar\tMP4 (1080p, 720p, 4K), H.265 (metade do tamanho), AV1, GIF ou só MP3. Com placa de vídeo, a exportação fica muito mais rápida. Em cortes sem efeitos, \"Sem perda e instantâneo\" salva em segundos sem perder nada de qualidade.
+c8970ab Movimento\tNa aba Imagem do clipe, escolha Movimento = \"Personalizado\" e ajuste o zoom/deslocamento no início e no fim (quadros-chave).
+e86e87e Tela verde\tClique na camada e defina \"Remover o fundo\" = Tela verde. Com a prévia pausada, você vê o resultado real.
+f83af3f Editor profissional (Shotcut)
+3e3c4cd Para projetos maiores, o Shotcut, gratuito e de código aberto, está integrado: faixas de vídeo e áudio ilimitadas, quadros-chave em todas as configurações, centenas de efeitos, correção de cor e legendas automáticas a partir da fala. Ao escolher \"Abrir no editor profissional\" no menu Projeto, seu projeto (clipes, música, camadas, textos) é levado para o Shotcut. Também dá para abrir clicando com o botão direito em um vídeo da biblioteca. Ele é baixado uma vez no primeiro uso (cerca de 190 MB). Para legendas automáticas no Shotcut, use Legendas > Fala para texto (Speech to Text).
+2f6a210 Atalhos do editor
+0ac36d2 S  ·  T  ·  M\tDividir na linha vermelha  ·  adicionar texto  ·  colocar marcador
+b7ae02f Delete\tExcluir o clipe selecionado
+4da423d Ctrl+Z  ·  Ctrl+Y\tDesfazer  ·  refazer
+6b79e9a Ctrl+C  ·  Ctrl+V  ·  Ctrl+D\tCopiar  ·  colar  ·  duplicar
+b2a08c7 Ctrl+S\tSalvar projeto
+0b44f0b ← / →\t1 segundo (5 segundos com Shift, 1 quadro com Ctrl)
+781c0bc ,  ·  .\tUm quadro para trás  ·  para frente
+c2eb844 Home  ·  End  ·  Z\tAo início  ·  ao fim  ·  ajustar o projeto inteiro
+bda8208 Ctrl + roda\tAproximar / afastar a linha do tempo
+aad1b65 Onde ficam os arquivos?
+66fdc2c Vídeos\t%V
+2fb1d47 Playlists\t%P
+ad05561 Gravações de tela\t%R  (pode ser alterado na Biblioteca)
+dfda865 Arquivos do editor\t%E
+7bff6b3 O programa não precisa de instalação; é um único arquivo .exe. Na primeira abertura, ele extrai as ferramentas necessárias para a própria pasta e cria um atalho no menu Iniciar.
+8c62415 Guia
+bc0cb71 Primeira abertura: baixando as ferramentas do programa... %d%%  (%d / %d MB). Isso só acontece uma vez.
+a3f37d6 Não foi possível obter informações de atualização (verifique a conexão com a internet).
+922928d A nova versão não pôde ser baixada ou chegou corrompida. Será tentado de novo mais tarde.
+54fef9f Não foi possível gravar a nova versão no disco (a pasta pode estar protegida ou o disco cheio).
+18488a4 Não foi possível gravar a nova versão no disco.
+a602af0 O local de atualização ainda não foi definido.
+ca2f141 As atualizações já estão sendo verificadas...
+4071dc4 Verificando atualizações...
+324ccc8 Não foi possível iniciar a nova versão. O programa tentará de novo na próxima abertura.
+8e2b64b O programa está atualizado (versão %s).
+b7f3881 Não foi possível verificar as atualizações.
+3cae0a3 O VideoDownloader %ls está pronto. A nova versão abrirá na próxima vez que você iniciar o programa.
+dd2fe01 Uma nova versão do VideoDownloader está pronta: %ls\n\n%ls%lsReiniciar agora e mudar para a nova versão?\n(Se escolher Não, a troca acontece na próxima abertura.)
+684a52b Termine primeiro a gravação, os downloads ou a exportação; depois é só fechar e abrir o programa.
+14409b6 O VideoDownloader foi atualizado para a versão %s.
+f6223bf O local de download não está definido.
+728cd5d Primeira abertura: baixando as ferramentas do programa...
+8a5e7bc Não foi possível baixar as ferramentas do programa. Verifique a conexão com a internet e abra o programa de novo.
+0e17ca9 As informações do pacote são inválidas.
+ddf8cb7 Não foi possível gravar na pasta temporária.
+68a8f1e As ferramentas do programa não puderam ser baixadas ou chegaram corrompidas. Verifique a conexão com a internet e abra o programa de novo.
+032ed29 Primeira abertura: extraindo as ferramentas do programa...
+8daf748 Tudo
+872c1fd Playlists
+996b155 Gravações
+bf386a0 Editados
+1d8f5a5 Data de inclusão
+94b6931 Nome
+6e8191e Não há vídeo para reproduzir.
+c16bc15 Esta playlist não tem vídeos.
+a16d876 %d vídeo(s) movido(s) para a lista \"%.150s\".
+26e8bc1 Nome da playlist (se já existir, eles são adicionados a ela):
+0069920 Primeiro selecione os itens que deseja excluir.
+f1ea1a3 Excluir a playlist \"%.200s\" e os %d vídeo(s) dela?\n\nEles irão para a Lixeira.
+65b3c16 Excluir \"%.200s\"?\n\nVai para a Lixeira.
+552c962 Excluir os %d item(ns) selecionado(s)?\n\nEles irão para a Lixeira.
+fe1e4ff Excluído (na Lixeira).
+d5ee08f Alguns itens não puderam ser excluídos.
+1a86700 Novo nome:
+61fc066 Já existe uma lista com esse nome.
+b914e5e Não foi possível renomear.
+fd38f08 Playlist: %s\n\nNúmero de vídeos: %d\nDuração total: %s\nTamanho total: %s\nLocal: %s
+3425c06 %s\n\nDuração: %s\nTamanho: %s\nResolução: %dx%d\nTaxa de quadros: %s fps\nCodec: %s\nCanal: %s\nAdicionado: %02d.%02d.%04d %02d:%02d\nOrigem: %s\nLocal: %s
+58a377a Vídeo (downloads)
+da83e5f + Nova playlist...
+9a6eb0d O programa ainda está se preparando; tente de novo em alguns segundos.
+5f61ebd %d vídeo(s) serão recomprimidos no formato mais eficiente (AV1). A imagem fica praticamente igual, e o arquivo geralmente cai pela metade ou mais. Arquivos que já são eficientes não são alterados.\n\nO processo roda em segundo plano com a menor prioridade; você pode continuar usando o computador. Se uma gravação de tela começar, a compactação espera.\n\nOs arquivos originais vão para a Lixeira (você pode restaurá-los se quiser).\n\nContinuar?
+d8ef591 Compactação na fila. Será feita em segundo plano.
+1fffd9a Abrir lista
+d6075b4 Reproduzir tudo
+6025c18 Reproduzir
+5d02e1b Reproduzir só os selecionados
+22c2315 Adicionar selecionados ao editor
+03b3db7 Adicionar ao editor
+16781c6 Abrir no editor profissional (Shotcut)
+d1833c8 Salvar selecionados para compartilhar (abre em qualquer computador sem ajustes)
+b0d22fc Salvar para compartilhar (abre em qualquer computador sem ajustes)
+66a5133 Parar o aumento para 4K
+3f7d9c2 Rápido (bom para jogos, desenhos, gravações de tela)
+d09b8a8 Melhor qualidade (só para vídeos de até 720p; lento demais para este vídeo)
+b392f7b Melhor qualidade (para filmagens reais, muito lento)
+57b77c0 Aumentar para 4K (IA)
+d778aa8 Compactar selecionados (ocupar menos espaço)
+32d72c2 Compactar o arquivo (ocupar menos espaço)
+ed54db9 Mostrar detalhes
+e400a0e Mostrar na pasta
+3af9b25 Abrir a pasta
+5e0cd6f Copiar endereço do link
+6636513 Abrir o link no navegador
+c2f94c7 Juntar selecionados em uma lista
+ea23503 Juntar com outra lista
+4d6d2d0 Mover selecionados para uma lista
+b26ddf0 Mover para playlist
+d06298c Renomear...
+9cc1899 Excluir selecionados
+08762e7 Excluir...
+81702d3 Preparando uma cópia para compartilhar (H.264 MP4)... Ao terminar, o arquivo aparece na pasta e é copiado para a área de transferência.
+a27195f Link copiado para a área de transferência.
+74112cd Nova lista
+3bc1c98 Ordenar: %s  ▾
+e5cd992 Nada corresponde à busca.
+7157cef Esta lista não tem vídeos.
+cd36945 Ainda não há gravações. Suas gravações de tela vão ficar aqui.
+3a45aeb Ainda não há vídeos editados.
+16e2b54 Ainda não há nada aqui. Copie um link de vídeo no navegador e clique em \"Colar link\" (ou Ctrl+V).
+c535802 Na fila
+0cf0c04 Pausado
+c1679e0 Erro: %s
+3d8519b Iniciando...
