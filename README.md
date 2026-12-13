@@ -10,14 +10,13 @@ Windows için kurulum gerektirmeyen, tek dosyalık video programı:
 
 ## İndir
 
-En son sürüm: **[VideoDownloader.exe](https://github.com/patronkomut/VideoDownloader/releases/latest/download/VideoDownloader.exe)**
-
-Tüm sürümler: [Sürümler sayfası](https://github.com/patronkomut/VideoDownloader/releases)
+Tam program dosyası (VideoDownloader.exe, ~150 MB) yakında [Sürümler sayfasına](https://github.com/patronkomut/VideoDownloader/releases) eklenecek.
 
 İndirdiğin dosyayı çift tıklayıp açman yeterli. Program dijital olarak imzalanmadığı için Windows ilk açılışta
 "Windows bilgisayarınızı korudu" uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır**.
 
-Program yeni sürümleri kendisi denetler ve günceller.
+Program yeni sürümleri kendisi denetler ve günceller. Güncelleme dosyaları bu depodaki `guncelleme/` klasöründedir
+(yalnızca ~2 MB'lık program dosyası iner, araçlar bilgisayardaki kopyadan kullanılır).
 
 ## Kullanılan açık kaynak bileşenler
 
