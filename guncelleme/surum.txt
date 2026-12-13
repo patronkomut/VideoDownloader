@@ -1,5 +1,5 @@
-surum 5.9.9
-app 2241024 fbf87751ef7084770279193a686fcd7336ac40e597991e357864783a62e97090
+surum 6.0.0
+app 2244608 1e9aaf59e77cad44ce105228dc3cbc4f6e93edebb23e77ecb50c968c06ae36e7
 paket 146656595
 tam 0 -
-not Program artık kendini otomatik güncelliyor.
+not Program artık GitHub sayfasından küçük tek dosya olarak indirilebiliyor.
