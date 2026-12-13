@@ -93,8 +93,9 @@ BOOL EngInit(void) {
     PutEnv(L"SDL_AUDIODRIVER", L"directsound");
     PathJoin(p, G_root, L"libmlt-7.dll");
     G_lib = LoadLibraryExW(p, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+    DWORD le = GetLastError();
     HataYenidenKur();
-    if (!G_lib) { wsprintfW(G_err, TR(L"Motor yüklenemedi (hata %lu)."), GetLastError()); return FALSE; }
+    if (!G_lib) { wsprintfW(G_err, TR(L"Motor yüklenemedi (hata %lu)."), le); SacKontrol(le, 0); return FALSE; }
     LOADF(factory_init, "mlt_factory_init"); LOADF(environment_set, "mlt_environment_set");
     LOADF(profile_init, "mlt_profile_init"); LOADF(profile_close, "mlt_profile_close"); LOADF(profile_fps, "mlt_profile_fps");
     LOADF(factory_producer, "mlt_factory_producer"); LOADF(factory_consumer, "mlt_factory_consumer");

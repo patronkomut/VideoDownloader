@@ -2314,6 +2314,7 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wrp; si.hStdError = logf;
     PROCESS_INFORMATION pi;
     BOOL ok = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, g_tools, &si, &pi);
+    if (!ok) SacKontrol(GetLastError(), 0);
     CloseHandle(wrp); if (logf != INVALID_HANDLE_VALUE) CloseHandle(logf);
     if (!ok) { CloseHandle(rd); free(cmd); free(c); E_exporting = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
     E_expProc = pi.hProcess;
@@ -2332,7 +2333,7 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     }
     CloseHandle(rd);
     WaitForSingleObject(pi.hProcess, INFINITE);
-    code = 1; GetExitCodeProcess(pi.hProcess, &code);
+    code = 1; GetExitCodeProcess(pi.hProcess, &code); SacKontrol(0, code);
     CloseHandle(pi.hProcess); CloseHandle(pi.hThread); E_expProc = NULL;
     if (code == 0 && FileExists(E_expOut)) break;
     if (hw) E_hwFail = 1;   // bu kodlayıcı bu oturumda başarısız: bu oturumda doğrudan işlemci (eskiden kalıcı kapatılıyordu, dışa aktarma hep yavaş kalıyordu)
@@ -2398,7 +2399,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         }
         CloseHandle(rd); if (logf != INVALID_HANDLE_VALUE) CloseHandle(logf);
         WaitForSingleObject(pi.hProcess, INFINITE);
-        code = 1; GetExitCodeProcess(pi.hProcess, &code);
+        code = 1; GetExitCodeProcess(pi.hProcess, &code); SacKontrol(0, code);
         CloseHandle(pi.hProcess); CloseHandle(pi.hThread); E_expProc = NULL;
         // melt bazen hata olsa da 0 döner: dosya gerçekten oluştu mu?
         WIN32_FILE_ATTRIBUTE_DATA fa; BOOL has = GetFileAttributesExW(E_expOut, GetFileExInfoStandard, &fa) && (fa.nFileSizeLow > 2048 || fa.nFileSizeHigh);

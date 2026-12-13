@@ -1,5 +1,5 @@
 // Bu dosya araclar/dil_uret.py ile üretilir; elle düzenleme.
-#define LD_N 852
+#define LD_N 855
 static const wchar_t *const LD_SRC[LD_N] = {
     L"Otomatik algıla",
     L"İnternete bağlanılamadı.",
@@ -853,6 +853,9 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"Yapay zeka ile netleştirme açık (NVIDIA RTX)",
     L"Netleştirme açık (ekran kartı)",
     L"Netleştirme kapalı",
+    L"Windows'un \"Akıllı Uygulama Denetimi\" özelliği, programın kullandığı açık kaynak araçlardan birini engelledi. Dosyalar bozuk değil: bu araçlar dijital imzalı olmadığı için Windows onları tanımıyor. Bu yüzden indirme, oynatma ya da kayıt çalışmayabilir.\n\nDüzeltmek için: Windows Güvenliği > Uygulama ve tarayıcı denetimi > Akıllı Uygulama Denetimi ayarları > Kapalı.\n\nBu ayarı şimdi açayım mı?",
+    L"Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.",
+    L"İndirici beklenmedik şekilde kapandı (kod 0x%08X).",
 };
 static const wchar_t *const LD_en[LD_N] = {
     L"Detect automatically",
@@ -1707,6 +1710,9 @@ static const wchar_t *const LD_en[LD_N] = {
     L"AI sharpening on (NVIDIA RTX)",
     L"Sharpening on (graphics card)",
     L"Sharpening off",
+    L"Windows \"Smart App Control\" blocked one of the open-source tools this program uses. The files are not damaged: these tools are not digitally signed, so Windows does not recognize them. Because of this, downloading, playback or recording may not work.\n\nTo fix it: Windows Security > App & browser control > Smart App Control settings > Off.\n\nOpen this setting now?",
+    L"Windows Smart App Control blocked the downloader.",
+    L"The downloader closed unexpectedly (code 0x%08X).",
 };
 static const wchar_t *const LD_de[LD_N] = {
     L"Automatisch erkennen",
@@ -2561,6 +2567,9 @@ static const wchar_t *const LD_de[LD_N] = {
     L"KI-Schärfung an (NVIDIA RTX)",
     L"Schärfung an (Grafikkarte)",
     L"Schärfung aus",
+    L"Die \"Intelligente App-Steuerung\" von Windows hat eines der Open-Source-Tools blockiert, die dieses Programm nutzt. Die Dateien sind nicht beschädigt: Diese Tools sind nicht digital signiert, deshalb erkennt Windows sie nicht. Darum funktionieren Download, Wiedergabe oder Aufnahme eventuell nicht.\n\nSo behebst du es: Windows-Sicherheit > App- & Browsersteuerung > Einstellungen für intelligente App-Steuerung > Aus.\n\nSoll ich diese Einstellung jetzt öffnen?",
+    L"Die intelligente App-Steuerung von Windows hat den Downloader blockiert.",
+    L"Der Downloader wurde unerwartet beendet (Code 0x%08X).",
 };
 static const wchar_t *const LD_fr[LD_N] = {
     L"Détection automatique",
@@ -3415,6 +3424,9 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"Netteté IA activée (NVIDIA RTX)",
     L"Netteté activée (carte graphique)",
     L"Netteté désactivée",
+    L"Le \"Contrôle intelligent des applications\" de Windows a bloqué l'un des outils open source utilisés par ce programme. Les fichiers ne sont pas endommagés : ces outils ne sont pas signés numériquement, Windows ne les reconnaît donc pas. Le téléchargement, la lecture ou l'enregistrement peuvent ne pas fonctionner.\n\nPour corriger : Sécurité Windows > Contrôle des applications et du navigateur > Paramètres du contrôle intelligent des applications > Désactivé.\n\nOuvrir ce paramètre maintenant ?",
+    L"Le contrôle intelligent des applications de Windows a bloqué le téléchargeur.",
+    L"Le téléchargeur s'est fermé de façon inattendue (code 0x%08X).",
 };
 static const wchar_t *const LD_es[LD_N] = {
     L"Detectar automáticamente",
@@ -4269,6 +4281,9 @@ static const wchar_t *const LD_es[LD_N] = {
     L"Nitidez con IA activada (NVIDIA RTX)",
     L"Nitidez activada (tarjeta gráfica)",
     L"Nitidez desactivada",
+    L"El \"Control inteligente de aplicaciones\" de Windows bloqueó una de las herramientas de código abierto que usa este programa. Los archivos no están dañados: estas herramientas no tienen firma digital, por eso Windows no las reconoce. Por esto, la descarga, la reproducción o la grabación pueden no funcionar.\n\nPara solucionarlo: Seguridad de Windows > Control de aplicaciones y navegador > Configuración de Control inteligente de aplicaciones > Desactivado.\n\n¿Abro este ajuste ahora?",
+    L"El Control inteligente de aplicaciones de Windows bloqueó el descargador.",
+    L"El descargador se cerró inesperadamente (código 0x%08X).",
 };
 static const wchar_t *const LD_pt[LD_N] = {
     L"Detectar automaticamente",
@@ -5123,6 +5138,9 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"Nitidez com IA ativada (NVIDIA RTX)",
     L"Nitidez ativada (placa de vídeo)",
     L"Nitidez desativada",
+    L"O \"Controle Inteligente de Aplicativos\" do Windows bloqueou uma das ferramentas de código aberto que este programa usa. Os arquivos não estão danificados: essas ferramentas não têm assinatura digital, por isso o Windows não as reconhece. Por isso, o download, a reprodução ou a gravação podem não funcionar.\n\nPara corrigir: Segurança do Windows > Controle de aplicativos e do navegador > Configurações do Controle Inteligente de Aplicativos > Desativado.\n\nAbrir essa configuração agora?",
+    L"O Controle Inteligente de Aplicativos do Windows bloqueou o baixador.",
+    L"O baixador fechou inesperadamente (código 0x%08X).",
 };
 static const wchar_t *const LD_it[LD_N] = {
     L"Rileva automaticamente",
@@ -5977,6 +5995,9 @@ static const wchar_t *const LD_it[LD_N] = {
     L"Nitidezza IA attiva (NVIDIA RTX)",
     L"Nitidezza attiva (scheda video)",
     L"Nitidezza disattivata",
+    L"Lo \"Smart App Control\" di Windows ha bloccato uno degli strumenti open source usati da questo programma. I file non sono danneggiati: questi strumenti non hanno la firma digitale, quindi Windows non li riconosce. Per questo download, riproduzione o registrazione potrebbero non funzionare.\n\nPer risolvere: Sicurezza di Windows > Controllo app e browser > Impostazioni di Smart App Control > Disattivato.\n\nVuoi che apra ora questa impostazione?",
+    L"Lo Smart App Control di Windows ha bloccato il downloader.",
+    L"Il downloader si è chiuso in modo imprevisto (codice 0x%08X).",
 };
 static const wchar_t *const LD_nl[LD_N] = {
     L"Automatisch herkennen",
@@ -6831,6 +6852,9 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"AI-verscherping aan (NVIDIA RTX)",
     L"Verscherping aan (videokaart)",
     L"Verscherping uit",
+    L"\"Slim app-beheer\" van Windows heeft een van de opensourcetools geblokkeerd die dit programma gebruikt. De bestanden zijn niet beschadigd: deze tools zijn niet digitaal ondertekend, daarom herkent Windows ze niet. Daardoor werken downloaden, afspelen of opnemen mogelijk niet.\n\nOplossen: Windows-beveiliging > App- en browserbeheer > Instellingen voor Slim app-beheer > Uit.\n\nZal ik deze instelling nu openen?",
+    L"Slim app-beheer van Windows heeft de downloader geblokkeerd.",
+    L"De downloader is onverwacht gesloten (code 0x%08X).",
 };
 static const wchar_t *const LD_ru[LD_N] = {
     L"Определить автоматически",
@@ -7685,6 +7709,9 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"ИИ-повышение резкости включено (NVIDIA RTX)",
     L"Повышение резкости включено (видеокарта)",
     L"Повышение резкости выключено",
+    L"«Интеллектуальное управление приложениями» Windows заблокировало один из инструментов с открытым исходным кодом, которые использует эта программа. Файлы не повреждены: у этих инструментов нет цифровой подписи, поэтому Windows их не распознаёт. Из-за этого загрузка, воспроизведение или запись могут не работать.\n\nКак исправить: Безопасность Windows > Управление приложениями/браузером > Параметры интеллектуального управления приложениями > Выкл.\n\nОткрыть этот параметр сейчас?",
+    L"Интеллектуальное управление приложениями Windows заблокировало загрузчик.",
+    L"Загрузчик неожиданно закрылся (код 0x%08X).",
 };
 static const wchar_t *const LD_ar[LD_N] = {
     L"اكتشاف تلقائي",
@@ -8539,6 +8566,9 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"التوضيح بالذكاء الاصطناعي مفعّل (NVIDIA RTX)",
     L"التوضيح مفعّل (بطاقة الرسومات)",
     L"التوضيح متوقف",
+    L"حظرت ميزة \"التحكم الذكي في التطبيقات\" في Windows إحدى الأدوات مفتوحة المصدر التي يستخدمها هذا البرنامج. الملفات ليست تالفة: هذه الأدوات غير موقعة رقميًا، لذلك لا يتعرف عليها Windows. لهذا قد لا يعمل التنزيل أو التشغيل أو التسجيل.\n\nللإصلاح: أمن Windows > التحكم في التطبيقات والمستعرض > إعدادات التحكم الذكي في التطبيقات > إيقاف.\n\nهل أفتح هذا الإعداد الآن؟",
+    L"حظر التحكم الذكي في التطبيقات في Windows أداة التنزيل.",
+    L"أُغلقت أداة التنزيل بشكل غير متوقع (الرمز 0x%08X).",
 };
 static const wchar_t *const LD_hi[LD_N] = {
     L"अपने-आप पहचानें",
@@ -9393,6 +9423,9 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"AI शार्पनिंग चालू (NVIDIA RTX)",
     L"शार्पनिंग चालू (ग्राफ़िक्स कार्ड)",
     L"शार्पनिंग बंद",
+    L"Windows के \"स्मार्ट ऐप नियंत्रण\" ने इस प्रोग्राम में इस्तेमाल होने वाले ओपन-सोर्स टूल में से एक को ब्लॉक कर दिया। फ़ाइलें खराब नहीं हैं: ये टूल डिजिटल रूप से हस्ताक्षरित नहीं हैं, इसलिए Windows इन्हें नहीं पहचानता। इसी वजह से डाउनलोड, प्लेबैक या रिकॉर्डिंग काम नहीं कर सकती।\n\nठीक करने के लिए: Windows सुरक्षा > ऐप और ब्राउज़र नियंत्रण > स्मार्ट ऐप नियंत्रण सेटिंग्स > बंद।\n\nक्या यह सेटिंग अभी खोलें?",
+    L"Windows स्मार्ट ऐप नियंत्रण ने डाउनलोडर को ब्लॉक कर दिया।",
+    L"डाउनलोडर अचानक बंद हो गया (कोड 0x%08X)।",
 };
 static const wchar_t *const LD_zh[LD_N] = {
     L"自动检测",
@@ -10247,6 +10280,9 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"AI 锐化已开启（NVIDIA RTX）",
     L"锐化已开启（显卡）",
     L"锐化已关闭",
+    L"Windows 的\"智能应用控制\"阻止了本程序使用的一个开源工具。文件并没有损坏：这些工具没有数字签名，所以 Windows 无法识别它们。因此下载、播放或录制可能无法正常工作。\n\n解决方法：Windows 安全中心 > 应用和浏览器控制 > 智能应用控制设置 > 关闭。\n\n现在打开此设置吗？",
+    L"Windows 智能应用控制阻止了下载器。",
+    L"下载器意外关闭（代码 0x%08X）。",
 };
 static const wchar_t *const LD_ja[LD_N] = {
     L"自動検出",
@@ -11101,6 +11137,9 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"AI シャープ化オン（NVIDIA RTX）",
     L"シャープ化オン（グラフィックカード）",
     L"シャープ化オフ",
+    L"Windows の\"スマート アプリ コントロール\"が、このプログラムが使うオープンソース ツールの 1 つをブロックしました。ファイルは壊れていません。これらのツールにはデジタル署名がないため、Windows が認識できないのです。そのため、ダウンロード、再生、録画が動作しない場合があります。\n\n解決方法: Windows セキュリティ > アプリとブラウザー コントロール > スマート アプリ コントロールの設定 > オフ。\n\nこの設定を今すぐ開きますか？",
+    L"Windows のスマート アプリ コントロールがダウンローダーをブロックしました。",
+    L"ダウンローダーが予期せず終了しました (コード 0x%08X)。",
 };
 static const wchar_t *const LD_ko[LD_N] = {
     L"자동 감지",
@@ -11955,5 +11994,8 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"AI 선명화 켜짐 (NVIDIA RTX)",
     L"선명화 켜짐 (그래픽 카드)",
     L"선명화 꺼짐",
+    L"Windows의 \"스마트 앱 컨트롤\"이 이 프로그램이 사용하는 오픈 소스 도구 중 하나를 차단했습니다. 파일은 손상되지 않았습니다. 이 도구들은 디지털 서명이 없어서 Windows가 인식하지 못합니다. 이 때문에 다운로드, 재생 또는 녹화가 작동하지 않을 수 있습니다.\n\n해결 방법: Windows 보안 > 앱 및 브라우저 컨트롤 > 스마트 앱 컨트롤 설정 > 끄기.\n\n지금 이 설정을 열까요?",
+    L"Windows 스마트 앱 컨트롤이 다운로더를 차단했습니다.",
+    L"다운로더가 예기치 않게 종료되었습니다(코드 0x%08X).",
 };
 static const wchar_t *const *const LD_TAB[] = { 0, LD_en, LD_de, LD_fr, LD_es, LD_pt, LD_it, LD_nl, LD_ru, LD_ar, LD_hi, LD_zh, LD_ja, LD_ko };

@@ -1,0 +1,3 @@
+ca02312 El \"Control inteligente de aplicaciones\" de Windows bloqueó una de las herramientas de código abierto que usa este programa. Los archivos no están dañados: estas herramientas no tienen firma digital, por eso Windows no las reconoce. Por esto, la descarga, la reproducción o la grabación pueden no funcionar.\n\nPara solucionarlo: Seguridad de Windows > Control de aplicaciones y navegador > Configuración de Control inteligente de aplicaciones > Desactivado.\n\n¿Abro este ajuste ahora?
+890cce1 El Control inteligente de aplicaciones de Windows bloqueó el descargador.
+f4faf67 El descargador se cerró inesperadamente (código 0x%08X).

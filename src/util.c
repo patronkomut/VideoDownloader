@@ -44,9 +44,9 @@ void VdBackgroundThread(DWORD childPrio) {
 DWORD RunHidden(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     STARTUPINFOW si = { sizeof(si) };
     PROCESS_INFORMATION pi;
-    if (!CreateProcessW(NULL, cmd, NULL, NULL, FALSE, CREATE_NO_WINDOW | t_childPrio, NULL, cwd, &si, &pi)) return (DWORD)-1;
+    if (!CreateProcessW(NULL, cmd, NULL, NULL, FALSE, CREATE_NO_WINDOW | t_childPrio, NULL, cwd, &si, &pi)) { SacKontrol(GetLastError(), 0); return (DWORD)-1; }
     DWORD code = (DWORD)-2;
-    if (WaitForSingleObject(pi.hProcess, timeoutMs) == WAIT_OBJECT_0) GetExitCodeProcess(pi.hProcess, &code);
+    if (WaitForSingleObject(pi.hProcess, timeoutMs) == WAIT_OBJECT_0) { GetExitCodeProcess(pi.hProcess, &code); SacKontrol(0, code); }
     else TerminateProcess(pi.hProcess, 1);
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return code;
@@ -60,7 +60,7 @@ char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     STARTUPINFOW si = { sizeof(si) };
     si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = NULL; si.hStdInput = NULL;
     PROCESS_INFORMATION pi;
-    if (!CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | t_childPrio, NULL, cwd, &si, &pi)) { CloseHandle(rd); CloseHandle(wr); return NULL; }
+    if (!CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | t_childPrio, NULL, cwd, &si, &pi)) { SacKontrol(GetLastError(), 0); CloseHandle(rd); CloseHandle(wr); return NULL; }
     CloseHandle(wr);
     size_t cap = 4096, len = 0;
     char *buf = (char *)malloc(cap);
@@ -72,6 +72,7 @@ char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     }
     buf[len] = 0;
     if (WaitForSingleObject(pi.hProcess, 2000) != WAIT_OBJECT_0) TerminateProcess(pi.hProcess, 1);
+    else { DWORD ec = 0; GetExitCodeProcess(pi.hProcess, &ec); SacKontrol(0, ec); }
     CloseHandle(rd); CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return buf;
 }

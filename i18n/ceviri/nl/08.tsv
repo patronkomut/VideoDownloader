@@ -1,0 +1,3 @@
+ca02312 \"Slim app-beheer\" van Windows heeft een van de opensourcetools geblokkeerd die dit programma gebruikt. De bestanden zijn niet beschadigd: deze tools zijn niet digitaal ondertekend, daarom herkent Windows ze niet. Daardoor werken downloaden, afspelen of opnemen mogelijk niet.\n\nOplossen: Windows-beveiliging > App- en browserbeheer > Instellingen voor Slim app-beheer > Uit.\n\nZal ik deze instelling nu openen?
+890cce1 Slim app-beheer van Windows heeft de downloader geblokkeerd.
+f4faf67 De downloader is onverwacht gesloten (code 0x%08X).

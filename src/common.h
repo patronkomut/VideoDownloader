@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.2.1"
+#define APP_VERSION L"6.2.2"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -187,7 +187,7 @@ typedef struct Job {
     HANDLE job;
     volatile BOOL stop;
     int id, running;           // eşzamanlı indirmeler için
-    int imp, ck, errKind, sb;  // imp: tarayıcı gibi bağlan, ck: tarayıcı oturumu (1 Firefox, 2 Edge, 3 Chrome), errKind: 1 engel, 2 giriş, 3 tanınmadı
+    int imp, ck, errKind, sb, sac;  // imp: tarayıcı gibi bağlan, ck: tarayıcı oturumu (1 Firefox, 2 Edge, 3 Chrome), errKind: 1 engel, 2 giriş, 3 tanınmadı
 } Job;
 extern Job *g_jobs[64];
 extern int g_njobs;
@@ -266,6 +266,9 @@ void HataYenidenKur(void);             // DLL yükledikten sonra çökme yakalay
 void HataIzle(HWND h);                 // ana pencere için donma izleyicisi
 void HataBildir(const wchar_t *mesaj, const wchar_t *ayrinti);
 void HataOnMsg(WPARAM w, LPARAM l);
+BOOL SacEngel(DWORD hata, DWORD cikis);   // Windows Akıllı Uygulama Denetimi engeli mi
+void SacKontrol(DWORD hata, DWORD cikis);  // engelse kullanıcıya bir kez açıklar (her iş parçacığından)
+void SacGoster(void);
 void HataOnPending(int n);
 int HataRaporuMain(const wchar_t *base);
 void HataBekleyenler(void);

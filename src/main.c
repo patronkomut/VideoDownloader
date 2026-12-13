@@ -397,7 +397,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_APP_UPS: UpsOnMsg(w, l); return 0;
     case WM_APP_SUB: EdSubOnMsg(w, l); return 0;
     case WM_APP_UPD: UpdOnMsg(w, l); return 0;
-    case WM_APP_HATA: if (w == 2) HataOnPending((int)l); else HataOnMsg(w, l); return 0;
+    case WM_APP_HATA: if (w == 3) SacGoster(); else if (w == 2) HataOnPending((int)l); else HataOnMsg(w, l); return 0;
     case WM_APP_EXTROOT: ExtOnMessage(w, l); return 0;
     case WM_CLOSE:
         if (RecBusy() && Msg(NULL, TR(L"Kayıt devam ediyor. Kaydı bitirip çıkmak istiyor musun?\n\n(Hayır dersen program açık kalır.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
@@ -458,6 +458,9 @@ static void SafeDllSearch(void) {
 int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
     (void)prev; (void)cmdl;
     SafeDllSearch();
+    // Windows'un "Bozuk Görüntü"/"DLL bulunamadı" gibi sistem pencereleri çıkmasın: hatayı program kendisi açıklar.
+    // Başlatılan araçlar (yt-dlp, ffmpeg) bu ayarı devralır.
+    SetErrorMode(SetErrorMode(0) | SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
     // bağımsız oynatıcı süreci: VideoDownloader.exe --oynat <liste dosyası>
     int argc = 0; wchar_t **argv = CommandLineToArgvW(GetCommandLineW(), &argc);
     const wchar_t *playList = NULL;

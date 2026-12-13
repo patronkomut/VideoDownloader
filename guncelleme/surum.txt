@@ -1,6 +1,6 @@
-surum 6.2.1
-app 3384320 5c8dcc5ad202c242617d508920ca2dd185d6ed72162c8a6c67fe60463ee9e7be
+surum 6.2.2
+app 3400704 1d14fdeebdf78c57f88a90cc83de28217d87466dd9bba795cb8633dadb936dec
 paket 146656595
 tam 0 -
-not Küçültünce program bildirim alanında çalışır. Geri açmak için simgesine tıkla. Proje kaydı ve indirme hataları düzeltildi. Kayıtlı oturumlar artık Windows ile korunur. SponsorBlock ve uyumluluk tercihleri korunur.
-not-en Minimize to the system tray and click the icon to restore. Fixed project saves and download results. Windows now protects saved sessions. SponsorBlock and compatibility preferences persist after restart.
+not Windows'un Akıllı Uygulama Denetimi bir aracı engellediğinde artık "Bozuk Görüntü" penceresi çıkmaz; program durumu Türkçe açıklar ve ayarı tek tıkla açar.
+not-en When Windows Smart App Control blocks a tool, the "Bad Image" error box no longer appears; the program explains what happened and opens the setting in one click.

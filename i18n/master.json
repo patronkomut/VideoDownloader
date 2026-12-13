@@ -4258,5 +4258,20 @@
   "id": "4d96a93",
   "tr": "Netleştirme kapalı",
   "at": "player.c"
+ },
+ {
+  "id": "ca02312",
+  "tr": "Windows'un \\\"Akıllı Uygulama Denetimi\\\" özelliği, programın kullandığı açık kaynak araçlardan birini engelledi. Dosyalar bozuk değil: bu araçlar dijital imzalı olmadığı için Windows onları tanımıyor. Bu yüzden indirme, oynatma ya da kayıt çalışmayabilir.\\n\\nDüzeltmek için: Windows Güvenliği > Uygulama ve tarayıcı denetimi > Akıllı Uygulama Denetimi ayarları > Kapalı.\\n\\nBu ayarı şimdi açayım mı?",
+  "at": "hata.c"
+ },
+ {
+  "id": "890cce1",
+  "tr": "Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.",
+  "at": "download.c"
+ },
+ {
+  "id": "f4faf67",
+  "tr": "İndirici beklenmedik şekilde kapandı (kod 0x%08X).",
+  "at": "download.c"
  }
 ]

@@ -82,6 +82,8 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         else if (!strcmp(line, "CRASH")) HataTestCokme();
         else if (sscanf(line, "HANG %d", &a) == 1) Sleep((DWORD)a * 1000);   // ana iş parçacığını kilitle (donma raporu denemesi)
         else if (!strcmp(line, "HATATEST")) HataTestGonder();
+        else if (!strcmp(line, "SAC")) { char t[80]; snprintf(t, sizeof t, "SAC engel=%d/%d/%d", SacEngel(4551, 0), SacEngel(0, 0xC0E90002u), SacEngel(5, 1)); TLog(t); SacKontrol(0, 0xC0E90002u); }
+        else if (!strcmp(line, "ERRMODE")) { char t[60]; UINT m = GetErrorMode(); snprintf(t, sizeof t, "ErrorMode=0x%X", m); TLog(t); }
         else if (!strcmp(line, "HATALIST")) HataTestListe();
         else if (!strcmp(line, "HATAPEND")) HataTestBekleyen();
         else if (sscanf(line, "HATADSN %1023s", arg) == 1) { wchar_t *w = FromUtf8(arg); HataTestDsn(w); free(w); TLog("HATADSN ayarlandi"); }

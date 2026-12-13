@@ -1,0 +1,3 @@
+ca02312 Lo \"Smart App Control\" di Windows ha bloccato uno degli strumenti open source usati da questo programma. I file non sono danneggiati: questi strumenti non hanno la firma digitale, quindi Windows non li riconosce. Per questo download, riproduzione o registrazione potrebbero non funzionare.\n\nPer risolvere: Sicurezza di Windows > Controllo app e browser > Impostazioni di Smart App Control > Disattivato.\n\nVuoi che apra ora questa impostazione?
+890cce1 Lo Smart App Control di Windows ha bloccato il downloader.
+f4faf67 Il downloader si è chiuso in modo imprevisto (codice 0x%08X).

@@ -1,0 +1,3 @@
+ca02312 O \"Controle Inteligente de Aplicativos\" do Windows bloqueou uma das ferramentas de código aberto que este programa usa. Os arquivos não estão danificados: essas ferramentas não têm assinatura digital, por isso o Windows não as reconhece. Por isso, o download, a reprodução ou a gravação podem não funcionar.\n\nPara corrigir: Segurança do Windows > Controle de aplicativos e do navegador > Configurações do Controle Inteligente de Aplicativos > Desativado.\n\nAbrir essa configuração agora?
+890cce1 O Controle Inteligente de Aplicativos do Windows bloqueou o baixador.
+f4faf67 O baixador fechou inesperadamente (código 0x%08X).

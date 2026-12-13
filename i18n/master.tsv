@@ -850,3 +850,6 @@ f74d02a	Yapay zeka ile netleştirme açık (NVIDIA RTX): %dp → %dp
 34d1d65	Yapay zeka ile netleştirme açık (NVIDIA RTX)
 d2e183b	Netleştirme açık (ekran kartı)
 4d96a93	Netleştirme kapalı
+ca02312	Windows'un \"Akıllı Uygulama Denetimi\" özelliği, programın kullandığı açık kaynak araçlardan birini engelledi. Dosyalar bozuk değil: bu araçlar dijital imzalı olmadığı için Windows onları tanımıyor. Bu yüzden indirme, oynatma ya da kayıt çalışmayabilir.\n\nDüzeltmek için: Windows Güvenliği > Uygulama ve tarayıcı denetimi > Akıllı Uygulama Denetimi ayarları > Kapalı.\n\nBu ayarı şimdi açayım mı?
+890cce1	Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.
+f4faf67	İndirici beklenmedik şekilde kapandı (kod 0x%08X).

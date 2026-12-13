@@ -271,6 +271,7 @@ static void HandleLine(Job *j, char *line) {
     if (!strstr(line, "[download]") || strstr(line, "Destination") || strstr(line, "100%")) TestLog(line);
 #endif
     wchar_t *l = FromUtf8(line);
+    if (wcsstr(l, L"WinError 4551") || wcsstr(l, L"Application Control policy")) j->sac = 1;   // Akıllı Uygulama Denetimi bir modülü engelledi
     if (!wcsncmp(l, L"YUZDE|", 6)) {
         wchar_t *p[6] = { 0 }; int k = 0;
         wchar_t *c = l + 6; p[k++] = c;
@@ -321,7 +322,7 @@ static DWORD WINAPI JobThread(LPVOID p) {
     for (int i = 0; i < 600 && g_updating; i++) { lstrcpyW(j->info, TR(L"İndirici güncelleniyor...")); Repaint(); Sleep(100); }
     wchar_t *cmd = (wchar_t *)malloc(8192 * sizeof(wchar_t));
   for (;;) {
-    j->err[0] = 0; j->errKind = 0;
+    j->err[0] = 0; j->errKind = 0; j->sac = 0;
     wchar_t session[MAX_PATH] = L"";
     if (!cmd || (j->ck == 1 && !SessionTemp(session))) {
         j->state = 3;
@@ -346,9 +347,11 @@ static DWORD WINAPI JobThread(LPVOID p) {
     li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
     SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof(li));
     if (!CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, NULL, g_tools, &si, &pi)) {
+        DWORD le = GetLastError();
         if (*session) DeleteFileW(session);
         CloseHandle(rd); CloseHandle(wr); CloseHandle(job);
-        lstrcpyW(j->err, TR(L"İndirici başlatılamadı. Antivirüs engelliyor olabilir."));
+        lstrcpyW(j->err, SacEngel(le, 0) ? TR(L"Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.") : TR(L"İndirici başlatılamadı. Antivirüs engelliyor olabilir."));
+        SacKontrol(le, 0);
         free(cmd); j->state = 3; PostMessageW(g_hwnd, WM_APP_JOB, 1, (LPARAM)j); return 0;
     }
     AssignProcessToJobObject(job, pi.hProcess);
@@ -375,6 +378,11 @@ static DWORD WINAPI JobThread(LPVOID p) {
     j->job = NULL; CloseHandle(job);
     if (*session) DeleteFileW(session);
     if (j->stop) { j->state = (j->stop == 2) ? 5 : 2; break; }   // 2: duraklatıldı, 5: iptal
+    if (exited && code != 0 && (SacEngel(0, code) || j->sac)) {   // Windows Akıllı Uygulama Denetimi yt-dlp'yi ya da bir modülünü engelledi
+        SacKontrol(0, 0xC0E90002u);
+        if (!j->err[0]) lstrcpyW(j->err, TR(L"Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi."));
+    } else if (exited && code >= 0xC0000000u && !j->err[0])   // Windows hata kodu (çökme)
+        _snwprintf(j->err, 299, TR(L"İndirici beklenmedik şekilde kapandı (kod 0x%08X)."), (unsigned)code);
     if (DownloadSucceeded(exited, code, j->err)) { j->state = 4; break; }
     if (!j->err[0]) lstrcpynW(j->err, TR(L"Bir indirme tamamlanamadı. Satırdaki \"TEKRAR DENE\" ile yeniden deneyebilirsin."), 300);
     // otomatik ikinci deneme: korumalı site -> tarayıcı gibi bağlan; giriş gerekli -> tarayıcı oturumları sırayla

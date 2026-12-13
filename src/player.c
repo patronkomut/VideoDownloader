@@ -21,8 +21,9 @@ static BOOL LoadMpv(void) {
     PathJoin(dll, g_tools, L"libmpv-2.dll");
     SetDllDirectoryW(g_tools); AddDllDirectory(g_tools);
     h = LoadLibraryExW(dll, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+    DWORD le = GetLastError();
     HataYenidenKur();
-    if (!h) return FALSE;
+    if (!h) { SacKontrol(le, 0); return FALSE; }
 #define GETFN(name) p_##name = (__typeof__(name) *)(void *)GetProcAddress(h, #name); if (!p_##name) return FALSE
     GETFN(mpv_create); GETFN(mpv_initialize); GETFN(mpv_set_option_string); GETFN(mpv_command);
     GETFN(mpv_set_property_string); GETFN(mpv_observe_property); GETFN(mpv_wait_event);

@@ -1,0 +1,3 @@
+ca02312 Le \"Contrôle intelligent des applications\" de Windows a bloqué l'un des outils open source utilisés par ce programme. Les fichiers ne sont pas endommagés : ces outils ne sont pas signés numériquement, Windows ne les reconnaît donc pas. Le téléchargement, la lecture ou l'enregistrement peuvent ne pas fonctionner.\n\nPour corriger : Sécurité Windows > Contrôle des applications et du navigateur > Paramètres du contrôle intelligent des applications > Désactivé.\n\nOuvrir ce paramètre maintenant ?
+890cce1 Le contrôle intelligent des applications de Windows a bloqué le téléchargeur.
+f4faf67 Le téléchargeur s'est fermé de façon inattendue (code 0x%08X).

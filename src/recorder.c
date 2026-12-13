@@ -461,6 +461,7 @@ static BOOL StartSegment(void) {
     // ffmpeg'i DPI uyumlu başlat: yoksa ölçekli ekranlarda görüntünün bir kısmı kaydedilir
     SetEnvironmentVariableW(L"__COMPAT_LAYER", L"HighDpiAware");
     BOOL okp = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, g_tools, &si, &R_pi);
+    if (!okp) SacKontrol(GetLastError(), 0);
     SetEnvironmentVariableW(L"__COMPAT_LAYER", NULL);
     CloseHandle(lwr);
     if (!okp) { if (R_hasAudio) AudStop(); CloseHandle(lrd); CloseHandle(rd); CloseHandle(wr); return FALSE; }
@@ -1019,6 +1020,7 @@ void RecOnTimer(void) {
         // ffmpeg beklenmedik şekilde kapandı (örn. oyun tam ekrana geçti, çözünürlük ya da HDR değişti, pencere kapandı)
         if (R_hasAudio) { AudStop(); }
         if (R_in) { CloseHandle(R_in); R_in = NULL; }
+        { DWORD ec = 0; GetExitCodeProcess(R_pi.hProcess, &ec); SacKontrol(0, ec); }
         CloseHandle(R_pi.hProcess); CloseHandle(R_pi.hThread); memset(&R_pi, 0, sizeof(R_pi));
         if (R_logThread) { WaitForSingleObject(R_logThread, 2000); CloseHandle(R_logThread); R_logThread = NULL; }
         ULONGLONG life = GetTickCount64() - R_startTick;
