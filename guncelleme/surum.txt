@@ -1,5 +1,6 @@
-surum 6.0.0
-app 2244608 1e9aaf59e77cad44ce105228dc3cbc4f6e93edebb23e77ecb50c968c06ae36e7
+surum 6.1.0
+app 3322368 0dff7936fb2ffc2dfd724171ded38705063d3dffb133099bd0302c7bbb73bc34
 paket 146656595
 tam 0 -
-not Program artık GitHub sayfasından küçük tek dosya olarak indirilebiliyor.
+not Program artık 14 dilde: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, İtalyanca, Felemenkçe, Rusça, Arapça, Hintçe, Çince, Japonca ve Korece. Dili üstteki dünya simgesinden değiştirebilirsin.
+not-en The program is now available in 14 languages. Change the language with the globe button at the top.

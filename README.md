@@ -7,10 +7,11 @@ Windows için kurulum gerektirmeyen, tek dosyalık video programı:
 - **Ekran kaydı:** Oyun ve masaüstü kaydı, anlık tekrar (F8)
 - **Editör:** Çoklu iz, geçişler, efektler, anahtar kare, yeşil ekran, otomatik altyazı
 - **Oynatıcı:** Ekran kartıyla görüntü netleştirme (NVIDIA RTX)
+- **14 dil:** Türkçe, English, Deutsch, Français, Español, Português, Italiano, Nederlands, Русский, العربية, हिन्दी, 中文, 日本語, 한국어 (Windows diline göre kendiliğinden seçilir, üstteki dünya simgesinden değiştirilir)
 
 ## İndir
 
-**[VideoDownloader.exe'yi indir](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (yaklaşık 2 MB)
+**[VideoDownloader.exe'yi indir](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (yaklaşık 3 MB)
 
 Kurulum yok: indirdiğin dosyayı çift tıklayıp açman yeterli. İlk açılışta program, video araçlarını
 (yaklaşık 140 MB) bu sayfadan bir kez indirir; ilerleme pencerenin altındaki durum çubuğunda görünür.
@@ -21,7 +22,15 @@ Program dijital olarak imzalanmadığı için Windows uyarı gösterebilir:
 - "Windows bilgisayarınızı korudu" çıkarsa: **Ek bilgi → Yine de çalıştır**
 
 Program yeni sürümleri kendisi denetler ve günceller. Güncelleme dosyaları bu depodaki `guncelleme/` klasöründedir
-(yalnızca ~2 MB'lık program dosyası iner, araçlar bilgisayardaki kopyadan kullanılır).
+(yalnızca ~3 MB'lık program dosyası iner, araçlar bilgisayardaki kopyadan kullanılır).
+
+## English
+
+VideoDownloader is a free, portable Windows app (no installation): download videos, playlists and MP3s from YouTube and hundreds of sites, record your screen and games (instant replay with F8), edit videos (multi-track, transitions, keyframes, green screen, auto subtitles) and watch them with NVIDIA RTX sharpening.
+
+**[Download VideoDownloader.exe](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (about 3 MB). On first start it downloads its video tools (about 140 MB) once. The program picks your Windows language automatically; change it with the globe button at the top. Available in 14 languages.
+
+The file is not digitally signed, so Windows may warn you: in Edge choose **⋯ → Keep → Keep anyway**; on "Windows protected your PC" choose **More info → Run anyway**. The program updates itself.
 
 ## Kullanılan açık kaynak bileşenler
 
