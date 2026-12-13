@@ -24,6 +24,10 @@ Program dijital olarak imzalanmadığı için Windows uyarı gösterebilir:
 Program yeni sürümleri kendisi denetler ve günceller. Güncelleme dosyaları bu depodaki `guncelleme/` klasöründedir
 (yalnızca ~3 MB'lık program dosyası iner, araçlar bilgisayardaki kopyadan kullanılır).
 
+**Hata raporları:** Program çökerse, donarsa ya da bir işlem hata verirse sana sorar ve izin verirsen geliştiriciye
+teknik bir rapor gönderir (program sürümü, Windows ve ekran kartı bilgisi, hata anındaki program durumu). Videoların ve
+kişisel dosyaların gönderilmez. Seçimini **Seçenekler → Hata raporları** menüsünden değiştirebilirsin.
+
 ## English
 
 VideoDownloader is a free, portable Windows app (no installation): download videos, playlists and MP3s from YouTube and hundreds of sites, record your screen and games (instant replay with F8), edit videos (multi-track, transitions, keyframes, green screen, auto subtitles) and watch them with NVIDIA RTX sharpening.
@@ -31,6 +35,8 @@ VideoDownloader is a free, portable Windows app (no installation): download vide
 **[Download VideoDownloader.exe](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (about 3 MB). On first start it downloads its video tools (about 140 MB) once. The program picks your Windows language automatically; change it with the globe button at the top. Available in 14 languages.
 
 The file is not digitally signed, so Windows may warn you: in Edge choose **⋯ → Keep → Keep anyway**; on "Windows protected your PC" choose **More info → Run anyway**. The program updates itself.
+
+**Error reports:** if the program crashes, freezes or an operation fails, it asks you before sending a technical report to the developer (program version, Windows and graphics card details, the program's state at the time of the error). Your videos and personal files are never sent. Change this under **Options → Error reports**.
 
 ## Kullanılan açık kaynak bileşenler
 

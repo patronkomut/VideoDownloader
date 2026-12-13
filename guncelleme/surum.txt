@@ -1,6 +1,6 @@
-surum 6.1.0
-app 3322368 0dff7936fb2ffc2dfd724171ded38705063d3dffb133099bd0302c7bbb73bc34
+surum 6.2.0
+app 3380224 77c3056d3309ea155bee57e768835d3a84043d4b27b749832b647f87467e77e8
 paket 146656595
 tam 0 -
-not Program artık 14 dilde: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, İtalyanca, Felemenkçe, Rusça, Arapça, Hintçe, Çince, Japonca ve Korece. Dili üstteki dünya simgesinden değiştirebilirsin.
-not-en The program is now available in 14 languages. Change the language with the globe button at the top.
+not Program çökerse ya da donarsa artık sana sorup geliştiriciye hata raporu gönderebiliyor; böylece sorunlar daha hızlı düzeltilecek. Ayrıca bazı gizli çökmeler artık yakalanıyor ve oynatıcıdaki netleştirme mesajları da senin dilinde.
+not-en The program can now send an error report to the developer when it crashes or freezes (it always asks first), so problems get fixed faster. Player sharpening messages are now translated too.
