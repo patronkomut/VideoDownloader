@@ -1,0 +1,45 @@
+name: Publish portable download
+on:
+  push:
+    branches: [main]
+    paths:
+      - VideoDownloader.exe
+      - guncelleme/surum.txt
+      - .github/workflows/download.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portable-download
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /VideoDownloader.exe
+            /guncelleme/surum.txt
+          sparse-checkout-cone-mode: false
+      - name: Verify and attach the existing Windows download once per version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(awk '$1=="surum"{print $2}' guncelleme/surum.txt)
+          hash=$(awk '$1=="app"{print $3}' guncelleme/surum.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+          echo "$hash  VideoDownloader.exe" | sha256sum --check
+          if gh release view "v$version" >/dev/null 2>&1; then
+            gh release view "v$version" --json assets -q '.assets[].name' | grep -Fx VideoDownloader.exe
+            exit 0
+          fi
+          gh release create "v$version" VideoDownloader.exe --target "$GITHUB_SHA" \
+            --title "VideoDownloader $version" --notes "Windows portable download. SHA-256: $hash"
