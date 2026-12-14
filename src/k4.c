@@ -110,7 +110,7 @@ static DWORD WINAPI ImportThread(LPVOID unused) {
     PostMessageW(g_hwnd, WM_APP_EXTROOT, 1, n);
     return 0;
 }
-void ExtImportAsync(void) { CloseHandle(CreateThread(NULL, 0, ImportThread, NULL, 0, NULL)); }
+void ExtImportAsync(void) { HANDLE t = CreateThread(NULL, 0, ImportThread, NULL, 0, NULL); if (t) CloseHandle(t); }
 // ana iş parçacığında: yeni kök ekle
 void ExtOnMessage(WPARAM w, LPARAM l) {
     if (w == 0) { wchar_t *d = (wchar_t *)l; int before = g_next; AddExt(d); free(d); if (g_next != before) { SaveExt(); LibRefresh(); } }

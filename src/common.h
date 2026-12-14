@@ -86,6 +86,9 @@ void SaveSetting(const wchar_t *key, const wchar_t *v);
 void ApplySettings(void);
 
 // ---------- yardımcılar (util.c) ----------
+char *ReadTextFile(const wchar_t *path, DWORD limit);
+BOOL WriteBytes(HANDLE f, const void *data, DWORD size);
+BOOL CommitFile(HANDLE f, const wchar_t *tmp, const wchar_t *path, BOOL ok);
 BOOL FileExists(const wchar_t *p);
 BOOL DirExists(const wchar_t *p);
 void PathJoin(wchar_t *out, const wchar_t *a, const wchar_t *b);
@@ -213,6 +216,7 @@ BOOL RecCommand(int id);
 void RecOnHotkey(int id);
 void RecOnTimer(void);
 BOOL RecBusy(void);
+BOOL RecFinalizing(void);
 void RecStopForExit(void);
 void RecBufTick(void);
 void LibSelectTab(int t);

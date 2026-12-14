@@ -182,6 +182,7 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         lstrcpynW(U_ready, dst, MAX_PATH);
         wchar_t digest[65];
         MultiByteToWideChar(CP_UTF8, 0, sh, -1, digest, 65);
+        SaveSetting(L"GuncellemeOnceki", self);
         SaveSetting(L"GuncellemeSHA256", digest);
         SaveSetting(L"GuncellemeHazir", dst); SaveSettingInt(L"GuncellemeSurum", VerNum(U_newVer)); SaveSettingInt(L"GuncellemeDeneme", 0);
         result = 1;
@@ -325,10 +326,22 @@ static DWORD WINAPI UpdCleanupThread(LPVOID a) {
 void UpdAfterStart(const wchar_t *oldExe) {
     wchar_t p[MAX_PATH] = L"", self[MAX_PATH]; GetModuleFileNameW(NULL, self, MAX_PATH);
     GetPrivateProfileStringW(L"Ayarlar", L"GuncellemeHazir", L"", p, MAX_PATH, g_ini);
-    if (p[0] && !lstrcmpiW(p, self)) { SaveSetting(L"GuncellemeHazir", NULL); SaveSettingInt(L"GuncellemeDeneme", 0); }
+    if (!p[0] || lstrcmpiW(p, self)) return;
+    wchar_t previous[MAX_PATH] = L"";
+    GetPrivateProfileStringW(L"Ayarlar", L"GuncellemeOnceki", L"", previous, MAX_PATH, g_ini);
+    SaveSetting(L"GuncellemeHazir", NULL);
+    SaveSetting(L"GuncellemeOnceki", NULL);
+    SaveSettingInt(L"GuncellemeDeneme", 0);
     if (oldExe && oldExe[0]) {
         wchar_t t[300]; wsprintfW(t, TR(L"VideoDownloader %s sürümüne güncellendi."), APP_VERSION); SetStatusText(t);
-        HANDLE th = CreateThread(NULL, 0, UpdCleanupThread, _wcsdup(oldExe), 0, NULL); if (th) CloseHandle(th);
+        const wchar_t *leaf = wcsrchr(self, L'\\');
+        const wchar_t *oldLeaf = wcsrchr(oldExe, L'\\');
+        if (!leaf || !oldLeaf || lstrcmpiW(previous, oldExe) || leaf-self != oldLeaf-oldExe ||
+            _wcsnicmp(self, oldExe, (size_t)(leaf-self))) return;
+        wchar_t *copy = _wcsdup(oldExe);
+        if (!copy) return;
+        HANDLE th = CreateThread(NULL, 0, UpdCleanupThread, copy, 0, NULL);
+        if (th) CloseHandle(th); else free(copy);
     }
 }
 

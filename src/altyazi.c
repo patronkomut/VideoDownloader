@@ -220,11 +220,13 @@ static void EdAutoSubs(int big) {
         if (Msg(NULL, q, MB_YESNO | MB_ICONQUESTION) != IDYES) return;
     }
     if (!S_seg) S_seg = (SubSeg *)calloc(MAXSEG, sizeof(SubSeg));
-    GetTempPathW(MAX_PATH, S_mlt); wcscat(S_mlt, L"VideoDownloader_altyazi.mlt");
+    DWORD len = GetTempPathW(MAX_PATH, S_mlt);
+    if (!S_seg || !len || len + 28 >= MAX_PATH) { Msg(NULL, TR(L"Geçici dosya yazılamadı."), MB_ICONWARNING); return; }
+    wcscat(S_mlt, L"VideoDownloader_altyazi.mlt");
     if (!WriteMltFull(S_mlt)) { Msg(NULL, TR(L"Geçici dosya yazılamadı."), MB_ICONWARNING); return; }
     S_big = big; InterlockedExchange(&S_stop, 0); InterlockedExchange(&S_busy, 1);
     HANDLE h = CreateThread(NULL, 0, SubThread, NULL, 0, NULL);
-    if (h) CloseHandle(h); else InterlockedExchange(&S_busy, 0);
+    if (h) CloseHandle(h); else { InterlockedExchange(&S_busy, 0); SetStatusText(TR(L"Geçici dosya yazılamadı.")); return; }
     SetStatusText(TR(L"Otomatik altyazı başladı..."));
 }
 #ifdef VD_TEST

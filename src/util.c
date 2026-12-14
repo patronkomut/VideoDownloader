@@ -12,6 +12,35 @@ int VdDrawText(HDC dc, LPCWSTR s, int n, LPRECT r, UINT f) {
 #include "ui.h"
 #include <commctrl.h>
 
+char *ReadTextFile(const wchar_t *path, DWORD limit) {
+    HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+    if (f == INVALID_HANDLE_VALUE) return NULL;
+    LARGE_INTEGER size;
+    char *buf = NULL;
+    if (GetFileSizeEx(f, &size) && size.QuadPart >= 0 && size.QuadPart <= limit) {
+        DWORD n = (DWORD)size.QuadPart, rd = 0;
+        buf = malloc((size_t)n + 1);
+        if (buf && ReadFile(f, buf, n, &rd, NULL) && rd == n && !memchr(buf, 0, n)) buf[n] = 0;
+        else { free(buf); buf = NULL; }
+    }
+    CloseHandle(f);
+    return buf;
+}
+
+BOOL WriteBytes(HANDLE f, const void *data, DWORD size) {
+    DWORD wr;
+    return WriteFile(f, data, size, &wr, NULL) && wr == size;
+}
+
+BOOL CommitFile(HANDLE f, const wchar_t *tmp, const wchar_t *path, BOOL ok) {
+    if (f == INVALID_HANDLE_VALUE) return FALSE;
+    if (ok) ok = FlushFileBuffers(f);
+    if (!CloseHandle(f)) ok = FALSE;
+    if (ok) ok = MoveFileExW(tmp, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+    if (!ok) DeleteFileW(tmp);
+    return ok;
+}
+
 BOOL FileExists(const wchar_t *p) { DWORD a = GetFileAttributesW(p); return a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY); }
 BOOL DirExists(const wchar_t *p) { DWORD a = GetFileAttributesW(p); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY); }
 void PathJoin(wchar_t *out, const wchar_t *a, const wchar_t *b) {
@@ -65,15 +94,40 @@ char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     CloseHandle(wr);
     size_t cap = 4096, len = 0;
     char *buf = (char *)malloc(cap);
-    DWORD got, start = GetTickCount();
-    while (ReadFile(rd, buf + len, (DWORD)(cap - len - 1), &got, NULL) && got > 0) {
+    ULONGLONG start = GetTickCount64();
+    BOOL done = FALSE, complete = FALSE;
+    while (buf && GetTickCount64() - start < timeoutMs) {
+        DWORD available = 0, got;
+        if (!PeekNamedPipe(rd, NULL, 0, NULL, &available, NULL)) {
+            if (GetLastError() != ERROR_BROKEN_PIPE) break;
+            available = 0;
+        }
+        if (!available) {
+            if (done) { complete = TRUE; break; }
+            DWORD state = WaitForSingleObject(pi.hProcess, 15);
+            if (state == WAIT_FAILED) break;
+            done = state == WAIT_OBJECT_0;
+            continue;
+        }
+        if (len + 1 == cap) {
+            if (cap >= 32 * 1024 * 1024) break;
+            char *grown = realloc(buf, cap * 2);
+            if (!grown) break;
+            buf = grown; cap *= 2;
+        }
+        DWORD room = (DWORD)(cap - len - 1);
+        if (!ReadFile(rd, buf + len, available < room ? available : room, &got, NULL) || !got) break;
         len += got;
-        if (cap - len < 1024) { cap *= 2; buf = (char *)realloc(buf, cap); }
-        if (GetTickCount() - start > timeoutMs) break;
     }
-    buf[len] = 0;
-    if (WaitForSingleObject(pi.hProcess, 2000) != WAIT_OBJECT_0) TerminateProcess(pi.hProcess, 1);
-    else { DWORD ec = 0; GetExitCodeProcess(pi.hProcess, &ec); SacKontrol(0, ec); }
+    if (!complete) {
+        if (!done) TerminateProcess(pi.hProcess, 1);
+        free(buf); buf = NULL;
+    } else {
+        DWORD ec = 1;
+        if (!GetExitCodeProcess(pi.hProcess, &ec) || ec != 0) {
+            SacKontrol(0, ec); free(buf); buf = NULL;
+        } else if (buf) buf[len] = 0;
+    }
     CloseHandle(rd); CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return buf;
 }

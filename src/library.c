@@ -220,7 +220,10 @@ static DWORD WINAPI WatchThread(LPVOID a) {
 void LibWatchStart(void) {
     if (!L_watchKick) {
         L_watchKick = CreateEventW(NULL, FALSE, FALSE, NULL);
-        CloseHandle(CreateThread(NULL, 0, WatchThread, NULL, 0, NULL));
+        if (!L_watchKick) return;
+        HANDLE thread = CreateThread(NULL, 0, WatchThread, NULL, 0, NULL);
+        if (thread) CloseHandle(thread);
+        else { CloseHandle(L_watchKick); L_watchKick = NULL; }
     } else SetEvent(L_watchKick);
 }
 // değişiklikten 700 ms sonra (görünürse) bir kez yenile

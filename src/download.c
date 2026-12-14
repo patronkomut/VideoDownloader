@@ -319,12 +319,22 @@ static BOOL DownloadSucceeded(BOOL exited, DWORD code, const wchar_t *error) {
     return exited && code == 0 && !error[0];
 }
 
+// The UI owns the Job until it consumes the worker's final message.
+static SRWLOCK jobLock = SRWLOCK_INIT;
+static void StopJob(Job *j, int reason) {
+    AcquireSRWLockExclusive(&jobLock);
+    j->stop = reason;
+    if (j->job) TerminateJobObject(j->job, 1);
+    ReleaseSRWLockExclusive(&jobLock);
+}
+
 static DWORD WINAPI JobThread(LPVOID p) {
     Job *j = (Job *)p;
     if (!Online()) { lstrcpyW(j->err, TR(L"İnternete bağlı değilsin.")); j->state = 3; PostMessageW(g_hwnd, WM_APP_JOB, 1, (LPARAM)j); PostMessageW(g_hwnd, WM_APP_OFFLINE, 0, 0); return 0; }
-    for (int i = 0; i < 600 && g_updating; i++) { lstrcpyW(j->info, TR(L"İndirici güncelleniyor...")); Repaint(); Sleep(100); }
+    for (int i = 0; i < 600 && g_updating && !j->stop; i++) { lstrcpyW(j->info, TR(L"İndirici güncelleniyor...")); Repaint(); Sleep(100); }
     wchar_t *cmd = (wchar_t *)malloc(8192 * sizeof(wchar_t));
   for (;;) {
+    if (j->stop) { j->state = j->stop == 2 ? 5 : 2; break; }
     j->err[0] = 0; j->errKind = 0; j->sac = 0;
     wchar_t session[MAX_PATH] = L"";
     if (!cmd || (j->ck == 1 && !SessionTemp(session))) {
@@ -348,18 +358,27 @@ static DWORD WINAPI JobThread(LPVOID p) {
     HANDLE job = CreateJobObjectW(NULL, NULL);
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION li; memset(&li, 0, sizeof(li));
     li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-    SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof(li));
-    if (!CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, NULL, g_tools, &si, &pi)) {
+    if (!job || !SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof(li)) ||
+        !CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, NULL, g_tools, &si, &pi)) {
         DWORD le = GetLastError();
         if (*session) DeleteFileW(session);
-        CloseHandle(rd); CloseHandle(wr); CloseHandle(job);
+        CloseHandle(rd); CloseHandle(wr); if (job) CloseHandle(job);
         lstrcpyW(j->err, SacEngel(le, 0) ? TR(L"Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.") : TR(L"İndirici başlatılamadı. Antivirüs engelliyor olabilir."));
         SacKontrol(le, 0);
         free(cmd); j->state = 3; PostMessageW(g_hwnd, WM_APP_JOB, 1, (LPARAM)j); return 0;
     }
-    AssignProcessToJobObject(job, pi.hProcess);
+    if (!AssignProcessToJobObject(job, pi.hProcess) || ResumeThread(pi.hThread) == (DWORD)-1) {
+        TerminateProcess(pi.hProcess, 1);
+        CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
+        CloseHandle(rd); CloseHandle(wr); CloseHandle(job);
+        if (*session) DeleteFileW(session);
+        j->state = 3;
+        lstrcpynW(j->err, TR(L"İndirici başlatılamadı. Antivirüs engelliyor olabilir."), 300);
+        break;
+    }
+    AcquireSRWLockExclusive(&jobLock);
     j->job = job;
-    ResumeThread(pi.hThread);
+    ReleaseSRWLockExclusive(&jobLock);
     CloseHandle(pi.hThread); CloseHandle(wr);
     if (j->stop) TerminateJobObject(job, 1);
     char buf[4096], line[8192]; int ln = 0; DWORD got;
@@ -378,7 +397,10 @@ static DWORD WINAPI JobThread(LPVOID p) {
     CloseHandle(pi.hProcess);
     JOBOBJECT_BASIC_ACCOUNTING_INFORMATION ai;
     for (int i = 0; i < 100; i++) { if (!QueryInformationJobObject(job, JobObjectBasicAccountingInformation, &ai, sizeof(ai), NULL) || !ai.ActiveProcesses) break; Sleep(100); }
-    j->job = NULL; CloseHandle(job);
+    AcquireSRWLockExclusive(&jobLock);
+    j->job = NULL;
+    ReleaseSRWLockExclusive(&jobLock);
+    CloseHandle(job);
     if (*session) DeleteFileW(session);
     if (j->stop) { j->state = (j->stop == 2) ? 5 : 2; break; }   // 2: duraklatıldı, 5: iptal
     if (exited && code != 0 && (SacEngel(0, code) || j->sac)) {   // Windows Akıllı Uygulama Denetimi yt-dlp'yi ya da bir modülünü engelledi
@@ -438,7 +460,9 @@ static void RemoveJob(Job *j) {
 void DlOnMessage(WPARAM w, LPARAM l) {
     if (w == 1) {
         Job *j = (Job *)l;
-        if (j->running) { j->running = 0; D_nact--; }
+        if (!j->running) return;
+        j->running = 0; D_nact--;
+        if (j->stop == 2) j->state = 5;
         wchar_t newtsv[MAX_PATH], nm[40]; wsprintfW(nm, L".vd\\yeni_%d.tsv", j->id); PathJoin(newtsv, g_root, nm);
         if (j->state == 4 || j->state == 3) QueueShrink(newtsv, j);
         int got = MetaImportNew(newtsv);
@@ -489,6 +513,7 @@ void DlAddUrl(const wchar_t *url) {
         return;
     }
     Job *j = (Job *)calloc(1, sizeof(Job));
+    if (!j) { SetStatusText(TR(L"Kuyrukta çok fazla indirme var. Biraz bekle.")); return; }
     lstrcpynW(j->url, url, 2048);
     j->audio = D_fmtV; j->playlist = D_scopeV; j->quality = D_qV; j->subs = D_fmtV ? 0 : D_subV;
     j->id = D_nextId++; j->sb = D_sb && yt && !D_fmtV;
@@ -522,20 +547,20 @@ void DlPasteAndGo(void) {
 void DlPause(int i) {
     if (i < 0 || i >= g_njobs) return;
     Job *j = g_jobs[i];
-    if (j->state == 1) { j->stop = 1; if (j->job) TerminateJobObject(j->job, 1); }
+    if (j->state == 1) StopJob(j, 1);
     else if (j->state == 0) { j->state = 2; Repaint(); }
 }
 void DlResume(int i) {
     if (i < 0 || i >= g_njobs) return;
     Job *j = g_jobs[i];
-    if (j->state == 2 || j->state == 3) { j->state = 0; j->err[0] = 0; j->ck = 0; StartNext(); LibRefresh(); }
+    if (!j->running && (j->state == 2 || j->state == 3)) { j->state = 0; j->imp = 0; j->err[0] = 0; j->ck = 0; StartNext(); LibRefresh(); }
 }
 void DlCancel(int i) {
     if (i < 0 || i >= g_njobs) return;
     Job *j = g_jobs[i];
-    if (j->state == 1) { j->stop = 2; if (j->job) TerminateJobObject(j->job, 1); }
+    if (j->running) StopJob(j, 2);
     else { RemoveJob(j); LibRefresh(); }
 }
 void DlStopAll(void) {
-    for (int i = 0; i < g_njobs; i++) if (g_jobs[i]->job) TerminateJobObject(g_jobs[i]->job, 1);
+    for (int i = 0; i < g_njobs; i++) if (g_jobs[i]->running) StopJob(g_jobs[i], 2);
 }

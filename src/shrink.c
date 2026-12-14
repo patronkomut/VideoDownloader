@@ -16,15 +16,27 @@ static volatile int Q_nshare = 0, Q_curMode = 0;
 
 static void SaveQueue(void) {   // Qcs içinde çağrılır
     if (!Q_file[0]) return;
-    if (!Qn) { DeleteFileW(Q_file); return; }
-    HANDLE f = CreateFileW(Q_file, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) return;
-    for (int i = 0; i < Qn; i++) {
-        char line[MAX_PATH * 3 + 8]; int n = snprintf(line, 8, "%d\t", Q[i].mode);
-        n += WideCharToMultiByte(CP_UTF8, 0, Q[i].path, -1, line + n, MAX_PATH * 3, NULL, NULL) - 1;
-        line[n++] = '\n'; DWORD wr; WriteFile(f, line, n, &wr, NULL);
+    if (!Qn && !Q_cur[0]) { DeleteFileW(Q_file); return; }
+    wchar_t dir[MAX_PATH], tmp[MAX_PATH];
+    lstrcpynW(dir, Q_file, MAX_PATH);
+    wchar_t *sep = wcsrchr(dir, L'\\');
+    if (!sep) return;
+    sep[1] = 0;
+    if (!GetTempFileNameW(dir, L"vdq", 0, tmp)) return;
+    HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, TRUNCATE_EXISTING, 0, NULL);
+    if (f == INVALID_HANDLE_VALUE) { DeleteFileW(tmp); return; }
+    BOOL ok = TRUE;
+    for (int i = Q_cur[0] ? -1 : 0; ok && i < Qn; i++) {
+        char line[MAX_PATH * 3 + 8];
+        int n = snprintf(line, 8, "%d\t", i < 0 ? Q_curMode : Q[i].mode);
+        if (n <= 0 || n >= 8) { ok = FALSE; break; }
+        int bytes = WideCharToMultiByte(CP_UTF8, 0, i < 0 ? Q_cur : Q[i].path, -1,
+                                        line + n, MAX_PATH * 3, NULL, NULL);
+        if (!bytes) { ok = FALSE; break; }
+        line[n+bytes-1] = '\n';
+        ok = WriteBytes(f, line, n+bytes);
     }
-    CloseHandle(f);
+    CommitFile(f, tmp, Q_file, ok);
 }
 static BOOL InQueue(const wchar_t *p) {
     for (int i = 0; i < Qn; i++) if (!lstrcmpiW(Q[i].path, p)) return TRUE;
@@ -35,7 +47,7 @@ void ShrinkAdd(const wchar_t *path, int mode) {
     // AV1'e çevrilen dosya Windows'un oynatıcısında açılmayacaksa otomatik küçültme yapma
     if ((mode == 1 && DlCompat()) || (mode == 2 && !SysCodec(1))) return;
     EnterCriticalSection(&Qcs);
-    if (Qn < SQ_MAX && !InQueue(path)) {
+    if (Qn + !!Q_cur[0] < SQ_MAX && !InQueue(path)) {
         if (mode == 3) { memmove(&Q[1], &Q[0], sizeof(SqItem) * Qn); lstrcpynW(Q[0].path, path, MAX_PATH); Q[0].mode = 3; Qn++; }   // paylaşım: kullanıcı bekliyor, öne al
         else { lstrcpynW(Q[Qn].path, path, MAX_PATH); Q[Qn].mode = mode; Qn++; }
         if (!Q_busy) { Q_saved = 0; Q_done = Q_fail = 0; Q_total = 0; Q_idx = 0; Q_nshare = 0; Q_share[0] = 0; }
@@ -68,7 +80,7 @@ static void ParseKV(char *o, SqInfo *in, BOOL audio) {
     }
 }
 static BOOL Inspect(const wchar_t *p, SqInfo *in) {
-    static wchar_t cmd[MAX_PATH * 3];
+    wchar_t cmd[MAX_PATH * 3];
     memset(in, 0, sizeof(*in));
     // video: ek resim (kapak) olmayan ilk görüntü akışı
     wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams V:0 -show_entries stream=codec_name,width,height,pix_fmt,avg_frame_rate,bit_rate:format=duration,bit_rate -of default=nw=1 \"%s\"", g_tools, p);
@@ -110,7 +122,7 @@ static BOOL Playing(const wchar_t *p) {   // ayrı oynatıcı süreci bu dosyay�
     wchar_t t[MAX_PATH], act[MAX_PATH]; GetTempPathW(MAX_PATH, t); PathJoin(act, t, L"vd_oynatici_aktif.txt");
     HANDLE f = CreateFileW(act, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
     if (f == INVALID_HANDLE_VALUE) return FALSE;
-    static char buf[65536]; DWORD rd = 0; ReadFile(f, buf, sizeof(buf) - 1, &rd, NULL); buf[rd] = 0; CloseHandle(f);
+    char buf[65536]; DWORD rd = 0; ReadFile(f, buf, sizeof(buf) - 1, &rd, NULL); buf[rd] = 0; CloseHandle(f);
     char u[MAX_PATH * 3]; WideCharToMultiByte(CP_UTF8, 0, p, -1, u, sizeof(u), NULL, NULL);
     return strstr(buf, u) != NULL;
 }
@@ -189,6 +201,24 @@ static int RunFf(const wchar_t *cmd, const SqInfo *in, int idx, DWORD prio) {
     if (interrupted || Q_exit) return 2;
     return code == 0 ? 0 : 1;
 }
+// Keep the old file beside the new one until replacement succeeds.
+static BOOL ReplaceMedia(const wchar_t *src, const wchar_t *tmp, const wchar_t *dst) {
+    if (lstrcmpiW(src, dst)) {
+        if (!MoveFileW(tmp, dst)) return FALSE;
+        return ToRecycle(src);
+    }
+    wchar_t backup[MAX_PATH];
+    if (wcslen(src) + 8 >= MAX_PATH) return FALSE;
+    lstrcpyW(backup, src); wcscat(backup, L".vd-old");
+    if (GetFileAttributesW(backup) != INVALID_FILE_ATTRIBUTES || GetLastError() != ERROR_FILE_NOT_FOUND) return FALSE;
+    if (!ReplaceFileW(src, tmp, backup, 0, NULL, NULL)) {
+        if (!FileExists(src) && FileExists(backup)) MoveFileW(backup, src);
+        return FALSE;
+    }
+    ToRecycle(backup);
+    return TRUE;
+}
+
 static void DoOne(const wchar_t *src, int mode, int idx) {
     SqInfo in;
     if (!FileExists(src) || !IsVideoExt(src) || !Inspect(src, &in) || in.dur < 1) { Q_done++; return; }
@@ -215,21 +245,25 @@ static void DoOne(const wchar_t *src, int mode, int idx) {
     if (r == 1) r = Encode(src, tmp, &in, mkv, FALSE, idx);   // altyazı biçimi uymadıysa altyazısız dene
     if (r == 2) {   // yarıda kesildi: sıranın başına geri koy
         DeleteFileW(tmp);
-        if (!Q_exit) { EnterCriticalSection(&Qcs); if (Qn < SQ_MAX) { memmove(&Q[1], &Q[0], sizeof(SqItem) * Qn); lstrcpynW(Q[0].path, src, MAX_PATH); Q[0].mode = mode; Qn++; SaveQueue(); } LeaveCriticalSection(&Qcs); }
+        if (!Q_exit) { EnterCriticalSection(&Qcs); if (Qn < SQ_MAX) { memmove(&Q[1], &Q[0], sizeof(SqItem) * Qn); lstrcpynW(Q[0].path, src, MAX_PATH); Q[0].mode = mode; Qn++; Q_cur[0] = 0; SaveQueue(); } LeaveCriticalSection(&Qcs); }
         return;
     }
     ULONGLONG a = FSize(src), b = FSize(tmp);
     if (r != 0 || !b) { DeleteFileW(tmp); Q_fail++; return; }
     double keep = mode == 0 ? 0.92 : 0.85;   // kazanç küçükse uğraşmaya değmez, orijinal kalsın
     if (b >= a * keep) { DeleteFileW(tmp); Q_done++; return; }
+    SqInfo output;
+    if (!Inspect(tmp, &output) || !isfinite(output.dur) || output.dur <= 0 ||
+        output.dur + 0.5 < in.dur || (in.acodec[0] && !output.acodec[0])) {
+        DeleteFileW(tmp); Q_fail++; return;
+    }
     BOOL same = !lstrcmpiW(src, dst);
     if (mode != 0 && same) {   // programın az önce ürettiği dosya: doğrudan yerine koy
         if (!MoveFileExW(tmp, src, MOVEFILE_REPLACE_EXISTING)) { DeleteFileW(tmp); Q_fail++; return; }
         MetaReprobe(src);
     } else {
         if (!same && FileExists(dst)) { DeleteFileW(tmp); Q_fail++; return; }
-        if (!ToRecycle(src)) { DeleteFileW(tmp); Q_fail++; return; }   // orijinal Geri Dönüşüm Kutusu'nda, geri alınabilir
-        if (!MoveFileW(tmp, dst)) { Q_fail++; return; }
+        if (!ReplaceMedia(src, tmp, dst)) { Q_fail++; return; }
         if (!same) MetaMoved(src, dst);
         MetaReprobe(dst);
     }
@@ -253,7 +287,10 @@ static DWORD WINAPI Worker(LPVOID unused) {
             LeaveCriticalSection(&Qcs);
             PostMessageW(g_hwnd, WM_APP_SHRINK, 0, MAKELPARAM(0, Q_idx));
             DoOne(it.path, it.mode, Q_idx);
-            EnterCriticalSection(&Qcs); SaveQueue(); Q_cur[0] = 0; LeaveCriticalSection(&Qcs);
+            EnterCriticalSection(&Qcs);
+            if (!Q_exit) Q_cur[0] = 0;
+            SaveQueue();
+            LeaveCriticalSection(&Qcs);
             if (Q_exit) return 0;
         }
         if (Q_busy) { Q_busy = 0; PostMessageW(g_hwnd, WM_APP_SHRINK, 1, 0); }
@@ -262,7 +299,9 @@ static DWORD WINAPI Worker(LPVOID unused) {
 void ShrinkInit(void) {
     Q = (SqItem *)calloc(SQ_MAX, sizeof(SqItem));
     InitializeCriticalSection(&Qcs);
+    if (!Q) return;
     Qev = CreateEventW(NULL, FALSE, FALSE, NULL);
+    if (!Qev) { free(Q); Q = NULL; return; }
     PathJoin(Q_file, g_root, L".vd\\kucult.txt");
     HANDLE f = CreateFileW(Q_file, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
     if (f != INVALID_HANDLE_VALUE) {   // önceki oturumdan kalan işler
@@ -277,7 +316,9 @@ void ShrinkInit(void) {
         }
         Q_total = Qn;
     }
-    CloseHandle(CreateThread(NULL, 0, Worker, NULL, 0, NULL));
+    HANDLE worker = CreateThread(NULL, 0, Worker, NULL, 0, NULL);
+    if (!worker) { free(Q); Q = NULL; Qn = 0; CloseHandle(Qev); Qev = NULL; return; }
+    CloseHandle(worker);
     if (Qn) SetEvent(Qev);
 }
 void ShrinkOnMsg(WPARAM w, LPARAM l) {
@@ -357,13 +398,12 @@ static DWORD WINAPI ColorFixThread(LPVOID a) {
         static wchar_t cmd[MAX_PATH * 4];
         wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -hide_banner -v error -y -i \"%s\" -map 0 -c copy -bsf:v %S_metadata=video_full_range_flag=0:colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 "
                        L"-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -map_metadata 0 -movflags +faststart \"%s\"", g_tools, src, codec, tmp);
-        char *o = RunCapture(cmd, g_tools, 600000); free(o);
+        if (RunHidden(cmd, g_tools, 600000) != 0) { DeleteFileW(tmp); continue; }
         ULONGLONG a1 = FSize(src), b1 = FSize(tmp);
         if (!b1 || b1 < a1 / 2) { DeleteFileW(tmp); continue; }
         FILETIME ct, at, wt; HANDLE sf = CreateFileW(src, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
         BOOL tOk = sf != INVALID_HANDLE_VALUE && GetFileTime(sf, &ct, &at, &wt); if (sf != INVALID_HANDLE_VALUE) CloseHandle(sf);
-        if (!ToRecycle(src)) { DeleteFileW(tmp); continue; }
-        if (!MoveFileW(tmp, src)) { wchar_t alt[MAX_PATH]; lstrcpynW(alt, src, MAX_PATH - 12); wchar_t *d = wcsrchr(alt, L'.'); if (d) *d = 0; wcscat(alt, L" (renk).mp4"); MoveFileW(tmp, alt); continue; }
+        if (!ReplaceMedia(src, tmp, src)) continue;
         if (tOk) { HANDLE df = CreateFileW(src, FILE_WRITE_ATTRIBUTES, 0, NULL, OPEN_EXISTING, 0, NULL); if (df != INVALID_HANDLE_VALUE) { SetFileTime(df, &ct, &at, &wt); CloseHandle(df); } }
         MetaReprobe(src); fixedN++;
 #ifdef VD_TEST
@@ -372,6 +412,7 @@ static DWORD WINAPI ColorFixThread(LPVOID a) {
     } while (FindNextFileW(h, &fd));
     FindClose(h);
     SaveSettingInt(L"RenkOnarim2", 1);
+    (void)fixedN;
 #ifdef VD_TEST
     { char b[64]; snprintf(b, sizeof b, "RENK bitti n=%d", fixedN); TestLog(b); }
 #endif

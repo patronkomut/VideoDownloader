@@ -7,6 +7,7 @@ static int g_nm = 0, g_capm = 0, g_nextId = 1;
 static int *g_idx = NULL, g_idxCap = 0;      // açık adresleme tablosu (g_m indeksleri, -1 boş)
 static CRITICAL_SECTION g_cs;
 static HANDLE g_kick;
+static BOOL g_loadFailed;
 static volatile LONG g_dirty = 0;
 static wchar_t g_vdDir[MAX_PATH], g_thumbDir[MAX_PATH], g_dbPath[MAX_PATH];
 
@@ -21,6 +22,7 @@ static unsigned HashPath(const wchar_t *p) {
 static void Reindex(void) {
     int cap = 64; while (cap < g_nm * 2 + 16) cap *= 2;
     free(g_idx); g_idx = (int *)malloc(sizeof(int) * cap); g_idxCap = cap;
+    if (!g_idx) { g_idxCap = 0; return; }
     for (int i = 0; i < cap; i++) g_idx[i] = -1;
     for (int i = 0; i < g_nm; i++) {
         unsigned k = HashPath(g_m[i]->path) & (cap - 1);
@@ -29,14 +31,23 @@ static void Reindex(void) {
     }
 }
 static int Find(const wchar_t *path) {
-    if (!g_idxCap) return -1;
+    if (!g_idxCap) {
+        for (int i = 0; i < g_nm; i++) if (!lstrcmpiW(g_m[i]->path, path)) return i;
+        return -1;
+    }
     unsigned k = HashPath(path) & (g_idxCap - 1);
     while (g_idx[k] >= 0) { if (!lstrcmpiW(g_m[g_idx[k]]->path, path)) return g_idx[k]; k = (k + 1) & (g_idxCap - 1); }
     return -1;
 }
 static Meta *Add(const wchar_t *path) {
-    if (g_nm == g_capm) { g_capm = g_capm ? g_capm * 2 : 256; g_m = (Meta **)realloc(g_m, sizeof(Meta *) * g_capm); }
+    if (g_nm == g_capm) {
+        int cap = g_capm ? g_capm * 2 : 256;
+        Meta **items = realloc(g_m, sizeof(*items) * cap);
+        if (!items) return NULL;
+        g_m = items; g_capm = cap;
+    }
     Meta *m = (Meta *)calloc(1, sizeof(Meta));
+    if (!m) return NULL;
     lstrcpynW(m->path, path, MAX_PATH);
     m->id = g_nextId++;
     g_m[g_nm++] = m;
@@ -57,12 +68,8 @@ static char *Field(char **p) {
     return s;
 }
 static void Load(void) {
-    HANDLE f = CreateFileW(g_dbPath, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) return;
-    LARGE_INTEGER sz; GetFileSizeEx(f, &sz);
-    char *buf = (char *)malloc((size_t)sz.QuadPart + 1); DWORD rd = 0;
-    ReadFile(f, buf, (DWORD)sz.QuadPart, &rd, NULL); buf[rd] = 0;
-    CloseHandle(f);
+    char *buf = ReadTextFile(g_dbPath, 256u << 20);
+    if (!buf) { g_loadFailed = FileExists(g_dbPath); return; }
     char *line = buf;
     while (*line) {
         char *nl = strchr(line, '\n'); if (nl) *nl = 0;
@@ -75,6 +82,7 @@ static void Load(void) {
             wchar_t *wp = FromUtf8(path);
             if (FileExists(wp) && Find(wp) < 0) {
                 Meta *m = Add(wp);
+                if (!m) { free(wp); free(buf); g_loadFailed = TRUE; return; }
                 m->id = atoi(id); if (m->id >= g_nextId) g_nextId = m->id + 1;
                 m->size = _strtoui64(size, NULL, 10); m->mtime = _strtoui64(mtime, NULL, 10); m->added = _strtoui64(added, NULL, 10);
                 m->dur = atof(dur); m->w = atoi(w); m->h = atoi(h); m->fps = atof(fps); m->probed = atoi(pr); if (m->probed == 2) m->probed = 0;
@@ -92,25 +100,29 @@ static void Load(void) {
     free(buf);
 }
 void MetaSaveNow(void) {
-    if (!InterlockedExchange(&g_dirty, 0)) return;
-    wchar_t tmp[MAX_PATH]; wsprintfW(tmp, L"%s.tmp", g_dbPath);
+    if (g_loadFailed || !InterlockedExchange(&g_dirty, 0)) return;
     MetaLock();
-    HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-    if (f != INVALID_HANDLE_VALUE) {
-        for (int i = 0; i < g_nm; i++) {
+    wchar_t tmp[MAX_PATH];
+    BOOL ok = GetTempFileNameW(g_vdDir, L"vdm", 0, tmp) != 0;
+    if (ok) {
+        HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, TRUNCATE_EXISTING, 0, NULL);
+        if (f == INVALID_HANDLE_VALUE) { DeleteFileW(tmp); ok = FALSE; }
+        for (int i = 0; ok && i < g_nm; i++) {
             Meta *m = g_m[i];
             char *p = ToUtf8(m->path), *vc = ToUtf8(m->vcodec), *u = ToUtf8(m->url), *c = ToUtf8(m->channel);
-            for (char *q = c; *q; q++) if (*q == '\t' || *q == '\n' || *q == '\r') *q = ' ';
-            size_t n = strlen(p) + strlen(u) + strlen(c) + 256;
-            char *line = (char *)malloc(n);
-            int len = snprintf(line, n, "%d\t%s\t%llu\t%llu\t%llu\t%.3f\t%d\t%d\t%.3f\t%s\t%d\t%s\t%s\t%d\n",
-                               m->id, p, m->size, m->mtime, m->added, m->dur, m->w, m->h, m->fps, vc, m->probed, u, c, m->order);
-            DWORD wr; WriteFile(f, line, (DWORD)len, &wr, NULL);
-            free(line); free(p); free(vc); free(u); free(c);
+            if (!p || !vc || !u || !c) ok = FALSE;
+            else {
+                for (char *q = c; *q; q++) if (*q == '\t' || *q == '\n' || *q == '\r') *q = ' ';
+                char line[8192];
+                int n = snprintf(line, sizeof(line), "%d\t%s\t%llu\t%llu\t%llu\t%.3f\t%d\t%d\t%.3f\t%s\t%d\t%s\t%s\t%d\n",
+                    m->id, p, m->size, m->mtime, m->added, m->dur, m->w, m->h, m->fps, vc, m->probed, u, c, m->order);
+                ok = n > 0 && n < (int)sizeof(line) && WriteBytes(f, line, n);
+            }
+            free(p); free(vc); free(u); free(c);
         }
-        CloseHandle(f);
-        MoveFileExW(tmp, g_dbPath, MOVEFILE_REPLACE_EXISTING);
+        ok = CommitFile(f, tmp, g_dbPath, ok);
     }
+    if (!ok) MetaSaveSoon();
     MetaUnlock();
 }
 void MetaSaveSoon(void) { InterlockedExchange(&g_dirty, 1); }
@@ -193,7 +205,8 @@ void MetaInit(void) {
     Reindex();
     Load();
     g_kick = CreateEventW(NULL, FALSE, FALSE, NULL);
-    CloseHandle(CreateThread(NULL, 0, Worker, NULL, 0, NULL));
+    HANDLE worker = g_kick ? CreateThread(NULL, 0, Worker, NULL, 0, NULL) : NULL;
+    if (worker) CloseHandle(worker);
 }
 
 // dosyanın kaydını getir; yoksa (create) oluştur. Dosya değiştiyse yeniden incelenmek üzere işaretler.
@@ -207,6 +220,7 @@ Meta *MetaGet(const wchar_t *path, BOOL create) {
             ULONGLONG size = ((ULONGLONG)fa.nFileSizeHigh << 32) | fa.nFileSizeLow, mt = FtToU(fa.ftLastWriteTime);
             if (!m) {
                 m = Add(path);
+                if (!m) { MetaUnlock(); return NULL; }
                 m->added = FtToU(fa.ftCreationTime);
                 if (mt > m->added) m->added = mt;
                 m->size = size; m->mtime = mt;
@@ -260,12 +274,8 @@ HBITMAP MetaThumb(Meta *m) {
 // yt-dlp'nin indirme sonrası yazdığı "yol<TAB>bağlantı<TAB>kanal" satırlarını içe al
 int MetaImportNew(const wchar_t *tsvPath) {
     int cnt = 0;
-    HANDLE f = CreateFileW(tsvPath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) return 0;
-    LARGE_INTEGER sz; GetFileSizeEx(f, &sz);
-    char *buf = (char *)malloc((size_t)sz.QuadPart + 1); DWORD rd = 0;
-    ReadFile(f, buf, (DWORD)sz.QuadPart, &rd, NULL); buf[rd] = 0;
-    CloseHandle(f);
+    char *buf = ReadTextFile(tsvPath, 64u << 20);
+    if (!buf) return 0;
     DeleteFileW(tsvPath);
     char *line = buf;
     while (*line) {

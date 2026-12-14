@@ -314,7 +314,7 @@ void UpsStart(const wchar_t *path, int best) {
     lstrcpynW(U_src, path, MAX_PATH); U_best = best;
     InterlockedExchange(&U_stop, 0); InterlockedExchange(&U_busy, 1);
     HANDLE th = CreateThread(NULL, 0, UpsThread, NULL, 0, NULL);
-    if (th) CloseHandle(th); else InterlockedExchange(&U_busy, 0);
+    if (th) CloseHandle(th); else { InterlockedExchange(&U_busy, 0); SetStatusText(TR(L"4K'ya yükseltme yapılamadı.")); return; }
     SetStatusText(inst ? TR(L"4K'ya yükseltme başlıyor...") : TR(L"Yapay zeka modeli indiriliyor (yalnızca ilk seferde)..."));
 }
 #ifdef VD_TEST

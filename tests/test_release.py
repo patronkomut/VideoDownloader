@@ -33,8 +33,8 @@ static int fail, replaced, removed;
 """
 code += section("editor.c", "static BOOL WriteProjectLine(", "static BOOL SerializeProject(")
 code += 'static BOOL SerializeProject(HANDLE f) { return WriteProjectLine(f,"abc",3); }\n'
-code += section("editor.c", "static BOOL WriteProject(", "static BOOL ReadProject(")
-code += section("download.c", "static BOOL DownloadSucceeded(", "static DWORD WINAPI JobThread(")
+code += section("editor.c", "static BOOL WriteProject(", "static BOOL ProjectFrame(")
+code += section("download.c", "static BOOL DownloadSucceeded(", "// The UI owns the Job")
 code += r"""
 int main(void) {
     for (fail=0; fail<=7; fail++) {

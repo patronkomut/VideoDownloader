@@ -37,6 +37,7 @@ static int R_after = 1;
 static int R_bufOn = 0;               // ayar: KayitTekrar
 static BOOL R_bufMode = FALSE, R_bufActive = FALSE;
 static int R_gopSec = 10;
+static BOOL R_bufSaving;
 static wchar_t R_bufDir[MAX_PATH], R_bufLast[MAX_PATH];
 #define BUF_SEG 2                     // parça süresi (sn)
 #define BUF_WRAP 25                   // halka tampon: 25 x 2 sn = 50 sn
@@ -449,7 +450,7 @@ static BOOL StartSegment(void) {
     if (!CreatePipe(&rd, &wr, &sa, 1 << 20)) return FALSE;
     SetHandleInformation(wr, HANDLE_FLAG_INHERIT, 0);
     HANDLE lrd, lwr;
-    CreatePipe(&lrd, &lwr, &sa, 0);
+    if (!CreatePipe(&lrd, &lwr, &sa, 0)) { CloseHandle(rd); CloseHandle(wr); return FALSE; }
     SetHandleInformation(lrd, HANDLE_FLAG_INHERIT, 0);
     STARTUPINFOW si = { sizeof(si) };
     si.dwFlags = STARTF_USESTDHANDLES; si.hStdInput = rd; si.hStdOutput = lwr; si.hStdError = lwr;
@@ -457,7 +458,9 @@ static BOOL StartSegment(void) {
     if (!R_ready) R_ready = CreateEventW(NULL, TRUE, FALSE, NULL);
     ResetEvent(R_ready);
     // ses yakalamayı ffmpeg'den hemen önce başlat (ilk örneğin saat zamanı kaydedilir)
-    if (R_hasAudio) AudStart(R_sys, R_mic, R_micId, wr, R_ready, &R_vStart);
+    if (R_hasAudio && !AudStart(R_sys, R_mic, R_micId, wr, R_ready, &R_vStart)) {
+        CloseHandle(rd); CloseHandle(wr); CloseHandle(lrd); CloseHandle(lwr); return FALSE;
+    }
     // ffmpeg'i DPI uyumlu başlat: yoksa ölçekli ekranlarda görüntünün bir kısmı kaydedilir
     SetEnvironmentVariableW(L"__COMPAT_LAYER", L"HighDpiAware");
     BOOL okp = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, g_tools, &si, &R_pi);
@@ -466,6 +469,13 @@ static BOOL StartSegment(void) {
     CloseHandle(lwr);
     if (!okp) { if (R_hasAudio) AudStop(); CloseHandle(lrd); CloseHandle(rd); CloseHandle(wr); return FALSE; }
     R_logThread = CreateThread(NULL, 0, LogThread, lrd, 0, NULL);
+    if (!R_logThread) {
+        TerminateProcess(R_pi.hProcess, 1);
+        CloseHandle(rd); CloseHandle(lrd);
+        if (R_hasAudio) AudStop();
+        CloseHandle(wr); CloseHandle(R_pi.hThread); CloseHandle(R_pi.hProcess);
+        memset(&R_pi, 0, sizeof(R_pi)); return FALSE;
+    }
     SetPriorityClass(R_pi.hProcess, ABOVE_NORMAL_PRIORITY_CLASS);
     CloseHandle(rd);
     R_in = wr;
@@ -476,24 +486,29 @@ static BOOL StartSegment(void) {
 // parçanın kapanmasını arka planda bekle: duraklat/devam et anında olur, sonraki parça hemen başlar
 static volatile LONG R_pendingEnds = 0;
 typedef struct { HANDLE proc, thr, log; } EndJob;
-static DWORD WINAPI EndWait(LPVOID p) {
-    EndJob *e = (EndJob *)p;
+static void EndSync(EndJob *e) {
     if (WaitForSingleObject(e->proc, 20000) != WAIT_OBJECT_0) TerminateProcess(e->proc, 1);   // mkv yarım kalsa da oynatılabilir
     CloseHandle(e->proc); CloseHandle(e->thr);
     if (e->log) { WaitForSingleObject(e->log, 3000); CloseHandle(e->log); }
-    free(e);
     InterlockedDecrement(&R_pendingEnds);
+}
+static DWORD WINAPI EndWait(LPVOID p) {
+    EndSync(p);
+    free(p);
     return 0;
 }
 static void EndSegment(void) {
     if (!R_pi.hProcess) return;
     if (R_hasAudio) { AudStop(); CloseHandle(R_in); R_in = NULL; }       // ses bitince -shortest ile ffmpeg kapanır
     else { DWORD wr; WriteFile(R_in, "q", 1, &wr, NULL); CloseHandle(R_in); R_in = NULL; }
-    EndJob *e = (EndJob *)malloc(sizeof(EndJob));
+    EndJob fallback, *e = (EndJob *)malloc(sizeof(EndJob));
+    if (!e) e = &fallback;
     e->proc = R_pi.hProcess; e->thr = R_pi.hThread; e->log = R_logThread;
     memset(&R_pi, 0, sizeof(R_pi)); R_logThread = NULL;
     InterlockedIncrement(&R_pendingEnds);
-    CloseHandle(CreateThread(NULL, 0, EndWait, e, 0, NULL));
+    HANDLE worker = e == &fallback ? NULL : CreateThread(NULL, 0, EndWait, e, 0, NULL);
+    if (worker) CloseHandle(worker);
+    else { EndSync(e); if (e != &fallback) free(e); }
     R_accum += GetTickCount64() - R_startTick;
 }
 static void SetTitleRec(void) {
@@ -504,7 +519,36 @@ static void SetTitleRec(void) {
         SetWindowTextW(g_hwnd, t);
     } else SetWindowTextW(g_hwnd, APP_NAME);
 }
-typedef struct { wchar_t out[MAX_PATH]; } FinJob;
+typedef struct { wchar_t out[MAX_PATH]; BOOL overwrite; } FinJob;
+BOOL RecFinalizing(void) { return R_state == 3 || R_bufSaving; }
+
+static BOOL HasRecording(const wchar_t *path) {
+    WIN32_FILE_ATTRIBUTE_DATA fa;
+    return GetFileAttributesExW(path, GetFileExInfoStandard, &fa) &&
+           !(fa.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && (fa.nFileSizeHigh || fa.nFileSizeLow > 2048);
+}
+
+// Never delete a segment when moving it to the recovery location failed.
+static BOOL RecoverSegments(const wchar_t *out) {
+    wchar_t base[MAX_PATH], alt[MAX_PATH];
+    lstrcpynW(base, out, MAX_PATH);
+    wchar_t *dot = wcsrchr(base, L'.');
+    if (dot && !wcschr(dot, L'\\')) *dot = 0;
+    if (!*base || wcslen(base) + 14 >= MAX_PATH) return FALSE;
+    BOOL all = TRUE;
+    for (int i = 0; i < R_nseg; i++) {
+        if (R_nseg == 1) wsprintfW(alt, L"%s.mkv", base);
+        else wsprintfW(alt, L"%s (%d).mkv", base, i + 1);
+        if (!MoveFileExW(R_segs[i], alt, MOVEFILE_COPY_ALLOWED)) all = FALSE;
+        else if (!i) lstrcpynW(R_lastFile, alt, MAX_PATH);
+    }
+    return all;
+}
+
+static void RecordingFailure(void) {
+    R_lastFile[0] = 0;
+    PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 104, 0), 0);
+}
 static void ReadLogTail(wchar_t *out, int cap) {
     wchar_t logp[MAX_PATH]; PathJoin(logp, R_tmpDir, L"ffmpeg_gunluk.txt");
     out[0] = 0;
@@ -520,52 +564,62 @@ static DWORD WINAPI FinishThread(LPVOID p) {
     FinJob *f = (FinJob *)p;
     static wchar_t cmd[4096];
     for (int w = 0; w < 300 && R_pendingEnds > 0; w++) Sleep(100);   // kapanan parçaları bekle
-    // geçerli parçaları ayıkla
+    if (R_pendingEnds || !f) { free(f); RecordingFailure(); return 0; }
     int k = 0;
     for (int i = 0; i < R_nseg; i++) {
-        WIN32_FILE_ATTRIBUTE_DATA fa;
-        if (GetFileAttributesExW(R_segs[i], GetFileExInfoStandard, &fa) && (fa.nFileSizeLow > 2048 || fa.nFileSizeHigh)) lstrcpynW(R_segs[k++], R_segs[i], MAX_PATH);
+        if (!HasRecording(R_segs[i])) continue;
+        if (k != i) lstrcpynW(R_segs[k], R_segs[i], MAX_PATH);
+        R_segCodecs[k++] = R_segCodecs[i];
     }
+    if (!k) { free(f); R_lastFile[0] = 0; PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 101, 0), 0); return 0; }
+    BOOL partial = k != R_nseg;
     R_nseg = k;
-    if (!R_nseg) { free(f); R_lastFile[0] = 0; PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 101, 0), 0); return 0; }
+    wchar_t dir[MAX_PATH], tmp[MAX_PATH] = L"";
+    lstrcpynW(dir, f->out, MAX_PATH);
+    wchar_t *leaf = wcsrchr(dir, L'\\');
+    if (!leaf || !leaf[1]) goto recover;
+    leaf[1] = 0;
+    if (!GetTempFileNameW(dir, L"vdr", 0, tmp)) { tmp[0] = 0; goto recover; }
     BOOL allHevc = TRUE, same = TRUE;
     for (int i = 0; i < R_nseg; i++) { if (R_segCodecs[i] != 1) allHevc = FALSE; if (R_segCodecs[i] != R_segCodecs[0]) same = FALSE; }
     const wchar_t *tag = allHevc ? L"-tag:v hvc1 " : L"";   // HEVC'nin Windows/Apple/telefonlarda açılması için
     if (R_nseg == 1) {
-        wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -i \"%s\" -c copy %s-movflags +faststart \"%s\"", g_tools, R_segs[0], tag, f->out);
+        wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -i \"%s\" -c copy %s-movflags +faststart -f mp4 \"%s\"", g_tools, R_segs[0], tag, tmp);
     } else {
         wchar_t list[MAX_PATH]; PathJoin(list, R_tmpDir, L"liste.txt");
         HANDLE h = CreateFileW(list, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-        for (int i = 0; i < R_nseg; i++) {
-            wchar_t line[MAX_PATH + 16]; wsprintfW(line, L"file '%s'\n", R_segs[i]);
-            for (wchar_t *c = line; *c; c++) if (*c == L'\\') *c = L'/';
-            char *u = ToUtf8(line); DWORD wr; WriteFile(h, u, (DWORD)strlen(u), &wr, NULL); free(u);
+        if (h == INVALID_HANDLE_VALUE) goto recover;
+        BOOL ok = TRUE;
+        for (int i = 0; i < R_nseg && ok; i++) {
+            const wchar_t *name = wcsrchr(R_segs[i], L'\\');
+            char line[80]; DWORD wr;
+            int n = snprintf(line, sizeof(line), "file '%ls'\n", name ? name + 1 : R_segs[i]);
+            ok = n > 0 && n < (int)sizeof(line) && WriteFile(h, line, n, &wr, NULL) && wr == (DWORD)n;
         }
-        CloseHandle(h);
-        wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -f concat -safe 0 -i \"%s\" -c copy %s-movflags +faststart \"%s\"", g_tools, list, tag, f->out);
+        if (!CloseHandle(h) || !ok) goto recover;
+        wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -f concat -safe 0 -i \"%s\" -c copy %s-movflags +faststart -f mp4 \"%s\"", g_tools, list, tag, tmp);
     }
     DWORD code = same ? RunHidden(cmd, g_tools, 10 * 60 * 1000) : 1;   // farklı kodekli parçalar kopyalanarak birleştirilemez
-    if ((code != 0 || !FileExists(f->out)) && R_nseg > 1) {
+    if ((code != 0 || !HasRecording(tmp)) && R_nseg > 1) {
         // parçalar farklı biçimdeyse (ör. kayıt sırasında yöntem değişti) yeniden kodlayarak birleştir
         wchar_t list[MAX_PATH]; PathJoin(list, R_tmpDir, L"liste.txt");
         wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -f concat -safe 0 -i \"%s\" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p "
-                       L"-c:a aac -b:a 128k -movflags +faststart \"%s\"", g_tools, list, f->out);
-        DeleteFileW(f->out);
+                       L"-c:a aac -b:a 128k -movflags +faststart -f mp4 \"%s\"", g_tools, list, tmp);
+
         code = RunHidden(cmd, g_tools, 60 * 60 * 1000);
     }
-    if (code != 0 || !FileExists(f->out)) {
-        // birleştirilemezse hiçbir parça kaybolmasın: her parçayı ayrı .mkv dosyası olarak bırak
-        DeleteFileW(f->out);
-        wchar_t base[MAX_PATH]; lstrcpynW(base, f->out, MAX_PATH); wchar_t *dot = wcsrchr(base, L'.'); if (dot) *dot = 0;
-        for (int i = 0; i < R_nseg; i++) {
-            wchar_t alt[MAX_PATH];
-            if (R_nseg == 1) wsprintfW(alt, L"%s.mkv", base); else wsprintfW(alt, L"%s (%d).mkv", base, i + 1);
-            MoveFileExW(R_segs[i], alt, MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING);
-            if (i == 0) lstrcpynW(f->out, alt, MAX_PATH);
-        }
-    }
-    for (int i = 0; i < R_nseg; i++) DeleteFileW(R_segs[i]);
+    if (code != 0 || !HasRecording(tmp) ||
+        !MoveFileExW(tmp, f->out, MOVEFILE_WRITE_THROUGH | (f->overwrite ? MOVEFILE_REPLACE_EXISTING : 0))) goto recover;
     lstrcpynW(R_lastFile, f->out, MAX_PATH);
+    if (!partial) {
+        for (int i = 0; i < R_nseg; i++) DeleteFileW(R_segs[i]);
+    }
+    goto complete;
+recover:
+    if (*tmp) DeleteFileW(tmp);
+    if (!RecoverSegments(f->out)) partial = TRUE;
+complete:
+    if (partial) { free(f); RecordingFailure(); return 0; }
     free(f);
     PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 100, 0), 0);
     return 0;
@@ -695,6 +749,7 @@ static int CmpFt(const void *a, const void *b) { const ULONGLONG *x = (const ULO
 static DWORD WINAPI BufSaveThread(LPVOID p) {
     wchar_t *out = (wchar_t *)p;
     ULONGLONG (*fl)[2] = calloc(BUF_WRAP + 5, sizeof(*fl)); int n = 0;   // [0] yazılma zamanı, [1] numara
+    if (!fl) { free(out); PostMessageW(g_hwnd, WM_COMMAND, ID_R_SHOW + 103, 0); return 1; }
     for (int i = 0; i < BUF_WRAP + 5; i++) {
         wchar_t f[MAX_PATH], nm[16]; wsprintfW(nm, L"t%03d.ts", i); PathJoin(f, R_bufDir, nm);
         WIN32_FILE_ATTRIBUTE_DATA fa;
@@ -710,13 +765,13 @@ static DWORD WINAPI BufSaveThread(LPVOID p) {
     if (h != INVALID_HANDLE_VALUE && take > 0) {
         for (int i = n - take; i < n; i++) { char line[64]; int k = snprintf(line, sizeof(line), "file 't%03d.ts'\n", (int)fl[i][1]); DWORD wr; WriteFile(h, line, k, &wr, NULL); }
         CloseHandle(h);
-        static wchar_t cmd[MAX_PATH * 3];
-        wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -f concat -safe 0 -i \"%s\" -c copy %s-movflags +faststart \"%s\"",
+        wchar_t cmd[MAX_PATH * 3 + 200];
+        wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -n -f concat -safe 0 -i \"%s\" -c copy %s-movflags +faststart \"%s\"",
                   g_tools, list, R_segCodec == 1 ? L"-tag:v hvc1 " : L"", out);
         code = RunHidden(cmd, R_bufDir, 60000);
     } else if (h != INVALID_HANDLE_VALUE) CloseHandle(h);
     lstrcpynW(R_bufLast, out, MAX_PATH); free(out);
-    PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + (code == 0 ? 102 : 103), 0), 0);
+    PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + (code == 0 && HasRecording(R_bufLast) ? 102 : 103), 0), 0);
     free(fl);
     return 0;
 }
@@ -725,14 +780,19 @@ static void BufSave(void) {
         if (!R_bufOn) Msg(NULL, TR(L"Anlık tekrar kapalı.\n\nAçmak için Ekran kaydı sekmesinde Kalite menüsünden \"Anlık tekrar\"ı seç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir."), MB_ICONINFORMATION);
         return;
     }
-    if (GetTickCount64() - R_startTick < 3000) return;
+    if (R_bufSaving || GetTickCount64() - R_startTick < 3000) return;
     SYSTEMTIME st; GetLocalTime(&st);
     wchar_t *out = (wchar_t *)malloc(MAX_PATH * sizeof(wchar_t)), name[MAX_PATH];
     wsprintfW(name, TR(L"Anlık tekrar %04d-%02d-%02d %02d.%02d.%02d.mp4"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
     SHCreateDirectoryExW(NULL, g_dirR, NULL);
+    if (!out || wcslen(g_dirR) + wcslen(name) + 2 > MAX_PATH) {
+        free(out); SetStatusText(TR(L"Anlık tekrar kaydedilemedi.")); return;
+    }
     PathJoin(out, g_dirR, name);
-    MessageBeep(MB_OK);
-    CloseHandle(CreateThread(NULL, 0, BufSaveThread, out, 0, NULL));
+    R_bufSaving = TRUE;
+    HANDLE worker = CreateThread(NULL, 0, BufSaveThread, out, 0, NULL);
+    if (worker) CloseHandle(worker);
+    else { free(out); R_bufSaving = FALSE; SetStatusText(TR(L"Anlık tekrar kaydedilemedi.")); }
 }
 void RecBufTick(void) {   // 3 sn'de bir: anlık tekrar açıksa sürsün, çökerse yeniden başlasın
     if (R_bufActive && R_pi.hProcess && WaitForSingleObject(R_pi.hProcess, 0) == WAIT_OBJECT_0) { BufStop(); }
@@ -745,10 +805,11 @@ static void StartRec(void) {
     BufStop();   // anlık tekrar arka planda sürüyorsa önce onu durdur (ekran kartı ve ses aygıtı kayda geçsin)
     EnsureMethod();
     R_quickFails = 0; R_sessGdi = FALSE;
-    GetTempPathW(MAX_PATH, R_tmpDir);
-    wchar_t sub[64]; wsprintfW(sub, L"VideoDownloaderKayit%u", GetTickCount());
+    DWORD baseLen = GetTempPathW(MAX_PATH, R_tmpDir);
+    if (!baseLen || baseLen + 64 >= MAX_PATH) { Msg(NULL, TR(L"Geçici dosya yazılamadı."), MB_ICONWARNING); return; }
+    wchar_t sub[64]; wsprintfW(sub, L"VideoDownloaderKayit%u-%u", GetCurrentProcessId(), GetTickCount());
     PathJoin(R_tmpDir, R_tmpDir, sub);
-    SHCreateDirectoryExW(NULL, R_tmpDir, NULL);
+    if (!CreateDirectoryW(R_tmpDir, NULL)) { Msg(NULL, TR(L"Geçici dosya yazılamadı."), MB_ICONWARNING); return; }
     R_nseg = 0; R_accum = 0;
     if (R_min) { ShowWindow(g_hwnd, SW_MINIMIZE); Sleep(300); }
     if (!StartSegment()) {
@@ -780,7 +841,9 @@ static void StopRec(void) {
     SYSTEMTIME st; GetLocalTime(&st);
     wchar_t name[MAX_PATH]; wsprintfW(name, TR(L"Kayıt %04d-%02d-%02d %02d.%02d.%02d.mp4"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
     FinJob *f = (FinJob *)calloc(1, sizeof(FinJob));
+    if (!f) { RecordingFailure(); return; }
     SHCreateDirectoryExW(NULL, g_dirR, NULL);
+    if (wcslen(g_dirR) + wcslen(name) + 2 > MAX_PATH) { free(f); RecordingFailure(); return; }
     PathJoin(f->out, g_dirR, name);
     if (R_ask) {
         OPENFILENAMEW of; memset(&of, 0, sizeof(of));
@@ -788,10 +851,11 @@ static void StopRec(void) {
         of.lStructSize = sizeof(of); of.hwndOwner = g_hwnd; of.lpstrFilter = L"MP4 video\0*.mp4\0\0";
         of.lpstrFile = file; of.nMaxFile = MAX_PATH; of.lpstrInitialDir = g_dirR; of.lpstrDefExt = L"mp4";
         of.lpstrTitle = TR(L"Kaydı nereye kaydedeyim?"); of.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST;
-        if (GetSaveFileNameW(&of)) lstrcpynW(f->out, file, MAX_PATH);
+        if (GetSaveFileNameW(&of)) { f->overwrite = FileExists(file); lstrcpynW(f->out, file, MAX_PATH); }
     }
     SetStatusText(TR(L"Kayıt dosyası hazırlanıyor..."));
-    CloseHandle(CreateThread(NULL, 0, FinishThread, f, 0, NULL));
+    HANDLE worker = CreateThread(NULL, 0, FinishThread, f, 0, NULL);
+    if (worker) CloseHandle(worker); else FinishThread(f);
 }
 
 // ---------- arayüz ----------
@@ -907,7 +971,7 @@ void RecShow(BOOL show) {
     HWND all[] = { B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_ask, B_min, B_show };
     for (int i = 0; i < 14; i++) ShowWindow(all[i], show ? SW_SHOW : SW_HIDE);
     if (show) UpdateLabels();
-    if (show && R_nvenc < 0 && g_ready) CloseHandle(CreateThread(NULL, 0, NvencTest, NULL, 0, NULL));
+    if (show && R_nvenc < 0 && g_ready) { HANDLE t = CreateThread(NULL, 0, NvencTest, NULL, 0, NULL); if (t) CloseHandle(t); }
 }
 BOOL RecCommand(int id) {
     HMENU m; int c; RECT br;
@@ -973,10 +1037,19 @@ BOOL RecCommand(int id) {
         return TRUE;
     }
     case ID_R_SHOW + 102: case ID_R_SHOW + 103: {   // anlık tekrar kaydedildi / kaydedilemedi
+        R_bufSaving = FALSE;
         wchar_t *out = R_bufLast, st[MAX_PATH + 80];
         if (id == ID_R_SHOW + 102) { wsprintfW(st, TR(L"Son %d saniye kaydedildi: %s"), BUF_KEEP, out); MessageBeep(MB_ICONASTERISK); LibRefresh(); }
         else lstrcpyW(st, TR(L"Anlık tekrar kaydedilemedi."));
         SetStatusText(st);
+        return TRUE;
+    }
+    case ID_R_SHOW + 104: {
+        R_state = 0; UpdateLabels(); SetTitleRec(); LibRefresh();
+        wchar_t text[MAX_PATH + 128];
+        wsprintfW(text, L"%s\n%s", TR(L"Dosya yazılamadı."), R_tmpDir);
+        SetStatusText(text);
+        Msg(NULL, text, MB_ICONWARNING);
         return TRUE;
     }
     case ID_R_SHOW + 100: {   // kayıt dosyası hazır
@@ -1006,12 +1079,15 @@ static void FinishAfterCrash(void) {
     R_state = 3; UpdateLabels();
     ShowWindow(g_hwnd, SW_RESTORE); SetForegroundWindow(g_hwnd);
     FinJob *f = (FinJob *)calloc(1, sizeof(FinJob));
+    if (!f) { RecordingFailure(); return; }
     SYSTEMTIME st; GetLocalTime(&st);
     wchar_t name[MAX_PATH]; wsprintfW(name, TR(L"Kayıt %04d-%02d-%02d %02d.%02d.%02d.mp4"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
     SHCreateDirectoryExW(NULL, g_dirR, NULL);
+    if (wcslen(g_dirR) + wcslen(name) + 2 > MAX_PATH) { free(f); RecordingFailure(); return; }
     PathJoin(f->out, g_dirR, name);
     PanelDestroyExt();
-    CloseHandle(CreateThread(NULL, 0, FinishThread, f, 0, NULL));
+    HANDLE worker = CreateThread(NULL, 0, FinishThread, f, 0, NULL);
+    if (worker) CloseHandle(worker); else FinishThread(f);
 }
 void RecOnTimer(void) {
     SetTitleRec();
@@ -1068,7 +1144,9 @@ void RecStopForExit(void) {
     SYSTEMTIME st; GetLocalTime(&st);
     wchar_t name[MAX_PATH]; wsprintfW(name, TR(L"Kayıt %04d-%02d-%02d %02d.%02d.%02d.mp4"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
     FinJob *f = (FinJob *)calloc(1, sizeof(FinJob));
+    if (!f) { RecordingFailure(); return; }
     SHCreateDirectoryExW(NULL, g_dirR, NULL);
+    if (wcslen(g_dirR) + wcslen(name) + 2 > MAX_PATH) { free(f); RecordingFailure(); return; }
     PathJoin(f->out, g_dirR, name);
     R_state = 3;
     FinishThread(f);   // program kapanmadan önce dosyayı bitir (eşzamanlı)

@@ -345,7 +345,10 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         GuideCreate(h);
         taskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
         TrayAdd(h);
-        CloseHandle(CreateThread(NULL, 0, PrepareThread, NULL, 0, NULL));
+        {
+            HANDLE t = CreateThread(NULL, 0, PrepareThread, NULL, 0, NULL);
+            if (t) CloseHandle(t); else PostMessageW(h, WM_APP_READY, FALSE, 0);
+        }
         return 0;
     case WM_SIZE:
         if (w == SIZE_MINIMIZED) {
@@ -378,7 +381,9 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         SetStatusText(g_ready ? TR(L"Hazır. Tarayıcıdan bir video bağlantısı kopyala ve \"Bağlantıyı Yapıştır\"a bas (ya da Ctrl+V).")
                               : g_prepErr[0] ? g_prepErr : TR(L"Program dosyaları hazırlanamadı. Antivirüs engellemiş olabilir; programı yeniden aç."));
         MetaKick();
-        { static BOOL once = FALSE; if (!once) { once = TRUE; ExtImportAsync(); TestInit(); DenoEnsure(); ColorFixAsync(); UpdAfterStart(g_updOld); UpdCheck(FALSE); } }
+        { static BOOL once = FALSE; if (!once) { once = TRUE; TestInit();
+            if (g_ready) { ExtImportAsync(); DenoEnsure(); ColorFixAsync(); UpdAfterStart(g_updOld); }
+            UpdCheck(FALSE); } }
         return 0;
     case WM_APP_JOB: DlOnMessage(w, l); return 0;
     case WM_HOTKEY: RecOnHotkey((int)w); return 0;
@@ -409,6 +414,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_APP_HATA: if (w == 3) SacGoster(); else if (w == 2) HataOnPending((int)l); else HataOnMsg(w, l); return 0;
     case WM_APP_EXTROOT: ExtOnMessage(w, l); return 0;
     case WM_CLOSE:
+        if (RecFinalizing()) { SetStatusText(TR(L"Kayıt dosyası hazırlanıyor...")); return 0; }
         if (RecBusy() && Msg(NULL, TR(L"Kayıt devam ediyor. Kaydı bitirip çıkmak istiyor musun?\n\n(Hayır dersen program açık kalır.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
         if (DlActiveCount() > 0 && Msg(NULL, TR(L"Devam eden indirmeler var. Yine de çıkılsın mı?\n\n(Sonra programı açıp \"DEVAM\" ile kaldığı yerden sürdürebilirsin.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
         if (EdBusy() && Msg(NULL, TR(L"Editörde dışa aktarma sürüyor. Yine de çıkılsın mı?"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;

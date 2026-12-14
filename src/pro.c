@@ -158,7 +158,7 @@ void ProOpen(const wchar_t *file) {
                   L"Şimdi indirilsin mi?"), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
     InterlockedExchange(&P_busy, 1);
     HANDLE h = CreateThread(NULL, 0, ProThread, NULL, 0, NULL);
-    if (h) CloseHandle(h); else InterlockedExchange(&P_busy, 0);
+    if (h) CloseHandle(h); else { InterlockedExchange(&P_busy, 0); SetStatusText(TR(L"Profesyonel editör hazırlanamadı.")); return; }
     SetStatusText(TR(L"Profesyonel editör (Shotcut) indiriliyor..."));
 }
 
@@ -173,6 +173,6 @@ void ProInstallEngine(void) {
     P_mode = 1; P_pending[0] = 0;
     InterlockedExchange(&P_busy, 1);
     HANDLE h = CreateThread(NULL, 0, ProThread, NULL, 0, NULL);
-    if (h) CloseHandle(h); else InterlockedExchange(&P_busy, 0);
+    if (h) CloseHandle(h); else { InterlockedExchange(&P_busy, 0); SetStatusText(TR(L"Profesyonel editör hazırlanamadı.")); return; }
     SetStatusText(TR(L"Profesyonel video motoru indiriliyor..."));
 }

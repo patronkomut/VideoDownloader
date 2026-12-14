@@ -291,8 +291,10 @@ static DWORD WINAPI MediaWorker(LPVOID arg) {
 static void Analyze(int i) {
     if (i < 0 || M[i].analyzing || M[i].strip || M[i].peaks || !g_ready) return;
     if (!E_sem) E_sem = CreateSemaphoreW(NULL, 2, 2, NULL);
+    if (!E_sem) return;
     M[i].analyzing = 1;
-    CloseHandle(CreateThread(NULL, 0, MediaWorker, (LPVOID)(INT_PTR)i, 0, NULL));
+    HANDLE worker = CreateThread(NULL, 0, MediaWorker, (LPVOID)(INT_PTR)i, 0, NULL);
+    if (worker) CloseHandle(worker); else M[i].analyzing = 0;
 }
 
 // ---------- medya ----------
@@ -456,13 +458,36 @@ static BOOL WriteProject(const wchar_t *path) {
     if (!ok) DeleteFileW(tmp);
     return ok;
 }
+// Check framing and capacity before changing the live timeline.
+static BOOL ProjectFrame(const char *buf, size_t size) {
+    if (size < 10 || memchr(buf, 0, size) || memcmp(buf, "VDPROJE\t", 8) ||
+        buf[8] < '1' || buf[8] > '4') return FALSE;
+    const char *line = buf + 9;
+    if (*line == '\r') line++;
+    if (*line != '\n' || buf[size-1] != '\n') return FALSE;
+    int limits[256] = {0};
+    limits['P'] = 1; limits['M'] = MAXM; limits['T'] = MAXT; limits['V'] = MAXV;
+    limits['A'] = MAXA; limits['O'] = MAXO; limits['K'] = MAXMK;
+    BOOL settings = FALSE;
+    for (line++; *line; ) {
+        const char *end = strchr(line, '\n');
+        if (!end || end-line < 3 || line[1] != '\t') return FALSE;
+        unsigned char type = (unsigned char)*line;
+        if (strchr("PMTVAOK", type)) {
+            if (--limits[type] < 0) return FALSE;
+        } else if (!strchr("XFR", type)) return FALSE;
+        if (type == 'P') settings = TRUE;
+        line = end + 1;
+    }
+    return buf[8] != '4' || settings;
+}
+
 static BOOL ReadProject(const wchar_t *path) {
-    HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) return FALSE;
-    LARGE_INTEGER sz; GetFileSizeEx(f, &sz);
-    if (sz.QuadPart > 8 * 1024 * 1024) { CloseHandle(f); return FALSE; }
-    char *buf = (char *)malloc((size_t)sz.QuadPart + 1); DWORD rd = 0;
-    ReadFile(f, buf, (DWORD)sz.QuadPart, &rd, NULL); buf[rd] = 0; CloseHandle(f);
+    char *buf = ReadTextFile(path, 8 * 1024 * 1024);
+    if (!buf || !ProjectFrame(buf, strlen(buf))) { free(buf); return FALSE; }
+    TL *previous = malloc(sizeof(TL));
+    if (!previous) { free(buf); return FALSE; }
+    *previous = T;
     memset(&T, 0, sizeof(T));
     int map[MAXM]; int nmap = 0, ver = 1;
     char *line = buf;
@@ -470,15 +495,16 @@ static BOOL ReadProject(const wchar_t *path) {
         char *nl = strchr(line, '\n'); if (nl) *nl = 0;
         size_t L = strlen(line); if (L && line[L - 1] == '\r') line[L - 1] = 0;
         if (!strncmp(line, "VDPROJE\t", 8)) ver = atoi(line + 8);
-        else if (line[0] == 'P' && line[1] == '\t') { sscanf(line + 2, "%d\t%d\t%d", &T.aspect, &T.loud, &T.duck); if (T.aspect < 0 || T.aspect > 5) T.aspect = 0; }
+        else if (line[0] == 'P' && line[1] == '\t') { if (sscanf(line + 2, "%d\t%d\t%d", &T.aspect, &T.loud, &T.duck) < (ver >= 4 ? 3 : 1)) goto invalid; if (T.aspect < 0 || T.aspect > 5) T.aspect = 0; }
         else if (line[0] == 'M' && line[1] == '\t' && nmap < MAXM) {
             char *t = strchr(line + 2, '\t'); double dur = 0, fps = 0; int w = 0, h = 0, ha = 0, im = 0;
             if (t) { *t = 0; sscanf(t + 1, "%lf\t%d\t%d\t%lf\t%d\t%d", &dur, &w, &h, &fps, &ha, &im); }
             wchar_t *wp = FromUtf8(line + 2);
             int idx = -1;
-            if (FileExists(wp)) { idx = FindMedia(wp); if (idx < 0) { idx = AddMediaRaw(wp, dur, w, h, fps, ha, im || IsImageExt(wp)); Analyze(idx); } }
-            map[nmap++] = idx;
+            if (wp && wcslen(wp) < MAX_PATH && FileExists(wp)) { idx = FindMedia(wp); if (idx < 0) { idx = AddMediaRaw(wp, dur, w, h, fps, ha, im || IsImageExt(wp)); Analyze(idx); } }
             free(wp);
+            if (idx < 0) goto invalid;
+            map[nmap++] = idx;
         } else if (line[0] == 'V' && line[1] == '\t' && T.nv < MAXV) {
             VClip c; memset(&c, 0, sizeof(c)); c.speed = 1; c.tdur = 1; c.zoom = 100; c.zoom2 = 100; c.ease = 1;
             int got = sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%d\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d",
@@ -489,15 +515,18 @@ static BOOL ReadProject(const wchar_t *path) {
             if (got < 31) { c.zoom2 = 100; c.panx2 = c.pany2 = 0; c.ease = 1; if (c.kb == 3) c.kb = 0; }
             if (c.speed <= 0) c.speed = 1; if (c.zoom < 100) c.zoom = 100; if (c.zoom2 < 100) c.zoom2 = 100; if (c.kb < 0 || c.kb > 3) c.kb = 0;
             if (c.trans < 0 || c.trans >= NTRANS) c.trans = 0; if (c.filter < 0 || c.filter >= NFILT) c.filter = 0; if (c.fit < 0 || c.fit > 2) c.fit = 0;
-            if (got >= 5 && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.v[T.nv++] = c; }
+            if (got >= (ver == 4 ? 31 : 5) && isfinite(c.in) && isfinite(c.out) && isfinite(c.speed) && isfinite(c.vol) && c.out > c.in && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.v[T.nv++] = c; }
+            else goto invalid;
         } else if (line[0] == 'A' && line[1] == '\t' && T.na < MAXA) {
             AClip c; memset(&c, 0, sizeof(c));
             if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.fin, &c.fout) == 7 && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.a[T.na++] = c; }
+            else goto invalid;
         } else if (line[0] == 'O' && line[1] == '\t' && T.no < MAXO) {
             OClip c; memset(&c, 0, sizeof(c)); c.ksim = 25;
             if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.x, &c.y, &c.scale, &c.op, &c.fin, &c.fout, &c.key, &c.ksim) >= 11
                 && (c.key >= 0 && c.key <= 2) && (c.ksim >= 1 && c.ksim <= 80)
                 && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.o[T.no++] = c; }
+            else goto invalid;
         } else if (line[0] == 'K' && line[1] == '\t' && T.nmk < MAXMK) T.mk[T.nmk++] = atof(line + 2);
         else if (line[0] == 'X' && line[1] == '\t') {   // efekt
             int j = -1, q = -1, fx = 0, a = 0;
@@ -518,8 +547,9 @@ static BOOL ReadProject(const wchar_t *path) {
             for (char *q = p; *q; q++) if (*q == '\t') { fld++; if (fld == nf) { txt = q + 1; break; } }
             int ok = txt && (ver >= 3 ? sscanf(p, "%lf\t%lf\t%d\t%d\t%d\t%d\t%d\t%d", &c.start, &c.dur, &c.size, &c.color, &c.pos, &c.box, &c.font, &c.anim) == 8
                                       : sscanf(p, "%lf\t%lf\t%d\t%d\t%d\t%d", &c.start, &c.dur, &c.size, &c.color, &c.pos, &c.box) == 6);
+            if (!ok || !isfinite(c.start) || !isfinite(c.dur)) goto invalid;
             if (ok) {
-                wchar_t *w = FromUtf8(txt); int k = 0;
+                wchar_t *w = FromUtf8(txt); if (!w) goto invalid; int k = 0;
                 for (wchar_t *s = w; *s && k < 250; s++) { if (s[0] == L'\\' && s[1] == L'n') { c.text[k++] = L'\r'; c.text[k++] = L'\n'; s++; } else c.text[k++] = *s; }
                 c.text[k] = 0; free(w);
                 if (ver < 3) c.pos = c.pos == 0 ? 1 : c.pos == 1 ? 4 : 7;
@@ -531,9 +561,13 @@ static BOOL ReadProject(const wchar_t *path) {
         if (!nl) break;
         line = nl + 1;
     }
-    free(buf);
+    free(previous); free(buf);
     NormTracks();
     return TRUE;
+invalid:
+    T = *previous;
+    free(previous); free(buf);
+    return FALSE;
 }
 static void AutoSave(void) {
     if (!WriteProject(E_proj)) SetStatusText(TR(L"Proje dosyası yazılamadı."));
@@ -552,7 +586,7 @@ static void Changed(void) {
     if (E_props) InvalidateRect(E_props, NULL, FALSE);
 }
 static void PushUndo(void) {
-    if (!U) { U = (TL *)malloc(sizeof(TL) * MAXUNDO); Rd = (TL *)malloc(sizeof(TL) * MAXUNDO); if (!U || !Rd) return; }
+    if (!U) { U = (TL *)malloc(sizeof(TL) * MAXUNDO); Rd = (TL *)malloc(sizeof(TL) * MAXUNDO); if (!U || !Rd) { free(U); free(Rd); U = Rd = NULL; return; } }
     if (nU == MAXUNDO) { memmove(U, U + 1, sizeof(TL) * (MAXUNDO - 1)); nU--; }
     U[nU++] = T; nRd = 0;
 }
@@ -2278,7 +2312,7 @@ static DWORD WINAPI ExportThread(LPVOID p) {
         else { char a[32], b[32]; Fmt(o->in, a); Fmt(o->out, b); wsprintfW(part, L"-ss %S -to %S -i \"%s\" ", a, b, M[o->m].path); }
         ADDIN(part);
     }
-    if (tooLong) { free(cmd); free(c); E_exporting = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 3); return 0; }
+    if (tooLong) { free(cmd); free(c); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 3); return 0; }
     size_t baseLen = wcslen(cmd);
     int hw = (c->codec == 0 || c->codec == 1) && !c->audioOnly ? HwEnc() : 0;   // ekran kartıyla kodlama: 1 NVIDIA, 2 Intel, 3 AMD
     DWORD code = 1;
@@ -2308,7 +2342,7 @@ static DWORD WINAPI ExportThread(LPVOID p) {
         wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[vout]\" -map \"[aout]\" %s -c:a aac -b:a 192k -movflags +faststart -progress pipe:1 -nostats \"%s\"", script, venc, E_expOut);
     wcscat(cmd, tail);
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
-    HANDLE rd, wrp; CreatePipe(&rd, &wrp, &sa, 0); SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
+    HANDLE rd, wrp; if (!CreatePipe(&rd, &wrp, &sa, 0)) break; SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
     wchar_t logp[MAX_PATH]; PathJoin(logp, tmp, L"videodownloader_disa_aktarma.txt");
     HANDLE logf = CreateFileW(logp, GENERIC_WRITE, FILE_SHARE_READ, &sa, CREATE_ALWAYS, 0, NULL);
     STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wrp; si.hStdError = logf;
@@ -2316,7 +2350,7 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     BOOL ok = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, g_tools, &si, &pi);
     if (!ok) SacKontrol(GetLastError(), 0);
     CloseHandle(wrp); if (logf != INVALID_HANDLE_VALUE) CloseHandle(logf);
-    if (!ok) { CloseHandle(rd); free(cmd); free(c); E_exporting = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
+    if (!ok) { CloseHandle(rd); free(cmd); free(c); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
     E_expProc = pi.hProcess;
     char buf[4096], line[512]; int ln = 0; DWORD got;
     while (ReadFile(rd, buf, sizeof(buf), &got, NULL) && got > 0) {
@@ -2339,7 +2373,6 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     if (hw) E_hwFail = 1;   // bu kodlayıcı bu oturumda başarısız: bu oturumda doğrudan işlemci (eskiden kalıcı kapatılıyordu, dışa aktarma hep yavaş kalıyordu)
     }
     free(cmd); free(c);
-    E_exporting = 0;
     if (E_expCancel) { DeleteFileW(E_expOut); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); }
     else PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
     return 0;
@@ -2372,7 +2405,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         _snwprintf(cmd, cap - 1, L"\"%s\\melt.exe\" -progress \"%s\" -consumer avformat:\"%s\" %s ar=48000 channels=2 rescale=hyper real_time=-%d threads=0", EngRoot(), proj, E_expOut, venc, thr);
         cmd[cap - 1] = 0;
         SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
-        HANDLE rd, wrp; CreatePipe(&rd, &wrp, &sa, 0); SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
+        HANDLE rd, wrp; if (!CreatePipe(&rd, &wrp, &sa, 0)) { free(cmd); break; } SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
         HANDLE logf = CreateFileW(logp, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, 0, NULL);
         STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wrp; si.hStdError = wrp;
         PROCESS_INFORMATION pi;
@@ -2414,7 +2447,6 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         if (E_expCancel) break;
     }
     free(c);
-    E_exporting = 0;
     if (E_expCancel) { DeleteFileW(E_expOut); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); }
     else PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
     return 0;
@@ -2440,7 +2472,7 @@ static DWORD WINAPI LosslessThread(LPVOID p) {
     (void)p;
     wchar_t tmp[MAX_PATH], list[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); PathJoin(list, tmp, L"videodownloader_kayipsiz.txt");
     HANDLE f = CreateFileW(list, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) { E_exporting = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
+    if (f == INVALID_HANDLE_VALUE) { PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
     DWORD wr; const char *hd = "ffconcat version 1.0\n"; WriteFile(f, hd, (DWORD)strlen(hd), &wr, NULL);
     for (int i = 0; i < T.nv; i++) {
         char *u = ToUtf8(M[T.v[i].m].path), line[MAX_PATH * 4 + 120], q[MAX_PATH * 4]; int k = 0;
@@ -2450,14 +2482,14 @@ static DWORD WINAPI LosslessThread(LPVOID p) {
         WriteFile(f, line, n, &wr, NULL); free(u);
     }
     CloseHandle(f);
-    BOOL mp4 = !lstrcmpiW(wcsrchr(E_expOut, L'.'), L".mp4") || !lstrcmpiW(wcsrchr(E_expOut, L'.'), L".mov");
-    static wchar_t cmd[MAX_PATH * 3];
+    const wchar_t *extension = wcsrchr(E_expOut, L'.');
+    BOOL mp4 = extension && (!lstrcmpiW(extension, L".mp4") || !lstrcmpiW(extension, L".mov"));
+    static wchar_t cmd[MAX_PATH * 3 + 256];
     wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -f concat -safe 0 -i \"%s\" -map 0:v:0 -map 0:a? -c copy -avoid_negative_ts make_zero %s\"%s\"",
               g_tools, list, mp4 ? L"-movflags +faststart " : L"", E_expOut);
     PostMessageW(g_hwnd, WM_ED_EXPORT, 0, 50);
     DWORD code = RunHidden(cmd, g_tools, 600000);
     DeleteFileW(list);
-    E_exporting = 0;
     PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
     return 0;
 }
@@ -2467,6 +2499,31 @@ static double ProjFps(void) {
     for (int i = 0; i < T.nv; i++) if (!M[T.v[i].m].isImage && M[T.v[i].m].fps > f && M[T.v[i].m].fps < 121) f = M[T.v[i].m].fps;
     return f > 0 ? f : 30;
 }
+static void StartExportWorker(LPTHREAD_START_ROUTINE routine, ExpCfg *cfg) {
+    HANDLE worker = CreateThread(NULL, 0, routine, cfg, 0, NULL);
+    if (worker) CloseHandle(worker);
+    else {
+        free(cfg);
+        PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1);
+    }
+}
+
+static BOOL SelectExportPath(const wchar_t *name, const wchar_t *ext) {
+    wchar_t fn[MAX_PATH];
+    for (int i = 1; ext && i <= 999; i++) {
+        int n = i == 1 ? _snwprintf(fn, MAX_PATH, L"%ls%ls", name, ext)
+                       : _snwprintf(fn, MAX_PATH, L"%ls (%d)%ls", name, i, ext);
+        if (n < 0 || n >= MAX_PATH || wcslen(g_dirE) + n + 2 > MAX_PATH) break;
+        PathJoin(E_expOut, g_dirE, fn);
+        if (GetFileAttributesW(E_expOut) == INVALID_FILE_ATTRIBUTES) {
+            if (GetLastError() == ERROR_FILE_NOT_FOUND) return TRUE;
+            break;
+        }
+    }
+    Msg(NULL, TR(L"Dışa aktarma başarısız oldu."), MB_ICONWARNING);
+    return FALSE;
+}
+
 static void Export(void) {
     if (E_exporting) { E_expCancel = TRUE; if (E_expProc) TerminateProcess(E_expProc, 1); return; }
     if (!T.nv) { Msg(NULL, TR(L"Önce zaman çizelgesine en az bir video veya fotoğraf ekle."), MB_ICONINFORMATION); return; }
@@ -2513,13 +2570,12 @@ static void Export(void) {
         if (!AskName(NULL, TR(L"Dosyanın adı (\"Düzenlenenler\" bölümüne kaydedilir):"), def9, name9)) return;
         SHCreateDirectoryExW(NULL, g_dirE, NULL);
         const wchar_t *ext9 = wcsrchr(M[T.v[0].m].path, L'.');
-        wchar_t fn9[MAX_PATH]; wsprintfW(fn9, L"%s%s", name9, ext9); PathJoin(E_expOut, g_dirE, fn9);
-        for (int i = 2; FileExists(E_expOut) && i < 1000; i++) { wsprintfW(fn9, L"%s (%d)%s", name9, i, ext9); PathJoin(E_expOut, g_dirE, fn9); }
+        if (!SelectExportPath(name9, ext9)) return;
         if (E_playing) PlayPause();
         E_exporting = 1; E_expPct = 0; E_expCancel = FALSE;
         SetWindowTextW(E_b[13], TR(L"  Kaydediliyor...")); InvalidateRect(E_b[13], NULL, FALSE);
         SetStatusText(TR(L"Kayıpsız kaydediliyor (yeniden kodlama yok)..."));
-        CloseHandle(CreateThread(NULL, 0, LosslessThread, NULL, 0, NULL));
+        StartExportWorker(LosslessThread, NULL);
         return;
     }
     BOOL audioOnly = (c == 5);
@@ -2532,12 +2588,11 @@ static void Export(void) {
     wsprintfW(def, audioOnly ? TR(L"Düzenlenmiş ses %04d-%02d-%02d %02d.%02d") : TR(L"Düzenlenmiş video %04d-%02d-%02d %02d.%02d"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute);
     if (!AskName(NULL, TR(L"Dosyanın adı (\"Düzenlenenler\" bölümüne kaydedilir):"), def, name)) return;
     SHCreateDirectoryExW(NULL, g_dirE, NULL);
-    const wchar_t *ext = audioOnly ? L"mp3" : codec == 2 ? L"gif" : L"mp4";
-    wchar_t fn[MAX_PATH]; wsprintfW(fn, L"%s.%s", name, ext);
-    PathJoin(E_expOut, g_dirE, fn);
-    for (int i = 2; FileExists(E_expOut) && i < 1000; i++) { wsprintfW(fn, L"%s (%d).%s", name, i, ext); PathJoin(E_expOut, g_dirE, fn); }
+    const wchar_t *ext = audioOnly ? L".mp3" : codec == 2 ? L".gif" : L".mp4";
+    if (!SelectExportPath(name, ext)) return;
     if (E_playing) PlayPause();
     ExpCfg *cfg = (ExpCfg *)malloc(sizeof(ExpCfg));
+    if (!cfg) { Msg(NULL, TR(L"Dışa aktarma başarısız oldu."), MB_ICONWARNING); return; }
     cfg->W = W; cfg->H = H; cfg->fps = ifps; cfg->audioOnly = audioOnly; cfg->codec = codec;
     cfg->crf = E_quality == 0 ? 19 : E_quality == 1 ? 23 : 28;
     E_exporting = 1; E_expPct = 0; E_expCancel = FALSE;
@@ -2546,9 +2601,9 @@ static void Export(void) {
     if (E_eng && codec != 2) {   // motorla: önizlemenin birebir aynısı
         wchar_t tmp[MAX_PATH], proj[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); PathJoin(proj, tmp, L"VideoDownloader_disa_aktarma.mlt");
         MW_short = W < H ? W : H; BOOL okw = WriteMltFull(proj); MW_short = 1080;
-        if (okw) { CloseHandle(CreateThread(NULL, 0, MeltExportThread, cfg, 0, NULL)); return; }
+        if (okw) { StartExportWorker(MeltExportThread, cfg); return; }
     }
-    CloseHandle(CreateThread(NULL, 0, ExportThread, cfg, 0, NULL));
+    StartExportWorker(ExportThread, cfg);
 }
 void EdOnExport(WPARAM w, LPARAM l) {
     if (w == 0) {
@@ -2556,6 +2611,7 @@ void EdOnExport(WPARAM w, LPARAM l) {
         wchar_t s[256]; wsprintfW(s, TR(L"Dışa aktarılıyor... %%%d"), (int)l); SetStatusText(s);
         return;
     }
+    E_exporting = 0;
     SetWindowTextW(E_b[13], TR(L"  Dışa aktar  ▾")); InvalidateRect(E_b[13], NULL, FALSE);
     if (w == 1) {
         wchar_t s[MAX_PATH + 128]; wsprintfW(s, TR(L"Hazır: %s"), E_expOut); SetStatusText(s);
@@ -2650,6 +2706,11 @@ static void ProjectMenu(void) {
         if (GetOpenFileNameW(&of)) {
             PushUndo();
             if (ReadProject(file)) { lstrcpynW(E_projFile, file, MAX_PATH); selType = 0; selIdx = -1; playhead = 0; FitZoom(); Changed(); UpdateProps(); Relayout(); SeekTo(0); SetStatusText(TR(L"Proje açıldı.")); }
+            else {
+                wchar_t message[MAX_PATH + 128];
+                wsprintfW(message, TR(L"Bu dosya açılamadı:\n%s"), file);
+                Msg(NULL, message, MB_ICONWARNING);
+            }
         }
     } else if (c >= 20 && c <= 25) { PushUndo(); T.aspect = c - 20; Changed(); Relayout(); SeekTo(playhead); }
     else if (c == 6) EdOpenInPro();
@@ -2705,7 +2766,7 @@ void EdTestLossless(const wchar_t *outPath) {
     char b[64]; snprintf(b, 64, "LosslessOK=%d nv=%d", LosslessOK(), T.nv); TestLog(b);
     if (!LosslessOK() || E_exporting) return;
     lstrcpynW(E_expOut, outPath, MAX_PATH); E_exporting = 1;
-    CloseHandle(CreateThread(NULL, 0, LosslessThread, NULL, 0, NULL));
+    StartExportWorker(LosslessThread, NULL);
 }
 void EdTestClear(void) { T.nv = T.na = T.nt = T.no = 0; selType = 0; selIdx = -1; Changed(); Relayout(); }
 void EdTestOvlKey(const wchar_t *path) {
@@ -2719,15 +2780,16 @@ void EdTestExport(int codec, int shortSide, int audioOnly, const wchar_t *outPat
     int W, H; ProjWH(shortSide, &W, &H);
     lstrcpynW(E_expOut, outPath, MAX_PATH);
     ExpCfg *cfg = (ExpCfg *)malloc(sizeof(ExpCfg));
+    if (!cfg) { Msg(NULL, TR(L"Dışa aktarma başarısız oldu."), MB_ICONWARNING); return; }
     double fps = ProjFps(); int ifps = (int)(fps + 0.5); if (ifps < 10) ifps = 30; if (ifps > 60) ifps = 60;
     cfg->W = W; cfg->H = H; cfg->fps = ifps; cfg->audioOnly = audioOnly; cfg->codec = codec; cfg->crf = 23;
     E_exporting = 1; E_expPct = 0; E_expCancel = FALSE;
     if (E_eng && codec != 2) {
         wchar_t tmp[MAX_PATH], proj[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); PathJoin(proj, tmp, L"VideoDownloader_disa_aktarma.mlt");
         MW_short = W < H ? W : H; WriteMltFull(proj); MW_short = 1080;
-        CloseHandle(CreateThread(NULL, 0, MeltExportThread, cfg, 0, NULL)); return;
+        StartExportWorker(MeltExportThread, cfg); return;
     }
-    CloseHandle(CreateThread(NULL, 0, ExportThread, cfg, 0, NULL));
+    StartExportWorker(ExportThread, cfg);
 }
 // test: motoru zorla aç (ENG komutu) ve önizleme konumundaki kareyi bildir
 void EdTestEngine(int on) { SaveSettingInt(L"EditorMotor", on); if (on) EdEngineReady(); }

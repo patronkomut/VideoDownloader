@@ -141,7 +141,7 @@ static void Push(Src *s, const BYTE *data, UINT32 n, BOOL silent) {
     if (!silent && n) { s->lastL = Sample(s, data, n - 1, 0); s->lastR = (s->ch == 1) ? s->lastL : Sample(s, data, n - 1, 1); }
 }
 static void Drain(Src *s) {
-    if (!s->cc) return;
+    if (!s->cc || !s->ring) return;
     UINT32 pk = 0;
     while (SUCCEEDED(s->cc->lpVtbl->GetNextPacketSize(s->cc, &pk)) && pk > 0) {
         BYTE *data; UINT32 n; DWORD flags;
@@ -173,7 +173,11 @@ static void FifoPush(const float *s, int frames) {
             memmove(F_buf, F_buf + drop * 2, (F_len - drop) * 2 * sizeof(float)); F_len -= drop;
             nc = F_cap ? F_cap : OUT_RATE * 4; while (nc < F_len + frames) nc *= 2;
         }
-        if (nc != F_cap) { F_buf = (float *)realloc(F_buf, nc * 2 * sizeof(float)); F_cap = nc; }
+        if (nc != F_cap) {
+            float *next = realloc(F_buf, nc * 2 * sizeof(float));
+            if (!next) { LeaveCriticalSection(&F_cs); return; }
+            F_buf = next; F_cap = nc;
+        }
     }
     memcpy(F_buf + F_len * 2, s, frames * 2 * sizeof(float));
     F_len += frames;
@@ -190,6 +194,7 @@ static DWORD WINAPI WriterThread(LPVOID p) {
     }
     F_go = TRUE;
     float *tmp = (float *)malloc(OUT_RATE * 2 * sizeof(float));
+    if (!tmp) return 1;
     if (drop < 0) {   // ses geç başlamışsa başına sessizlik ekle
         long long z = -drop; memset(tmp, 0, OUT_RATE * 2 * sizeof(float));
         while (z > 0) { long long n = z > OUT_RATE ? OUT_RATE : z; if (!WriteFile(A.pipe, tmp, (DWORD)(n * 2 * sizeof(float)), &wr, NULL)) break; z -= n; }
@@ -220,6 +225,10 @@ static DWORD WINAPI AudThread(LPVOID p) {
     long long written = 0;
     const int LAT = OUT_RATE / 8;      // 125 ms gecikme tamponu: paketler düzensiz gelse de kesinti olmaz
     float *buf = (float *)malloc(sizeof(float) * OUT_RATE * 2);
+    if (!buf) {
+        CloseSrc(&sys); CloseSrc(&mic); CoUninitialize();
+        A.stop = TRUE; SetEvent(A.started); return 1;
+    }
     timeBeginPeriod(1);
     // kayıt başlangıcı: bu andan itibaren gelen ses tutulur, saat zamanı not edilir
     Drain(&sys); Drain(&mic); sys.rlen = 0; mic.rlen = 0;
@@ -230,6 +239,7 @@ static DWORD WINAPI AudThread(LPVOID p) {
         A.aStart = (double)(u - 116444736000000000ULL) / 1e7;
     }
     F_writer = CreateThread(NULL, 0, WriterThread, NULL, 0, NULL);
+    if (!F_writer) A.stop = TRUE;
     SetEvent(A.started);
     while (!A.stop) {
         Sleep(10);
@@ -268,11 +278,17 @@ BOOL AudStart(BOOL sys, BOOL mic, const wchar_t *micId, HANDLE pipe, HANDLE read
     memset(&A, 0, sizeof(A));
     A.sys = sys; A.mic = mic; A.pipe = pipe; A.ready = ready; A.vStart = vStart;
     A.started = CreateEventW(NULL, TRUE, FALSE, NULL);
+    if (!A.started) return FALSE;
     A.sysGain = 1.0f; A.micGain = 1.0f;
     if (micId) lstrcpynW(A.micId, micId, 256);
     A.thread = CreateThread(NULL, 0, AudThread, NULL, 0, NULL);
     if (A.thread) WaitForSingleObject(A.started, 3000);   // cihazlar açılıp yakalama başlayana kadar bekle
-    return A.thread != NULL;
+    if (!A.thread || A.stop) {
+        if (A.thread) { WaitForSingleObject(A.thread, INFINITE); CloseHandle(A.thread); A.thread = NULL; }
+        CloseHandle(A.started); A.started = NULL;
+        return FALSE;
+    }
+    return TRUE;
 }
 void AudStop(void) {
     if (!A.thread) return;
