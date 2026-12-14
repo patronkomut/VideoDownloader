@@ -287,6 +287,7 @@ void HataTestDsn(const wchar_t *d);
 void HataTestListe(void);
 void HataTestBekleyen(void);
 #endif
+BOOL Sha256File(const wchar_t *p, char out[65]);
 BOOL UpdAvailable(void);
 void UpdCheck(BOOL manual);
 void UpdOnMsg(WPARAM w, LPARAM l);

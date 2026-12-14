@@ -1,6 +1,7 @@
 """Stage a timestamped Windows release without publishing or handling private keys."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import shutil
@@ -57,4 +58,18 @@ if __name__ == "__main__":
     current = (ROOT / "guncelleme/surum.txt").read_text(encoding="utf8").splitlines()[0].split()[1]
     if tuple(map(int, version.split("."))) <= tuple(map(int, current.split("."))):
         parser.error("Bump the source and resource versions and rebuild before staging a new release")
-    stage(ROOT / "src/app.exe", args.out, version, args.thumbprint, args.timestamp, str(args.signtool))
+    from release_inventory import inventory
+    with tempfile.TemporaryDirectory(dir=args.out.parent) as tmp:
+        if args.out.exists():
+            raise FileExistsError(args.out)
+        candidate = Path(tmp) / "signed"
+        stage(ROOT / "src/app.exe", candidate, version, args.thumbprint, args.timestamp, str(args.signtool))
+        report = inventory(candidate / "VideoDownloader.exe", args.signtool)
+        if report["files"][0]["windows_trust"] != "verified":
+            raise ValueError("Signed application failed verification")
+        report["release"] = version
+        for item in report["files"]:
+            if item["windows_trust"] != "verified":
+                print("Review before publication:", item["file"], item["sha256"])
+        (candidate / "inventory.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+        candidate.rename(args.out)

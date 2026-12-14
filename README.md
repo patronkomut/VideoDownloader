@@ -310,3 +310,11 @@ python tools/sign_release.py --signtool "<absolute path to signtool.exe>" --thum
 ```
 
 SignTool must sign and verify the timestamped EXE before the staging directory is created. The script uses identical signed bytes for both downloads and calculates the manifest after signing. The zero package field prevents older clients from appending bytes to the signed file. The separate tools manifest stays unchanged. Review the publisher and test both clean installation and upgrades on Windows before publishing the staged files together. Third-party tools have independent signatures. Report suspected false positives for the specific file and version to the vendor.
+
+### Release inventory and security reports
+
+Run `python tools/release_inventory.py` to check the two published downloads, the package manifest, each split archive part, and individual packaged executables and libraries. No inspected binary is executed. The [6.2.3 inventory](tests/inventory-6.2.3.json) records file names and SHA-256 values for comparison with a security alert. A certificate table only indicates embedded metadata. Windows trust requires independent verification.
+
+Windows staging also runs SignTool on each component and produces `inventory.json`. Review any unverified dependencies before publishing. This report covers the base package and WebView2 loader. Later component updates and optional downloads may differ. In this branch Deno uses release v2.9.9, its own directory and separate SHA-256 checks for the official archive and executable. Review upstream updates regularly and update both digests together.
+
+For suspected incorrect detections, keep protection enabled. Identify the blocked file and product, collect the exact detection name and hash, and submit the specific public build through the vendor's developer review channel. Never include cookies, user projects or private crash dumps in a public report.

@@ -71,12 +71,12 @@ static BOOL UFetch(const wchar_t *name, const wchar_t *dst, long long maxSize) {
 static long long FSize64(const wchar_t *p) { WIN32_FILE_ATTRIBUTE_DATA fa; if (!GetFileAttributesExW(p, GetFileExInfoStandard, &fa)) return -1; return ((long long)fa.nFileSizeHigh << 32) | fa.nFileSizeLow; }
 
 // SHA-256 (küçük harf onaltılık)
-static BOOL Sha256File(const wchar_t *p, char out[65]) {
+BOOL Sha256File(const wchar_t *p, char out[65]) {
     HCRYPTPROV prov = 0; HCRYPTHASH h = 0; BOOL ok = FALSE; out[0] = 0;
     HANDLE f = CreateFileW(p, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, NULL);
     if (f == INVALID_HANDLE_VALUE) return FALSE;
     if (CryptAcquireContextW(&prov, NULL, NULL, PROV_RSA_AES, CRYPT_VERIFYCONTEXT) && CryptCreateHash(prov, CALG_SHA_256, 0, 0, &h)) {
-        static BYTE buf[1 << 20]; DWORD rd; ok = TRUE;
+        BYTE buf[65536]; DWORD rd; ok = TRUE;
         for (;;) {
             if (!ReadFile(f, buf, sizeof(buf), &rd, NULL)) { ok = FALSE; break; }
             if (!rd) break;
