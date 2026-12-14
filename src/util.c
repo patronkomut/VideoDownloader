@@ -1,5 +1,6 @@
 // VideoDownloader - yardımcılar, çizim, düğmeler, isim sorma penceresi
 #include "common.h"
+#include <shobjidl.h>
 
 int VdDrawText(HDC dc, LPCWSTR s, int n, LPRECT r, UINT f) {
     if (LangIsRtl() && s) {
@@ -510,16 +511,29 @@ BOOL UrlOk(const wchar_t *u) {
 }
 // Windows'un kendi programının tam yolu (İndirilenler klasörüne bırakılmış sahte bir "powershell.exe" çalışmasın)
 void WinExe(wchar_t *out, const wchar_t *rel) { wchar_t w[MAX_PATH]; GetWindowsDirectoryW(w, MAX_PATH); PathJoin(out, w, rel); }
-static void PsQuote(wchar_t *o, const wchar_t *s, int cap) {   // PowerShell tek tırnaklı metin: ' -> ''
-    int k = 0; for (; *s && k < cap - 2; s++) { if (*s == L'\'') o[k++] = L'\''; o[k++] = *s; } o[k] = 0;
-}
-// Zip açma için yedek PowerShell komutu (tar başarısız olursa)
-void PsUnzipCmd(wchar_t *cmd, int cap, const wchar_t *zip, const wchar_t *dir) {
-    wchar_t ps[MAX_PATH], z[MAX_PATH * 2], d[MAX_PATH * 2];
-    WinExe(ps, L"System32\\WindowsPowerShell\\v1.0\\powershell.exe");
-    PsQuote(z, zip, MAX_PATH * 2); PsQuote(d, dir, MAX_PATH * 2);
-    _snwprintf(cmd, cap, L"\"%ls\" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Expand-Archive -LiteralPath '%ls' -DestinationPath '%ls' -Force\"", ps, z, d);
-    cmd[cap - 1] = 0;
+// Zip açma yedeği (tar başarısız olursa): Windows Gezgini'nin kendi zip desteğiyle, bu sürecin içinde.
+// Eskiden gizli bir PowerShell penceresi ("-ExecutionPolicy Bypass") açılıyordu; Bitdefender gibi antivirüsler bunu
+// zararlı yazılım davranışı sayıp programı engelleyebiliyordu. Artık hiçbir yerde PowerShell çalıştırılmıyor.
+BOOL ShellUnzip(const wchar_t *zip, const wchar_t *dir) {
+    HRESULT ci = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    BOOL ok = FALSE; IShellItem *src = NULL, *dst = NULL, *it = NULL; IEnumShellItems *en = NULL; IFileOperation *op = NULL;
+    SHCreateDirectoryExW(NULL, dir, NULL);
+    if (SUCCEEDED(SHCreateItemFromParsingName(zip, NULL, &IID_IShellItem, (void **)&src)) &&
+        SUCCEEDED(SHCreateItemFromParsingName(dir, NULL, &IID_IShellItem, (void **)&dst)) &&
+        SUCCEEDED(src->lpVtbl->BindToHandler(src, NULL, &BHID_EnumItems, &IID_IEnumShellItems, (void **)&en)) &&
+        SUCCEEDED(CoCreateInstance(&CLSID_FileOperation, NULL, CLSCTX_ALL, &IID_IFileOperation, (void **)&op))) {
+        op->lpVtbl->SetOperationFlags(op, FOF_NO_UI | FOF_NOCONFIRMATION | FOF_NOERRORUI | FOF_SILENT | FOF_NOCONFIRMMKDIR);
+        int n = 0;
+        while (en->lpVtbl->Next(en, 1, &it, NULL) == S_OK) { if (SUCCEEDED(op->lpVtbl->CopyItem(op, it, dst, NULL, NULL))) n++; it->lpVtbl->Release(it); it = NULL; }
+        BOOL aborted = FALSE;
+        ok = n > 0 && SUCCEEDED(op->lpVtbl->PerformOperations(op)) && SUCCEEDED(op->lpVtbl->GetAnyOperationsAborted(op, &aborted)) && !aborted;
+    }
+    if (op) op->lpVtbl->Release(op);
+    if (en) en->lpVtbl->Release(en);
+    if (dst) dst->lpVtbl->Release(dst);
+    if (src) src->lpVtbl->Release(src);
+    if (SUCCEEDED(ci)) CoUninitialize();
+    return ok;
 }
 // Klasörü Gezgin'de aç / dosyayı Gezgin'de seçili göster (tam yol ile)
 void ExplorerOpen(const wchar_t *args) { wchar_t ex[MAX_PATH]; WinExe(ex, L"explorer.exe"); ShellExecuteW(NULL, L"open", ex, args, NULL, SW_SHOWNORMAL); }

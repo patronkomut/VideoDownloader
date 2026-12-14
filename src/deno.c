@@ -51,7 +51,7 @@ static DWORD WINAPI DenoThread(LPVOID a) {
     if (!ok || tot < (20 << 20)) goto out;
     { wchar_t sys[MAX_PATH], cmd[MAX_PATH * 3]; GetSystemDirectoryW(sys, MAX_PATH);
       wsprintfW(cmd, L"\"%s\\tar.exe\" -xf \"%s\" -C \"%s\"", sys, zip, dir); DenoRun(cmd, dir);
-      if (!DenoPath(exe)) { PsUnzipCmd(cmd, MAX_PATH * 3, zip, dir); DenoRun(cmd, dir); }
+      if (!DenoPath(exe)) ShellUnzip(zip, dir);
       DeleteFileW(zip); }
 #ifdef VD_TEST
     { char b[80]; snprintf(b, sizeof b, "DENO hazir=%d", DenoPath(exe)); TestLog(b); }

@@ -99,8 +99,7 @@ unzip:
     GetSystemDirectoryW(sys, MAX_PATH);
     wsprintfW(cmd, L"\"%s\\tar.exe\" -xf \"%s\" -C \"%s\"", sys, zip, g_tools);
     if (RunHidden(cmd, g_tools, 5 * 60 * 1000) != 0) {
-        PsUnzipCmd(cmd, (int)(sizeof(cmd) / sizeof(cmd[0])), zip, g_tools);
-        RunHidden(cmd, g_tools, 5 * 60 * 1000);
+        ShellUnzip(zip, g_tools);
     }
     DeleteFileW(zip);
     wchar_t a[MAX_PATH], b[MAX_PATH], c[MAX_PATH];

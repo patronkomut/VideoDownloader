@@ -103,14 +103,15 @@ BOOL UpdOwnPayload(const wchar_t *self, long long *off, long long *len) {
     return ok;
 }
 
-// yeni program (app.exe) + bu exe'nin araç paketi = yeni tam exe
-static BOOL Merge(const wchar_t *app, const wchar_t *self, long long off, long long len, const wchar_t *dst) {
-    HANDLE a = CreateFileW(app, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+// İndirilmiş yeni programın (dst, henüz ".indiriliyor" uzantılı) sonuna bu exe'nin araç paketini ekle = yeni tam exe.
+// Eskiden yeni program önce Temp klasörüne "vd_yeni_app.exe" olarak iniyordu; Temp'e exe bırakıp sonra çalıştırmak
+// antivirüslerin (Bitdefender vb.) zararlı yazılım sezgilerinden biri olduğu için artık Temp'e hiç exe yazılmıyor.
+static BOOL AppendPayload(const wchar_t *dst, const wchar_t *self, long long off, long long len) {
     HANDLE s = CreateFileW(self, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
-    HANDLE o = CreateFileW(dst, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    BOOL ok = a != INVALID_HANDLE_VALUE && s != INVALID_HANDLE_VALUE && o != INVALID_HANDLE_VALUE;
+    HANDLE o = CreateFileW(dst, GENERIC_WRITE, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    BOOL ok = s != INVALID_HANDLE_VALUE && o != INVALID_HANDLE_VALUE;
     static BYTE buf[1 << 20]; DWORD rd, w; unsigned long long appLen = 0;
-    if (ok) { while (ReadFile(a, buf, sizeof(buf), &rd, NULL) && rd) { if (!WriteFile(o, buf, rd, &w, NULL) || w != rd) { ok = FALSE; break; } appLen += rd; } }
+    if (ok) { LARGE_INTEGER sz, z; z.QuadPart = 0; ok = GetFileSizeEx(o, &sz) && sz.QuadPart > 0 && SetFilePointerEx(o, z, NULL, FILE_END); appLen = (unsigned long long)sz.QuadPart; }
     if (ok) {
         LARGE_INTEGER p; p.QuadPart = off; SetFilePointerEx(s, p, NULL, FILE_BEGIN);
         long long left = len;
@@ -121,7 +122,6 @@ static BOOL Merge(const wchar_t *app, const wchar_t *self, long long off, long l
         }
     }
     if (ok) { BYTE tr[16]; memcpy(tr, &appLen, 8); memcpy(tr + 8, U_MAGIC, 8); ok = WriteFile(o, tr, 16, &w, NULL) && w == 16; }
-    if (a != INVALID_HANDLE_VALUE) CloseHandle(a);
     if (s != INVALID_HANDLE_VALUE) CloseHandle(s);
     if (o != INVALID_HANDLE_VALUE) CloseHandle(o);
     if (!ok) DeleteFileW(dst);
@@ -139,8 +139,8 @@ static DWORD WINAPI UpdThread(LPVOID a) {
     if (!U_manual) Sleep(60000);   // açılışı yavaşlatmasın
     U_err[0] = 0; U_newVer[0] = 0; U_note[0] = 0; U_ready[0] = 0;
     int result = 0;   // 0 güncel, 1 hazır, 2 hata
-    wchar_t tmp[MAX_PATH], man[MAX_PATH], app[MAX_PATH], self[MAX_PATH], dir[MAX_PATH];
-    GetTempPathW(MAX_PATH, tmp); PathJoin(man, tmp, L"vd_surum.txt"); PathJoin(app, tmp, L"vd_yeni_app.exe");
+    wchar_t tmp[MAX_PATH], man[MAX_PATH], self[MAX_PATH], dir[MAX_PATH];
+    GetTempPathW(MAX_PATH, tmp); PathJoin(man, tmp, L"vd_surum.txt");
     GetModuleFileNameW(NULL, self, MAX_PATH); lstrcpynW(dir, self, MAX_PATH); { wchar_t *b = wcsrchr(dir, L'\\'); if (b) *b = 0; }
     if (!UFetch(L"surum.txt", man, 64 * 1024)) { lstrcpyW(U_err, TR(L"Güncelleme bilgisine ulaşılamadı (internet bağlantısını kontrol et).")); result = 2; goto done; }
     {
@@ -178,13 +178,12 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         PathJoin(dst, dir, nm); wsprintfW(part, L"%s.indiriliyor", dst);
         long long off = 0, len = 0; BOOL own = UpdOwnPayload(self, &off, &len);
         if (own && pkSize > 0 && len == pkSize && appSize > 0 && appSize < (32LL << 20)) {
-            // yalnız program değişti: 2 MB indir, bu bilgisayardaki araç paketiyle birleştir
+            // yalnız program değişti: 2 MB'ı doğrudan programın klasörüne indir, bu bilgisayardaki araç paketini sonuna ekle
             char sh[65];
-            if (!UFetch(L"app.exe", app, appSize) || FSize64(app) != appSize || !Sha256File(app, sh) || _stricmp(sh, appSha) || !LooksLikeExe(app)) {
-                DeleteFileW(app); lstrcpyW(U_err, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek.")); result = 2; goto done;
+            if (!UFetch(L"app.exe", part, appSize) || FSize64(part) != appSize || !Sha256File(part, sh) || _stricmp(sh, appSha) || !LooksLikeExe(part)) {
+                DeleteFileW(part); lstrcpyW(U_err, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek.")); result = 2; goto done;
             }
-            if (!Merge(app, self, off, len, part)) { DeleteFileW(app); lstrcpyW(U_err, TR(L"Yeni sürüm diske yazılamadı (klasör yazmaya kapalı ya da disk dolu olabilir).")); result = 2; goto done; }
-            DeleteFileW(app);
+            if (!AppendPayload(part, self, off, len)) { lstrcpyW(U_err, TR(L"Yeni sürüm diske yazılamadı (klasör yazmaya kapalı ya da disk dolu olabilir).")); result = 2; goto done; }
         } else if (fullSize > 0) {
             // araç paketi de değişti ve tam dosya yayında: tam dosya
             char sh[65];

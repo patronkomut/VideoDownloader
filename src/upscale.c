@@ -115,8 +115,7 @@ static BOOL Install(void) {
     wsprintfW(cmd, L"\"%s\\tar.exe\" -xf \"%s\" -C \"%s\"", sys, zip, dir);
     Run(cmd, dir, NULL, 0);
     if (!EsrExe(exe)) {
-        PsUnzipCmd(cmd, MAX_PATH * 3, zip, dir);
-        Run(cmd, dir, NULL, 0);
+        ShellUnzip(zip, dir);
     }
     DeleteFileW(zip);
     if (!EsrExe(exe)) { lstrcpyW(U_err, TR(L"Yapay zeka modeli indirildi ama açılamadı.")); return FALSE; }

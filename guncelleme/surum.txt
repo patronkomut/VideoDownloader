@@ -1,6 +1,6 @@
-surum 6.2.2
-app 3400704 1d14fdeebdf78c57f88a90cc83de28217d87466dd9bba795cb8633dadb936dec
+surum 6.2.3
+app 3400192 a4ca8828ddccc20e2e3e4bd780edb9ce668c3fb8260f7cf6872d5e5612b72807
 paket 146656595
 tam 0 -
-not Windows'un Akıllı Uygulama Denetimi bir aracı engellediğinde artık "Bozuk Görüntü" penceresi çıkmaz; program durumu Türkçe açıklar ve ayarı tek tıkla açar.
-not-en When Windows Smart App Control blocks a tool, the "Bad Image" error box no longer appears; the program explains what happened and opens the setting in one click.
+not Antivirüs uyumu: program artık gizli PowerShell çalıştırmıyor ve güncellemeyi Temp klasörüne exe olarak indirmiyor. Bitdefender gibi antivirüslerin programı yanlışlıkla engelleme ihtimali azaldı.
+not-en Antivirus compatibility: the program no longer runs hidden PowerShell and no longer downloads updates as an exe into the Temp folder, so antivirus tools such as Bitdefender are less likely to block it by mistake.

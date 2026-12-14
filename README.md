@@ -10,6 +10,10 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.3
+
+- Antivirus-friendlier: the program never starts PowerShell any more (ZIP files are extracted with Windows' own ZIP support), and updates download directly next to the program instead of into the Temp folder. The file properties now show the publisher and the project page.
+
 ## 6.2.2
 
 - If Windows Smart App Control blocks one of the bundled open-source tools (they are not digitally signed), Windows no longer shows a "Bad Image" error box. The program explains what happened and can open **Windows Security > App & browser control > Smart App Control settings** for you.

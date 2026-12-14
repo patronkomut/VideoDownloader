@@ -120,9 +120,7 @@ static DWORD WINAPI ProThread(LPVOID a) {
         if (started) { WaitForSingleObject(pi.hProcess, 10 * 60 * 1000); CloseHandle(pi.hProcess); CloseHandle(pi.hThread); }
         wchar_t exe[MAX_PATH];
         if (!started || !FindExe(dir, exe, 2)) {
-            // yedek: PowerShell Expand-Archive
-            PsUnzipCmd(cmd, (int)(sizeof(cmd) / sizeof(cmd[0])), zip, dir);
-            if (CreateProcessW(NULL, cmd, NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, dir, &si, &pi)) { WaitForSingleObject(pi.hProcess, 10 * 60 * 1000); CloseHandle(pi.hProcess); CloseHandle(pi.hThread); }
+            ShellUnzip(zip, dir);   // yedek: Windows Gezgini zip desteği (PowerShell yok)
         }
         DeleteFileW(zip);
         if (!FindExe(dir, exe, 2)) lstrcpyW(P_err, TR(L"Shotcut indirildi ama açılamadı."));

@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.2.2"
+#define APP_VERSION L"6.2.3"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -95,7 +95,7 @@ wchar_t *FromUtf8(const char *s);
 DWORD RunHidden(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs);
 BOOL UrlOk(const wchar_t *u);
 void WinExe(wchar_t *out, const wchar_t *rel);
-void PsUnzipCmd(wchar_t *cmd, int cap, const wchar_t *zip, const wchar_t *dir);
+BOOL ShellUnzip(const wchar_t *zip, const wchar_t *dir);
 void ExplorerOpen(const wchar_t *args);
 void VdBackgroundThread(DWORD childPrio);
 char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs);
