@@ -1,5 +1,7 @@
 # VideoDownloader
 
+[![VideoDownloader.exe downloads across all GitHub releases](https://img.shields.io/github/downloads/patronkomut/VideoDownloader/VideoDownloader.exe/total?label=EXE%20downloads&color=16803c)](https://github.com/patronkomut/VideoDownloader/releases)
+
 **A free, portable all-in-one video app for Windows.** Download, record, edit and watch videos in one program. There is no installer: a single `.exe` file and nothing else.
 
 | Download | Record | Edit | Watch |
@@ -49,7 +51,9 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ## Download and first start
 
-**[⬇ Download VideoDownloader.exe](https://github.com/patronkomut/VideoDownloader/raw/main/VideoDownloader.exe)** (about 3 MB)
+**[⬇ Download VideoDownloader.exe](https://github.com/patronkomut/VideoDownloader/releases/latest/download/VideoDownloader.exe)** (about 3 MB)
+
+The counter tracks downloads of `VideoDownloader.exe` from GitHub Releases starting with v6.2.3. Repeat downloads count. Earlier direct downloads and in-app updates are excluded.
 
 1. Download the file and double-click it. Nothing is installed.
 2. On first start the program downloads its video tools once (about 140 MB: yt-dlp, FFmpeg, mpv). Progress is shown in the status bar at the bottom of the window. Later starts are instant.
