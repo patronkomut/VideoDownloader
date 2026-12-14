@@ -1,3 +1,6 @@
-ca02312 O \"Controle Inteligente de Aplicativos\" do Windows bloqueou uma das ferramentas de código aberto que este programa usa. Os arquivos não estão danificados: essas ferramentas não têm assinatura digital, por isso o Windows não as reconhece. Por isso, o download, a reprodução ou a gravação podem não funcionar.\n\nPara corrigir: Segurança do Windows > Controle de aplicativos e do navegador > Configurações do Controle Inteligente de Aplicativos > Desativado.\n\nAbrir essa configuração agora?
+ca02312 O Windows bloqueou um componente. Mantenha a proteção ativada. Confira o nome do arquivo e o código de erro na Segurança do Windows.
 890cce1 O Controle Inteligente de Aplicativos do Windows bloqueou o baixador.
 f4faf67 O baixador fechou inesperadamente (código 0x%08X).
+a713c24	Baixar o VideoDownloader %ls do GitHub e preparar a instalação?
+eab0712	Verificar e instalar atualizações do yt-dlp
+eab0713	yt-dlp está atualizado.

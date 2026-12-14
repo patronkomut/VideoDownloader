@@ -1,3 +1,6 @@
-ca02312 Windows \"Smart App Control\" blocked one of the open-source tools this program uses. The files are not damaged: these tools are not digitally signed, so Windows does not recognize them. Because of this, downloading, playback or recording may not work.\n\nTo fix it: Windows Security > App & browser control > Smart App Control settings > Off.\n\nOpen this setting now?
+ca02312 Windows blocked a component. Keep protection enabled. Check Windows Security for the file name and error code.
 890cce1 Windows Smart App Control blocked the downloader.
 f4faf67 The downloader closed unexpectedly (code 0x%08X).
+a713c24	Download VideoDownloader %ls from GitHub and prepare it for installation?
+eab0712	Check for and install yt-dlp updates
+eab0713	yt-dlp is up to date.

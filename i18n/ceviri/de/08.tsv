@@ -1,3 +1,6 @@
-ca02312 Die \"Intelligente App-Steuerung\" von Windows hat eines der Open-Source-Tools blockiert, die dieses Programm nutzt. Die Dateien sind nicht beschädigt: Diese Tools sind nicht digital signiert, deshalb erkennt Windows sie nicht. Darum funktionieren Download, Wiedergabe oder Aufnahme eventuell nicht.\n\nSo behebst du es: Windows-Sicherheit > App- & Browsersteuerung > Einstellungen für intelligente App-Steuerung > Aus.\n\nSoll ich diese Einstellung jetzt öffnen?
+ca02312 Windows hat eine Komponente blockiert. Lassen Sie den Schutz aktiviert. Prüfen Sie Dateinamen und Fehlercode in Windows-Sicherheit.
 890cce1 Die intelligente App-Steuerung von Windows hat den Downloader blockiert.
 f4faf67 Der Downloader wurde unerwartet beendet (Code 0x%08X).
+a713c24	VideoDownloader %ls von GitHub herunterladen und zur Installation vorbereiten?
+eab0712	yt-dlp-Updates suchen und installieren
+eab0713	yt-dlp ist aktuell.

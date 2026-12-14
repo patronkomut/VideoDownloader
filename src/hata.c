@@ -511,8 +511,7 @@ static volatile LONG H_sacShown = 0;
 BOOL SacEngel(DWORD hata, DWORD cikis) { return hata == 4551 || cikis == 0xC0E90002u; }
 void SacGoster(void) {
     if (InterlockedExchange(&H_sacShown, 1)) return;   // oturumda bir kez
-    if (Msg(NULL, TR(L"Windows'un \"Akıllı Uygulama Denetimi\" özelliği, programın kullandığı açık kaynak araçlardan birini engelledi. Dosyalar bozuk değil: bu araçlar dijital imzalı olmadığı için Windows onları tanımıyor. Bu yüzden indirme, oynatma ya da kayıt çalışmayabilir.\n\nDüzeltmek için: Windows Güvenliği > Uygulama ve tarayıcı denetimi > Akıllı Uygulama Denetimi ayarları > Kapalı.\n\nBu ayarı şimdi açayım mı?"), MB_YESNO | MB_ICONWARNING) == IDYES)
-        ShellExecuteW(NULL, L"open", L"windowsdefender://smartapp/", NULL, NULL, SW_SHOWNORMAL);
+    Msg(NULL, TR(L"Windows bir bileşeni engelledi. Korumayı açık tut. Windows Güvenliği’nde bildirilen dosyayı ve hata kodunu kontrol et."), MB_ICONWARNING);
 }
 void SacKontrol(DWORD hata, DWORD cikis) {
     if (!SacEngel(hata, cikis) || H_sacShown) return;

@@ -1,3 +1,6 @@
-ca02312 El \"Control inteligente de aplicaciones\" de Windows bloqueó una de las herramientas de código abierto que usa este programa. Los archivos no están dañados: estas herramientas no tienen firma digital, por eso Windows no las reconoce. Por esto, la descarga, la reproducción o la grabación pueden no funcionar.\n\nPara solucionarlo: Seguridad de Windows > Control de aplicaciones y navegador > Configuración de Control inteligente de aplicaciones > Desactivado.\n\n¿Abro este ajuste ahora?
+ca02312 Windows bloqueó un componente. Mantén la protección activada. Consulta el nombre del archivo y el código de error en Seguridad de Windows.
 890cce1 El Control inteligente de aplicaciones de Windows bloqueó el descargador.
 f4faf67 El descargador se cerró inesperadamente (código 0x%08X).
+a713c24	¿Descargar VideoDownloader %ls de GitHub y preparar la instalación?
+eab0712	Buscar e instalar actualizaciones de yt-dlp
+eab0713	yt-dlp está actualizado.

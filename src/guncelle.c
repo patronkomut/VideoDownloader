@@ -1,9 +1,7 @@
 // VideoDownloader - program içi güncelleme
 // Yayın yeri: GitHub deposundaki guncelleme/ klasörü. Orada "surum.txt" (sürüm bilgisi), "app.exe" (yalnız program, ~2 MB) ve
 // gerekirse "VideoDownloader.exe" (tam paket) durur.
-// Araç paketi (ffmpeg, yt-dlp, mpv... ~147 MB) değişmediyse yalnızca 2 MB'lık program indirilir ve bilgisayardaki
-// paketle birleştirilir; değiştiyse tam dosya indirilir. Yeni sürüm eskisinin yanına "VideoDownloader X.exe" olarak yazılır,
-// program yeniden başlayınca eskisi Geri Dönüşüm Kutusu'na gider.
+// Güncellemeyi doğrulandığı haliyle sakla. Araçlar ayrı paket olarak yönetilir.
 //
 // surum.txt biçimi (UTF-8, satır satır):
 //   surum 5.9.9
@@ -79,7 +77,11 @@ static BOOL Sha256File(const wchar_t *p, char out[65]) {
     if (f == INVALID_HANDLE_VALUE) return FALSE;
     if (CryptAcquireContextW(&prov, NULL, NULL, PROV_RSA_AES, CRYPT_VERIFYCONTEXT) && CryptCreateHash(prov, CALG_SHA_256, 0, 0, &h)) {
         static BYTE buf[1 << 20]; DWORD rd; ok = TRUE;
-        while (ReadFile(f, buf, sizeof(buf), &rd, NULL) && rd) if (!CryptHashData(h, buf, rd, 0)) { ok = FALSE; break; }
+        for (;;) {
+            if (!ReadFile(f, buf, sizeof(buf), &rd, NULL)) { ok = FALSE; break; }
+            if (!rd) break;
+            if (!CryptHashData(h, buf, rd, 0)) { ok = FALSE; break; }
+        }
         BYTE d[32]; DWORD dl = 32;
         if (ok && CryptGetHashParam(h, HP_HASHVAL, d, &dl, 0) && dl == 32) { for (int i = 0; i < 32; i++) sprintf(out + i * 2, "%02x", d[i]); }
         else ok = FALSE;
@@ -103,40 +105,29 @@ BOOL UpdOwnPayload(const wchar_t *self, long long *off, long long *len) {
     return ok;
 }
 
-// İndirilmiş yeni programın (dst, henüz ".indiriliyor" uzantılı) sonuna bu exe'nin araç paketini ekle = yeni tam exe.
-// Eskiden yeni program önce Temp klasörüne "vd_yeni_app.exe" olarak iniyordu; Temp'e exe bırakıp sonra çalıştırmak
-// antivirüslerin (Bitdefender vb.) zararlı yazılım sezgilerinden biri olduğu için artık Temp'e hiç exe yazılmıyor.
-static BOOL AppendPayload(const wchar_t *dst, const wchar_t *self, long long off, long long len) {
-    HANDLE s = CreateFileW(self, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
-    HANDLE o = CreateFileW(dst, GENERIC_WRITE, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
-    BOOL ok = s != INVALID_HANDLE_VALUE && o != INVALID_HANDLE_VALUE;
-    static BYTE buf[1 << 20]; DWORD rd, w; unsigned long long appLen = 0;
-    if (ok) { LARGE_INTEGER sz, z; z.QuadPart = 0; ok = GetFileSizeEx(o, &sz) && sz.QuadPart > 0 && SetFilePointerEx(o, z, NULL, FILE_END); appLen = (unsigned long long)sz.QuadPart; }
-    if (ok) {
-        LARGE_INTEGER p; p.QuadPart = off; SetFilePointerEx(s, p, NULL, FILE_BEGIN);
-        long long left = len;
-        while (left > 0) {
-            DWORD want = left > (long long)sizeof(buf) ? (DWORD)sizeof(buf) : (DWORD)left;
-            if (!ReadFile(s, buf, want, &rd, NULL) || rd != want || !WriteFile(o, buf, rd, &w, NULL) || w != rd) { ok = FALSE; break; }
-            left -= rd;
-        }
-    }
-    if (ok) { BYTE tr[16]; memcpy(tr, &appLen, 8); memcpy(tr + 8, U_MAGIC, 8); ok = WriteFile(o, tr, 16, &w, NULL) && w == 16; }
-    if (s != INVALID_HANDLE_VALUE) CloseHandle(s);
-    if (o != INVALID_HANDLE_VALUE) CloseHandle(o);
-    if (!ok) DeleteFileW(dst);
-    return ok;
-}
-
 static BOOL LooksLikeExe(const wchar_t *p) {
     HANDLE f = CreateFileW(p, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL); if (f == INVALID_HANDLE_VALUE) return FALSE;
     char mz[2] = { 0 }; DWORD rd = 0; ReadFile(f, mz, 2, &rd, NULL); CloseHandle(f); return rd == 2 && mz[0] == 'M' && mz[1] == 'Z';
 }
 
+BOOL UpdConsent(BOOL manual) {
+    wchar_t question[512];
+    _snwprintf(question, 511, TR(L"VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın mı?"), U_newVer);
+    question[511] = 0;
+    if (!manual && (g_updating || RecBusy() || DlActiveCount() || EdBusy() || !IsWindowVisible(g_hwnd) || IsIconic(g_hwnd))) {
+        SetStatusText(question);
+        return FALSE;
+    }
+    return Msg(NULL, question, MB_YESNO | MB_DEFBUTTON2 | MB_ICONQUESTION) == IDYES;
+}
+
 static DWORD WINAPI UpdThread(LPVOID a) {
     (void)a;
     VdBackgroundThread(BELOW_NORMAL_PRIORITY_CLASS);
-    if (!U_manual) Sleep(60000);   // açılışı yavaşlatmasın
+    if (!U_manual) {
+        Sleep(60000);
+        if (!GetSettingInt(L"OtoGuncelle", 1)) { InterlockedExchange(&U_busy, 0); return 0; }
+    }
     U_err[0] = 0; U_newVer[0] = 0; U_note[0] = 0; U_ready[0] = 0;
     int result = 0;   // 0 güncel, 1 hazır, 2 hata
     wchar_t tmp[MAX_PATH], man[MAX_PATH], self[MAX_PATH], dir[MAX_PATH];
@@ -147,14 +138,12 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         char txt[64 * 1024 + 1]; DWORD rd = 0; HANDLE f = CreateFileW(man, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
         if (f == INVALID_HANDLE_VALUE) { result = 2; goto done; }
         ReadFile(f, txt, 64 * 1024, &rd, NULL); txt[rd] = 0; CloseHandle(f); DeleteFileW(man);
-        char ver[32] = "", appSha[80] = "", fullSha[80] = "", note[600] = "", noteL[600] = "", noteEn[600] = ""; long long appSize = 0, pkSize = 0, fullSize = 0;
+        char ver[32] = "", appSha[80] = "", note[600] = "", noteL[600] = "", noteEn[600] = ""; long long appSize = 0;
         for (char *q = txt; *q; ) {
             char *e = strchr(q, '\n'); if (e) *e = 0;
             size_t n = strlen(q); if (n && q[n - 1] == '\r') q[n - 1] = 0;
             if (!strncmp(q, "surum ", 6)) lstrcpynA(ver, q + 6, 32);
             else if (!strncmp(q, "app ", 4)) sscanf(q + 4, "%lld %64s", &appSize, appSha);
-            else if (!strncmp(q, "paket ", 6)) pkSize = _atoi64(q + 6);
-            else if (!strncmp(q, "tam ", 4)) sscanf(q + 4, "%lld %64s", &fullSize, fullSha);
             else if (!strncmp(q, "not ", 4)) lstrcpynA(note, q + 4, 600);
             else if (!strncmp(q, "not-", 4)) {   // "not-de ..." gibi dile özel açıklama; yoksa Türkçe dışındaki dillerde "not-en"
                 const char *sp = strchr(q + 4, ' ');
@@ -173,32 +162,27 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         MultiByteToWideChar(CP_UTF8, 0, note, -1, U_note, 400);
         for (wchar_t *c = U_newVer; *c; c++) if (!((*c >= L'0' && *c <= L'9') || *c == L'.')) { *c = 0; break; }
         if (!U_newVer[0] || VerNum(U_newVer) <= VerNum(APP_VERSION)) { result = 0; goto done; }
+        if (appSize <= 0 || appSize >= (32LL << 20) || strlen(appSha) != 64 ||
+            strspn(appSha, "0123456789abcdefABCDEF") != 64) { result = 2; goto done; }
+        if (!SendMessageW(g_hwnd, WM_UPD_CONSENT, U_manual, 0)) {
+            result = 3; goto done;
+        }
         wchar_t nm[64], dst[MAX_PATH], part[MAX_PATH + 16];
         _snwprintf(nm, 63, L"VideoDownloader %ls.exe", U_newVer); nm[63] = 0;
+        if (wcslen(dir) + wcslen(nm) + 14 >= MAX_PATH) { result = 2; goto done; }
         PathJoin(dst, dir, nm); wsprintfW(part, L"%s.indiriliyor", dst);
-        long long off = 0, len = 0; BOOL own = UpdOwnPayload(self, &off, &len);
-        if (own && pkSize > 0 && len == pkSize && appSize > 0 && appSize < (32LL << 20)) {
-            // yalnız program değişti: 2 MB'ı doğrudan programın klasörüne indir, bu bilgisayardaki araç paketini sonuna ekle
-            char sh[65];
-            if (!UFetch(L"app.exe", part, appSize) || FSize64(part) != appSize || !Sha256File(part, sh) || _stricmp(sh, appSha) || !LooksLikeExe(part)) {
-                DeleteFileW(part); lstrcpyW(U_err, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek.")); result = 2; goto done;
-            }
-            if (!AppendPayload(part, self, off, len)) { lstrcpyW(U_err, TR(L"Yeni sürüm diske yazılamadı (klasör yazmaya kapalı ya da disk dolu olabilir).")); result = 2; goto done; }
-        } else if (fullSize > 0) {
-            // araç paketi de değişti ve tam dosya yayında: tam dosya
-            char sh[65];
-            if (fullSize > (1LL << 30) || !UFetch(L"VideoDownloader.exe", part, fullSize) || FSize64(part) != fullSize || !Sha256File(part, sh) || _stricmp(sh, fullSha) || !LooksLikeExe(part)) {
-                DeleteFileW(part); lstrcpyW(U_err, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek.")); result = 2; goto done;
-            }
-        } else {
-            // küçük program: araç paketi içinde yok, gerekirse ilk açılışta GitHub'dan iner (aynı paketse zaten bilgisayarda)
-            char sh[65];
-            if (appSize <= 0 || appSize >= (32LL << 20) || !UFetch(L"app.exe", part, appSize) || FSize64(part) != appSize || !Sha256File(part, sh) || _stricmp(sh, appSha) || !LooksLikeExe(part)) {
-                DeleteFileW(part); lstrcpyW(U_err, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek.")); result = 2; goto done;
-            }
+        char sh[65];
+        if (!UFetch(L"app.exe", part, appSize) || FSize64(part) != appSize ||
+            !Sha256File(part, sh) || _stricmp(sh, appSha) || !LooksLikeExe(part)) {
+            DeleteFileW(part);
+            lstrcpyW(U_err, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek."));
+            result = 2; goto done;
         }
         if (!MoveFileExW(part, dst, MOVEFILE_REPLACE_EXISTING)) { DeleteFileW(part); lstrcpyW(U_err, TR(L"Yeni sürüm diske yazılamadı.")); result = 2; goto done; }
         lstrcpynW(U_ready, dst, MAX_PATH);
+        wchar_t digest[65];
+        MultiByteToWideChar(CP_UTF8, 0, sh, -1, digest, 65);
+        SaveSetting(L"GuncellemeSHA256", digest);
         SaveSetting(L"GuncellemeHazir", dst); SaveSettingInt(L"GuncellemeSurum", VerNum(U_newVer)); SaveSettingInt(L"GuncellemeDeneme", 0);
         result = 1;
     }
@@ -231,12 +215,35 @@ void UpdCheck(BOOL manual) {
     HANDLE t = CreateThread(NULL, 0, UpdThread, NULL, 0, NULL); if (t) CloseHandle(t); else InterlockedExchange(&U_busy, 0);
 }
 
+// İndirme ile daha sonraki başlatma arasında silinen veya değişen dosyaları reddet.
+static BOOL PendingIntact(const wchar_t *path) {
+    wchar_t expected[66], actual[65];
+    char hash[65];
+    if (GetPrivateProfileStringW(L"Ayarlar", L"GuncellemeSHA256", L"", expected, 66, g_ini) == 64 &&
+        Sha256File(path, hash) && MultiByteToWideChar(CP_UTF8, 0, hash, -1, actual, 65) &&
+        !_wcsicmp(expected, actual)) return TRUE;
+    SaveSetting(L"GuncellemeHazir", NULL);
+    Msg(NULL, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek."), MB_ICONWARNING);
+    return FALSE;
+}
+
+static BOOL UpdateBlocked(DWORD error) {
+    if (!SacEngel(error, 0) && error != ERROR_VIRUS_INFECTED &&
+        error != ERROR_VIRUS_DELETED && error != ERROR_ACCESS_DISABLED_BY_POLICY) return FALSE;
+    SaveSetting(L"GuncellemeHazir", NULL);
+    SacGoster();
+    return TRUE;
+}
+
 // Yeni sürümü başlat, bu programı kapat
 static void UpdRestart(const wchar_t *exe) {
+    if (!PendingIntact(exe)) return;
     wchar_t self[MAX_PATH], cmd[MAX_PATH * 2 + 40]; GetModuleFileNameW(NULL, self, MAX_PATH);
     _snwprintf(cmd, MAX_PATH * 2 + 39, L"\"%ls\" --guncellendi \"%ls\"", exe, self); cmd[MAX_PATH * 2 + 39] = 0;
     STARTUPINFOW si = { sizeof(si) }; PROCESS_INFORMATION pi;
-    if (!CreateProcessW(exe, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) { Msg(NULL, TR(L"Yeni sürüm başlatılamadı. Program bir dahaki açılışta tekrar dener."), MB_ICONWARNING); return; }
+    if (!CreateProcessW(exe, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
+        if (UpdateBlocked(GetLastError())) return;
+        Msg(NULL, TR(L"Yeni sürüm başlatılamadı. Program bir dahaki açılışta tekrar dener."), MB_ICONWARNING); return; }
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     PostMessageW(g_hwnd, WM_CLOSE, 0, 0);
 }
@@ -246,10 +253,11 @@ void UpdTestRestart(void) { if (U_ready[0]) UpdRestart(U_ready); }
 
 void UpdOnMsg(WPARAM w, LPARAM l) {
     int result = (int)w; BOOL manual = (BOOL)l;
+    if (result == 3) { if (manual) SetStatusText(APP_NAME); return; }
     if (result == 0) { if (manual) { wchar_t t[256]; wsprintfW(t, TR(L"Program güncel (sürüm %s)."), APP_VERSION); SetStatusText(t); Msg(NULL, t, MB_ICONINFORMATION); } return; }
     if (result == 2) { if (manual) Msg(NULL, U_err[0] ? U_err : TR(L"Güncelleme denetlenemedi."), MB_ICONWARNING); return; }
     wchar_t t[700];
-    BOOL busy = RecBusy() || DlActiveCount() > 0 || EdBusy();
+    BOOL busy = g_updating || RecBusy() || DlActiveCount() > 0 || EdBusy();
     if (busy && !manual) {
         _snwprintf(t, 699, TR(L"VideoDownloader %ls hazır. Programı bir dahaki açışında yeni sürüm açılacak."), U_newVer); t[699] = 0;
         SetStatusText(t); return;
@@ -260,7 +268,7 @@ void UpdOnMsg(WPARAM w, LPARAM l) {
     _snwprintf(t, 699, TR(L"VideoDownloader'ın yeni sürümü hazır: %ls\n\n%ls%lsŞimdi yeniden başlatılıp yeni sürüme geçilsin mi?\n(Hayır dersen bir dahaki açılışta geçilir.)"),
                U_newVer, U_note, U_note[0] ? L"\n\n" : L""); t[699] = 0;
     if (Msg(NULL, t, MB_YESNO | MB_ICONINFORMATION) == IDYES) {
-        if (RecBusy() || DlActiveCount() > 0 || EdBusy()) { Msg(NULL, TR(L"Önce kaydı, indirmeleri ya da dışa aktarmayı bitir; sonra programı kapatıp açman yeterli."), MB_ICONINFORMATION); return; }
+        if (g_updating || RecBusy() || DlActiveCount() > 0 || EdBusy()) { Msg(NULL, TR(L"Önce kaydı, indirmeleri ya da dışa aktarmayı bitir; sonra programı kapatıp açman yeterli."), MB_ICONINFORMATION); return; }
         UpdRestart(U_ready);
     }
 }
@@ -284,10 +292,14 @@ BOOL UpdSwitchPending(void) {
     if (!lstrcmpiW(p, self) || !FileExists(p) || GetSettingInt(L"GuncellemeSurum", 0) <= VerNum(APP_VERSION) || tries >= 2) {
         SaveSetting(L"GuncellemeHazir", NULL); return FALSE;
     }
+    if (!PendingIntact(p)) return FALSE;
     SaveSettingInt(L"GuncellemeDeneme", tries + 1);   // yeni sürüm açılamıyorsa sonsuza dek denemesin
     wchar_t cmd[MAX_PATH * 2 + 40]; _snwprintf(cmd, MAX_PATH * 2 + 39, L"\"%ls\" --guncellendi \"%ls\"", p, self); cmd[MAX_PATH * 2 + 39] = 0;
     STARTUPINFOW si = { sizeof(si) }; PROCESS_INFORMATION pi;
-    if (!CreateProcessW(p, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) return FALSE;
+    if (!CreateProcessW(p, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
+        UpdateBlocked(GetLastError());
+        return FALSE;
+    }
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return TRUE;
 }

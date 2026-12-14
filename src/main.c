@@ -109,7 +109,7 @@ unzip:
 static DWORD WINAPI CleanOldVersions(LPVOID p);
 static DWORD WINAPI PrepareThread(LPVOID p) {
     (void)p;
-    wchar_t marker[MAX_PATH], ytdlp[MAX_PATH], cmd[1024];
+    wchar_t marker[MAX_PATH], ytdlp[MAX_PATH];
     PathJoin(marker, g_tools, L"hazir.txt");
     PathJoin(ytdlp, g_tools, L"yt-dlp.exe");
     BOOL ok = TRUE;
@@ -122,19 +122,17 @@ static DWORD WINAPI PrepareThread(LPVOID p) {
 #ifndef VD_TEST
     if (ok) CleanOldVersions(NULL);   // test derlemesi kullanıcının kendi sürümünün araç klasörünü silmesin
 #endif
-    // yt-dlp güncellemesi: her açılışta değil, günde en fazla bir kez ve program açıldıktan biraz sonra.
-    // (yt-dlp her çalıştığında onlarca MB dosyayı Temp'e açıyor; açılışta bilgisayarın anlık donmasının bir sebebi buydu.)
-    FILETIME ft; GetSystemTimeAsFileTime(&ft);
-    int today = (int)((((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime) / 864000000000ULL);
-    if (ok && GetSettingInt(L"YtdlpGuncellemeGunu", 0) != today) {
-        Sleep(20000);                                            // açılış bitsin
-        if (!g_njobs && Online()) {                              // indirme sürüyorsa yt-dlp kullanımda: sonraki açılışa kalsın
-            g_updating = TRUE;
-            wsprintfW(cmd, L"\"%s\" -U", ytdlp);
-            if (RunHidden(cmd, g_tools, 60 * 1000) == 0) SaveSettingInt(L"YtdlpGuncellemeGunu", today);
-            g_updating = FALSE;
-        }
-    }
+    return 0;
+}
+
+static DWORD WINAPI YtUpdateThread(LPVOID arg) {
+    (void)arg;
+    wchar_t exe[MAX_PATH], cmd[MAX_PATH + 16];
+    PathJoin(exe, g_tools, L"yt-dlp.exe");
+    wsprintfW(cmd, L"\"%s\" -U", exe);
+    DWORD result = RunHidden(cmd, g_tools, 60000);
+    g_updating = FALSE;
+    PostMessageW(g_hwnd, WM_YT_RESULT, result, 0);
     return 0;
 }
 
@@ -395,6 +393,18 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_APP_PRO: ProOnMsg(w, l); return 0;
     case WM_APP_UPS: UpsOnMsg(w, l); return 0;
     case WM_APP_SUB: EdSubOnMsg(w, l); return 0;
+    case WM_YT_REQUEST: {
+        if (!g_ready || g_updating || DlActiveCount()) return 0;
+        g_updating = TRUE;
+        HANDLE worker = CreateThread(NULL, 0, YtUpdateThread, NULL, 0, NULL);
+        if (worker) { CloseHandle(worker); SetStatusText(TR(L"İndirici güncelleniyor...")); }
+        else { g_updating = FALSE; SetStatusText(TR(L"Güncelleme denetlenemedi.")); }
+        return 0;
+    }
+    case WM_YT_RESULT:
+        SetStatusText(w == 0 ? TR(L"yt-dlp güncel.") : TR(L"Güncelleme denetlenemedi."));
+        return 0;
+    case WM_UPD_CONSENT: return UpdConsent((BOOL)w);
     case WM_APP_UPD: UpdOnMsg(w, l); return 0;
     case WM_APP_HATA: if (w == 3) SacGoster(); else if (w == 2) HataOnPending((int)l); else HataOnMsg(w, l); return 0;
     case WM_APP_EXTROOT: ExtOnMessage(w, l); return 0;

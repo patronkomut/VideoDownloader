@@ -258,6 +258,10 @@ void ProInstallEngine(void);          // motoru (Shotcut klasörü) Shotcut'ı a
 #define WM_ENG_FRAME (WM_APP + 44)
 #define WM_APP_UPS (WM_APP + 45)
 #define WM_APP_SUB (WM_APP + 46)
+#define WM_YT_REQUEST (WM_APP + 51)
+#define WM_YT_RESULT (WM_APP + 52)
+#define WM_UPD_CONSENT (WM_APP + 50)
+BOOL UpdConsent(BOOL manual);
 #define WM_APP_UPD (WM_APP + 47)
 #define WM_APP_HATA (WM_APP + 48)
 // hata.c: çökme/donma/hata raporları

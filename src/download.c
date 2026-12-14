@@ -147,8 +147,10 @@ BOOL DlCommand(int id) {
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
         for (int i = 1; i <= 4; i++) { wchar_t t[200]; wsprintfW(t, i == 1 ? TR(L"Aynı anda 1 indirme (sırayla)") : TR(L"Aynı anda %d indirme"), i); AppendMenuW(m, MF_STRING | (D_par == i ? MF_CHECKED : 0), 10 + i, t); }
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
-        AppendMenuW(m, MF_STRING | (GetSettingInt(L"OtoGuncelle", 1) ? MF_CHECKED : 0) | (UpdAvailable() ? 0 : MF_GRAYED), 30, TR(L"Programı otomatik güncelle"));
+        AppendMenuW(m, MF_STRING | (GetSettingInt(L"OtoGuncelle", 1) ? MF_CHECKED : 0) | (UpdAvailable() ? 0 : MF_GRAYED), 30, TR(L"Güncellemeleri otomatik denetle"));
         { wchar_t t[256]; wsprintfW(t, TR(L"Güncellemeleri şimdi denetle  (sürüm %s)"), APP_VERSION); AppendMenuW(m, MF_STRING | (UpdAvailable() ? 0 : MF_GRAYED), 31, t); }
+        AppendMenuW(m, MF_STRING | (g_ready && !g_updating && !DlActiveCount() ? MF_ENABLED : MF_GRAYED),
+                    32, TR(L"yt-dlp güncellemelerini denetle ve yükle"));
         HataMenu(m, 40);
         c = PopupAt(D_opt, m);
         if (HataMenuSec(c, 40)) return TRUE;
@@ -156,6 +158,7 @@ BOOL DlCommand(int id) {
         else if (c >= 21 && c <= 23) { D_uyum = c - 21; SaveSettingInt(L"IndirUyum", D_uyum); }
         else if (c == 30) SaveSettingInt(L"OtoGuncelle", !GetSettingInt(L"OtoGuncelle", 1));
         else if (c == 31) UpdCheck(TRUE);
+        else if (c == 32) SendMessageW(g_hwnd, WM_YT_REQUEST, 0, 0);
         else if (c == 24) ShellExecuteW(g_hwnd, L"open", L"ms-windows-store://pdp/?ProductId=9MVZQVXJBQ9V", NULL, NULL, SW_SHOWNORMAL);
         else if (c == 2) { D_sb = !D_sb; SaveSettingInt(L"SponsorBlock", D_sb); }
         else if (c == 3) { D_cookie = D_cookie == 1 ? 0 : 1; SaveSettingInt(L"TarayiciOturumu", D_cookie); }

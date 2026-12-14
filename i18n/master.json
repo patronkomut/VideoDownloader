@@ -296,7 +296,7 @@
  },
  {
   "id": "c4116ad",
-  "tr": "Programı otomatik güncelle",
+  "tr": "Güncellemeleri otomatik denetle",
   "at": "download.c:141"
  },
  {
@@ -4261,7 +4261,7 @@
  },
  {
   "id": "ca02312",
-  "tr": "Windows'un \\\"Akıllı Uygulama Denetimi\\\" özelliği, programın kullandığı açık kaynak araçlardan birini engelledi. Dosyalar bozuk değil: bu araçlar dijital imzalı olmadığı için Windows onları tanımıyor. Bu yüzden indirme, oynatma ya da kayıt çalışmayabilir.\\n\\nDüzeltmek için: Windows Güvenliği > Uygulama ve tarayıcı denetimi > Akıllı Uygulama Denetimi ayarları > Kapalı.\\n\\nBu ayarı şimdi açayım mı?",
+  "tr": "Windows bir bileşeni engelledi. Korumayı açık tut. Windows Güvenliği’nde bildirilen dosyayı ve hata kodunu kontrol et.",
   "at": "hata.c"
  },
  {
@@ -4273,5 +4273,20 @@
   "id": "f4faf67",
   "tr": "İndirici beklenmedik şekilde kapandı (kod 0x%08X).",
   "at": "download.c"
+ },
+ {
+  "id": "a713c24",
+  "tr": "VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın mı?",
+  "at": "guncelle.c"
+ },
+ {
+  "id": "eab0712",
+  "tr": "yt-dlp güncellemelerini denetle ve yükle",
+  "at": "download.c"
+ },
+ {
+  "id": "eab0713",
+  "tr": "yt-dlp güncel.",
+  "at": "main.c"
  }
 ]

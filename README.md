@@ -16,7 +16,7 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ## 6.2.2
 
-- If Windows Smart App Control blocks one of the bundled open-source tools (they are not digitally signed), Windows no longer shows a "Bad Image" error box. The program explains what happened and can open **Windows Security > App & browser control > Smart App Control settings** for you.
+- If Windows Smart App Control blocks one of the bundled open-source tools (they are not digitally signed), Windows no longer shows a "Bad Image" error box. The program reports that Windows blocked a component.
 
 ## 6.2.1
 
@@ -56,10 +56,7 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 3. The program picks your Windows language automatically. Change it any time with the **globe button** at the top right.
 4. A Start menu shortcut is added for you.
 
-**Windows warning.** The program is not digitally signed yet, so Windows may show a warning the first time:
-
-- In **Edge**, if the download says "isn't commonly downloaded": click **⋯ → Keep → Keep anyway**.
-- If **"Windows protected your PC"** appears: click **More info → Run anyway**.
+**Windows security.** If a component is blocked, keep protection enabled. Record the file name, exact detection name and version. Report suspected false positives to the security provider for review.
 
 ---
 
@@ -202,7 +199,9 @@ On Turkish systems the folder names are Turkish (Videolar, Ses, Kayıtlar, Oynat
 
 ## Updates
 
-The program checks this page for a new version once a day and updates itself. Only the small program file (about 3 MB) is downloaded, and every file is checked with SHA-256 before use. The video tools are kept and not downloaded again. Turn this off or check manually under **Options → Update the program automatically / Check for updates now**.
+In this development branch, automatic checks read version information once a day. VideoDownloader asks before downloading a new executable. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Options → Check for updates now** for a manual check.
+
+The download engine has a separate **Options → Check for and install yt-dlp updates** command. Use it regularly when no downloads are active. The currently published 6.2.3 build still uses automatic downloads.
 
 Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
 
@@ -237,7 +236,7 @@ Their Windows probably lacks AV1 or HEVC support. Right-click the video → **Sa
 Enable saved browser sessions in Options, sign in to the site in Firefox, close Firefox and press **Retry**. Or use **Options → Sign in to a site (in-app browser)** inside the program. Chrome's newer cookie encryption cannot be read by any external program.
 
 **A site stopped working.**
-The download engine (yt-dlp) updates itself once a day. Wait a day or restart the program, then try again.
+Check for yt-dlp updates under Options and retry once the update completes.
 
 **My antivirus complains.**
 The program is not signed yet, and portable programs that download tools are sometimes flagged by mistake. You can check the file on [VirusTotal](https://www.virustotal.com).
@@ -299,3 +298,15 @@ VideoDownloader includes or downloads the following open-source tools. Each keep
 - [Deno](https://deno.com) (MIT), downloaded on first use for YouTube
 - [SQLite](https://sqlite.org) (public domain)
 - [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) loader, for the sign-in window
+
+### Staging a signed update on Windows
+
+This branch keeps the published binaries unchanged. Before releasing, bump the version in common.h, app.rc and app.manifest, build the production EXE, and use a trusted code-signing certificate available to Windows SDK SignTool through the current user's certificate store. Never add private keys or passwords to this repository.
+
+Run the following in a Windows terminal using your SDK path, public certificate thumbprint and timestamp provider's RFC 3161 URL.
+
+```text
+python tools/sign_release.py --signtool "<absolute path to signtool.exe>" --thumbprint "<40 hex characters>" --timestamp "<timestamp URL>" --out "<new staging directory>"
+```
+
+SignTool must sign and verify the timestamped EXE before the staging directory is created. The script uses identical signed bytes for both downloads and calculates the manifest after signing. The zero package field prevents older clients from appending bytes to the signed file. The separate tools manifest stays unchanged. Review the publisher and test both clean installation and upgrades on Windows before publishing the staged files together. Third-party tools have independent signatures. Report suspected false positives for the specific file and version to the vendor.

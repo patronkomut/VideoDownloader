@@ -1,3 +1,6 @@
-ca02312 \"Slim app-beheer\" van Windows heeft een van de opensourcetools geblokkeerd die dit programma gebruikt. De bestanden zijn niet beschadigd: deze tools zijn niet digitaal ondertekend, daarom herkent Windows ze niet. Daardoor werken downloaden, afspelen of opnemen mogelijk niet.\n\nOplossen: Windows-beveiliging > App- en browserbeheer > Instellingen voor Slim app-beheer > Uit.\n\nZal ik deze instelling nu openen?
+ca02312 Windows heeft een onderdeel geblokkeerd. Laat de beveiliging ingeschakeld. Controleer de bestandsnaam en foutcode in Windows-beveiliging.
 890cce1 Slim app-beheer van Windows heeft de downloader geblokkeerd.
 f4faf67 De downloader is onverwacht gesloten (code 0x%08X).
+a713c24	VideoDownloader %ls van GitHub downloaden en de installatie voorbereiden?
+eab0712	Updates voor yt-dlp zoeken en installeren
+eab0713	yt-dlp is bijgewerkt.

@@ -57,7 +57,7 @@ f9c2598	Giriş isteyen sitelerde kayıtlı oturumu kullan (program içi giriş, 
 2b36709	Kayıtlı girişleri unut
 f7f0010	Aynı anda 1 indirme (sırayla)
 a58c879	Aynı anda %d indirme
-c4116ad	Programı otomatik güncelle
+c4116ad	Güncellemeleri otomatik denetle
 9577d3a	Güncellemeleri şimdi denetle  (sürüm %s)
 1a69769	Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.
 10d9d9f	Çerez dosyası (*.txt)\0*.txt\0Tüm dosyalar\0*.*\0
@@ -850,6 +850,9 @@ f74d02a	Yapay zeka ile netleştirme açık (NVIDIA RTX): %dp → %dp
 34d1d65	Yapay zeka ile netleştirme açık (NVIDIA RTX)
 d2e183b	Netleştirme açık (ekran kartı)
 4d96a93	Netleştirme kapalı
-ca02312	Windows'un \"Akıllı Uygulama Denetimi\" özelliği, programın kullandığı açık kaynak araçlardan birini engelledi. Dosyalar bozuk değil: bu araçlar dijital imzalı olmadığı için Windows onları tanımıyor. Bu yüzden indirme, oynatma ya da kayıt çalışmayabilir.\n\nDüzeltmek için: Windows Güvenliği > Uygulama ve tarayıcı denetimi > Akıllı Uygulama Denetimi ayarları > Kapalı.\n\nBu ayarı şimdi açayım mı?
+ca02312	Windows bir bileşeni engelledi. Korumayı açık tut. Windows Güvenliği’nde bildirilen dosyayı ve hata kodunu kontrol et.
 890cce1	Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.
 f4faf67	İndirici beklenmedik şekilde kapandı (kod 0x%08X).
+a713c24	VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın mı?
+eab0712	yt-dlp güncellemelerini denetle ve yükle
+eab0713	yt-dlp güncel.
