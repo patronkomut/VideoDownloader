@@ -57,22 +57,28 @@ static DWORD WINAPI ImportThread(LPVOID unused) {
     VdBackgroundThread(BELOW_NORMAL_PRIORITY_CLASS);
     wchar_t *la = NULL, dir[MAX_PATH], pat[MAX_PATH], best[MAX_PATH] = L"";
     if (FAILED(SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, NULL, &la))) return 0;
-    wsprintfW(dir, L"%s\\4kdownload.com\\4K Video Downloader+\\4K Video Downloader+", la); CoTaskMemFree(la);
+    int length = _snwprintf(dir, MAX_PATH, L"%ls\\4kdownload.com\\4K Video Downloader+\\4K Video Downloader+", la);
+    CoTaskMemFree(la);
+    if (length <= 0 || length + 10 >= MAX_PATH) return 0;
     PathJoin(pat, dir, L"*.sqlite");
     WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd); FILETIME newest = { 0 };
     if (h == INVALID_HANDLE_VALUE) return 0;
-    do { if (CompareFileTime(&fd.ftLastWriteTime, &newest) > 0) { newest = fd.ftLastWriteTime; PathJoin(best, dir, fd.cFileName); } } while (FindNextFileW(h, &fd));
+    do { if (wcslen(dir) + wcslen(fd.cFileName) + 6 <= MAX_PATH && CompareFileTime(&fd.ftLastWriteTime, &newest) > 0) { newest = fd.ftLastWriteTime; PathJoin(best, dir, fd.cFileName); } } while (FindNextFileW(h, &fd));
     FindClose(h);
     if (!best[0]) return 0;
     // 4K Video Downloader+ açıkken de güvenle okumak için kopyasını al (WAL dosyasıyla birlikte)
     wchar_t tmp[MAX_PATH], cp[MAX_PATH], wal[MAX_PATH], cpw[MAX_PATH];
-    GetTempPathW(MAX_PATH, tmp); PathJoin(cp, tmp, L"vd_4k_kopya.sqlite"); wsprintfW(cpw, L"%s-wal", cp); wsprintfW(wal, L"%s-wal", best);
-    DeleteFileW(cpw);
-    if (!CopyFileW(best, cp, FALSE)) return 0;
-    if (FileExists(wal)) CopyFileW(wal, cpw, FALSE);
+    DWORD len = GetTempPathW(MAX_PATH, tmp);
+    if (!len || len >= MAX_PATH - 20 || !GetTempFileNameW(tmp, L"vd4", 0, cp)) return 0;
+    wsprintfW(cpw, L"%s-wal", cp); wsprintfW(wal, L"%s-wal", best);
+    if (!CopyFileW(best, cp, FALSE) || (FileExists(wal) && !CopyFileW(wal, cpw, TRUE))) {
+        DeleteFileW(cp); return 0;
+    }
     char *ucp = ToUtf8(cp);
     sqlite3 *db = NULL;
-    if (sqlite3_open_v2(ucp, &db, SQLITE_OPEN_READWRITE, NULL) != SQLITE_OK) { free(ucp); if (db) sqlite3_close(db); return 0; }
+    if (!ucp || sqlite3_open_v2(ucp, &db, SQLITE_OPEN_READONLY, NULL) != SQLITE_OK) {
+        free(ucp); if (db) sqlite3_close(db); DeleteFileW(cp); DeleteFileW(cpw); return 0;
+    }
     free(ucp);
     const char *q =
         "SELECT d.filename, m.item_index,"
@@ -86,7 +92,7 @@ static DWORD WINAPI ImportThread(LPVOID unused) {
         while (sqlite3_step(st) == SQLITE_ROW) {
             wchar_t *fn = W(sqlite3_column_text(st, 0)), *url = W(sqlite3_column_text(st, 2)), *ch = W(sqlite3_column_text(st, 3)), *pl = W(sqlite3_column_text(st, 4));
             int idx = sqlite3_column_int(st, 1);
-            if (fn[0] && FileExists(fn)) {
+            if (fn && pl && url && ch && fn[0] && wcslen(fn) < MAX_PATH && FileExists(fn)) {
                 MetaSetSource(fn, url, ch);
                 wchar_t folder[MAX_PATH]; lstrcpynW(folder, fn, MAX_PATH); Parent(folder);
                 if (pl[0]) {
@@ -97,7 +103,7 @@ static DWORD WINAPI ImportThread(LPVOID unused) {
                     LeaveCriticalSection(&g_kcs);
                     Parent(folder);   // listenin bir üstü kök klasördür
                 }
-                if (!IsExtPath(folder) && g_next < MAXEXT) { wchar_t f2[MAX_PATH]; lstrcpynW(f2, folder, MAX_PATH); PostMessageW(g_hwnd, WM_APP_EXTROOT, 0, (LPARAM)_wcsdup(f2)); }
+                if (!IsExtPath(folder) && g_next < MAXEXT) { wchar_t *copy = _wcsdup(folder); if (copy && !PostMessageW(g_hwnd, WM_APP_EXTROOT, 0, (LPARAM)copy)) free(copy); }
                 n++;
             }
             free(fn); free(url); free(ch); free(pl);

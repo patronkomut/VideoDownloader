@@ -4,14 +4,14 @@
 // İşleyiş: video küçük parçalar halinde (≈2 sn) karelere ayrılır, kareler yapay zekayla büyütülür, parça 4K olarak kodlanır,
 // geçici kareler silinir (disk dolmaz). Sonunda parçalar birleştirilip orijinal ses eklenir: "<ad> (4K).mp4". Orijinal dosyaya dokunulmaz.
 #include "common.h"
-#include <wininet.h>
+#include "resume.h"
 #include <shlobj.h>
 
 #define ESR_URL L"https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip"
 #define CHUNK 48   // parça başına kare (geçici disk kullanımı küçük kalsın)
 
 static volatile LONG U_busy = 0, U_stop = 0;
-static HANDLE U_proc = NULL;
+static HANDLE U_job = NULL;
 static wchar_t U_src[MAX_PATH], U_out[MAX_PATH], U_err[400];
 static int U_best = 0;
 
@@ -21,7 +21,7 @@ static void EsrDir(wchar_t *out) {
 }
 static BOOL EsrExe(wchar_t *exe) { wchar_t d[MAX_PATH]; EsrDir(d); PathJoin(exe, d, L"realesrgan-ncnn-vulkan.exe"); return FileExists(exe); }
 BOOL UpsBusy(void) { return U_busy != 0; }
-void UpsCancel(void) { InterlockedExchange(&U_stop, 1); HANDLE p = U_proc; if (p) TerminateProcess(p, 1); }
+void UpsCancel(void) { StopTask(&U_job, &U_stop, TRUE); }
 
 // gizli çalıştır; iptal edilebilir. out: çıktının son kısmı (hata mesajı için)
 void TestLog(const char *s);
@@ -29,23 +29,11 @@ static int Run(const wchar_t *cmd, const wchar_t *cwd, char *out, int cap) {
 #ifdef VD_TEST
     { char *u = ToUtf8(cmd); char b[1000]; snprintf(b, sizeof b, "UPS run %.900s", u ? u : ""); free(u); TestLog(b); }
 #endif
-    SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
-    HANDLE rd, wr; CreatePipe(&rd, &wr, &sa, 0); SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
-    STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = wr;
+    if (out && cap > 0) out[0] = 0;
+    HANDLE rd, job;
     PROCESS_INFORMATION pi;
-    HANDLE job = CreateJobObjectW(NULL, NULL);
-    JOBOBJECT_EXTENDED_LIMIT_INFORMATION li; memset(&li, 0, sizeof(li));
-    li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-    SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof(li));
-    static wchar_t cl[MAX_PATH * 6]; lstrcpynW(cl, cmd, MAX_PATH * 6);
-    BOOL ok = CreateProcessW(NULL, cl, NULL, NULL, TRUE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS | CREATE_SUSPENDED, NULL, cwd, &si, &pi);
-    CloseHandle(wr);
-    if (!ok) { CloseHandle(rd); CloseHandle(job); return -1; }
-    AssignProcessToJobObject(job, pi.hProcess);
-    ResumeThread(pi.hThread); CloseHandle(pi.hThread);
-    U_proc = pi.hProcess;
+    if (!StartTask(cmd, cwd, BELOW_NORMAL_PRIORITY_CLASS, &rd, &job, &pi, &U_job, &U_stop)) return -1;
     char buf[4096]; DWORD got; int n = 0;
-    if (out && cap) out[0] = 0;
     while (ReadFile(rd, buf, sizeof(buf), &got, NULL) && got) {
         if (out && cap > 1) for (DWORD k = 0; k < got; k++) { if (n >= cap - 1) { memmove(out, out + cap / 2, cap / 2); n -= cap / 2; } out[n++] = buf[k]; }
     }
@@ -53,7 +41,7 @@ static int Run(const wchar_t *cmd, const wchar_t *cwd, char *out, int cap) {
     CloseHandle(rd);
     WaitForSingleObject(pi.hProcess, INFINITE);
     DWORD code = 1; GetExitCodeProcess(pi.hProcess, &code);
-    U_proc = NULL; CloseHandle(pi.hProcess); CloseHandle(job);
+    ReleaseTask(&U_job); CloseHandle(pi.hProcess); CloseHandle(job);
 #ifdef VD_TEST
     { char b[700]; snprintf(b, sizeof b, "UPS exit %d: %.600s", (int)code, out ? out : ""); TestLog(b); }
 #endif
@@ -83,37 +71,44 @@ static BOOL Install(void) {
     { DWORD to = 60000; InternetSetOptionW(net, INTERNET_OPTION_RECEIVE_TIMEOUT, &to, sizeof(to)); InternetSetOptionW(net, INTERNET_OPTION_CONNECT_TIMEOUT, &to, sizeof(to)); }
     HANDLE f = CreateFileW(zip, GENERIC_WRITE, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (f == INVALID_HANDLE_VALUE) { InternetCloseHandle(net); lstrcpyW(U_err, TR(L"Dosya yazılamadı.")); return FALSE; }
-    LARGE_INTEGER fsz; GetFileSizeEx(f, &fsz);
-    long long tot = fsz.QuadPart, size = 0; SetFilePointer(f, 0, NULL, FILE_END);
+    LARGE_INTEGER zero = {0}, position = {0};
+    BOOL positioned = SetFilePointerEx(f, zero, &position, FILE_END);
+    long long tot = position.QuadPart, size = 0;
     static BYTE buf[1 << 16]; DWORD got; int lastPct = -1; BOOL ok = FALSE;
-    for (int attempt = 0; attempt < 30 && !ok && !U_stop; attempt++) {
+    for (int attempt = 0; attempt < 30 && positioned && !ok && !U_stop; attempt++) {
         wchar_t hdr[80] = L""; if (tot > 0) swprintf(hdr, 80, L"Range: bytes=%lld-\r\n", tot);
-        HINTERNET u = InternetOpenUrlW(net, ESR_URL, hdr[0] ? hdr : NULL, hdr[0] ? (DWORD)-1 : 0, INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
+        HINTERNET u = InternetOpenUrlW(net, ESR_URL, hdr[0] ? hdr : NULL, (DWORD)wcslen(hdr), INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
         if (!u) { Sleep(3000); continue; }
-        DWORD st = 0, sl = sizeof(st); HttpQueryInfoW(u, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &st, &sl, NULL);
-        long long cl = 0; { wchar_t c[32]; DWORD cs = sizeof(c); if (HttpQueryInfoW(u, HTTP_QUERY_CONTENT_LENGTH, c, &cs, NULL)) cl = _wtoi64(c); }
-        if (st == 416 && tot > (40 << 20)) { InternetCloseHandle(u); ok = TRUE; break; }
-        if (st == 200) { if (tot > 0) { SetFilePointer(f, 0, NULL, FILE_BEGIN); SetEndOfFile(f); tot = 0; } if (cl > 0) size = cl; }
-        else if (st == 206) { if (cl > 0) size = tot + cl; }
-        else { InternetCloseHandle(u); Sleep(3000); continue; }
+        long long end = 0;
+        int partStatus = PreparePart(u, f, &tot, &size, &end);
+        if (partStatus != PART_READ) {
+            InternetCloseHandle(u);
+            if (partStatus == PART_FAIL) break;
+            Sleep(3000);
+            continue;
+        }
         BOOL broke = FALSE;
         for (;;) {
             if (U_stop) { broke = TRUE; break; }
             if (!InternetReadFile(u, buf, sizeof(buf), &got)) { broke = TRUE; break; }
             if (!got) break;
+            if (end && got > end - tot) { broke = TRUE; break; }
             DWORD wr; if (!WriteFile(f, buf, got, &wr, NULL) || wr != got) { broke = TRUE; attempt = 99; break; }
             tot += got;
             int pct = size > 0 ? (int)(tot * 100 / size) : 0;
             if (pct != lastPct) { lastPct = pct; PostMessageW(g_hwnd, WM_APP_UPS, 1, pct); }
         }
         InternetCloseHandle(u);
-        if (!broke && (size <= 0 || tot >= size)) ok = TRUE; else if (!U_stop) Sleep(2000);
+        if (!broke && (!size || tot == size)) ok = TRUE; else if (!U_stop) Sleep(2000);
     }
-    CloseHandle(f); InternetCloseHandle(net);
+    if (ok && !FlushFileBuffers(f)) ok = FALSE;
+    if (!CloseHandle(f)) ok = FALSE;
+    InternetCloseHandle(net);
     if (!ok || tot < (20 << 20)) { if (!U_stop) lstrcpyW(U_err, TR(L"Yapay zeka modeli indirilemedi. Tekrar denediğinde kaldığı yerden devam eder.")); return FALSE; }
-    wchar_t sys[MAX_PATH], cmd[MAX_PATH * 3]; GetSystemDirectoryW(sys, MAX_PATH);
+    wchar_t sys[MAX_PATH], cmd[MAX_PATH * 3 + 64]; GetSystemDirectoryW(sys, MAX_PATH);
     wsprintfW(cmd, L"\"%s\\tar.exe\" -xf \"%s\" -C \"%s\"", sys, zip, dir);
     Run(cmd, dir, NULL, 0);
+    if (U_stop) return FALSE;
     if (!EsrExe(exe)) {
         ShellUnzip(zip, dir);
     }

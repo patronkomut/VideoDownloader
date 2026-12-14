@@ -95,7 +95,7 @@ BOOL Sha256File(const wchar_t *p, char out[65]) {
 BOOL UpdOwnPayload(const wchar_t *self, long long *off, long long *len) {
     HANDLE f = CreateFileW(self, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
     if (f == INVALID_HANDLE_VALUE) return FALSE;
-    LARGE_INTEGER sz, pos; GetFileSizeEx(f, &sz); pos.QuadPart = sz.QuadPart - 16;
+    LARGE_INTEGER sz, pos; if (!GetFileSizeEx(f, &sz)) { CloseHandle(f); return FALSE; } pos.QuadPart = sz.QuadPart - 16;
     unsigned char tr[16]; DWORD rd = 0; BOOL ok = FALSE;
     if (sz.QuadPart > 16 && SetFilePointerEx(f, pos, NULL, FILE_BEGIN) && ReadFile(f, tr, 16, &rd, NULL) && rd == 16 && !memcmp(tr + 8, U_MAGIC, 8)) {
         unsigned long long o; memcpy(&o, tr, 8);
@@ -135,9 +135,9 @@ static DWORD WINAPI UpdThread(LPVOID a) {
     GetModuleFileNameW(NULL, self, MAX_PATH); lstrcpynW(dir, self, MAX_PATH); { wchar_t *b = wcsrchr(dir, L'\\'); if (b) *b = 0; }
     if (!UFetch(L"surum.txt", man, 64 * 1024)) { lstrcpyW(U_err, TR(L"Güncelleme bilgisine ulaşılamadı (internet bağlantısını kontrol et).")); result = 2; goto done; }
     {
-        char txt[64 * 1024 + 1]; DWORD rd = 0; HANDLE f = CreateFileW(man, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
-        if (f == INVALID_HANDLE_VALUE) { result = 2; goto done; }
-        ReadFile(f, txt, 64 * 1024, &rd, NULL); txt[rd] = 0; CloseHandle(f); DeleteFileW(man);
+        char *txt = ReadTextFile(man, 64 * 1024);
+        DeleteFileW(man);
+        if (!txt) { result = 2; goto done; }
         char ver[32] = "", appSha[80] = "", note[600] = "", noteL[600] = "", noteEn[600] = ""; long long appSize = 0;
         for (char *q = txt; *q; ) {
             char *e = strchr(q, '\n'); if (e) *e = 0;
@@ -156,6 +156,7 @@ static DWORD WINAPI UpdThread(LPVOID a) {
             }
             if (!e) break; q = e + 1;
         }
+        free(txt);
         if (noteL[0]) lstrcpynA(note, noteL, 600);
         else if (!LangIsTr() && noteEn[0]) lstrcpynA(note, noteEn, 600);
         MultiByteToWideChar(CP_UTF8, 0, ver, -1, U_newVer, 32);
@@ -354,9 +355,9 @@ BOOL UpdFetchPayload(const wchar_t *zipOut, wchar_t *err, int errCap) {
     PathJoin(man, tmp, L"vd_paket.txt"); PathJoin(prt, tmp, L"vd_paket_parca.bin");
     SetStatusText(TR(L"İlk açılış: program araçları indiriliyor..."));
     if (!UFetch(L"paket.txt", man, 64 * 1024)) { lstrcpynW(err, TR(L"Program araçları indirilemedi. İnternet bağlantını kontrol edip programı yeniden aç."), errCap); return FALSE; }
-    static char txt[64 * 1024 + 1]; DWORD rd = 0; HANDLE f = CreateFileW(man, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) return FALSE;
-    ReadFile(f, txt, 64 * 1024, &rd, NULL); txt[rd] = 0; CloseHandle(f); DeleteFileW(man);
+    char *txt = ReadTextFile(man, 64 * 1024);
+    DeleteFileW(man);
+    if (!txt) { lstrcpynW(err, TR(L"Paket bilgisi hatalı."), errCap); return FALSE; }
     long long total = 0; char allSha[80] = "";
     char names[16][64], shas[16][80]; long long sizes[16]; int np = 0;
     for (char *q = txt; *q; ) {
@@ -367,7 +368,12 @@ BOOL UpdFetchPayload(const wchar_t *zipOut, wchar_t *err, int errCap) {
         else if (!strncmp(q, "parca ", 6) && np < 16) { if (sscanf(q + 6, "%63s %lld %64s", names[np], &sizes[np], shas[np]) == 3) np++; }
         if (!e) break; q = e + 1;
     }
-    long long sum = 0; for (int i = 0; i < np; i++) { sum += sizes[i]; for (char *c = names[i]; *c; c++) if (!((*c >= 'a' && *c <= 'z') || (*c >= '0' && *c <= '9') || *c == '.' || *c == '_')) { lstrcpynW(err, TR(L"Paket bilgisi hatalı."), errCap); return FALSE; } }
+    free(txt);
+    long long sum = 0; for (int i = 0; i < np; i++) {
+        if (sizes[i] <= 0 || sizes[i] > (2LL << 30) || strlen(shas[i]) != 64) {
+            lstrcpynW(err, TR(L"Paket bilgisi hatalı."), errCap); return FALSE;
+        }
+        sum += sizes[i]; for (char *c = names[i]; *c; c++) if (!((*c >= 'a' && *c <= 'z') || (*c >= '0' && *c <= '9') || *c == '.' || *c == '_')) { lstrcpynW(err, TR(L"Paket bilgisi hatalı."), errCap); return FALSE; } }
     if (!np || total <= 0 || sum != total || total > (2LL << 30)) { lstrcpynW(err, TR(L"Paket bilgisi hatalı."), errCap); return FALSE; }
     HANDLE o = CreateFileW(zipOut, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
     if (o == INVALID_HANDLE_VALUE) { lstrcpynW(err, TR(L"Geçici klasöre yazılamadı."), errCap); return FALSE; }
@@ -383,7 +389,8 @@ BOOL UpdFetchPayload(const wchar_t *zipOut, wchar_t *err, int errCap) {
         CloseHandle(pf); DeleteFileW(prt);
         U_progDone += sizes[i];
     }
-    CloseHandle(o); U_progDone = -1;
+    if (!CloseHandle(o)) ok = FALSE;
+    U_progDone = -1;
     if (ok) { char sh[65]; ok = FSize64(zipOut) == total && Sha256File(zipOut, sh) && !_stricmp(sh, allSha); }
     if (!ok) { DeleteFileW(zipOut); lstrcpynW(err, TR(L"Program araçları indirilemedi ya da bozuk geldi. İnternet bağlantını kontrol edip programı yeniden aç."), errCap); }
     else SetStatusText(TR(L"İlk açılış: program araçları açılıyor..."));

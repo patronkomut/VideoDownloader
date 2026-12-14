@@ -116,12 +116,15 @@ static CreateEnvFn LoadWv(void) {
         HRSRC r = FindResourceW(NULL, MAKEINTRESOURCEW(200), (LPCWSTR)RT_RCDATA);
         if (!r) return NULL;
         HGLOBAL g = LoadResource(NULL, r); DWORD n = SizeofResource(NULL, r); void *p = LockResource(g);
-        HANDLE f = CreateFileW(dll, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-        if (f == INVALID_HANDLE_VALUE) return NULL;
-        DWORD wr; WriteFile(f, p, n, &wr, NULL); CloseHandle(f);
+        wchar_t tmp[MAX_PATH];
+        if (!p || !n || !GetTempFileNameW(g_tools, L"wvl", 0, tmp)) return NULL;
+        HANDLE f = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, TRUNCATE_EXISTING, 0, NULL);
+        if (f == INVALID_HANDLE_VALUE) { DeleteFileW(tmp); return NULL; }
+        if (!CommitFile(f, tmp, dll, WriteBytes(f, p, n))) return NULL;
     }
     HMODULE m = LoadLibraryExW(dll, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
     if (m) fn = (CreateEnvFn)(void *)GetProcAddress(m, "CreateCoreWebView2EnvironmentWithOptions");
+    if (m && !fn) FreeLibrary(m);
     return fn;
 }
 

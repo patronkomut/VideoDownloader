@@ -2,7 +2,7 @@
 // yt-dlp artık YouTube'un bütün biçimlerini görebilmek için bir JavaScript motoru istiyor. Deno yoksa yüksek çözünürlüklü
 // biçimler zamanla görünmez olur. İlk açılıştan bir süre sonra arka planda bir kez indirilir: %LOCALAPPDATA%\VideoDownloader\deno
 #include "common.h"
-#include <wininet.h>
+#include "resume.h"
 
 static const wchar_t *DENO_URL = L"https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip";
 // Reviewed immutable release inputs. Update together when changing Deno versions.
@@ -37,35 +37,42 @@ static DWORD WINAPI DenoThread(LPVOID a) {
     HINTERNET net = InternetOpenW(L"VideoDownloader", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0); if (!net) goto out;
     HANDLE f = CreateFileW(zip, GENERIC_WRITE, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (f == INVALID_HANDLE_VALUE) { InternetCloseHandle(net); goto out; }
-    LARGE_INTEGER fs; GetFileSizeEx(f, &fs); long long tot = fs.QuadPart, size = 0; SetFilePointer(f, 0, NULL, FILE_END);
+    LARGE_INTEGER zero = {0}, position = {0};
+    BOOL positioned = SetFilePointerEx(f, zero, &position, FILE_END);
+    long long tot = position.QuadPart, size = 0;
     static BYTE buf[1 << 16]; DWORD got; BOOL ok = FALSE;
-    for (int att = 0; att < 10 && !ok; att++) {
+    for (int att = 0; att < 10 && positioned && !ok; att++) {
         wchar_t hdr[80] = L""; if (tot > 0) swprintf(hdr, 80, L"Range: bytes=%lld-\r\n", tot);
-        HINTERNET u = InternetOpenUrlW(net, DENO_URL, hdr[0] ? hdr : NULL, hdr[0] ? (DWORD)-1 : 0, INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
+        HINTERNET u = InternetOpenUrlW(net, DENO_URL, hdr[0] ? hdr : NULL, (DWORD)wcslen(hdr), INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
         if (!u) { Sleep(10000); continue; }
-        DWORD st = 0, sl = sizeof(st); HttpQueryInfoW(u, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &st, &sl, NULL);
-        long long cl = 0; { wchar_t c[32]; DWORD cs = sizeof(c); if (HttpQueryInfoW(u, HTTP_QUERY_CONTENT_LENGTH, c, &cs, NULL)) cl = _wtoi64(c); }
-        if (st == 416 && tot == DENO_BYTES) { InternetCloseHandle(u); ok = TRUE; break; }
-        if (st == 200) { if (tot > 0) { SetFilePointer(f, 0, NULL, FILE_BEGIN); SetEndOfFile(f); tot = 0; } size = cl; }
-        else if (st == 206) size = cl > 0 ? tot + cl : 0;
-        else { InternetCloseHandle(u); Sleep(10000); continue; }
+        long long end = 0;
+        int partStatus = PreparePart(u, f, &tot, &size, &end);
+        if (partStatus != PART_READ) {
+            InternetCloseHandle(u);
+            if (partStatus == PART_FAIL) break;
+            Sleep(3000);
+            continue;
+        }
         BOOL broke = FALSE;
         for (;;) {
             if (!InternetReadFile(u, buf, sizeof(buf), &got)) { broke = TRUE; break; }
             if (!got) break;
+            if (end && got > end - tot) { broke = TRUE; break; }
             if (tot > DENO_BYTES - got) { broke = TRUE; att = 99; break; }
             DWORD w; if (!WriteFile(f, buf, got, &w, NULL) || w != got) { broke = TRUE; att = 99; break; }
             tot += got;
         }
         InternetCloseHandle(u);
-        if (!broke && (size <= 0 || tot >= size)) ok = TRUE; else Sleep(5000);
+        if (!broke && (!size || tot == size)) ok = TRUE; else Sleep(5000);
     }
-    CloseHandle(f); InternetCloseHandle(net);
+    if (ok && !FlushFileBuffers(f)) ok = FALSE;
+    if (!CloseHandle(f)) ok = FALSE;
+    InternetCloseHandle(net);
     if (!ok || tot != DENO_BYTES || !DenoMatches(zip, DENO_ARCHIVE_SHA)) {
         if (tot >= DENO_BYTES || ok) DeleteFileW(zip);
         goto out;
     }
-    { wchar_t sys[MAX_PATH], cmd[MAX_PATH * 3]; GetSystemDirectoryW(sys, MAX_PATH);
+    { wchar_t sys[MAX_PATH], cmd[MAX_PATH * 3 + 64]; GetSystemDirectoryW(sys, MAX_PATH);
       wsprintfW(cmd, L"\"%s\\tar.exe\" -xf \"%s\" -C \"%s\"", sys, zip, dir); DenoRun(cmd, dir);
       if (!DenoPath(exe)) ShellUnzip(zip, dir);
       DeleteFileW(zip); }

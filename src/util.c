@@ -54,14 +54,14 @@ void PathJoin(wchar_t *out, const wchar_t *a, const wchar_t *b) {
 int Msg(HWND owner, const wchar_t *text, UINT flags) { return MessageBoxW(owner ? owner : g_hwnd, text, APP_NAME, flags); }
 char *ToUtf8(const wchar_t *w) {
     int n = WideCharToMultiByte(CP_UTF8, 0, w, -1, NULL, 0, NULL, NULL);
-    char *b = (char *)malloc(n);
-    WideCharToMultiByte(CP_UTF8, 0, w, -1, b, n, NULL, NULL);
+    char *b = n ? malloc(n) : NULL;
+    if (!b || !WideCharToMultiByte(CP_UTF8, 0, w, -1, b, n, NULL, NULL)) { free(b); return NULL; }
     return b;
 }
 wchar_t *FromUtf8(const char *s) {
     int n = MultiByteToWideChar(CP_UTF8, 0, s, -1, NULL, 0);
-    wchar_t *w = (wchar_t *)malloc(sizeof(wchar_t) * (n + 1));
-    MultiByteToWideChar(CP_UTF8, 0, s, -1, w, n);
+    wchar_t *w = n ? malloc(sizeof(wchar_t) * n) : NULL;
+    if (!w || !MultiByteToWideChar(CP_UTF8, 0, s, -1, w, n)) { free(w); return NULL; }
     return w;
 }
 // Arka plan işleri (küçük resim, güncelleme) kendi iş parçacığında VdBackgroundThread() çağırır: o iş parçacığının
@@ -71,6 +71,104 @@ void VdBackgroundThread(DWORD childPrio) {
     SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_BEGIN);   // disk ve bellek önceliği de düşer
     t_childPrio = childPrio;
 }
+// Restrict inheritance to this child's standard handles. In particular an
+// unrelated encoder must never keep another worker's pipe open after EOF.
+BOOL StartPiped(wchar_t *cmd, DWORD flags, const wchar_t *cwd, const STARTUPINFOW *si, PROCESS_INFORMATION *pi) {
+    STARTUPINFOEXW ex = {0};
+    ex.StartupInfo = *si;
+    ex.StartupInfo.cb = sizeof(ex);
+    HANDLE handles[3], nullDevice = NULL;
+    HANDLE *streams[] = { &ex.StartupInfo.hStdInput, &ex.StartupInfo.hStdOutput, &ex.StartupInfo.hStdError };
+    SECURITY_ATTRIBUTES sa = {sizeof(sa), NULL, TRUE};
+    int count = 0;
+    for (int i = 0; i < 3; ++i) {
+        HANDLE h = *streams[i];
+        if (!h || h == INVALID_HANDLE_VALUE) {
+            if (!nullDevice) nullDevice = CreateFileW(L"NUL", GENERIC_READ | GENERIC_WRITE,
+                FILE_SHARE_READ | FILE_SHARE_WRITE, &sa, OPEN_EXISTING, 0, NULL);
+            if (nullDevice == INVALID_HANDLE_VALUE) return FALSE;
+            *streams[i] = h = nullDevice;
+        }
+        int j = 0;
+        while (j < count && handles[j] != h) ++j;
+        if (j == count) handles[count++] = h;
+    }
+    SIZE_T bytes = 0;
+    InitializeProcThreadAttributeList(NULL, 1, 0, &bytes);
+    ex.lpAttributeList = bytes ? malloc(bytes) : NULL;
+    BOOL ready = ex.lpAttributeList && InitializeProcThreadAttributeList(ex.lpAttributeList, 1, 0, &bytes);
+    BOOL ok = ready && UpdateProcThreadAttribute(ex.lpAttributeList, 0, PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+        handles, count * sizeof(HANDLE), NULL, NULL) &&
+        CreateProcessW(NULL, cmd, NULL, NULL, TRUE, flags | EXTENDED_STARTUPINFO_PRESENT, NULL, cwd, &ex.StartupInfo, pi);
+    DWORD err = ex.lpAttributeList ? GetLastError() : ERROR_NOT_ENOUGH_MEMORY;
+    if (ready) DeleteProcThreadAttributeList(ex.lpAttributeList);
+    free(ex.lpAttributeList);
+    if (nullDevice) CloseHandle(nullDevice);
+    if (!ok) SetLastError(err);
+    return ok;
+}
+
+// The worker owns the handle. Unpublish it under the same lock used by
+// cancellation, before closing it, so a reused handle cannot be targeted.
+static SRWLOCK taskLock = SRWLOCK_INIT;
+static void TerminateTask(HANDLE h, BOOL job) {
+    if (job) TerminateJobObject(h, 1);
+    else TerminateProcess(h, 1);
+}
+void TrackTask(HANDLE *slot, HANDLE handle, volatile LONG *stop, BOOL job) {
+    AcquireSRWLockExclusive(&taskLock);
+    *slot = handle;
+    if (*stop) TerminateTask(handle, job);
+    ReleaseSRWLockExclusive(&taskLock);
+}
+void StopTask(HANDLE *slot, volatile LONG *stop, BOOL job) {
+    AcquireSRWLockExclusive(&taskLock);
+    InterlockedExchange(stop, 1);
+    if (*slot) TerminateTask(*slot, job);
+    ReleaseSRWLockExclusive(&taskLock);
+}
+void ReleaseTask(HANDLE *slot) {
+    AcquireSRWLockExclusive(&taskLock);
+    *slot = NULL;
+    ReleaseSRWLockExclusive(&taskLock);
+}
+
+BOOL StartTask(const wchar_t *cmd, const wchar_t *cwd, DWORD priority, HANDLE *readEnd,
+               HANDLE *job, PROCESS_INFORMATION *pi, HANDLE *slot, volatile LONG *stop) {
+    if (*stop) return FALSE;
+    SECURITY_ATTRIBUTES sa = {sizeof(sa), NULL, TRUE};
+    HANDLE rd, wr;
+    if (!CreatePipe(&rd, &wr, &sa, 0)) return FALSE;
+    STARTUPINFOW si = {sizeof(si)};
+    si.dwFlags = STARTF_USESTDHANDLES;
+    si.hStdOutput = si.hStdError = wr;
+    HANDLE group = CreateJobObjectW(NULL, NULL);
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION li = {0};
+    li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    wchar_t *copy = _wcsdup(cmd);
+    BOOL ok = copy && group && SetInformationJobObject(group, JobObjectExtendedLimitInformation, &li, sizeof(li)) &&
+        StartPiped(copy, CREATE_NO_WINDOW | priority | CREATE_SUSPENDED, cwd, &si, pi);
+    free(copy);
+    CloseHandle(wr);
+    if (ok) {
+        ok = AssignProcessToJobObject(group, pi->hProcess) && !*stop && ResumeThread(pi->hThread) != (DWORD)-1;
+        CloseHandle(pi->hThread);
+        if (!ok) {
+            TerminateProcess(pi->hProcess, 1);
+            CloseHandle(pi->hProcess);
+        }
+    }
+    if (!ok) {
+        if (group) CloseHandle(group);
+        CloseHandle(rd);
+        return FALSE;
+    }
+    *readEnd = rd;
+    *job = group;
+    TrackTask(slot, group, stop, TRUE);
+    return TRUE;
+}
+
 DWORD RunHidden(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     STARTUPINFOW si = { sizeof(si) };
     PROCESS_INFORMATION pi;
@@ -90,7 +188,7 @@ char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     STARTUPINFOW si = { sizeof(si) };
     si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = NULL; si.hStdInput = NULL;
     PROCESS_INFORMATION pi;
-    if (!CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | t_childPrio, NULL, cwd, &si, &pi)) { SacKontrol(GetLastError(), 0); CloseHandle(rd); CloseHandle(wr); return NULL; }
+    if (!StartPiped(cmd, CREATE_NO_WINDOW | t_childPrio, cwd, &si, &pi)) { SacKontrol(GetLastError(), 0); CloseHandle(rd); CloseHandle(wr); return NULL; }
     CloseHandle(wr);
     size_t cap = 4096, len = 0;
     char *buf = (char *)malloc(cap);
@@ -476,11 +574,14 @@ BOOL ChooseFolder(HWND owner, const wchar_t *title, wchar_t *out) {
     return ok;
 }
 void SetClipboardTextW(const wchar_t *t) {
-    if (!OpenClipboard(g_hwnd)) return;
-    EmptyClipboard();
+    if (!t || !OpenClipboard(g_hwnd)) return;
     size_t n = (wcslen(t) + 1) * sizeof(wchar_t);
     HGLOBAL g = GlobalAlloc(GMEM_MOVEABLE, n);
-    if (g) { memcpy(GlobalLock(g), t, n); GlobalUnlock(g); SetClipboardData(CF_UNICODETEXT, g); }
+    if (g) {
+        void *dst = GlobalLock(g);
+        if (dst) { memcpy(dst, t, n); GlobalUnlock(g); }
+        if (!dst || !EmptyClipboard() || !SetClipboardData(CF_UNICODETEXT, g)) GlobalFree(g);
+    }
     CloseClipboard();
 }
 static BOOL ExtIn(const wchar_t *n, const wchar_t *const *list) {

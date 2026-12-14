@@ -71,7 +71,7 @@ static BOOL E_previewDirty = TRUE, E_visible = FALSE;
 static RECT E_videoR, E_propR, E_areaR;
 static int E_PW = 960, E_PH = 540;           // önizleme kare boyutu
 static volatile int E_exporting = 0, E_expPct = 0;
-static volatile BOOL E_expCancel = FALSE;
+static volatile LONG E_expCancel = FALSE;
 static HANDLE E_expProc = NULL;
 static wchar_t E_expOut[MAX_PATH], E_proj[MAX_PATH], E_projFile[MAX_PATH], E_cache[MAX_PATH];
 static HANDLE E_sem = NULL;
@@ -212,7 +212,7 @@ static BOOL RunStream(wchar_t *cmd, StreamFn fn, void *ctx) {
     HANDLE nul = CreateFileW(L"NUL", GENERIC_WRITE, FILE_SHARE_WRITE, &sa, OPEN_EXISTING, 0, NULL);
     STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = nul; si.hStdInput = NULL;
     PROCESS_INFORMATION pi;
-    BOOL ok = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, NULL, g_tools, &si, &pi);
+    BOOL ok = StartPiped(cmd, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, g_tools, &si, &pi);
     CloseHandle(wr); if (nul != INVALID_HANDLE_VALUE) CloseHandle(nul);
     if (!ok) { CloseHandle(rd); return FALSE; }
     static __thread BYTE buf[1 << 16]; DWORD got;
@@ -487,6 +487,7 @@ static BOOL ReadProject(const wchar_t *path) {
     if (!buf || !ProjectFrame(buf, strlen(buf))) { free(buf); return FALSE; }
     TL *previous = malloc(sizeof(TL));
     if (!previous) { free(buf); return FALSE; }
+    int savedMedia = nM;
     *previous = T;
     memset(&T, 0, sizeof(T));
     int map[MAXM]; int nmap = 0, ver = 1;
@@ -498,10 +499,15 @@ static BOOL ReadProject(const wchar_t *path) {
         else if (line[0] == 'P' && line[1] == '\t') { if (sscanf(line + 2, "%d\t%d\t%d", &T.aspect, &T.loud, &T.duck) < (ver >= 4 ? 3 : 1)) goto invalid; if (T.aspect < 0 || T.aspect > 5) T.aspect = 0; }
         else if (line[0] == 'M' && line[1] == '\t' && nmap < MAXM) {
             char *t = strchr(line + 2, '\t'); double dur = 0, fps = 0; int w = 0, h = 0, ha = 0, im = 0;
-            if (t) { *t = 0; sscanf(t + 1, "%lf\t%d\t%d\t%lf\t%d\t%d", &dur, &w, &h, &fps, &ha, &im); }
+            if (t) {
+                *t = 0;
+                int fields = sscanf(t + 1, "%lf\t%d\t%d\t%lf\t%d\t%d", &dur, &w, &h, &fps, &ha, &im);
+                if ((ver == 4 && fields != 6) || !isfinite(dur) || dur < 0 || !isfinite(fps) ||
+                    fps < 0 || w < 0 || h < 0) goto invalid;
+            } else if (ver == 4) goto invalid;
             wchar_t *wp = FromUtf8(line + 2);
             int idx = -1;
-            if (wp && wcslen(wp) < MAX_PATH && FileExists(wp)) { idx = FindMedia(wp); if (idx < 0) { idx = AddMediaRaw(wp, dur, w, h, fps, ha, im || IsImageExt(wp)); Analyze(idx); } }
+            if (wp && wcslen(wp) < MAX_PATH && FileExists(wp)) { idx = FindMedia(wp); if (idx < 0) { idx = AddMediaRaw(wp, dur, w, h, fps, ha, im || IsImageExt(wp)); } }
             free(wp);
             if (idx < 0) goto invalid;
             map[nmap++] = idx;
@@ -515,31 +521,39 @@ static BOOL ReadProject(const wchar_t *path) {
             if (got < 31) { c.zoom2 = 100; c.panx2 = c.pany2 = 0; c.ease = 1; if (c.kb == 3) c.kb = 0; }
             if (c.speed <= 0) c.speed = 1; if (c.zoom < 100) c.zoom = 100; if (c.zoom2 < 100) c.zoom2 = 100; if (c.kb < 0 || c.kb > 3) c.kb = 0;
             if (c.trans < 0 || c.trans >= NTRANS) c.trans = 0; if (c.filter < 0 || c.filter >= NFILT) c.filter = 0; if (c.fit < 0 || c.fit > 2) c.fit = 0;
-            if (got >= (ver == 4 ? 31 : 5) && isfinite(c.in) && isfinite(c.out) && isfinite(c.speed) && isfinite(c.vol) && c.out > c.in && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.v[T.nv++] = c; }
+            if (got >= (ver == 4 ? 31 : 5) && isfinite(c.in) && isfinite(c.out) && c.in >= 0 && isfinite(c.tdur) && isfinite(c.speed) && isfinite(c.vol) && c.out > c.in && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.v[T.nv++] = c; }
             else goto invalid;
         } else if (line[0] == 'A' && line[1] == '\t' && T.na < MAXA) {
             AClip c; memset(&c, 0, sizeof(c));
-            if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.fin, &c.fout) == 7 && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.a[T.na++] = c; }
+            if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.fin, &c.fout) == 7 && isfinite(c.in) && isfinite(c.out) && c.in >= 0 && c.out > c.in
+                && isfinite(c.start) && isfinite(c.vol) && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.a[T.na++] = c; }
             else goto invalid;
         } else if (line[0] == 'O' && line[1] == '\t' && T.no < MAXO) {
             OClip c; memset(&c, 0, sizeof(c)); c.ksim = 25;
-            if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.x, &c.y, &c.scale, &c.op, &c.fin, &c.fout, &c.key, &c.ksim) >= 11
+            if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.x, &c.y, &c.scale, &c.op, &c.fin, &c.fout, &c.key, &c.ksim) >= (ver == 4 ? 13 : 11)
+                && isfinite(c.in) && isfinite(c.out) && c.in >= 0 && c.out > c.in && isfinite(c.start) && isfinite(c.vol)
                 && (c.key >= 0 && c.key <= 2) && (c.ksim >= 1 && c.ksim <= 80)
                 && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.o[T.no++] = c; }
             else goto invalid;
-        } else if (line[0] == 'K' && line[1] == '\t' && T.nmk < MAXMK) T.mk[T.nmk++] = atof(line + 2);
+        } else if (line[0] == 'K' && line[1] == '\t' && T.nmk < MAXMK) {
+            double mark;
+            if (sscanf(line + 2, "%lf", &mark) != 1 || !isfinite(mark) || mark < 0) goto invalid;
+            T.mk[T.nmk++] = mark;
+        }
         else if (line[0] == 'X' && line[1] == '\t') {   // efekt
             int j = -1, q = -1, fx = 0, a = 0;
             if (sscanf(line + 2, "%d\t%d\t%d\t%d", &j, &q, &fx, &a) == 4 && j >= 0 && j < T.nv && q >= 0 && q < 4 && fx > 0 && fx < NFX) { T.v[j].fx[q] = fx; T.v[j].fxa[q] = a < 0 ? 0 : a > 100 ? 100 : a; }
+            else goto invalid;
         }
         else if (line[0] == 'F' && line[1] == '\t') {   // anahtar kare
             int ty = 0, j = -1, key = 0; double t = 0, v = 0;
-            if (sscanf(line + 2, "%d\t%d\t%d\t%lf\t%lf", &ty, &j, &key, &t, &v) == 5 && KfKey(ty, key) && t >= 0) {
+            if (sscanf(line + 2, "%d\t%d\t%d\t%lf\t%lf", &ty, &j, &key, &t, &v) == 5 && KfKey(ty, key) && isfinite(t) && isfinite(v) && t >= 0) {
                 if (ty == 1 && j >= 0 && j < T.nv) KfSet(T.v[j].kf, &T.v[j].nkf, key, t, v);
                 else if (ty == 4 && j >= 0 && j < T.no) KfSet(T.o[j].kf, &T.o[j].nkf, key, t, v);
-            }
+                else goto invalid;
+            } else goto invalid;
         }
-        else if (line[0] == 'R' && line[1] == '\t') { int t = 0, j = -1, r = 0; if (sscanf(line + 2, "%d\t%d\t%d", &t, &j, &r) == 3 && t >= 2 && t <= 4 && j >= 0 && j < SpN(t) && r >= 0 && r < MAXTRK) *SpTrk(t, j) = r; }
+        else if (line[0] == 'R' && line[1] == '\t') { int t = 0, j = -1, r = 0; if (sscanf(line + 2, "%d\t%d\t%d", &t, &j, &r) == 3 && t >= 2 && t <= 4 && j >= 0 && j < SpN(t) && r >= 0 && r < MAXTRK) *SpTrk(t, j) = r; else goto invalid; }
         else if (line[0] == 'T' && line[1] == '\t' && T.nt < MAXT) {
             TClip c; memset(&c, 0, sizeof(c));
             int nf = ver >= 3 ? 8 : 6;
@@ -562,9 +576,11 @@ static BOOL ReadProject(const wchar_t *path) {
         line = nl + 1;
     }
     free(previous); free(buf);
+    for (int i = savedMedia; i < nM; i++) Analyze(i);
     NormTracks();
     return TRUE;
 invalid:
+    nM = savedMedia;
     T = *previous;
     free(previous); free(buf);
     return FALSE;
@@ -693,6 +709,7 @@ static void ApplyClipFilters(int i) {
     if (i < 0 || i >= T.nv) return;
     VClip *c = &T.v[i];
     char *ch = (char *)malloc(4096), *vf = (char *)malloc(4300);
+    if (!ch || !vf) { free(ch); free(vf); return; }
     BuildVChain(i, E_PW, E_PH, c->in, c->out - c->in, ch, 4096, "p");
     snprintf(vf, 4300, "lavfi=graph=%%%d%%%s", (int)strlen(ch), ch);   // mpv'nin uzunluklu tırnaklama biçimi
     MpvSetH(E_mpv, "file-local-options/vf", vf);
@@ -733,7 +750,7 @@ static void UpdateOverlay(void) {
     if (E_eng) return;
     if (!E_mpv) return;
     int resy = 720, resx = (int)(720 * ProjAspect() + 0.5);
-    char *data = (char *)malloc(16384); int k = 0; data[0] = 0;
+    char *data = (char *)malloc(16384); if (!data) return; int k = 0; data[0] = 0;
     for (int i = 0; i < T.nt; i++) {
         TClip *t = &T.t[i];
         if (playhead < t->start || playhead >= t->start + t->dur) continue;
@@ -750,11 +767,15 @@ static void UpdateOverlay(void) {
         y += (int)slide;
         int fs = (int)((resx < resy ? resx : resy) * t->size / 100.0 * 1.15);
         int alpha = (int)(255 * (1 - a));
-        if (k) k += snprintf(data + k, 16384 - k, "\n");
-        k += snprintf(data + k, 16384 - k, "{\\an%d\\pos(%d,%d)\\fn%s\\b%d\\fs%d\\c&H%06X&\\3c&H000000&\\shad0\\bord%d\\alpha&H%02X&%s}",
+        int previous = k;
+        if (k) data[k++] = '\n';
+        int count = snprintf(data + k, 16384 - k, "{\\an%d\\pos(%d,%d)\\fn%s\\b%d\\fs%d\\c&H%06X&\\3c&H000000&\\shad0\\bord%d\\alpha&H%02X&%s}",
                       an, x, y, FONTASS[t->font], FONTBOLD[t->font], fs, bgr, t->box ? fs / 4 + 4 : (t->color == 5 ? 0 : 3), alpha,
                       t->box ? "\\3a&H70&" : "");
+        if (count < 0 || count >= 16384 - k - 8) { k = previous; data[k] = 0; break; }
+        k += count;
         char *u = ToUtf8(t->text);
+        if (!u) { k = previous; data[k] = 0; break; }
         for (char *p = u; *p && k < 16384 - 8; p++) {
             if (*p == '\r') continue;
             if (*p == '\n') { data[k++] = '\\'; data[k++] = 'N'; }
@@ -822,9 +843,16 @@ static void KeyRequest(int k) {
     if (!E_keyw) {
         WNDCLASSW wc = { 0 }; wc.hInstance = GetModuleHandleW(NULL); wc.lpfnWndProc = KeyProc; wc.lpszClassName = L"VDEdKey"; RegisterClassW(&wc);
         E_keyw = CreateWindowW(L"VDEdKey", L"", 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, NULL, NULL);
-        wchar_t tmp[MAX_PATH]; GetTempPathW(MAX_PATH, tmp);
+        if (!E_keyw) return;
+        wchar_t tmp[MAX_PATH]; DWORD tempLen = GetTempPathW(MAX_PATH, tmp);
+        if (!tempLen || tempLen >= MAX_PATH - 32) { DestroyWindow(E_keyw); E_keyw = NULL; return; }
         for (int q = 0; q < 2; q++) wsprintfW(K_file[q], L"%sVideoDownloader_katman%d.bmp", tmp, q);
-        InitializeCriticalSection(&K_cs); K_ev = CreateEventW(NULL, FALSE, FALSE, NULL); K_thr = CreateThread(NULL, 0, KeyWorker, NULL, 0, NULL);
+        InitializeCriticalSection(&K_cs); K_ev = CreateEventW(NULL, FALSE, FALSE, NULL); K_thr = K_ev ? CreateThread(NULL, 0, KeyWorker, NULL, 0, NULL) : NULL;
+        if (!K_thr) {
+            if (K_ev) CloseHandle(K_ev);
+            K_ev = NULL; DeleteCriticalSection(&K_cs);
+            DestroyWindow(E_keyw); E_keyw = NULL; return;
+        }
     }
     OClip *o = &T.o[k]; Media *om = &M[o->m];
     double tv = playhead; if (tv > TotalDur() - 0.02) tv = TotalDur() - 0.02; if (tv < 0) tv = 0;
@@ -848,8 +876,9 @@ static void KeyRequest(int k) {
              vc, ow, oh, kc, op, cx, cy, cw, ch, x0, y0);
     double ovT = om->isImage ? 0 : o->in + (playhead - o->start); if (ovT < 0) ovT = 0;
     int slot = (K_reqSlot + 1) & 1;
-    wchar_t *wfg = FromUtf8(fg);
+    wchar_t *wfg = FromUtf8(fg); if (!wfg) return;
     size_t cap = wcslen(wfg) + MAX_PATH * 5 + 512; wchar_t *cmd = (wchar_t *)malloc(cap * sizeof(wchar_t));
+    if (!cmd) { free(wfg); return; }
     char s0[32], s1[32]; Fmt(srcT, s0); Fmt(ovT, s1);
     wchar_t ws0[32], ws1[32]; MultiByteToWideChar(CP_UTF8, 0, s0, -1, ws0, 32); MultiByteToWideChar(CP_UTF8, 0, s1, -1, ws1, 32);
     swprintf(cmd, cap, L"\"%ls\\ffmpeg.exe\" -v error %ls%ls -i \"%ls\" %ls%ls -i \"%ls\" -filter_complex \"%ls\" -frames:v 1 -y \"%ls\"",
@@ -2159,7 +2188,9 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     PathJoin(script, tmp, L"videodownloader_filtre.txt");
     size_t cap = 2 << 20; char *g = (char *)malloc(cap); size_t gl = 0;
     char *ch = (char *)malloc(8192);
-#define GA(...) do { gl += snprintf(g + gl, cap - gl, __VA_ARGS__); if (gl >= cap) gl = cap - 1; } while (0)
+    if (!g || !ch) goto exportError;
+#define GA(...) do { int written = snprintf(g + gl, cap - gl, __VA_ARGS__); \
+    if (written < 0 || (size_t)written >= cap - gl) goto exportError; gl += written; } while (0)
     BOOL vid = !c->audioOnly;
     for (int i = 0; i < T.nv; i++) {
         VClip *v = &T.v[i]; Media *m = &M[v->m];
@@ -2240,9 +2271,12 @@ static DWORD WINAPI ExportThread(LPVOID p) {
             TClip *t = &T.t[i];
             wchar_t tf[MAX_PATH], nm[32]; wsprintfW(nm, L"vd_yazi%d.txt", i); PathJoin(tf, tmp, nm);
             HANDLE h = CreateFileW(tf, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-            char *u = ToUtf8(t->text); DWORD wr;
+            if (h == INVALID_HANDLE_VALUE) goto exportError;
+            char *u = ToUtf8(t->text);
+            if (!u) { CloseHandle(h); goto exportError; }
             char *q = u; for (char *s = u; *s; s++) if (*s != '\r') *q++ = *s; *q = 0;
-            WriteFile(h, u, (DWORD)strlen(u), &wr, NULL); CloseHandle(h); free(u);
+            BOOL textOk = WriteBytes(h, u, (DWORD)strlen(u)); free(u);
+            if (!CloseHandle(h) || !textOk) goto exportError;
             wchar_t font[MAX_PATH]; GetWindowsDirectoryW(font, MAX_PATH); wcscat(font, L"\\Fonts\\"); wcscat(font, FONTFILE[t->font]);
             if (!FileExists(font)) { GetWindowsDirectoryW(font, MAX_PATH); wcscat(font, L"\\Fonts\\arialbd.ttf"); }
             char fontE[MAX_PATH * 2], tfE[MAX_PATH * 2]; Esc(font, fontE, sizeof(fontE)); Esc(tf, tfE, sizeof(tfE));
@@ -2289,9 +2323,14 @@ static DWORD WINAPI ExportThread(LPVOID p) {
         else GA(";\n[%s]null[vout]\n", cv);
     } else GA("\n");
     HANDLE fh = CreateFileW(script, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-    DWORD wr; WriteFile(fh, g, (DWORD)gl, &wr, NULL); CloseHandle(fh); free(g); free(ch);
+    if (fh == INVALID_HANDLE_VALUE) goto exportError;
+    BOOL scriptOk = WriteBytes(fh, g, (DWORD)gl);
+    if (!CloseHandle(fh) || !scriptOk) goto exportError;
+    free(g); free(ch); g = ch = NULL;
+#undef GA
     // komut
-    size_t ccap = 65536; wchar_t *cmd = (wchar_t *)malloc(sizeof(wchar_t) * ccap);
+    size_t ccap = 32767; wchar_t *cmd = (wchar_t *)malloc(sizeof(wchar_t) * ccap);
+    if (!cmd) goto exportError;
     wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -hide_banner -v error -y ", g_tools);
     BOOL tooLong = FALSE;
 #define ADDIN(part) do { if (wcslen(cmd) + wcslen(part) + 900 > ccap) tooLong = TRUE; else wcscat(cmd, part); } while (0)
@@ -2347,11 +2386,11 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     HANDLE logf = CreateFileW(logp, GENERIC_WRITE, FILE_SHARE_READ, &sa, CREATE_ALWAYS, 0, NULL);
     STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wrp; si.hStdError = logf;
     PROCESS_INFORMATION pi;
-    BOOL ok = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, g_tools, &si, &pi);
+    BOOL ok = StartPiped(cmd, CREATE_NO_WINDOW, g_tools, &si, &pi);
     if (!ok) SacKontrol(GetLastError(), 0);
     CloseHandle(wrp); if (logf != INVALID_HANDLE_VALUE) CloseHandle(logf);
     if (!ok) { CloseHandle(rd); free(cmd); free(c); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
-    E_expProc = pi.hProcess;
+    TrackTask(&E_expProc, pi.hProcess, &E_expCancel, FALSE);
     char buf[4096], line[512]; int ln = 0; DWORD got;
     while (ReadFile(rd, buf, sizeof(buf), &got, NULL) && got > 0) {
         for (DWORD i = 0; i < got; i++) {
@@ -2368,13 +2407,17 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     CloseHandle(rd);
     WaitForSingleObject(pi.hProcess, INFINITE);
     code = 1; GetExitCodeProcess(pi.hProcess, &code); SacKontrol(0, code);
-    CloseHandle(pi.hProcess); CloseHandle(pi.hThread); E_expProc = NULL;
+    ReleaseTask(&E_expProc); CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
     if (code == 0 && FileExists(E_expOut)) break;
     if (hw) E_hwFail = 1;   // bu kodlayıcı bu oturumda başarısız: bu oturumda doğrudan işlemci (eskiden kalıcı kapatılıyordu, dışa aktarma hep yavaş kalıyordu)
     }
     free(cmd); free(c);
     if (E_expCancel) { DeleteFileW(E_expOut); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); }
     else PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
+    return 0;
+exportError:
+    free(g); free(ch); free(c);
+    PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1);
     return 0;
 }
 
@@ -2402,6 +2445,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         }
         SYSTEM_INFO si0; GetSystemInfo(&si0); int thr = (int)si0.dwNumberOfProcessors; if (thr < 2) thr = 2; if (thr > 8) thr = 8;
         size_t cap = 4096; wchar_t *cmd = (wchar_t *)malloc(sizeof(wchar_t) * cap);
+        if (!cmd) break;
         _snwprintf(cmd, cap - 1, L"\"%s\\melt.exe\" -progress \"%s\" -consumer avformat:\"%s\" %s ar=48000 channels=2 rescale=hyper real_time=-%d threads=0", EngRoot(), proj, E_expOut, venc, thr);
         cmd[cap - 1] = 0;
         SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
@@ -2409,14 +2453,14 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         HANDLE logf = CreateFileW(logp, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, 0, NULL);
         STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wrp; si.hStdError = wrp;
         PROCESS_INFORMATION pi;
-        BOOL ok = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, NULL, EngRoot(), &si, &pi);
+        BOOL ok = StartPiped(cmd, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, EngRoot(), &si, &pi);
         CloseHandle(wrp);
 #ifdef VD_TEST
         { char *u = ToUtf8(cmd); TestLog(u); free(u); }
 #endif
         free(cmd);
         if (!ok) { CloseHandle(rd); if (logf != INVALID_HANDLE_VALUE) CloseHandle(logf); break; }
-        E_expProc = pi.hProcess;
+        TrackTask(&E_expProc, pi.hProcess, &E_expCancel, FALSE);
         char buf[4096], line[600]; int ln = 0; DWORD got;
         while (ReadFile(rd, buf, sizeof(buf), &got, NULL) && got > 0) {
             for (DWORD i = 0; i < got; i++) {
@@ -2433,7 +2477,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         CloseHandle(rd); if (logf != INVALID_HANDLE_VALUE) CloseHandle(logf);
         WaitForSingleObject(pi.hProcess, INFINITE);
         code = 1; GetExitCodeProcess(pi.hProcess, &code); SacKontrol(0, code);
-        CloseHandle(pi.hProcess); CloseHandle(pi.hThread); E_expProc = NULL;
+        ReleaseTask(&E_expProc); CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
         // melt bazen hata olsa da 0 döner: dosya gerçekten oluştu mu?
         WIN32_FILE_ATTRIBUTE_DATA fa; BOOL has = GetFileAttributesExW(E_expOut, GetFileExInfoStandard, &fa) && (fa.nFileSizeLow > 2048 || fa.nFileSizeHigh);
         if (code == 0 && has) break;
@@ -2473,23 +2517,35 @@ static DWORD WINAPI LosslessThread(LPVOID p) {
     wchar_t tmp[MAX_PATH], list[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); PathJoin(list, tmp, L"videodownloader_kayipsiz.txt");
     HANDLE f = CreateFileW(list, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
     if (f == INVALID_HANDLE_VALUE) { PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
-    DWORD wr; const char *hd = "ffconcat version 1.0\n"; WriteFile(f, hd, (DWORD)strlen(hd), &wr, NULL);
-    for (int i = 0; i < T.nv; i++) {
+    const char *hd = "ffconcat version 1.0\n"; BOOL ok = WriteBytes(f, hd, (DWORD)strlen(hd));
+    for (int i = 0; ok && i < T.nv; i++) {
         char *u = ToUtf8(M[T.v[i].m].path), line[MAX_PATH * 4 + 120], q[MAX_PATH * 4]; int k = 0;
+        if (!u) { ok = FALSE; break; }
         for (char *c = u; *c && k < (int)sizeof(q) - 5; c++) { if (*c == '\'') { q[k++] = '\''; q[k++] = '\\'; q[k++] = '\''; q[k++] = '\''; } else q[k++] = *c; }
         q[k] = 0;
         int n = snprintf(line, sizeof(line), "file '%s'\ninpoint %.3f\noutpoint %.3f\n", q, T.v[i].in, T.v[i].out);
-        WriteFile(f, line, n, &wr, NULL); free(u);
+        ok = n > 0 && n < (int)sizeof(line) && WriteBytes(f, line, (DWORD)n); free(u);
     }
-    CloseHandle(f);
+    if (!CloseHandle(f) || !ok) { DeleteFileW(list); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
     const wchar_t *extension = wcsrchr(E_expOut, L'.');
     BOOL mp4 = extension && (!lstrcmpiW(extension, L".mp4") || !lstrcmpiW(extension, L".mov"));
     static wchar_t cmd[MAX_PATH * 3 + 256];
     wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -f concat -safe 0 -i \"%s\" -map 0:v:0 -map 0:a? -c copy -avoid_negative_ts make_zero %s\"%s\"",
               g_tools, list, mp4 ? L"-movflags +faststart " : L"", E_expOut);
     PostMessageW(g_hwnd, WM_ED_EXPORT, 0, 50);
-    DWORD code = RunHidden(cmd, g_tools, 600000);
+    DWORD code = 1;
+    STARTUPINFOW si = {sizeof(si)};
+    PROCESS_INFORMATION pi;
+    if (!E_expCancel && CreateProcessW(NULL, cmd, NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, g_tools, &si, &pi)) {
+        CloseHandle(pi.hThread);
+        TrackTask(&E_expProc, pi.hProcess, &E_expCancel, FALSE);
+        if (WaitForSingleObject(pi.hProcess, 600000) == WAIT_OBJECT_0) GetExitCodeProcess(pi.hProcess, &code);
+        else { TerminateProcess(pi.hProcess, 1); WaitForSingleObject(pi.hProcess, 5000); }
+        ReleaseTask(&E_expProc); CloseHandle(pi.hProcess);
+        if (E_expCancel) DeleteFileW(E_expOut);
+    } else if (!E_expCancel) SacKontrol(GetLastError(), 0);
     DeleteFileW(list);
+    if (E_expCancel) { PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); return 0; }
     PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
     return 0;
 }
@@ -2525,7 +2581,7 @@ static BOOL SelectExportPath(const wchar_t *name, const wchar_t *ext) {
 }
 
 static void Export(void) {
-    if (E_exporting) { E_expCancel = TRUE; if (E_expProc) TerminateProcess(E_expProc, 1); return; }
+    if (E_exporting) { StopTask(&E_expProc, &E_expCancel, FALSE); return; }
     if (!T.nv) { Msg(NULL, TR(L"Önce zaman çizelgesine en az bir video veya fotoğraf ekle."), MB_ICONINFORMATION); return; }
     int sw = M[T.v[0].m].w, sh = M[T.v[0].m].h; double fps = ProjFps();
     int srcShort = sw < sh ? sw : sh; if (srcShort < 144) srcShort = 1080;
@@ -2957,7 +3013,7 @@ void EdShow(BOOL show) {
 }
 void EdShutdown(void) {
     if (E_playing) { E_playing = 0; KillTimer(g_hwnd, TIMER_ED); }
-    if (E_exporting && E_expProc) { E_expCancel = TRUE; TerminateProcess(E_expProc, 1); }
+    if (E_exporting) StopTask(&E_expProc, &E_expCancel, FALSE);
     if (E_mus) { MpvDestroyH(E_mus); E_mus = NULL; }
     if (E_ovm) { MpvDestroyH(E_ovm); E_ovm = NULL; }
     if (E_mpv) { MpvDestroyH(E_mpv); E_mpv = NULL; }
@@ -3032,8 +3088,9 @@ void EdOnEditKill(HWND e) { if (GetParent(e) == E_props) ApplyEdit(e); }
 // ---------- profesyonel editöre aktarma (Shotcut / MLT proje biçimi) ----------
 // Aktarılanlar: video klipleri (kesimler, hız, ses seviyesi), müzik izi, katmanlar (konum, boyut, opaklık, yeşil ekran), yazılar.
 // Renk efektleri, geçişler ve hareket (anahtar kare) Shotcut'ta yeniden ayarlanır.
+static _Thread_local BOOL xmlFailed;
 static void XmlEsc(FILE *f, const wchar_t *w) {
-    char *u = ToUtf8(w);
+    char *u = ToUtf8(w); if (!u) { xmlFailed = TRUE; return; }
     for (char *p = u; p && *p; p++) {
         if (*p == '&') fputs("&amp;", f); else if (*p == '<') fputs("&lt;", f); else if (*p == '>') fputs("&gt;", f);
         else if (*p == '"') fputs("&quot;", f); else if (*p == '\r') ; else if (*p == '\n') fputs("&#10;", f); else fputc(*p, f);
@@ -3049,6 +3106,7 @@ static void EdOpenInPro(void) {
     PathJoin(dir, g_dirE, TR(L"Shotcut projeleri")); SHCreateDirectoryExW(NULL, dir, NULL);
     if (E_projFile[0]) { const wchar_t *s = wcsrchr(E_projFile, L'\\'); lstrcpynW(nm, s ? s + 1 : E_projFile, MAX_PATH - 8); wchar_t *d = wcsrchr(nm, L'.'); if (d) *d = 0; }
     else { SYSTEMTIME st; GetLocalTime(&st); wsprintfW(nm, TR(L"Proje %04d-%02d-%02d %02d.%02d"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute); }
+    if (wcslen(dir) + wcslen(nm) + 6 > MAX_PATH) { Msg(NULL, TR(L"Proje dosyası yazılamadı."), MB_ICONWARNING); return; }
     wcscat(nm, L".mlt"); PathJoin(out, dir, nm);
     if (!WriteMltFull(out)) { Msg(NULL, TR(L"Proje dosyası yazılamadı."), MB_ICONWARNING); return; }
     ProOpen(out);

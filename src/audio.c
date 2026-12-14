@@ -88,6 +88,7 @@ static BOOL OpenSrc(Src *s, BOOL loopback, const wchar_t *id) {
     if (FAILED(s->ac->lpVtbl->GetMixFormat(s->ac, &wf))) return FALSE;
     s->ch = wf->nChannels; s->rate = wf->nSamplesPerSec; s->bits = wf->wBitsPerSample;
     s->isFloat = (wf->wFormatTag == WAVE_FORMAT_IEEE_FLOAT);
+    if (!s->ch || !s->rate || (wf->wFormatTag == WAVE_FORMAT_EXTENSIBLE && wf->cbSize < 22)) { CoTaskMemFree(wf); return FALSE; }
     if (wf->wFormatTag == WAVE_FORMAT_EXTENSIBLE) {
         WAVEFORMATEXTENSIBLE *x = (WAVEFORMATEXTENSIBLE *)wf;
         s->isFloat = IsEqualGUID(&x->SubFormat, &KSDATAFORMAT_SUBTYPE_IEEE_FLOAT);
@@ -97,7 +98,7 @@ static BOOL OpenSrc(Src *s, BOOL loopback, const wchar_t *id) {
     if (FAILED(hr)) { s->ac->lpVtbl->Release(s->ac); s->ac = NULL; return FALSE; }
     if (FAILED(s->ac->lpVtbl->GetService(s->ac, &IID_IAudioCaptureClient, (void **)&s->cc))) { s->ac->lpVtbl->Release(s->ac); s->ac = NULL; return FALSE; }
     s->ring = (float *)calloc(RING_FRAMES * 2, sizeof(float));
-    s->ac->lpVtbl->Start(s->ac);
+    if (!s->ring || FAILED(s->ac->lpVtbl->Start(s->ac))) { free(s->ring); s->ring = NULL; return FALSE; }
     return TRUE;
 }
 static void CloseSrc(Src *s) {
@@ -109,10 +110,16 @@ static void CloseSrc(Src *s) {
 }
 static float Sample(Src *s, const BYTE *data, UINT32 frame, int c) {
     if (c >= s->ch) c = s->ch - 1;
-    if (s->isFloat && s->bits == 32) return ((const float *)data)[frame * s->ch + c];
-    if (s->bits == 16) return ((const short *)data)[frame * s->ch + c] / 32768.0f;
-    if (s->bits == 32) return ((const int *)data)[frame * s->ch + c] / 2147483648.0f;
-    if (s->bits == 24) { const BYTE *p = data + (frame * s->ch + c) * 3; int v = (p[0] << 8) | (p[1] << 16) | (p[2] << 24); return v / 2147483648.0f; }
+    size_t index = (size_t)frame * s->ch + c;
+    if (s->isFloat && s->bits == 32) { float v; memcpy(&v, data + index * 4, 4); return v; }
+    if (s->bits == 16) { short v; memcpy(&v, data + index * 2, 2); return v / 32768.0f; }
+    if (s->bits == 32) { int v; memcpy(&v, data + index * 4, 4); return v / 2147483648.0f; }
+    if (s->bits == 24) {
+        const BYTE *p = data + index * 3;
+        int v = p[0] | (p[1] << 8) | (p[2] << 16);
+        if (v & 0x800000) v -= 0x1000000;
+        return v / 8388608.0f;
+    }
     return 0;
 }
 // ringe 48 kHz stereo olarak ekle (doğrusal yeniden örnekleme)
@@ -219,6 +226,10 @@ static DWORD WINAPI AudThread(LPVOID p) {
     memset(&sys, 0, sizeof(sys)); memset(&mic, 0, sizeof(mic));
     if (A.sys) OpenSrc(&sys, TRUE, NULL);
     if (A.mic) OpenSrc(&mic, FALSE, A.micId);
+    if (!sys.ring && !mic.ring) {
+        CloseSrc(&sys); CloseSrc(&mic); CoUninitialize();
+        A.stop = TRUE; SetEvent(A.started); return 1;
+    }
     if (!F_init) { InitializeCriticalSection(&F_cs); F_init = TRUE; }
     F_len = 0; F_go = FALSE;
     LARGE_INTEGER fq, t0, t; QueryPerformanceFrequency(&fq);
@@ -282,8 +293,9 @@ BOOL AudStart(BOOL sys, BOOL mic, const wchar_t *micId, HANDLE pipe, HANDLE read
     A.sysGain = 1.0f; A.micGain = 1.0f;
     if (micId) lstrcpynW(A.micId, micId, 256);
     A.thread = CreateThread(NULL, 0, AudThread, NULL, 0, NULL);
-    if (A.thread) WaitForSingleObject(A.started, 3000);   // cihazlar açılıp yakalama başlayana kadar bekle
+    if (A.thread && WaitForSingleObject(A.started, 3000) != WAIT_OBJECT_0) A.stop = TRUE;   // cihazlar açılıp yakalama başlayana kadar bekle
     if (!A.thread || A.stop) {
+        if (A.ready) SetEvent(A.ready);
         if (A.thread) { WaitForSingleObject(A.thread, INFINITE); CloseHandle(A.thread); A.thread = NULL; }
         CloseHandle(A.started); A.started = NULL;
         return FALSE;
@@ -293,6 +305,7 @@ BOOL AudStart(BOOL sys, BOOL mic, const wchar_t *micId, HANDLE pipe, HANDLE read
 void AudStop(void) {
     if (!A.thread) return;
     A.stop = TRUE;
+    if (A.ready) SetEvent(A.ready);
     WaitForSingleObject(A.thread, 5000);
     CloseHandle(A.thread);
     if (A.started) { CloseHandle(A.started); A.started = NULL; }

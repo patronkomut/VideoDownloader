@@ -3,7 +3,7 @@
 // %LOCALAPPDATA%\VideoDownloader\shotcut altına açılır ve oradan çalıştırılır.
 // Bizim editördeki proje MLT (Shotcut'un proje biçimi) olarak yazılıp Shotcut'ta açılabilir (editor.c: EdOpenInPro).
 #include "common.h"
-#include <wininet.h>
+#include "resume.h"
 #include <shlobj.h>
 
 static volatile LONG P_busy = 0;
@@ -67,53 +67,61 @@ static DWORD WINAPI ProThread(LPVOID a) {
             char *e = strchr(q, '"'); if (!e || e - q >= (int)sizeof(url)) continue;
             char tmp[600]; memcpy(tmp, q, e - q); tmp[e - q] = 0;
             const char *nm = strrchr(tmp, '/'); nm = nm ? nm + 1 : tmp;
-            if (!strncmp(nm, "shotcut-win64-", 14) && strstr(nm, ".zip")) { lstrcpyA(url, tmp); break; }
+            if (!strncmp(nm, "shotcut-win64-", 14) && strlen(nm) >= 4 && !strcmp(nm + strlen(nm) - 4, ".zip")) { lstrcpyA(url, tmp); break; }
         }
-        char *sz = url[0] ? strstr(js, "\"size\"") : NULL; (void)sz;
         free(js);
     }
     if (!url[0]) { lstrcpyW(P_err, TR(L"Shotcut'un indirme bağlantısı bulunamadı (GitHub'a ulaşılamadı).")); InternetCloseHandle(net); goto done; }
     wchar_t wurl[600]; MultiByteToWideChar(CP_UTF8, 0, url, -1, wurl, 600);
-    wchar_t zip[MAX_PATH]; PathJoin(zip, dir, L"shotcut-indirme.zip");
+    const wchar_t *asset = wcsrchr(wurl, L'/');
+    if (!asset || !asset[1] || wcspbrk(asset + 1, L"\\:?#") || wcslen(dir) + wcslen(asset) >= MAX_PATH) {
+        InternetCloseHandle(net); lstrcpyW(P_err, TR(L"Dosya yazılamadı.")); goto done;
+    }
+    // Do not append a newer release to an older, interrupted ZIP.
+    wchar_t zip[MAX_PATH]; PathJoin(zip, dir, asset + 1);
     // Yavaş/kopan bağlantılara dayanıklı indirme: kopunca kaldığı yerden (HTTP Range) devam eder,
     // yarım dosya saklanır; program kapansa bile bir dahaki sefere devam edilir.
     { DWORD to = 60000; InternetSetOptionW(net, INTERNET_OPTION_RECEIVE_TIMEOUT, &to, sizeof(to)); InternetSetOptionW(net, INTERNET_OPTION_CONNECT_TIMEOUT, &to, sizeof(to)); }
     HANDLE f = CreateFileW(zip, GENERIC_WRITE, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (f == INVALID_HANDLE_VALUE) { InternetCloseHandle(net); lstrcpyW(P_err, TR(L"Dosya yazılamadı.")); goto done; }
-    LARGE_INTEGER fsz; GetFileSizeEx(f, &fsz);
-    long long tot = fsz.QuadPart; SetFilePointer(f, 0, NULL, FILE_END);
+    LARGE_INTEGER zero = {0}, position = {0};
+    BOOL positioned = SetFilePointerEx(f, zero, &position, FILE_END);
+    long long tot = position.QuadPart;
     static BYTE buf[1 << 16]; DWORD got; int lastPct = -1; BOOL ok = FALSE;
-    for (int attempt = 0; attempt < 40 && !ok; attempt++) {
+    for (int attempt = 0; attempt < 40 && positioned && !ok; attempt++) {
         wchar_t hdr[80] = L""; if (tot > 0) swprintf(hdr, 80, L"Range: bytes=%lld-\r\n", tot);
-        HINTERNET u = InternetOpenUrlW(net, wurl, hdr[0] ? hdr : NULL, hdr[0] ? (DWORD)-1 : 0, INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
+        HINTERNET u = InternetOpenUrlW(net, wurl, hdr[0] ? hdr : NULL, (DWORD)wcslen(hdr), INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
         if (!u) { Sleep(3000); continue; }
-        DWORD st = 0, sl = sizeof(st); HttpQueryInfoW(u, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &st, &sl, NULL);
-        long long cl = 0; { wchar_t c[32]; DWORD cs = sizeof(c); if (HttpQueryInfoW(u, HTTP_QUERY_CONTENT_LENGTH, c, &cs, NULL)) cl = _wtoi64(c); }
-        if (st == 416 && size > 0 && tot >= size) { InternetCloseHandle(u); ok = TRUE; break; }
-        if (st == 200) {   // sunucu kaldığı yerden devam etmedi: baştan
-            if (tot > 0) { SetFilePointer(f, 0, NULL, FILE_BEGIN); SetEndOfFile(f); tot = 0; }
-            if (cl > 0) size = cl;
-        } else if (st == 206) { if (cl > 0) size = tot + cl; }
-        else { InternetCloseHandle(u); Sleep(3000); continue; }
+        long long end = 0;
+        int partStatus = PreparePart(u, f, &tot, &size, &end);
+        if (partStatus != PART_READ) {
+            InternetCloseHandle(u);
+            if (partStatus == PART_FAIL) break;
+            Sleep(3000);
+            continue;
+        }
         BOOL broke = FALSE;
         for (;;) {
             if (!InternetReadFile(u, buf, sizeof(buf), &got)) { broke = TRUE; break; }
             if (!got) break;
+            if (end && got > end - tot) { broke = TRUE; break; }
             DWORD wr; if (!WriteFile(f, buf, got, &wr, NULL) || wr != got) { broke = TRUE; attempt = 99; break; }
             tot += got;
             int pct = size > 0 ? (int)(tot * 100 / size) : 0;
             if (pct != lastPct) { lastPct = pct; PostMessageW(g_hwnd, WM_APP_PRO, 1, size > 0 ? pct : -(int)(tot >> 20)); }
         }
         InternetCloseHandle(u);
-        if (!broke && (size <= 0 || tot >= size)) ok = TRUE;
+        if (!broke && (!size || tot == size)) ok = TRUE;
         else Sleep(2000);
     }
-    CloseHandle(f); InternetCloseHandle(net);
+    if (ok && !FlushFileBuffers(f)) ok = FALSE;
+    if (!CloseHandle(f)) ok = FALSE;
+    InternetCloseHandle(net);
     if (!ok || tot < (10 << 20)) { lstrcpyW(P_err, TR(L"Shotcut indirmesi tamamlanamadı (bağlantı çok kez koptu). Tekrar denediğinde kaldığı yerden devam eder.")); goto done; }
     // aç: Windows 10/11'in kendi tar.exe'si zip açabilir
     PostMessageW(g_hwnd, WM_APP_PRO, 2, 0);
     {
-        wchar_t sys[MAX_PATH], cmd[MAX_PATH * 3]; GetSystemDirectoryW(sys, MAX_PATH);
+        wchar_t sys[MAX_PATH], cmd[MAX_PATH * 3 + 64]; GetSystemDirectoryW(sys, MAX_PATH);
         wsprintfW(cmd, L"\"%s\\tar.exe\" -xf \"%s\" -C \"%s\"", sys, zip, dir);
         STARTUPINFOW si = { sizeof(si) }; PROCESS_INFORMATION pi;
         BOOL started = CreateProcessW(NULL, cmd, NULL, NULL, FALSE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, NULL, dir, &si, &pi);

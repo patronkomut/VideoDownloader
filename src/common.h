@@ -95,6 +95,12 @@ void PathJoin(wchar_t *out, const wchar_t *a, const wchar_t *b);
 int Msg(HWND owner, const wchar_t *text, UINT flags);
 char *ToUtf8(const wchar_t *w);
 wchar_t *FromUtf8(const char *s);
+BOOL StartPiped(wchar_t *cmd, DWORD flags, const wchar_t *cwd, const STARTUPINFOW *si, PROCESS_INFORMATION *pi);
+BOOL StartTask(const wchar_t *cmd, const wchar_t *cwd, DWORD priority, HANDLE *readEnd,
+               HANDLE *job, PROCESS_INFORMATION *pi, HANDLE *slot, volatile LONG *stop);
+void TrackTask(HANDLE *slot, HANDLE handle, volatile LONG *stop, BOOL job);
+void StopTask(HANDLE *slot, volatile LONG *stop, BOOL job);
+void ReleaseTask(HANDLE *slot);
 DWORD RunHidden(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs);
 BOOL UrlOk(const wchar_t *u);
 void WinExe(wchar_t *out, const wchar_t *rel);
@@ -175,7 +181,6 @@ void LibRefresh(void);
 void LibShow(BOOL show);
 BOOL LibHandleKey(MSG *msg);
 void LibOnMeta(void);
-void LibMoveFile(const wchar_t *src, const wchar_t *dstDir);
 void LibInvalidate(void);
 
 // ---------- indirme (download.c) ----------

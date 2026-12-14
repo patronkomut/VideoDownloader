@@ -359,7 +359,7 @@ static DWORD WINAPI JobThread(LPVOID p) {
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION li; memset(&li, 0, sizeof(li));
     li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
     if (!job || !SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof(li)) ||
-        !CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, NULL, g_tools, &si, &pi)) {
+        !StartPiped(cmd, CREATE_NO_WINDOW | CREATE_SUSPENDED, g_tools, &si, &pi)) {
         DWORD le = GetLastError();
         if (*session) DeleteFileW(session);
         CloseHandle(rd); CloseHandle(wr); if (job) CloseHandle(job);

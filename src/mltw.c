@@ -205,14 +205,13 @@ static void MClipRange(MW *w, int i, int *pin, int *len, double *sp, int *plen) 
     if (*pin < 0) *pin = 0;
 }
 // zaman aralığına göre izlere dağıtma (çakışanlar bir üst ize); dönüş: iz sayısı
-static int MAssign(int n, const double *st, const double *du, int *trk, int maxT) {
-    double endT[16]; int nt = 0;
+static int MAssign(int n, const double *st, const double *du, int *trk) {
+    double endT[MAXA + MAXT + MAXO]; int nt = 0;
     int ord[MAXA + MAXT + MAXO]; for (int k = 0; k < n; k++) ord[k] = k;
     for (int x = 0; x < n; x++) for (int y = x + 1; y < n; y++) if (st[ord[y]] < st[ord[x]]) { int t = ord[x]; ord[x] = ord[y]; ord[y] = t; }
     for (int q = 0; q < n; q++) {
         int k = ord[q], t = 0;
         while (t < nt && endT[t] > st[k] + 0.001) t++;
-        if (t >= maxT) t = maxT - 1;
         if (t == nt) nt++;
         endT[t] = st[k] + du[k]; trk[k] = t;
     }
@@ -227,7 +226,7 @@ static int MTrk(int ty, int n, const double *st, const double *du, int *tk) {
         if (!m) continue;
         double s2[MAXA + MAXT + MAXO], d2[MAXA + MAXT + MAXO]; int t2[MAXA + MAXT + MAXO];
         for (int i = 0; i < m; i++) { s2[i] = st[idx[i]]; d2[i] = du[idx[i]]; }
-        int sub = MAssign(m, s2, d2, t2, 8);
+        int sub = MAssign(m, s2, d2, t2);
         for (int i = 0; i < m; i++) tk[idx[i]] = nt + t2[i];
         nt += sub;
     }
@@ -236,7 +235,14 @@ static int MTrk(int ty, int n, const double *st, const double *du, int *tk) {
 static void MBlank(MW *w, int frames) { if (frames > 0) fprintf(w->f, "  <blank length=\"%d\"/>\n", frames); }
 
 static BOOL WriteMltFull(const wchar_t *file) {
-    FILE *f = _wfopen(file, L"wb"); if (!f) return FALSE;
+    wchar_t dir[MAX_PATH], tmp[MAX_PATH], *leaf = NULL;
+    DWORD pathLen = GetFullPathNameW(file, MAX_PATH, dir, &leaf);
+    if (!pathLen || pathLen >= MAX_PATH || !leaf) return FALSE;
+    *leaf = 0;
+    if (!GetTempFileNameW(dir, L"mlt", 0, tmp)) return FALSE;
+    FILE *f = _wfopen(tmp, L"wb");
+    if (!f) { DeleteFileW(tmp); return FALSE; }
+    xmlFailed = FALSE;
     MW w; w.f = f; w.fps = ProjFps(); ProjWH(MW_short, &w.W, &w.H);
     int fpsN = (int)(w.fps * 1000 + 0.5), fpsD = 1000;
     if (fpsN % 1000 == 0) { fpsN /= 1000; fpsD = 1; }
@@ -252,7 +258,9 @@ static BOOL WriteMltFull(const wchar_t *file) {
     MPropI(&w, "length", E); MProp(&w, "eof", "pause"); MProp(&w, "resource", "0"); MProp(&w, "aspect_ratio", "1"); MProp(&w, "mlt_service", "color"); MProp(&w, "mlt_image_format", "rgba"); MPropI(&w, "set.test_audio", 0);
     fprintf(f, "</producer>\n <playlist id=\"background\"><entry producer=\"black\" in=\"0\" out=\"%d\"/></playlist>\n", E - 1);
 
-    char trk[48][16]; int ntrk = 0, isAudio[48] = { 0 };
+    // Base and background, plus at most one separate track per overlapping clip.
+    enum { trackCapacity = 2 + MAXO + MAXT + MAXA };
+    char trk[trackCapacity][16]; int ntrk = 0, isAudio[trackCapacity] = { 0 };
     // ---- V1 üreticileri (efektler üreticiye bağlı: geçişlerde de aynen uygulanır) ----
     int pin[MAXV], len[MAXV], ovF[MAXV]; BOOL anyBlur = FALSE;
     for (int i = 0; i < T.nv; i++) {
@@ -479,6 +487,9 @@ static BOOL WriteMltFull(const wchar_t *file) {
     }
     if (T.loud) { fprintf(f, "  <filter>"); MProp(&w, "mlt_service", "dynamic_loudness"); MPropD(&w, "target_loudness", -14); MPropD(&w, "max_gain", 15); MPropD(&w, "min_gain", -15); fprintf(f, "</filter>\n"); }
     fprintf(f, " </tractor>\n</mlt>\n");
-    fclose(f);
-    return TRUE;
+    BOOL ok = !xmlFailed && !ferror(f);
+    if (fclose(f)) ok = FALSE;
+    if (ok && MoveFileExW(tmp, file, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) return TRUE;
+    DeleteFileW(tmp);
+    return FALSE;
 }

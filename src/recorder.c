@@ -456,14 +456,14 @@ static BOOL StartSegment(void) {
     si.dwFlags = STARTF_USESTDHANDLES; si.hStdInput = rd; si.hStdOutput = lwr; si.hStdError = lwr;
     R_vStart = 0;
     if (!R_ready) R_ready = CreateEventW(NULL, TRUE, FALSE, NULL);
-    ResetEvent(R_ready);
+    if (!R_ready || !ResetEvent(R_ready)) { CloseHandle(rd); CloseHandle(wr); CloseHandle(lrd); CloseHandle(lwr); return FALSE; }
     // ses yakalamayı ffmpeg'den hemen önce başlat (ilk örneğin saat zamanı kaydedilir)
     if (R_hasAudio && !AudStart(R_sys, R_mic, R_micId, wr, R_ready, &R_vStart)) {
         CloseHandle(rd); CloseHandle(wr); CloseHandle(lrd); CloseHandle(lwr); return FALSE;
     }
     // ffmpeg'i DPI uyumlu başlat: yoksa ölçekli ekranlarda görüntünün bir kısmı kaydedilir
     SetEnvironmentVariableW(L"__COMPAT_LAYER", L"HighDpiAware");
-    BOOL okp = CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, g_tools, &si, &R_pi);
+    BOOL okp = StartPiped(cmd, CREATE_NO_WINDOW, g_tools, &si, &R_pi);
     if (!okp) SacKontrol(GetLastError(), 0);
     SetEnvironmentVariableW(L"__COMPAT_LAYER", NULL);
     CloseHandle(lwr);
@@ -501,14 +501,14 @@ static void EndSegment(void) {
     if (!R_pi.hProcess) return;
     if (R_hasAudio) { AudStop(); CloseHandle(R_in); R_in = NULL; }       // ses bitince -shortest ile ffmpeg kapanır
     else { DWORD wr; WriteFile(R_in, "q", 1, &wr, NULL); CloseHandle(R_in); R_in = NULL; }
-    EndJob fallback, *e = (EndJob *)malloc(sizeof(EndJob));
-    if (!e) e = &fallback;
-    e->proc = R_pi.hProcess; e->thr = R_pi.hThread; e->log = R_logThread;
+    EndJob current = { R_pi.hProcess, R_pi.hThread, R_logThread };
     memset(&R_pi, 0, sizeof(R_pi)); R_logThread = NULL;
     InterlockedIncrement(&R_pendingEnds);
-    HANDLE worker = e == &fallback ? NULL : CreateThread(NULL, 0, EndWait, e, 0, NULL);
+    EndJob *e = malloc(sizeof(*e));
+    if (e) *e = current;
+    HANDLE worker = e ? CreateThread(NULL, 0, EndWait, e, 0, NULL) : NULL;
     if (worker) CloseHandle(worker);
-    else { EndSync(e); if (e != &fallback) free(e); }
+    else { free(e); EndSync(&current); }
     R_accum += GetTickCount64() - R_startTick;
 }
 static void SetTitleRec(void) {

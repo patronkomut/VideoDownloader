@@ -83,7 +83,7 @@ BOOL EngInit(void) {
     SetDllDirectoryW(G_root); AddDllDirectory(G_root);
     DWORD n = GetEnvironmentVariableW(L"PATH", path, 32768);
     wsprintfW(p, L"%s;", G_root);
-    if (n && n < 30000) { wchar_t *np = (wchar_t *)malloc(sizeof(wchar_t) * 33000); wsprintfW(np, L"%s%s", p, path); SetEnvironmentVariableW(L"PATH", np); free(np); }
+    if (n && n < 30000) { wchar_t *np = (wchar_t *)malloc(sizeof(wchar_t) * 33000); if (!np) return FALSE; wcscpy(np, p); wcscat(np, path); SetEnvironmentVariableW(L"PATH", np); free(np); }
     wchar_t q[MAX_PATH];
     PathJoin(q, G_root, L"share\\mlt"); PutEnv(L"MLT_DATA", q);
     PathJoin(q, G_root, L"lib\\mlt"); PutEnv(L"MLT_REPOSITORY", q);
@@ -122,7 +122,7 @@ static void OnFrameShow(mlt_properties owner, void *data, mlt_event_data ev) {
     mlt_frame fr = X.event_data_to_frame(ev);
     if (!fr) return;
     uint8_t *img = NULL; int fmt = 2 /* rgba */, w = G_pw, h = G_ph;
-    if (X.frame_get_image(fr, &img, &fmt, &w, &h, 0) || !img || w <= 0 || h <= 0) return;
+    if (X.frame_get_image(fr, &img, &fmt, &w, &h, 0) || !img || fmt != 2 || w <= 0 || h <= 0 || (size_t)w > SIZE_MAX / 4 / (size_t)h) return;
     EnterCriticalSection(&G_cs);
     if (!G_img || w != G_iw || h != G_ih) { free(G_img); G_img = (BYTE *)malloc((size_t)w * h * 4); G_iw = w; G_ih = h; }
     if (G_img) {

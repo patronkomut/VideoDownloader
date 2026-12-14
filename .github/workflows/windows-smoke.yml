@@ -1,0 +1,22 @@
+name: Windows media checks
+on:
+  push:
+    branches: ['reliability/**']
+    paths: ['src/**', 'tests/windows_smoke.py', '.github/workflows/windows-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/util.c
+            /src/player.c
+            /tests/windows_smoke.py
+      - run: python tests/windows_smoke.py

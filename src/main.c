@@ -57,17 +57,30 @@ void SetStatusText(const wchar_t *t) {
 
 // ---------- ilk açılış: araçları çıkar ----------
 static wchar_t g_prepErr[300];   // araçlar internetten inemediyse kullanıcıya gösterilecek açıklama
+static BOOL ToolsReady(void) {
+    static const wchar_t *const files[] = {L"yt-dlp.exe", L"libmpv-2.dll", L"ffprobe.exe", L"ffmpeg.exe"};
+    for (size_t i = 0; i < sizeof(files)/sizeof(*files); ++i) {
+        wchar_t path[MAX_PATH];
+        if (wcslen(g_tools) + wcslen(files[i]) + 2 > MAX_PATH) return FALSE;
+        PathJoin(path, g_tools, files[i]);
+        WIN32_FILE_ATTRIBUTE_DATA info;
+        if (!GetFileAttributesExW(path, GetFileExInfoStandard, &info) ||
+            (info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || !(info.nFileSizeLow || info.nFileSizeHigh)) return FALSE;
+    }
+    return TRUE;
+}
 static BOOL ExtractPayload(void) {
     wchar_t self[MAX_PATH], tmpDir[MAX_PATH], zip[MAX_PATH], cmd[2048], sys[MAX_PATH];
     GetModuleFileNameW(NULL, self, MAX_PATH);
     HANDLE f = CreateFileW(self, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
     if (f == INVALID_HANDLE_VALUE) return FALSE;
     LARGE_INTEGER size, pos;
-    GetFileSizeEx(f, &size);
+    if (!GetFileSizeEx(f, &size) || size.QuadPart <= 16) { CloseHandle(f); return FALSE; }
     pos.QuadPart = size.QuadPart - 16;
-    SetFilePointerEx(f, pos, NULL, FILE_BEGIN);
+    if (!SetFilePointerEx(f, pos, NULL, FILE_BEGIN)) { CloseHandle(f); return FALSE; }
     unsigned char trailer[16]; DWORD rd = 0;
-    if (!ReadFile(f, trailer, 16, &rd, NULL) || rd != 16 || memcmp(trailer + 8, MAGIC, 8) != 0) {
+    if (!ReadFile(f, trailer, 16, &rd, NULL) || rd != 16) { CloseHandle(f); return FALSE; }
+    if (memcmp(trailer + 8, MAGIC, 8) != 0) {
         // küçük program (GitHub'dan indirilen ~2 MB'lık exe): araç paketi içinde yok, bir kez internetten indirilir
         CloseHandle(f);
         GetTempPathW(MAX_PATH, tmpDir); PathJoin(zip, tmpDir, L"videodownloader_paket.zip");
@@ -76,23 +89,24 @@ static BOOL ExtractPayload(void) {
     }
     unsigned long long off = 0;
     memcpy(&off, trailer, 8);
+    if (!off || off >= (unsigned long long)size.QuadPart - 16) { CloseHandle(f); return FALSE; }
     unsigned long long remain = (unsigned long long)size.QuadPart - 16 - off;
     GetTempPathW(MAX_PATH, tmpDir);
     PathJoin(zip, tmpDir, L"videodownloader_paket.zip");
     HANDLE o = CreateFileW(zip, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
     if (o == INVALID_HANDLE_VALUE) { CloseHandle(f); return FALSE; }
     pos.QuadPart = (LONGLONG)off;
-    SetFilePointerEx(f, pos, NULL, FILE_BEGIN);
+    BOOL seekOk = SetFilePointerEx(f, pos, NULL, FILE_BEGIN);
     const DWORD CH = 1 << 20;
     unsigned char *buf = (unsigned char *)malloc(CH);
-    BOOL ok = TRUE;
-    while (remain > 0) {
+    BOOL ok = seekOk && buf;
+    while (ok && remain > 0) {
         DWORD want = remain > CH ? CH : (DWORD)remain, got = 0, wr = 0;
         if (!ReadFile(f, buf, want, &got, NULL) || got == 0) { ok = FALSE; break; }
         if (!WriteFile(o, buf, got, &wr, NULL) || wr != got) { ok = FALSE; break; }
         remain -= got;
     }
-    free(buf); CloseHandle(o); CloseHandle(f);
+    free(buf); if (!CloseHandle(o)) ok = FALSE; CloseHandle(f);
     if (!ok) { DeleteFileW(zip); return FALSE; }
 unzip:
     SHCreateDirectoryExW(NULL, g_tools, NULL);
@@ -102,18 +116,15 @@ unzip:
         ShellUnzip(zip, g_tools);
     }
     DeleteFileW(zip);
-    wchar_t a[MAX_PATH], b[MAX_PATH], c[MAX_PATH];
-    PathJoin(a, g_tools, L"yt-dlp.exe"); PathJoin(b, g_tools, L"libmpv-2.dll"); PathJoin(c, g_tools, L"ffprobe.exe");
-    return FileExists(a) && FileExists(b) && FileExists(c);
+    return ToolsReady();
 }
 static DWORD WINAPI CleanOldVersions(LPVOID p);
 static DWORD WINAPI PrepareThread(LPVOID p) {
     (void)p;
-    wchar_t marker[MAX_PATH], ytdlp[MAX_PATH];
+    wchar_t marker[MAX_PATH];
     PathJoin(marker, g_tools, L"hazir.txt");
-    PathJoin(ytdlp, g_tools, L"yt-dlp.exe");
     BOOL ok = TRUE;
-    if (!FileExists(marker) || !FileExists(ytdlp)) {
+    if (!FileExists(marker) || !ToolsReady()) {
         ok = ExtractPayload();
         if (ok) { HANDLE h = CreateFileW(marker, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL); if (h != INVALID_HANDLE_VALUE) CloseHandle(h); }
     }

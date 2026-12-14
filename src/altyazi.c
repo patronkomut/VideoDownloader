@@ -2,11 +2,11 @@
 // Konuşma tanıma: whisper.cpp (MIT, https://github.com/ggerganov/whisper.cpp). Shotcut motoruyla birlikte gelen whisper-cli.exe kullanılır,
 // dil modeli ilk kullanımda Hugging Face'teki resmi whisper.cpp deposundan indirilir (%LOCALAPPDATA%\VideoDownloader\whisper).
 // Akış: zaman çizelgesinin sesi MLT ile 16 kHz WAV'a dökülür -> whisper SRT üretir -> her cümle yeni bir yazı izine yazı klibi olur.
-#include <wininet.h>
+#include "resume.h"
 
 #define MAXSEG MAXT
 static volatile LONG S_busy = 0, S_stop = 0;
-static HANDLE S_proc = NULL;
+static HANDLE S_job = NULL;
 static wchar_t S_mlt[MAX_PATH], S_err[600];
 static int S_big = 1;
 // konuşma dili (whisper -l). İlk 6'nın sırası eski ayarlarla uyum için sabit.
@@ -36,21 +36,9 @@ static BOOL SubModel(int big, wchar_t *path) { wchar_t d[MAX_PATH]; SubDir(d); P
 // satır satır okuyan gizli çalıştırıcı; cb satırı inceler, 1 döndürürse işlem durdurulur
 typedef int (*LineFn)(const char *line);
 static int SubRun(const wchar_t *cmd, const wchar_t *cwd, LineFn cb) {
-    SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
-    HANDLE rd, wr; CreatePipe(&rd, &wr, &sa, 0); SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
-    STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = wr;
+    HANDLE rd, job;
     PROCESS_INFORMATION pi;
-    HANDLE job = CreateJobObjectW(NULL, NULL);
-    JOBOBJECT_EXTENDED_LIMIT_INFORMATION li; memset(&li, 0, sizeof(li));
-    li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-    SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof(li));
-    static wchar_t cl[MAX_PATH * 6]; lstrcpynW(cl, cmd, MAX_PATH * 6);
-    BOOL ok = CreateProcessW(NULL, cl, NULL, NULL, TRUE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS | CREATE_SUSPENDED, NULL, cwd, &si, &pi);
-    CloseHandle(wr);
-    if (!ok) { CloseHandle(rd); CloseHandle(job); return -1; }
-    AssignProcessToJobObject(job, pi.hProcess);
-    ResumeThread(pi.hThread); CloseHandle(pi.hThread);
-    S_proc = pi.hProcess;
+    if (!StartTask(cmd, cwd, BELOW_NORMAL_PRIORITY_CLASS, &rd, &job, &pi, &S_job, &S_stop)) return -1;
     char buf[4096], line[1024]; int ln = 0; DWORD got; BOOL killed = FALSE;
     while (ReadFile(rd, buf, sizeof(buf), &got, NULL) && got) {
         for (DWORD k = 0; k < got; k++) {
@@ -61,46 +49,54 @@ static int SubRun(const wchar_t *cmd, const wchar_t *cwd, LineFn cb) {
     CloseHandle(rd);
     WaitForSingleObject(pi.hProcess, INFINITE);
     DWORD code = 1; GetExitCodeProcess(pi.hProcess, &code);
-    S_proc = NULL; CloseHandle(pi.hProcess); CloseHandle(job);
+    ReleaseTask(&S_job); CloseHandle(pi.hProcess); CloseHandle(job);
     if (S_stop) return -2;
     return killed ? -3 : (int)code;
 }
 static BOOL SubDownload(int big, const wchar_t *dst) {
+    if (wcslen(dst) + 13 >= MAX_PATH) { lstrcpyW(S_err, TR(L"Dosya yazılamadı.")); return FALSE; }
     wchar_t part[MAX_PATH]; wsprintfW(part, L"%s.indiriliyor", dst);
     HINTERNET net = InternetOpenW(L"VideoDownloader", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
     if (!net) { lstrcpyW(S_err, TR(L"İnternete bağlanılamadı.")); return FALSE; }
     { DWORD to = 60000; InternetSetOptionW(net, INTERNET_OPTION_RECEIVE_TIMEOUT, &to, sizeof(to)); InternetSetOptionW(net, INTERNET_OPTION_CONNECT_TIMEOUT, &to, sizeof(to)); }
     HANDLE f = CreateFileW(part, GENERIC_WRITE, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (f == INVALID_HANDLE_VALUE) { InternetCloseHandle(net); lstrcpyW(S_err, TR(L"Dosya yazılamadı.")); return FALSE; }
-    LARGE_INTEGER fsz; GetFileSizeEx(f, &fsz);
-    long long tot = fsz.QuadPart, size = 0; SetFilePointer(f, 0, NULL, FILE_END);
+    LARGE_INTEGER zero = {0}, position = {0};
+    BOOL positioned = SetFilePointerEx(f, zero, &position, FILE_END);
+    long long tot = position.QuadPart, size = 0;
     static BYTE buf[1 << 16]; DWORD got; int lastPct = -1; BOOL ok = FALSE;
-    for (int attempt = 0; attempt < 40 && !ok && !S_stop; attempt++) {
+    for (int attempt = 0; attempt < 40 && positioned && !ok && !S_stop; attempt++) {
         wchar_t hdr[80] = L""; if (tot > 0) swprintf(hdr, 80, L"Range: bytes=%lld-\r\n", tot);
-        HINTERNET u = InternetOpenUrlW(net, S_MODEL[big].url, hdr[0] ? hdr : NULL, hdr[0] ? (DWORD)-1 : 0, INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
+        HINTERNET u = InternetOpenUrlW(net, S_MODEL[big].url, hdr[0] ? hdr : NULL, (DWORD)wcslen(hdr), INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_SECURE, 0);
         if (!u) { Sleep(3000); continue; }
-        DWORD st = 0, sl = sizeof(st); HttpQueryInfoW(u, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &st, &sl, NULL);
-        long long cl = 0; { wchar_t c[32]; DWORD cs = sizeof(c); if (HttpQueryInfoW(u, HTTP_QUERY_CONTENT_LENGTH, c, &cs, NULL)) cl = _wtoi64(c); }
-        if (st == 416 && tot > ((long long)S_MODEL[big].mb << 20) * 9 / 10) { InternetCloseHandle(u); ok = TRUE; break; }
-        if (st == 200) { if (tot > 0) { SetFilePointer(f, 0, NULL, FILE_BEGIN); SetEndOfFile(f); tot = 0; } if (cl > 0) size = cl; }
-        else if (st == 206) { if (cl > 0) size = tot + cl; }
-        else { InternetCloseHandle(u); Sleep(3000); continue; }
+        long long end = 0;
+        int partStatus = PreparePart(u, f, &tot, &size, &end);
+        if (partStatus != PART_READ) {
+            InternetCloseHandle(u);
+            if (partStatus == PART_FAIL) break;
+            Sleep(3000);
+            continue;
+        }
         BOOL broke = FALSE;
         for (;;) {
             if (S_stop) { broke = TRUE; break; }
             if (!InternetReadFile(u, buf, sizeof(buf), &got)) { broke = TRUE; break; }
             if (!got) break;
+            if (end && got > end - tot) { broke = TRUE; break; }
             DWORD w2; if (!WriteFile(f, buf, got, &w2, NULL) || w2 != got) { broke = TRUE; attempt = 99; break; }
             tot += got;
             int pct = size > 0 ? (int)(tot * 100 / size) : 0;
             if (pct != lastPct) { lastPct = pct; PostMessageW(g_hwnd, WM_APP_SUB, 1, pct); }
         }
         InternetCloseHandle(u);
-        if (!broke && (size <= 0 || tot >= size)) ok = TRUE; else if (!S_stop) Sleep(2000);
+        if (!broke && (!size || tot == size)) ok = TRUE; else if (!S_stop) Sleep(2000);
     }
-    CloseHandle(f); InternetCloseHandle(net);
+    if (ok && !FlushFileBuffers(f)) ok = FALSE;
+    if (!CloseHandle(f)) ok = FALSE;
+    InternetCloseHandle(net);
     if (!ok || tot < ((long long)S_MODEL[big].mb << 20) * 9 / 10) { if (!S_stop) lstrcpyW(S_err, TR(L"Konuşma tanıma modeli indirilemedi. Tekrar denediğinde kaldığı yerden devam eder.")); return FALSE; }
-    return MoveFileExW(part, dst, MOVEFILE_REPLACE_EXISTING);
+    if (MoveFileExW(part, dst, MOVEFILE_REPLACE_EXISTING)) return TRUE;
+    lstrcpyW(S_err, TR(L"Dosya yazılamadı.")); return FALSE;
 }
 // whisper çıktısı: ilerleme ve ekran kartı listesi
 static int S_gpuUsed = 0, S_gpuWant = -1, S_lastPct = -1;
@@ -117,9 +113,8 @@ static int WhisperLine(const char *l) {
 }
 static void SubParseSrt(const wchar_t *file) {
     S_n = 0;
-    HANDLE f = CreateFileW(file, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL); if (f == INVALID_HANDLE_VALUE) return;
-    DWORD sz = GetFileSize(f, NULL); if (sz > 8 << 20) { CloseHandle(f); return; }
-    char *b = (char *)malloc(sz + 1); DWORD rd = 0; ReadFile(f, b, sz, &rd, NULL); b[rd] = 0; CloseHandle(f);
+    char *b = ReadTextFile(file, 8 << 20);
+    if (!b || !S_seg) { free(b); return; }
     char *p = b;
     while (*p && S_n < MAXSEG) {
         int h1, m1, s1, x1, h2, m2, s2, x2;
@@ -208,7 +203,7 @@ void EdSubOnMsg(WPARAM w, LPARAM l) {
 #endif
 }
 static void EdAutoSubs(int big) {
-    if (S_busy) { InterlockedExchange(&S_stop, 1); HANDLE p = S_proc; if (p) TerminateProcess(p, 1); return; }
+    if (S_busy) { StopTask(&S_job, &S_stop, TRUE); return; }
     if (!T.nv && !T.na && !T.no) { Msg(NULL, TR(L"Önce zaman çizelgesine konuşma içeren bir video ekle."), MB_ICONINFORMATION); return; }
     if (!E_eng || !EngRoot()[0]) { Msg(NULL, TR(L"Otomatik altyazı profesyonel video motoruyla çalışır. Proje menüsünden \"Profesyonel video motoru\"nu aç."), MB_ICONINFORMATION); return; }
     wchar_t model[MAX_PATH];

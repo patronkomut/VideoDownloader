@@ -9,7 +9,7 @@ typedef struct { wchar_t path[MAX_PATH]; int mode; } SqItem;   // mode: 0 elle (
 static SqItem *Q; static int Qn = 0;
 static CRITICAL_SECTION Qcs; static HANDLE Qev;
 static volatile LONG Q_busy = 0, Q_exit = 0;
-static volatile HANDLE Q_proc = NULL;
+static HANDLE Q_job = NULL;
 static volatile LONGLONG Q_saved = 0; static volatile int Q_done = 0, Q_fail = 0, Q_total = 0, Q_idx = 0;
 static wchar_t Q_file[MAX_PATH], Q_cur[MAX_PATH], Q_share[MAX_PATH];
 static volatile int Q_nshare = 0, Q_curMode = 0;
@@ -58,7 +58,7 @@ void ShrinkAdd(const wchar_t *path, int mode) {
     SetEvent(Qev);
 }
 BOOL ShrinkBusy(void) { return Q_busy || Qn > 0; }
-void ShrinkStopForExit(void) { Q_exit = 1; HANDLE p = Q_proc; if (p) TerminateProcess(p, 1); SetEvent(Qev); }
+void ShrinkStopForExit(void) { StopTask(&Q_job, &Q_exit, TRUE); SetEvent(Qev); }
 
 // ---------- dosya inceleme ----------
 typedef struct { char vcodec[24], acodec[24], pixfmt[24]; int w, h, ach; double fps, dur; double vbr, abr, totbr; } SqInfo;
@@ -166,21 +166,9 @@ static int EncodeShare(const wchar_t *src, const wchar_t *dst, const SqInfo *in,
     return RunFf(cmd, in, idx, BELOW_NORMAL_PRIORITY_CLASS);
 }
 static int RunFf(const wchar_t *cmd, const SqInfo *in, int idx, DWORD prio) {
-    SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
-    HANDLE rd, wr; CreatePipe(&rd, &wr, &sa, 0); SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
-    STARTUPINFOW si = { sizeof(si) }; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = wr;
+    HANDLE rd, job;
     PROCESS_INFORMATION pi;
-    HANDLE job = CreateJobObjectW(NULL, NULL);
-    JOBOBJECT_EXTENDED_LIMIT_INFORMATION li; memset(&li, 0, sizeof(li));
-    li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-    SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof(li));
-    static wchar_t cl[MAX_PATH * 4]; lstrcpynW(cl, cmd, MAX_PATH * 4);
-    BOOL ok = CreateProcessW(NULL, cl, NULL, NULL, TRUE, CREATE_NO_WINDOW | prio | CREATE_SUSPENDED, NULL, g_tools, &si, &pi);
-    CloseHandle(wr);
-    if (!ok) { CloseHandle(rd); CloseHandle(job); return 1; }
-    AssignProcessToJobObject(job, pi.hProcess);
-    ResumeThread(pi.hThread); CloseHandle(pi.hThread);
-    Q_proc = pi.hProcess;
+    if (!StartTask(cmd, g_tools, prio, &rd, &job, &pi, &Q_job, &Q_exit)) return 1;
     int interrupted = 0;
     char buf[2048], line[256]; int ln = 0; DWORD got; int last = -1;
     while (ReadFile(rd, buf, sizeof(buf), &got, NULL) && got) {
@@ -197,7 +185,7 @@ static int RunFf(const wchar_t *cmd, const SqInfo *in, int idx, DWORD prio) {
     CloseHandle(rd);
     WaitForSingleObject(pi.hProcess, 10000);
     DWORD code = 1; GetExitCodeProcess(pi.hProcess, &code);
-    Q_proc = NULL; CloseHandle(pi.hProcess); CloseHandle(job);
+    ReleaseTask(&Q_job); CloseHandle(pi.hProcess); CloseHandle(job);
     if (interrupted || Q_exit) return 2;
     return code == 0 ? 0 : 1;
 }
@@ -334,14 +322,23 @@ void ShrinkOnMsg(WPARAM w, LPARAM l) {
     if (Q_nshare && Q_share[0]) {   // paylaşım kopyası: klasörde göster ve dosyayı panoya koy (WhatsApp, Discord, e-postaya Ctrl+V)
         size_t L = wcslen(Q_share);
         HGLOBAL g = GlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT, sizeof(DROPFILES) + (L + 2) * sizeof(wchar_t));
+        BOOL copied = FALSE;
         if (g) {
-            DROPFILES *df = (DROPFILES *)GlobalLock(g); df->pFiles = sizeof(DROPFILES); df->fWide = TRUE;
-            memcpy((char *)df + sizeof(DROPFILES), Q_share, L * sizeof(wchar_t)); GlobalUnlock(g);
-            if (OpenClipboard(g_hwnd)) { EmptyClipboard(); if (!SetClipboardData(CF_HDROP, g)) GlobalFree(g); CloseClipboard(); } else GlobalFree(g);
+            DROPFILES *df = (DROPFILES *)GlobalLock(g);
+            if (df) {
+                df->pFiles = sizeof(DROPFILES); df->fWide = TRUE;
+                memcpy((char *)df + sizeof(DROPFILES), Q_share, L * sizeof(wchar_t)); GlobalUnlock(g);
+                if (OpenClipboard(g_hwnd)) {
+                    copied = EmptyClipboard() && SetClipboardData(CF_HDROP, g);
+                    CloseClipboard();
+                }
+            }
+            if (!copied) GlobalFree(g);
         }
         wchar_t arg[MAX_PATH + 20]; wsprintfW(arg, L"/select,\"%s\"", Q_share);
         ExplorerOpen(arg);
-        SetStatusText(TR(L"Paylaşım kopyası hazır ve panoya kopyalandı: WhatsApp, Discord ya da e-postaya Ctrl+V ile yapıştırabilirsin. Her bilgisayarda ek ayar gerekmeden açılır."));
+        if (!copied) SetStatusText(Q_share);
+        else SetStatusText(TR(L"Paylaşım kopyası hazır ve panoya kopyalandı: WhatsApp, Discord ya da e-postaya Ctrl+V ile yapıştırabilirsin. Her bilgisayarda ek ayar gerekmeden açılır."));
         Q_nshare = 0; Q_share[0] = 0;
         if (Q_done + Q_fail <= 1) return;
     }
