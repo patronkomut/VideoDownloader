@@ -21,7 +21,7 @@ static wchar_t U_base[600] = UPD_BASE;
 static volatile LONG U_busy = 0;
 static wchar_t U_newVer[32], U_note[400], U_ready[MAX_PATH], U_err[300];
 static long long U_progDone = -1, U_progTotal = 0;   // ilk açılışta araç paketi indirilirken durum çubuğunda ilerleme
-static int U_manual = 0;   // kullanıcı "şimdi denetle" dedi: sonucu her durumda göster
+
 static const char U_MAGIC[8] = { 'Y', 'T', 'H', 'Z', 'P', 'A', 'Y', 'L' };
 
 static int VerNum(const wchar_t *v) { int a = 0, b = 0, c = 0; swscanf(v, L"%d.%d.%d", &a, &b, &c); return a * 10000 + b * 100 + c; }
@@ -110,26 +110,33 @@ static BOOL LooksLikeExe(const wchar_t *p) {
     char mz[2] = { 0 }; DWORD rd = 0; ReadFile(f, mz, 2, &rd, NULL); CloseHandle(f); return rd == 2 && mz[0] == 'M' && mz[1] == 'Z';
 }
 
-BOOL UpdConsent(BOOL manual) {
+static BOOL UpdCanPrompt(void) {
+    return !g_updating && !RecBusy() && !DlActiveCount() && !EdBusy() &&
+           IsWindowVisible(g_hwnd) && !IsIconic(g_hwnd) && IsWindowEnabled(g_hwnd);
+}
+
+int UpdConsent(BOOL manual) {
+    if (!manual && (!GetSettingInt(L"OtoGuncelle", 1) || !UpdCanPrompt())) return UPD_DEFER;
     wchar_t question[512];
     _snwprintf(question, 511, TR(L"VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın mı?"), U_newVer);
     question[511] = 0;
-    if (!manual && (g_updating || RecBusy() || DlActiveCount() || EdBusy() || !IsWindowVisible(g_hwnd) || IsIconic(g_hwnd))) {
-        SetStatusText(question);
-        return FALSE;
-    }
-    return Msg(NULL, question, MB_YESNO | MB_DEFBUTTON2 | MB_ICONQUESTION) == IDYES;
+    return Msg(NULL, question, MB_YESNO | MB_DEFBUTTON2 | MB_ICONQUESTION) == IDYES ? UPD_YES : UPD_NO;
+}
+
+static BOOL UpdCountsForDay(int result) {
+    return result == 0 || result == 1 || result == 3;
+}
+
+static int UpdDay(void) {
+    FILETIME ft; GetSystemTimeAsFileTime(&ft);
+    return (int)((((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime) / 864000000000ULL);
 }
 
 static DWORD WINAPI UpdThread(LPVOID a) {
-    (void)a;
+    BOOL manual = (BOOL)(INT_PTR)a;
     VdBackgroundThread(BELOW_NORMAL_PRIORITY_CLASS);
-    if (!U_manual) {
-        Sleep(60000);
-        if (!GetSettingInt(L"OtoGuncelle", 1)) { InterlockedExchange(&U_busy, 0); return 0; }
-    }
     U_err[0] = 0; U_newVer[0] = 0; U_note[0] = 0; U_ready[0] = 0;
-    int result = 0;   // 0 güncel, 1 hazır, 2 hata
+    int result = 0;   // 0 güncel, 1 hazır, 2 hata, 3 reddedildi, 4 ertelendi
     wchar_t tmp[MAX_PATH], man[MAX_PATH], self[MAX_PATH], dir[MAX_PATH];
     GetTempPathW(MAX_PATH, tmp); PathJoin(man, tmp, L"vd_surum.txt");
     GetModuleFileNameW(NULL, self, MAX_PATH); lstrcpynW(dir, self, MAX_PATH); { wchar_t *b = wcsrchr(dir, L'\\'); if (b) *b = 0; }
@@ -165,8 +172,9 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         if (!U_newVer[0] || VerNum(U_newVer) <= VerNum(APP_VERSION)) { result = 0; goto done; }
         if (appSize <= 0 || appSize >= (32LL << 20) || strlen(appSha) != 64 ||
             strspn(appSha, "0123456789abcdefABCDEF") != 64) { result = 2; goto done; }
-        if (!SendMessageW(g_hwnd, WM_UPD_CONSENT, U_manual, 0)) {
-            result = 3; goto done;
+        LRESULT decision = SendMessageW(g_hwnd, WM_UPD_CONSENT, manual, 0);
+        if (decision != UPD_YES) {
+            result = decision == UPD_DEFER ? 4 : 3; goto done;
         }
         wchar_t nm[64], dst[MAX_PATH], part[MAX_PATH + 16];
         _snwprintf(nm, 63, L"VideoDownloader %ls.exe", U_newVer); nm[63] = 0;
@@ -189,32 +197,35 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         result = 1;
     }
 done:
-    {
-        FILETIME ft; GetSystemTimeAsFileTime(&ft);
-        if (result != 2) SaveSettingInt(L"GuncellemeGunu", (int)((((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime) / 864000000000ULL));
-    }
+    if (UpdCountsForDay(result)) SaveSettingInt(L"GuncellemeGunu", UpdDay());
 #ifdef VD_TEST
     { char b[600], *u1 = ToUtf8(U_newVer), *u2 = ToUtf8(U_err), *u3 = ToUtf8(U_ready); snprintf(b, sizeof b, "UPD sonuc=%d surum=%s hata=%s hazir=%s", result, u1, u2, u3); TestLog(b); free(u1); free(u2); free(u3); }
 #endif
-    PostMessageW(g_hwnd, WM_APP_UPD, (WPARAM)result, (LPARAM)U_manual);
-    U_manual = 0;
-    InterlockedExchange(&U_busy, 0);
+    if (!PostMessageW(g_hwnd, WM_APP_UPD, (WPARAM)result, (LPARAM)manual))
+        InterlockedExchange(&U_busy, 0);
     return 0;
 }
 
-// Açılışta (günde en fazla bir kez) ya da kullanıcı isteyince
+static BOOL UpdDue(void) {
+    return U_base[0] && GetSettingInt(L"OtoGuncelle", 1) && GetSettingInt(L"GuncellemeGunu", 0) != UpdDay();
+}
+
+// Bekleme sırasında elle denetlemeyi engelleme.
+void UpdSchedule(void) {
+    KillTimer(g_hwnd, TIMER_UPDATE);
+    if (UpdDue()) SetTimer(g_hwnd, TIMER_UPDATE, 60000, NULL);
+}
+
 void UpdCheck(BOOL manual) {
+    KillTimer(g_hwnd, TIMER_UPDATE);
     if (!U_base[0]) { if (manual) Msg(NULL, TR(L"Güncelleme yeri henüz ayarlanmadı."), MB_ICONINFORMATION); return; }
     if (!manual) {
-        if (!GetSettingInt(L"OtoGuncelle", 1)) return;
-        FILETIME ft; GetSystemTimeAsFileTime(&ft);
-        int today = (int)((((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime) / 864000000000ULL);
-        if (GetSettingInt(L"GuncellemeGunu", 0) == today) return;
+        if (!UpdDue()) return;
+        if (!UpdCanPrompt()) { SetTimer(g_hwnd, TIMER_UPDATE, 5000, NULL); return; }
     }
     if (InterlockedExchange(&U_busy, 1)) { if (manual) SetStatusText(TR(L"Güncelleme zaten denetleniyor...")); return; }
-    U_manual = manual;
     if (manual) SetStatusText(TR(L"Güncelleme denetleniyor..."));
-    HANDLE t = CreateThread(NULL, 0, UpdThread, NULL, 0, NULL); if (t) CloseHandle(t); else InterlockedExchange(&U_busy, 0);
+    HANDLE t = CreateThread(NULL, 0, UpdThread, (LPVOID)(INT_PTR)manual, 0, NULL); if (t) CloseHandle(t); else InterlockedExchange(&U_busy, 0);
 }
 
 // İndirme ile daha sonraki başlatma arasında silinen veya değişen dosyaları reddet.
@@ -253,13 +264,14 @@ static void UpdRestart(const wchar_t *exe) {
 void UpdTestRestart(void) { if (U_ready[0]) UpdRestart(U_ready); }
 #endif
 
-void UpdOnMsg(WPARAM w, LPARAM l) {
+static void ShowUpdateResult(WPARAM w, LPARAM l) {
     int result = (int)w; BOOL manual = (BOOL)l;
+    if (result == 4) { if (UpdDue()) SetTimer(g_hwnd, TIMER_UPDATE, 5000, NULL); return; }
     if (result == 3) { if (manual) SetStatusText(APP_NAME); return; }
     if (result == 0) { if (manual) { wchar_t t[256]; wsprintfW(t, TR(L"Program güncel (sürüm %s)."), APP_VERSION); SetStatusText(t); Msg(NULL, t, MB_ICONINFORMATION); } return; }
     if (result == 2) { if (manual) Msg(NULL, U_err[0] ? U_err : TR(L"Güncelleme denetlenemedi."), MB_ICONWARNING); return; }
     wchar_t t[700];
-    BOOL busy = g_updating || RecBusy() || DlActiveCount() > 0 || EdBusy();
+    BOOL busy = !UpdCanPrompt();
     if (busy && !manual) {
         _snwprintf(t, 699, TR(L"VideoDownloader %ls hazır. Programı bir dahaki açışında yeni sürüm açılacak."), U_newVer); t[699] = 0;
         SetStatusText(t); return;
@@ -273,6 +285,11 @@ void UpdOnMsg(WPARAM w, LPARAM l) {
         if (g_updating || RecBusy() || DlActiveCount() > 0 || EdBusy()) { Msg(NULL, TR(L"Önce kaydı, indirmeleri ya da dışa aktarmayı bitir; sonra programı kapatıp açman yeterli."), MB_ICONINFORMATION); return; }
         UpdRestart(U_ready);
     }
+}
+
+void UpdOnMsg(WPARAM w, LPARAM l) {
+    ShowUpdateResult(w, l);
+    InterlockedExchange(&U_busy, 0);
 }
 
 // ---------- açılışta çağrılır (WinMain) ----------

@@ -1731,8 +1731,8 @@
  },
  {
   "id": "763459d",
-  "tr": "Zaman çizelgesi temizlensin mi?\\n\\n(Videoların silinmez; Geri al ile geri getirebilirsin.)",
-  "at": "editor.c:2608"
+  "tr": "Yeni proje açılsın mı? Kaydetmediğiniz düzenlemeler ve geri alma geçmişi silinir. Kaynak videolar korunur.",
+  "at": "editor.c:2631"
  },
  {
   "id": "83850c8",
@@ -4293,5 +4293,10 @@
   "id": "17b38c5",
   "tr": "Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\\n%ls",
   "at": "editor_project.h"
+ },
+ {
+  "id": "c31181c",
+  "tr": "Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10.",
+  "at": "recorder.c:846"
  }
 ]

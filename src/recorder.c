@@ -564,14 +564,14 @@ static DWORD WINAPI FinishThread(LPVOID p) {
     FinJob *f = (FinJob *)p;
     static wchar_t cmd[4096];
     for (int w = 0; w < 300 && R_pendingEnds > 0; w++) Sleep(100);   // kapanan parçaları bekle
-    if (R_pendingEnds || !f) { free(f); RecordingFailure(); return 0; }
+    if (R_pendingEnds || !f) { free(f); RecordingFailure(); return 1; }
     int k = 0;
     for (int i = 0; i < R_nseg; i++) {
         if (!HasRecording(R_segs[i])) continue;
         if (k != i) lstrcpynW(R_segs[k], R_segs[i], MAX_PATH);
         R_segCodecs[k++] = R_segCodecs[i];
     }
-    if (!k) { free(f); R_lastFile[0] = 0; PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 101, 0), 0); return 0; }
+    if (!k) { free(f); R_lastFile[0] = 0; PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 101, 0), 0); return 1; }
     // 2 KB'tan küçük parçalarda görüntü yoktur (ör. duraklat/devam arasında hemen kapanan parça): atlanmaları kayıp değildir.
     // "partial" yalnızca parçalar kurtarma yerine taşınamadığında (aşağıda) hata sayılır.
     BOOL partial = FALSE;
@@ -621,7 +621,7 @@ recover:
     if (*tmp) DeleteFileW(tmp);
     if (!RecoverSegments(f->out)) partial = TRUE;
 complete:
-    if (partial) { free(f); RecordingFailure(); return 0; }
+    if (partial) { free(f); RecordingFailure(); return 1; }
     free(f);
     PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 100, 0), 0);
     return 0;
@@ -833,8 +833,23 @@ static void TogglePause(void) {
     }
     UpdateLabels(); SetTitleRec(); PanelUpdate(); InvalidateRect(g_hwnd, NULL, FALSE);
 }
-static void StopRec(void) {
-    if (R_state != 1 && R_state != 2) return;
+// Both Stop and Exit use the same destination dialog. Cancelling it keeps
+// the finished segments available for a retry (F9) or another segment (F10).
+static BOOL PauseBeforeSave(FinJob *job, BOOL failed) {
+    free(job);
+    R_state = 2;
+#ifdef VD_TEST
+    TestLog(failed ? "REC save error" : "REC save paused");
+#endif
+    SetTimer(g_hwnd, TIMER_REC, 500, NULL);
+    UpdateLabels(); SetTitleRec(); PanelCreate(); PanelUpdate();
+    SetStatusText(TR(L"Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10."));
+    if (failed) Msg(NULL, TR(L"Dosya yazılamadı."), MB_ICONWARNING);
+    return FALSE;
+}
+
+static BOOL FinishRecording(BOOL exiting) {
+    if (R_state != 1 && R_state != 2) return R_state == 0;
     if (R_state == 1) EndSegment();
     KillTimer(g_hwnd, TIMER_REC);
     PanelDestroyExt();
@@ -843,22 +858,29 @@ static void StopRec(void) {
     SYSTEMTIME st; GetLocalTime(&st);
     wchar_t name[MAX_PATH]; wsprintfW(name, TR(L"Kayıt %04d-%02d-%02d %02d.%02d.%02d.mp4"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
     FinJob *f = (FinJob *)calloc(1, sizeof(FinJob));
-    if (!f) { RecordingFailure(); return; }
+    if (!f) return PauseBeforeSave(NULL, TRUE);
     SHCreateDirectoryExW(NULL, g_dirR, NULL);
-    if (wcslen(g_dirR) + wcslen(name) + 2 > MAX_PATH) { free(f); RecordingFailure(); return; }
-    PathJoin(f->out, g_dirR, name);
     if (R_ask) {
         OPENFILENAMEW of; memset(&of, 0, sizeof(of));
         wchar_t file[MAX_PATH]; lstrcpynW(file, name, MAX_PATH);
         of.lStructSize = sizeof(of); of.hwndOwner = g_hwnd; of.lpstrFilter = L"MP4 video\0*.mp4\0\0";
         of.lpstrFile = file; of.nMaxFile = MAX_PATH; of.lpstrInitialDir = g_dirR; of.lpstrDefExt = L"mp4";
-        of.lpstrTitle = TR(L"Kaydı nereye kaydedeyim?"); of.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST;
-        if (GetSaveFileNameW(&of)) { f->overwrite = FileExists(file); lstrcpynW(f->out, file, MAX_PATH); }
+        of.lpstrTitle = TR(L"Kaydı nereye kaydedeyim?"); of.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+        if (!GetSaveFileNameW(&of)) return PauseBeforeSave(f, CommDlgExtendedError() != 0);
+        f->overwrite = FileExists(file);
+        lstrcpynW(f->out, file, MAX_PATH);
+    } else {
+        if (wcslen(g_dirR) + wcslen(name) + 2 > MAX_PATH) return PauseBeforeSave(f, TRUE);
+        PathJoin(f->out, g_dirR, name);
     }
     SetStatusText(TR(L"Kayıt dosyası hazırlanıyor..."));
+    if (exiting) return FinishThread(f) == 0;
     HANDLE worker = CreateThread(NULL, 0, FinishThread, f, 0, NULL);
     if (worker) CloseHandle(worker); else FinishThread(f);
+    return TRUE;
 }
+
+static void StopRec(void) { FinishRecording(FALSE); }
 
 // ---------- arayüz ----------
 void RecCreate(HWND h) {
@@ -1067,6 +1089,7 @@ BOOL RecCommand(int id) {
     return FALSE;
 }
 #ifdef VD_TEST
+void RecTestAsk(int ask) { R_ask = ask; }
 void RecTestAudio(int sys, int mic) { R_sys = sys; R_mic = mic; }
 void RecTestBuf(int on) { R_bufOn = on; RecBufTick(); }
 void RecTestKill(void) { if (R_pi.hProcess) TerminateProcess(R_pi.hProcess, 1); }   // kaynağın kopmasını taklit eder
@@ -1137,19 +1160,7 @@ void RecOnTimer(void) {
     InvalidateRect(g_hwnd, &r, FALSE);
 }
 BOOL RecBusy(void) { return R_state != 0; }
-void RecStopForExit(void) {
+BOOL RecStopForExit(void) {
     BufStop();
-    if (R_state != 1 && R_state != 2) return;
-    if (R_state == 1) EndSegment();
-    PanelDestroyExt();
-    KillTimer(g_hwnd, TIMER_REC);
-    SYSTEMTIME st; GetLocalTime(&st);
-    wchar_t name[MAX_PATH]; wsprintfW(name, TR(L"Kayıt %04d-%02d-%02d %02d.%02d.%02d.mp4"), st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
-    FinJob *f = (FinJob *)calloc(1, sizeof(FinJob));
-    if (!f) { RecordingFailure(); return; }
-    SHCreateDirectoryExW(NULL, g_dirR, NULL);
-    if (wcslen(g_dirR) + wcslen(name) + 2 > MAX_PATH) { free(f); RecordingFailure(); return; }
-    PathJoin(f->out, g_dirR, name);
-    R_state = 3;
-    FinishThread(f);   // program kapanmadan önce dosyayı bitir (eşzamanlı)
+    return FinishRecording(TRUE);
 }

@@ -7,6 +7,11 @@
 #define MAXSEG MAXT
 static volatile LONG S_busy = 0, S_stop = 0;
 static HANDLE S_job = NULL;
+// A completion may already be queued for the previous project. S_stop remains
+// set until the UI has consumed that completion and released S_busy.
+static void CancelSubtitles(void) {
+    if (S_busy) StopTask(&S_job, &S_stop, TRUE);
+}
 static wchar_t S_mlt[MAX_PATH], S_err[600];
 static int S_big = 1;
 // konuşma dili (whisper -l). İlk 6'nın sırası eski ayarlarla uyum için sabit.
@@ -184,6 +189,7 @@ void EdSubOnMsg(WPARAM w, LPARAM l) {
     InterlockedExchange(&S_busy, 0);
     if (S_stop) { InterlockedExchange(&S_stop, 0); SetStatusText(TR(L"Otomatik altyazı durduruldu.")); return; }
     if (S_err[0]) { SetStatusText(TR(L"Otomatik altyazı yapılamadı.")); Msg(NULL, S_err, MB_ICONWARNING); return; }
+    if (!ClipRoom(3)) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
     PushUndo();
     int trk = T.nt ? TrkRows(3) : 0; if (trk >= MAXTRK) trk = MAXTRK - 1;
     int added = 0;

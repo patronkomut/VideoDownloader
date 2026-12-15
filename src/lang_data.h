@@ -1,5 +1,5 @@
 // Bu dosya araclar/dil_uret.py ile üretilir; elle düzenleme.
-#define LD_N 859
+#define LD_N 860
 static const wchar_t *const LD_SRC[LD_N] = {
     L"Otomatik algıla",
     L"İnternete bağlanılamadı.",
@@ -347,7 +347,7 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"Önizlemedeki kareyi resim olarak kaydet (PNG)",
     L"Profesyonel video motoru (Shotcut motoru: önizleme = dışa aktarma, saydam yeşil ekran)",
     L"Shotcut'ta aç (çoklu iz, anahtar kare, otomatik altyazı...)",
-    L"Zaman çizelgesi temizlensin mi?\n\n(Videoların silinmez; Geri al ile geri getirebilirsin.)",
+    L"Yeni proje açılsın mı? Kaydetmediğiniz düzenlemeler ve geri alma geçmişi silinir. Kaynak videolar korunur.",
     L"Proje aç",
     L"Proje açıldı.",
     L"Basit önizleme kullanılıyor.",
@@ -860,6 +860,7 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"yt-dlp güncellemelerini denetle ve yükle",
     L"yt-dlp güncel.",
     L"Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls",
+    L"Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10.",
 };
 static const wchar_t *const LD_en[LD_N] = {
     L"Detect automatically",
@@ -1208,7 +1209,7 @@ static const wchar_t *const LD_en[LD_N] = {
     L"Save the preview frame as an image (PNG)",
     L"Professional video engine (Shotcut engine: preview = export, transparent green screen)",
     L"Open in Shotcut (multiple tracks, keyframes, auto subtitles...)",
-    L"Clear the timeline?\n\n(Your videos are not deleted; you can bring it back with Undo.)",
+    L"Start a new project? Unsaved edits and undo history will be lost. Your source videos will be kept.",
     L"Open project",
     L"Project opened.",
     L"Using the simple preview.",
@@ -1721,6 +1722,7 @@ static const wchar_t *const LD_en[LD_N] = {
     L"Check for and install yt-dlp updates",
     L"yt-dlp is up to date.",
     L"The project could not be fully loaded. The original is protected. Save under a new name. Restore the missing files and reopen the project to recover the clips. Edits are saved in a separate Recovery-*.vdproje file in the following folder.\n%ls",
+    L"Recording paused. Press F9 to save or F10 to resume.",
 };
 static const wchar_t *const LD_de[LD_N] = {
     L"Automatisch erkennen",
@@ -2069,7 +2071,7 @@ static const wchar_t *const LD_de[LD_N] = {
     L"Aktuelles Vorschaubild als Bild speichern (PNG)",
     L"Professionelle Video-Engine (Shotcut-Engine: Vorschau = Export, transparenter Greenscreen)",
     L"In Shotcut öffnen (mehrere Spuren, Keyframes, automatische Untertitel...)",
-    L"Zeitleiste leeren?\n\n(Deine Videos werden nicht gelöscht; mit Rückgängig holst du alles zurück.)",
+    L"Neues Projekt starten? Ungespeicherte Änderungen und der Rückgängig-Verlauf gehen verloren. Die Originalvideos bleiben erhalten.",
     L"Projekt öffnen",
     L"Projekt geöffnet.",
     L"Einfache Vorschau wird verwendet.",
@@ -2582,6 +2584,7 @@ static const wchar_t *const LD_de[LD_N] = {
     L"yt-dlp-Updates suchen und installieren",
     L"yt-dlp ist aktuell.",
     L"Das Projekt konnte nur teilweise geladen werden. Das Original ist geschützt. Wählen Sie beim Speichern einen neuen Namen. Stellen Sie fehlende Dateien wieder her und öffnen Sie das Projekt erneut. Änderungen werden separat als Recovery-*.vdproje in diesem Ordner gespeichert.\n%ls",
+    L"Aufnahme pausiert. F9 zum Speichern oder F10 zum Fortsetzen drücken.",
 };
 static const wchar_t *const LD_fr[LD_N] = {
     L"Détection automatique",
@@ -2930,7 +2933,7 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"Enregistrer l'image de l'aperçu (PNG)",
     L"Moteur vidéo professionnel (moteur Shotcut : aperçu = export, fond vert transparent)",
     L"Ouvrir dans Shotcut (multipiste, images clés, sous-titres automatiques...)",
-    L"Vider la timeline ?\n\n(Tes vidéos ne sont pas supprimées ; Annuler permet de tout récupérer.)",
+    L"Créer un projet ? Les modifications non enregistrées et l’historique des annulations seront perdus. Les vidéos sources seront conservées.",
     L"Ouvrir un projet",
     L"Projet ouvert.",
     L"Aperçu simple utilisé.",
@@ -3443,6 +3446,7 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"Rechercher et installer les mises à jour de yt-dlp",
     L"yt-dlp est à jour.",
     L"Le projet n’a pas pu être chargé en entier. L’original est protégé. Enregistrez sous un autre nom. Restaurez les fichiers manquants et rouvrez le projet. Les modifications sont enregistrées séparément dans un fichier Recovery-*.vdproje dans ce dossier.\n%ls",
+    L"Enregistrement en pause. Appuyez sur F9 pour enregistrer ou sur F10 pour reprendre.",
 };
 static const wchar_t *const LD_es[LD_N] = {
     L"Detectar automáticamente",
@@ -3791,7 +3795,7 @@ static const wchar_t *const LD_es[LD_N] = {
     L"Guardar el fotograma de la vista previa como imagen (PNG)",
     L"Motor de video profesional (motor de Shotcut: vista previa = exportación, pantalla verde transparente)",
     L"Abrir en Shotcut (varias pistas, fotogramas clave, subtítulos automáticos...)",
-    L"¿Vaciar la línea de tiempo?\n\n(Tus videos no se eliminan; puedes recuperarlo con Deshacer.)",
+    L"¿Crear un proyecto nuevo? Se perderán los cambios sin guardar y el historial de deshacer. Se conservarán los vídeos originales.",
     L"Abrir proyecto",
     L"Proyecto abierto.",
     L"Se usa la vista previa simple.",
@@ -4304,6 +4308,7 @@ static const wchar_t *const LD_es[LD_N] = {
     L"Buscar e instalar actualizaciones de yt-dlp",
     L"yt-dlp está actualizado.",
     L"No se pudo cargar todo el proyecto. El original está protegido. Guarda con otro nombre. Restaura los archivos que faltan y vuelve a abrir el proyecto. Los cambios se guardan por separado en un archivo Recovery-*.vdproje en esta carpeta.\n%ls",
+    L"Grabación en pausa. Pulsa F9 para guardar o F10 para continuar.",
 };
 static const wchar_t *const LD_pt[LD_N] = {
     L"Detectar automaticamente",
@@ -4652,7 +4657,7 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"Salvar o quadro da prévia como imagem (PNG)",
     L"Motor de vídeo profissional (motor do Shotcut: prévia = exportação, tela verde transparente)",
     L"Abrir no Shotcut (várias faixas, quadros-chave, legendas automáticas...)",
-    L"Limpar a linha do tempo?\n\n(Seus vídeos não são excluídos; você pode recuperar com Desfazer.)",
+    L"Criar um novo projeto? As alterações não salvas e o histórico de desfazer serão perdidos. Os vídeos originais serão mantidos.",
     L"Abrir projeto",
     L"Projeto aberto.",
     L"Usando a prévia simples.",
@@ -5165,6 +5170,7 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"Verificar e instalar atualizações do yt-dlp",
     L"yt-dlp está atualizado.",
     L"Não foi possível carregar todo o projeto. O original está protegido. Salve com outro nome. Restaure os arquivos ausentes e reabra o projeto. As alterações são salvas em um arquivo Recovery-*.vdproje separado nesta pasta.\n%ls",
+    L"Gravação pausada. Pressione F9 para salvar ou F10 para continuar.",
 };
 static const wchar_t *const LD_it[LD_N] = {
     L"Rileva automaticamente",
@@ -5513,7 +5519,7 @@ static const wchar_t *const LD_it[LD_N] = {
     L"Salva il fotogramma dell'anteprima come immagine (PNG)",
     L"Motore video professionale (motore Shotcut: anteprima = esportazione, green screen trasparente)",
     L"Apri in Shotcut (più tracce, fotogrammi chiave, sottotitoli automatici...)",
-    L"Svuotare la timeline?\n\n(I tuoi video non vengono eliminati; puoi recuperarla con Annulla.)",
+    L"Creare un nuovo progetto? Le modifiche non salvate e la cronologia degli annullamenti andranno perse. I video originali saranno conservati.",
     L"Apri progetto",
     L"Progetto aperto.",
     L"Uso l'anteprima semplice.",
@@ -6026,6 +6032,7 @@ static const wchar_t *const LD_it[LD_N] = {
     L"Cerca e installa aggiornamenti di yt-dlp",
     L"yt-dlp è aggiornato.",
     L"Impossibile caricare tutto il progetto. L’originale è protetto. Salva con un nuovo nome. Ripristina i file mancanti e riapri il progetto. Le modifiche vengono salvate in un file Recovery-*.vdproje separato in questa cartella.\n%ls",
+    L"Registrazione in pausa. Premi F9 per salvare o F10 per riprendere.",
 };
 static const wchar_t *const LD_nl[LD_N] = {
     L"Automatisch herkennen",
@@ -6374,7 +6381,7 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"Huidig voorbeeldbeeld opslaan als afbeelding (PNG)",
     L"Professionele video-engine (Shotcut-engine: voorbeeld = export, transparant greenscreen)",
     L"Openen in Shotcut (meerdere sporen, keyframes, automatische ondertiteling...)",
-    L"Tijdlijn leegmaken?\n\n(Je video's worden niet verwijderd; met Ongedaan maken haal je alles terug.)",
+    L"Een nieuw project starten? Niet-opgeslagen wijzigingen en de geschiedenis voor het ongedaan maken gaan verloren. De bronvideo’s blijven behouden.",
     L"Project openen",
     L"Project geopend.",
     L"Eenvoudig voorbeeld wordt gebruikt.",
@@ -6887,6 +6894,7 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"Updates voor yt-dlp zoeken en installeren",
     L"yt-dlp is bijgewerkt.",
     L"Het project kon niet volledig worden geladen. Het origineel is beschermd. Sla op onder een andere naam. Herstel de ontbrekende bestanden en open het project opnieuw. Wijzigingen worden apart opgeslagen in een bestand Recovery-*.vdproje in deze map.\n%ls",
+    L"Opname gepauzeerd. Druk op F9 om op te slaan of F10 om verder te gaan.",
 };
 static const wchar_t *const LD_ru[LD_N] = {
     L"Определить автоматически",
@@ -7235,7 +7243,7 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"Сохранить кадр предпросмотра как изображение (PNG)",
     L"Профессиональный видеодвижок (движок Shotcut: предпросмотр = экспорт, прозрачный зелёный экран)",
     L"Открыть в Shotcut (несколько дорожек, ключевые кадры, автосубтитры...)",
-    L"Очистить шкалу времени?\n\n(Видео не удаляются; всё можно вернуть кнопкой Отменить.)",
+    L"Создать новый проект? Несохранённые изменения и история отмены будут потеряны. Исходные видео сохранятся.",
     L"Открыть проект",
     L"Проект открыт.",
     L"Используется простой предпросмотр.",
@@ -7748,6 +7756,7 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"Проверить и установить обновления yt-dlp",
     L"yt-dlp обновлён.",
     L"Проект загружен не полностью. Оригинал защищён. Сохраните под другим именем. Восстановите недостающие файлы и откройте проект снова. Изменения сохраняются отдельно в файле Recovery-*.vdproje в этой папке.\n%ls",
+    L"Запись приостановлена. Нажмите F9, чтобы сохранить, или F10, чтобы продолжить.",
 };
 static const wchar_t *const LD_ar[LD_N] = {
     L"اكتشاف تلقائي",
@@ -8096,7 +8105,7 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"حفظ إطار المعاينة كصورة (PNG)",
     L"محرك الفيديو الاحترافي (محرك Shotcut: المعاينة = التصدير، شاشة خضراء شفافة)",
     L"فتح في Shotcut (مسارات متعددة، إطارات رئيسية، ترجمة تلقائية...)",
-    L"هل تريد مسح المخطط الزمني؟\n\n(لن تُحذف فيديوهاتك؛ يمكنك استعادته بالتراجع.)",
+    L"هل تريد بدء مشروع جديد؟ ستفقد التعديلات غير المحفوظة وسجل التراجع. ستبقى مقاطع الفيديو الأصلية محفوظة.",
     L"فتح مشروع",
     L"فُتح المشروع.",
     L"تُستخدم المعاينة البسيطة.",
@@ -8609,6 +8618,7 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"البحث عن تحديثات yt-dlp وتثبيتها",
     L"yt-dlp محدّث.",
     L"تعذر تحميل المشروع بالكامل. الملف الأصلي محمي. اختر اسماً جديداً للحفظ. استعد الملفات المفقودة وأعد فتح المشروع. تُحفظ التعديلات في ملف مستقل باسم Recovery-*.vdproje في هذا المجلد.\n%ls",
+    L"تم إيقاف التسجيل مؤقتًا. اضغط على F9 للحفظ أو F10 للمتابعة.",
 };
 static const wchar_t *const LD_hi[LD_N] = {
     L"अपने-आप पहचानें",
@@ -8957,7 +8967,7 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"पूर्वावलोकन का फ़्रेम चित्र के रूप में सहेजें (PNG)",
     L"प्रोफेशनल वीडियो इंजन (Shotcut इंजन: पूर्वावलोकन = एक्सपोर्ट, पारदर्शी ग्रीन स्क्रीन)",
     L"Shotcut में खोलें (कई ट्रैक, कीफ़्रेम, स्वचालित उपशीर्षक...)",
-    L"टाइमलाइन खाली करें?\n\n(आपके वीडियो नहीं हटेंगे; पूर्ववत से वापस ला सकते हैं।)",
+    L"नया प्रोजेक्ट शुरू करें? बिना सहेजे गए बदलाव और पहले किए गए बदलावों को वापस लेने का इतिहास मिट जाएगा। मूल वीडियो सुरक्षित रहेंगे।",
     L"प्रोजेक्ट खोलें",
     L"प्रोजेक्ट खुल गया।",
     L"साधारण पूर्वावलोकन इस्तेमाल हो रहा है।",
@@ -9470,6 +9480,7 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"yt-dlp के अपडेट जाँचें और इंस्टॉल करें",
     L"yt-dlp अपडेट है।",
     L"पूरा प्रोजेक्ट लोड नहीं हो सका। मूल फ़ाइल सुरक्षित है। नए नाम से सहेजें। गुम फ़ाइलें वापस लाकर प्रोजेक्ट फिर खोलें। बदलाव इस फ़ोल्डर में अलग Recovery-*.vdproje फ़ाइल में सहेजे जाते हैं।\n%ls",
+    L"रिकॉर्डिंग रुकी हुई है। सहेजने के लिए F9 या जारी रखने के लिए F10 दबाएँ।",
 };
 static const wchar_t *const LD_zh[LD_N] = {
     L"自动检测",
@@ -9818,7 +9829,7 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"将预览中的画面保存为图片 (PNG)",
     L"专业视频引擎（Shotcut 引擎：预览 = 导出，透明绿幕）",
     L"在 Shotcut 中打开（多轨道、关键帧、自动字幕...）",
-    L"要清空时间线吗？\n\n（视频不会被删除；可以用撤销恢复。）",
+    L"要新建项目吗？未保存的编辑和撤销历史将丢失。原始视频将保留。",
     L"打开项目",
     L"项目已打开。",
     L"正在使用简单预览。",
@@ -10331,6 +10342,7 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"检查并安装 yt-dlp 更新",
     L"yt-dlp 已是最新版本。",
     L"项目未能完整加载。原文件已受保护，请另存为新名称。恢复缺失的文件后重新打开项目。编辑内容会单独保存到以下文件夹中的 Recovery-*.vdproje 文件。\n%ls",
+    L"录制已暂停。按 F9 保存，按 F10 继续录制。",
 };
 static const wchar_t *const LD_ja[LD_N] = {
     L"自動検出",
@@ -10679,7 +10691,7 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"プレビューのフレームを画像として保存 (PNG)",
     L"プロ向けビデオエンジン（Shotcut エンジン: プレビュー = 書き出し、透明なグリーンバック）",
     L"Shotcut で開く（マルチトラック、キーフレーム、自動字幕...）",
-    L"タイムラインをクリアしますか？\n\n（動画は削除されません。元に戻すで復元できます。）",
+    L"新しいプロジェクトを作成しますか？未保存の編集内容と元に戻す履歴は失われます。元の動画は保持されます。",
     L"プロジェクトを開く",
     L"プロジェクトを開きました。",
     L"簡易プレビューを使用しています。",
@@ -11192,6 +11204,7 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"yt-dlp の更新を確認してインストール",
     L"yt-dlp は最新です。",
     L"プロジェクトを完全に読み込めませんでした。元のファイルは保護されています。別名で保存してください。不足しているファイルを復元し、プロジェクトを開き直してください。変更内容は次のフォルダー内に Recovery-*.vdproje として別途保存されます。\n%ls",
+    L"録画を一時停止しました。F9 で保存、F10 で再開します。",
 };
 static const wchar_t *const LD_ko[LD_N] = {
     L"자동 감지",
@@ -11540,7 +11553,7 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"미리보기 프레임을 이미지로 저장 (PNG)",
     L"전문 비디오 엔진 (Shotcut 엔진: 미리보기 = 내보내기, 투명 그린 스크린)",
     L"Shotcut에서 열기 (다중 트랙, 키프레임, 자동 자막...)",
-    L"타임라인을 비울까요?\n\n(동영상은 삭제되지 않으며, 실행 취소로 되돌릴 수 있습니다.)",
+    L"새 프로젝트를 시작할까요? 저장하지 않은 편집 내용과 실행 취소 기록이 삭제됩니다. 원본 동영상은 보존됩니다.",
     L"프로젝트 열기",
     L"프로젝트를 열었습니다.",
     L"간단한 미리보기를 사용 중입니다.",
@@ -12053,5 +12066,6 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"yt-dlp 업데이트 확인 및 설치",
     L"yt-dlp가 최신 버전입니다.",
     L"프로젝트를 완전히 불러오지 못했습니다. 원본은 보호됩니다. 다른 이름으로 저장하세요. 누락된 파일을 복원하고 프로젝트를 다시 여세요. 변경 사항은 다음 폴더에 별도의 Recovery-*.vdproje 파일로 저장됩니다.\n%ls",
+    L"녹화가 일시 중지되었습니다. 저장하려면 F9, 계속하려면 F10을 누르세요.",
 };
 static const wchar_t *const *const LD_TAB[] = { 0, LD_en, LD_de, LD_fr, LD_es, LD_pt, LD_it, LD_nl, LD_ru, LD_ar, LD_hi, LD_zh, LD_ja, LD_ko };

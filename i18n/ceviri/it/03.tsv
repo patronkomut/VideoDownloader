@@ -64,7 +64,7 @@ f5dce2b Sottotitoli automatici (trascrivi il parlato)
 831387b Salva il fotogramma dell'anteprima come immagine (PNG)
 f554446 Motore video professionale (motore Shotcut: anteprima = esportazione, green screen trasparente)
 0a7e50a Apri in Shotcut (più tracce, fotogrammi chiave, sottotitoli automatici...)
-763459d Svuotare la timeline?\n\n(I tuoi video non vengono eliminati; puoi recuperarla con Annulla.)
+763459d Creare un nuovo progetto? Le modifiche non salvate e la cronologia degli annullamenti andranno perse. I video originali saranno conservati.
 83850c8 Apri progetto
 8732979 Progetto aperto.
 fcc6e5f Uso l'anteprima semplice.

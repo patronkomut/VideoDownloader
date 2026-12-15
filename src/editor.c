@@ -57,7 +57,11 @@ enum { K_VOL = 1, K_MUTE, K_DENOISE, K_DETACH, K_SPEED, K_REV, K_IMGDUR, K_ROT, 
        K_TEXT, K_TSTART, K_TDURT, K_TANIM, K_TFONT, K_TSIZE, K_TCOLOR, K_TPOS, K_TBOX,
        K_OSTART, K_ODUR, K_OX, K_OY, K_OSCALE, K_OOP, K_OVOL, K_OFIN, K_OFOUT, K_ZOOM2, K_PANX2, K_PANY2, K_EASE, K_OKEY, K_OKSIM, K_FX0, K_FX1, K_FX2, K_FX3, K_FXADD };
 static Media M[MAXM]; static int nM = 0;
-static TL T;
+// UI mutations stay on the main thread. Export helpers share the same timeline
+// accessors but read the private copy captured at the time of the export.
+static TL E_live;
+static _Thread_local TL *E_render;
+#define T (*(E_render ? E_render : &E_live))
 static TL *U = NULL; static int nU = 0;
 static TL *Rd = NULL; static int nRd = 0;
 #define MAXUNDO 40
@@ -409,6 +413,15 @@ static void Changed(void) {
     InvalidateRect(E_tl, NULL, FALSE);
     if (E_props) InvalidateRect(E_props, NULL, FALSE);
 }
+static void CancelSubtitles(void);
+static void ResetProjectHistory(void) {
+    CancelSubtitles();
+    nU = nRd = 0;
+    selType = 0;
+    selIdx = -1;
+    playhead = 0;
+}
+
 static void PushUndo(void) {
     if (!U) { U = (TL *)malloc(sizeof(TL) * MAXUNDO); Rd = (TL *)malloc(sizeof(TL) * MAXUNDO); if (!U || !Rd) { free(U); free(Rd); U = Rd = NULL; return; } }
     if (nU == MAXUNDO) { memmove(U, U + 1, sizeof(TL) * (MAXUNDO - 1)); nU--; }
@@ -971,26 +984,41 @@ static void DeleteSel(void) {
 }
 // kopyala / yapıştır / çoğalt
 static int CB_type = 0; static VClip CB_v; static AClip CB_a; static TClip CB_t; static OClip CB_o;
+static BOOL HasSelection(void) {
+    if (selType < 1 || selType > 4 || selIdx < 0) return FALSE;
+    return selIdx < (selType == 1 ? T.nv : SpN(selType));
+}
+static BOOL ClipRoom(int type) {
+    switch (type) {
+    case 1: return T.nv < MAXV;
+    case 2: return T.na < MAXA;
+    case 3: return T.nt < MAXT;
+    case 4: return T.no < MAXO;
+    default: return FALSE;
+    }
+}
 static void CopySel(void) {
+    if (!HasSelection()) return;
     if (selType == 1 && selIdx >= 0) CB_v = T.v[selIdx]; else if (selType == 2 && selIdx >= 0) CB_a = T.a[selIdx];
     else if (selType == 3 && selIdx >= 0) CB_t = T.t[selIdx]; else if (selType == 4 && selIdx >= 0) CB_o = T.o[selIdx]; else return;
     CB_type = selType; SetStatusText(TR(L"Klip kopyalandı. Yapıştırmak için Ctrl+V."));
 }
 static void Paste(void) {
     if (!CB_type) return;
+    if (!ClipRoom(CB_type)) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
     PushUndo();
-    if (CB_type == 1 && T.nv < MAXV) {
+    if (CB_type == 1) {
         double loc; int i = ClipAt(playhead, &loc);
         int at = (i < 0) ? T.nv : (loc > VEff(i) / 2 ? i + 1 : i);
         memmove(&T.v[at + 1], &T.v[at], sizeof(VClip) * (T.nv - at)); T.v[at] = CB_v; T.nv++; selType = 1; selIdx = at;
-    } else if (CB_type == 2 && T.na < MAXA) { AClip c = CB_a; c.start = playhead; T.a[T.na++] = c; selType = 2; selIdx = T.na - 1; }
-    else if (CB_type == 3 && T.nt < MAXT) { TClip c = CB_t; c.start = playhead; T.t[T.nt++] = c; selType = 3; selIdx = T.nt - 1; }
-    else if (CB_type == 4 && T.no < MAXO) { OClip c = CB_o; c.start = playhead; T.o[T.no++] = c; selType = 4; selIdx = T.no - 1; }
-    else { nU--; return; }
+    } else if (CB_type == 2) { AClip c = CB_a; c.start = playhead; T.a[T.na++] = c; selType = 2; selIdx = T.na - 1; }
+    else if (CB_type == 3) { TClip c = CB_t; c.start = playhead; T.t[T.nt++] = c; selType = 3; selIdx = T.nt - 1; }
+    else if (CB_type == 4) { OClip c = CB_o; c.start = playhead; T.o[T.no++] = c; selType = 4; selIdx = T.no - 1; }
     Changed(); UpdateProps(); SeekTo(playhead);
 }
 static void Duplicate(void) {
-    if (!selType || selIdx < 0) return;
+    if (!HasSelection()) return;
+    if (!ClipRoom(selType)) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
     int keep = CB_type; VClip v = CB_v; AClip a = CB_a; TClip t = CB_t; OClip o = CB_o;
     CopySel();
     if (selType == 1) { PushUndo(); memmove(&T.v[selIdx + 2], &T.v[selIdx + 1], sizeof(VClip) * (T.nv - selIdx - 1)); T.v[selIdx + 1] = T.v[selIdx]; T.nv++; selIdx++; Changed(); UpdateProps(); }
@@ -2310,7 +2338,8 @@ static BOOL LosslessOK(void) {
     const wchar_t *e0 = wcsrchr(M[T.v[0].m].path, L'.');
     for (int i = 0; i < T.nv; i++) {
         VClip *v = &T.v[i]; Media *m = &M[v->m];
-        if (m->isImage) return FALSE;
+        if (m->isImage || v->nkf) return FALSE;
+        for (int slot = 0; slot < 4; ++slot) if (v->fx[slot]) return FALSE;
         // herhangi bir efekt var mı? (ses seviyesi 1, hız 1, yakınlaştırma 100 dışında her şey 0 olmalı)
         if (v->vol != 1 || v->speed != 1 || v->zoom != 100 || v->mute || v->rot || v->flip || v->bri || v->con || v->sat || v->fin || v->fout
             || (v->trans && i < T.nv - 1) || v->fit || v->filter || v->sharp || v->blur || v->vign || v->temp || v->panx || v->pany || v->kb || v->rev || v->denoise) return FALSE;
@@ -2363,10 +2392,29 @@ static double ProjFps(void) {
     for (int i = 0; i < T.nv; i++) if (!M[T.v[i].m].isImage && M[T.v[i].m].fps > f && M[T.v[i].m].fps < 121) f = M[T.v[i].m].fps;
     return f > 0 ? f : 30;
 }
+typedef struct { TL timeline; LPTHREAD_START_ROUTINE routine; ExpCfg *cfg; } ExportJob;
+
+static DWORD WINAPI RenderSnapshot(LPVOID arg) {
+    ExportJob *job = (ExportJob *)arg;
+    E_render = &job->timeline;
+    DWORD result = job->routine(job->cfg);  // the selected encoder owns cfg
+    E_render = NULL;
+    free(job);
+    return result;
+}
+
 static void StartExportWorker(LPTHREAD_START_ROUTINE routine, ExpCfg *cfg) {
-    HANDLE worker = CreateThread(NULL, 0, routine, cfg, 0, NULL);
+    ExportJob *job = malloc(sizeof *job);
+    HANDLE worker = NULL;
+    if (job) {
+        job->timeline = T;
+        job->routine = routine;
+        job->cfg = cfg;
+        worker = CreateThread(NULL, 0, RenderSnapshot, job, 0, NULL);
+    }
     if (worker) CloseHandle(worker);
     else {
+        free(job);
         free(cfg);
         PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1);
     }
@@ -2428,6 +2476,7 @@ static void Export(void) {
     if (c >= 10 && c <= 12) { E_quality = c - 10; SaveSettingInt(L"EditorKalite", E_quality); Export(); return; }
     if (!c) return;
     if (c == 9) {
+        if (!LosslessOK()) return;
         SYSTEMTIME st9; GetLocalTime(&st9);
         wchar_t def9[MAX_PATH], name9[MAX_PATH];
         wsprintfW(def9, TR(L"Kesilmiş video %04d-%02d-%02d %02d.%02d"), st9.wYear, st9.wMonth, st9.wDay, st9.wHour, st9.wMinute);
@@ -2520,7 +2569,7 @@ static void SaveProjectAs(BOOL ask) {
     lstrcpynW(file, !E_partial && E_projFile[0] ? E_projFile : TR(L"Projem.vdproje"), MAX_PATH);
     of.lStructSize = sizeof(of); of.hwndOwner = g_hwnd; of.lpstrFilter = TR(L"VideoDownloader projesi\0*.vdproje\0\0");
     of.lpstrFile = file; of.nMaxFile = MAX_PATH; of.lpstrInitialDir = g_dirE; of.lpstrDefExt = L"vdproje";
-    of.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST; of.lpstrTitle = TR(L"Projeyi kaydet");
+    of.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR; of.lpstrTitle = TR(L"Projeyi kaydet");
     if (GetSaveFileNameW(&of)) {
         // A partial timeline can only be saved to a new name, including via Ctrl+S.
         if (!WriteProject(file, !E_partial)) { Msg(NULL, TR(L"Proje dosyası yazılamadı."), MB_ICONWARNING); return; }
@@ -2530,6 +2579,24 @@ static void SaveProjectAs(BOOL ask) {
     }
 }
 static volatile LONG S_busy; static void EdAutoSubs(int big); static int SubLang(void); static const wchar_t *SubLangName(int i);
+// Only commit a project switch after the entire file has been parsed. A failed
+// open must keep the previous path, selection and both history stacks intact.
+static BOOL OpenProject(const wchar_t *file) {
+    if (!ReadProject(file)) return FALSE;
+    ResetProjectHistory();
+    lstrcpynW(E_projFile, file, MAX_PATH);
+    FitZoom(); Changed(); UpdateProps(); Relayout(); SeekTo(0);
+    if (!E_savePending) SetStatusText(TR(L"Proje açıldı."));
+    ProjectNotice();
+    return TRUE;
+}
+static void NewProject(void) {
+    ResetProjectHistory();
+    memset(&T, 0, sizeof(T));
+    E_projFile[0] = E_recovery[0] = 0;
+    E_partial = E_notice = FALSE;
+    Changed(); UpdateProps(); UpdateOverlay(); SyncOvl(TRUE); Relayout();
+}
 static void ProjectMenu(void) {
     HMENU m = CreatePopupMenu(), ma = CreatePopupMenu(), ms = CreatePopupMenu();
     AppendMenuW(m, MF_STRING, 1, TR(L"Yeni proje"));
@@ -2561,18 +2628,16 @@ static void ProjectMenu(void) {
     int c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom + 2, 0, g_hwnd, NULL);
     DestroyMenu(m);
     if (c == 1) {
-        if ((T.nv || T.na || T.nt || T.no) && Msg(NULL, TR(L"Zaman çizelgesi temizlensin mi?\n\n(Videoların silinmez; Geri al ile geri getirebilirsin.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
-        PushUndo(); memset(&T, 0, sizeof(T)); selType = 0; selIdx = -1; playhead = 0; E_projFile[0] = 0; E_partial = E_notice = FALSE; E_recovery[0] = 0; Changed(); UpdateProps(); UpdateOverlay(); SyncOvl(TRUE); Relayout();
+        if ((T.nv || T.na || T.nt || T.no) && Msg(NULL, TR(L"Yeni proje açılsın mı? Kaydetmediğiniz düzenlemeler ve geri alma geçmişi silinir. Kaynak videolar korunur."), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
+        NewProject();
     } else if (c == 2) SaveProjectAs(FALSE);
     else if (c == 5) SaveProjectAs(TRUE);
     else if (c == 3) {
         OPENFILENAMEW of; wchar_t file[MAX_PATH]; memset(&of, 0, sizeof(of)); file[0] = 0;
         of.lStructSize = sizeof(of); of.hwndOwner = g_hwnd; of.lpstrFilter = TR(L"VideoDownloader projesi\0*.vdproje\0\0");
-        of.lpstrFile = file; of.nMaxFile = MAX_PATH; of.lpstrInitialDir = g_dirE; of.Flags = OFN_FILEMUSTEXIST; of.lpstrTitle = TR(L"Proje aç");
+        of.lpstrFile = file; of.nMaxFile = MAX_PATH; of.lpstrInitialDir = g_dirE; of.Flags = OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR; of.lpstrTitle = TR(L"Proje aç");
         if (GetOpenFileNameW(&of)) {
-            PushUndo();
-            if (ReadProject(file)) { lstrcpynW(E_projFile, file, MAX_PATH); selType = 0; selIdx = -1; playhead = 0; FitZoom(); Changed(); UpdateProps(); Relayout(); SeekTo(0); SetStatusText(TR(L"Proje açıldı.")); ProjectNotice(); }
-            else {
+            if (!OpenProject(file)) {
                 wchar_t message[MAX_PATH + 128];
                 wsprintfW(message, TR(L"Bu dosya açılamadı:\n%s"), file);
                 Msg(NULL, message, MB_ICONWARNING);
@@ -2627,14 +2692,27 @@ static LRESULT CALLBACK VidProc(HWND h, UINT m, WPARAM w, LPARAM l) {
 }
 
 #ifdef VD_TEST
-void EdTestLoad(const wchar_t *path) { PushUndo(); if (ReadProject(path)) { selType = 0; selIdx = -1; playhead = 0; Changed(); UpdateProps(); Relayout(); FitZoom(); SeekTo(0); } }
+void EdTestLoad(const wchar_t *path) { TestLog(OpenProject(path) ? "PROJECT loaded" : "PROJECT rejected"); }
+void EdTestAction(const char *action) {
+    if (!strcmp(action, "UNDO")) Undo();
+    else if (!strcmp(action, "REDO")) Redo();
+    else if (!strcmp(action, "DUP")) Duplicate();
+    else if (!strcmp(action, "COPY")) CopySel();
+    else if (!strcmp(action, "PASTE")) Paste();
+    else if (!strcmp(action, "NEW")) NewProject();
+    else if (!strcmp(action, "SAVE") && E_projFile[0] && !E_partial) SaveProjectAs(FALSE);
+    else if (!strcmp(action, "SELECT") && T.nv) { selType = 1; selIdx = T.nv - 1; }
+    char state[160];
+    snprintf(state, sizeof(state), "EDITOR %s video=%d undo=%d redo=%d lossless=%d", action, T.nv, nU, nRd, LosslessOK());
+    TestLog(state);
+}
 void EdTestLossless(const wchar_t *outPath) {
     char b[64]; snprintf(b, 64, "LosslessOK=%d nv=%d", LosslessOK(), T.nv); TestLog(b);
     if (!LosslessOK() || E_exporting) return;
     lstrcpynW(E_expOut, outPath, MAX_PATH); E_exporting = 1;
     StartExportWorker(LosslessThread, NULL);
 }
-void EdTestClear(void) { T.nv = T.na = T.nt = T.no = 0; selType = 0; selIdx = -1; Changed(); Relayout(); }
+void EdTestClear(void) { NewProject(); }
 void EdTestOvlKey(const wchar_t *path) {
     playhead = 1; AddOverlayFile(path);
     if (T.no) { OClip *o = &T.o[T.no - 1]; o->key = 1; o->ksim = 25; o->x = 50; o->y = 55; o->scale = 60; o->start = 1; selType = 4; selIdx = T.no - 1; Changed(); UpdateProps(); SeekTo(3); }
@@ -2661,7 +2739,7 @@ void EdTestExport(int codec, int shortSide, int audioOnly, const wchar_t *outPat
 void EdTestEngine(int on) { SaveSettingInt(L"EditorMotor", on); if (on) EdEngineReady(); }
 void EdTestEngState(void) { char b[200]; snprintf(b, sizeof b, "ENG state eng=%d loaded=%d len=%d pos=%.3f shown=%d playhead=%.3f", E_eng, EngLoaded(), EngLength(), EngPos(), EngShownFrame(), playhead); TestLog(b); }
 void EdTestSeek(double t) { SeekTo(t); }
-void EdTestText(const wchar_t *txt) { TClip c; memset(&c, 0, sizeof(c)); lstrcpynW(c.text, txt, 256); c.start = 0.5; c.dur = 5; c.size = 8; c.pos = 7; c.box = 1; c.anim = 1; c.color = 1; T.t[T.nt++] = c; Changed(); Relayout(); }
+void EdTestText(const wchar_t *txt) { if (!ClipRoom(3)) return; TClip c; memset(&c, 0, sizeof(c)); lstrcpynW(c.text, txt, 256); c.start = 0.5; c.dur = 5; c.size = 8; c.pos = 7; c.box = 1; c.anim = 1; c.color = 1; T.t[T.nt++] = c; Changed(); Relayout(); }
 void EdTestFx(int j, int fx, int amt) { if (j < 0 || j >= T.nv || fx <= 0 || fx >= NFX) return; for (int q = 0; q < 4; q++) if (!T.v[j].fx[q]) { T.v[j].fx[q] = fx; T.v[j].fxa[q] = amt; break; } selType = 1; selIdx = j; P_tab[1] = 1; Changed(); UpdateProps(); }
 void EdTestKfv(int ty, int j, const char *name, double t, double v) {
     static const struct { const char *n; int k; } KN[] = { { "bri", K_BRI }, { "con", K_CON }, { "sat", K_SAT }, { "temp", K_TEMP }, { "blur", K_BLUR }, { "vign", K_VIGN }, { "vol", K_VOL },
@@ -2825,6 +2903,7 @@ void EdShow(BOOL show) {
     else if (E_playing) PlayPause();
 }
 void EdShutdown(void) {
+    CancelSubtitles();
     if (E_playing) { E_playing = 0; KillTimer(g_hwnd, TIMER_ED); }
     if (E_exporting) StopTask(&E_expProc, &E_expCancel, FALSE);
     if (E_mus) { MpvDestroyH(E_mus); E_mus = NULL; }

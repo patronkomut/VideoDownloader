@@ -2,6 +2,7 @@
 #include "common.h"
 #ifdef VD_TEST
 void DlTestAdd(int scope, int fmt, int q, const wchar_t *url);
+void RecTestAsk(int ask);
 void RecTestAudio(int sys, int mic);
 void RecTestKill(void);
 void RecTestBuf(int on);
@@ -12,6 +13,7 @@ void EdTestMlt(const wchar_t *out);
 void EdTestKf(int i, int z1, int x1, int y1, int z2, int x2, int y2);
 void EdTestClear(void);
 void EdTestLoad(const wchar_t *path);
+void EdTestAction(const char *action);
 void EdTestExport(int codec, int shortSide, int audioOnly, const wchar_t *outPath);
 void EdTestSubs(int big, int lang); void EdTestTrk(int ty, int j, int r); void EdTestFx(int j, int fx, int amt); void EdTestKfv(int ty, int j, const char *name, double t, double v); void EdTestEngine(int on); void EdTestEngState(void); void EdTestSeek(double t); void EdTestPlay(void); void EdTestSnap(const wchar_t *out); void EdTestText(const wchar_t *t); void EdTestTrans(int i, int tr);
 static wchar_t g_dl[MAX_PATH];
@@ -41,6 +43,7 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         if (sscanf(line, "DL %d %d %d %1023[^\n]", &a, &b, &c, arg) == 4) { wchar_t *w = FromUtf8(arg); DlTestAdd(a, b, c, w); free(w); }
         else if (sscanf(line, "SEC %d", &a) == 1) ShowSectionExt(a);
         else if (!strcmp(line, "REC")) SendMessageW(g_hwnd, WM_HOTKEY, 1, 0);
+        else if (sscanf(line, "RECASK %d", &a) == 1) RecTestAsk(a);
         else if (sscanf(line, "AUDIO %d %d", &a, &b) == 2) RecTestAudio(a, b);
         else if (!strcmp(line, "RECKILL")) RecTestKill();
         else if (sscanf(line, "BUF %d", &a) == 1) RecTestBuf(a);
@@ -48,6 +51,7 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         else if (sscanf(line, "EDADD %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); EdAddFile(w); free(w); }
         else if (sscanf(line, "EDSUB %d %d", &a, &b) == 2) EdTestSubs(a, b);
         else if (sscanf(line, "EDLOSS %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); EdTestLossless(w); free(w); }
+        else if (sscanf(line, "EDACTION %31s", arg) == 1) EdTestAction(arg);
         else if (!strcmp(line, "EDCLEAR")) EdTestClear();
         else if (sscanf(line, "ENG %d", &a) == 1) EdTestEngine(a);
         else if (!strncmp(line, "ENGSTATE", 8)) EdTestEngState();

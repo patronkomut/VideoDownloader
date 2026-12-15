@@ -64,7 +64,7 @@ f5dce2b Subtítulos automáticos (transcribir el habla)
 831387b Guardar el fotograma de la vista previa como imagen (PNG)
 f554446 Motor de video profesional (motor de Shotcut: vista previa = exportación, pantalla verde transparente)
 0a7e50a Abrir en Shotcut (varias pistas, fotogramas clave, subtítulos automáticos...)
-763459d ¿Vaciar la línea de tiempo?\n\n(Tus videos no se eliminan; puedes recuperarlo con Deshacer.)
+763459d ¿Crear un proyecto nuevo? Se perderán los cambios sin guardar y el historial de deshacer. Se conservarán los vídeos originales.
 83850c8 Abrir proyecto
 8732979 Proyecto abierto.
 fcc6e5f Se usa la vista previa simple.

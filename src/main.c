@@ -406,12 +406,13 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         MetaKick();
         { static BOOL once = FALSE; if (!once) { once = TRUE; TestInit();
             if (g_ready) { ExtImportAsync(); DenoEnsure(); ColorFixAsync(); UpdAfterStart(g_updOld); }
-            UpdCheck(FALSE); } }
+            UpdSchedule(); } }
         return 0;
     case WM_APP_JOB: DlOnMessage(w, l); return 0;
     case WM_HOTKEY: RecOnHotkey((int)w); return 0;
     case WM_TIMER:
         if (w == 7) RecOnTimer(); else if (w == 9) EdOnTimer(); else if (w == 12) RecBufTick();
+        else if (w == TIMER_UPDATE) UpdCheck(FALSE);
         else if (w == 11) { KillTimer(h, 11); if (LibIsDirty() && g_secSel == 0 && !IsIconic(h)) LibRefresh(); }
         return 0;
     case WM_APP_LIBDIRTY: LibOnDirty(); return 0;
@@ -444,8 +445,8 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (RecBusy() && Msg(NULL, TR(L"Kayıt devam ediyor. Kaydı bitirip çıkmak istiyor musun?\n\n(Hayır dersen program açık kalır.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
         if (DlActiveCount() > 0 && Msg(NULL, TR(L"Devam eden indirmeler var. Yine de çıkılsın mı?\n\n(Sonra programı açıp \"DEVAM\" ile kaldığı yerden sürdürebilirsin.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
         if (EdBusy() && Msg(NULL, TR(L"Editörde dışa aktarma sürüyor. Yine de çıkılsın mı?"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
+        if (!RecStopForExit()) return 0;
         ShowWindow(h, SW_HIDE);   // pencere hemen kaybolsun; kapanış işleri arkada sürer (kapanırken donma hissi olmasın)
-        RecStopForExit();
         DestroyWindow(h);
         return 0;
     case WM_APP_META: LibOnMeta(); return 0;

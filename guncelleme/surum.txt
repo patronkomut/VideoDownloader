@@ -1,6 +1,6 @@
-surum 6.2.6
-app 3425792 21dfd1ba94e30e6f86397c1c3636a789243875085d55b4220b412ea2c0dc15b7
+surum 6.2.7
+app 3430912 9266cbf2a2485da5a9b9bb16a74c2c991169cf4b4e2050cf6eb9ce087f1e765d
 paket 0
 tam 0 -
-not Eksik veya okunamayan projelerin asıl kaydı korunur. Yeni düzenlemeler ayrı bir kurtarma dosyasına yazılır. Eksik medyayı geri getirip asıl projeyi yeniden açabilirsiniz.
-not-en Original projects are protected if media is missing or the autosave cannot be read. Edits go to a separate recovery file. Restore the missing media and reopen the original to recover the clips.
+not Proje geçmişi, klip çoğaltma ve efektli dışa aktarma düzeltildi. Kaydetmeyi iptal ederseniz kayıt duraklar. F9 ile kaydedebilir, F10 ile devam edebilirsiniz. Ertelenen güncelleme denetimi yeniden denenir.
+not-en Fixes project history, clip duplication and exports with effects. Cancelling the save dialog pauses recording. Press F9 to save or F10 to resume. Deferred update checks are retried.

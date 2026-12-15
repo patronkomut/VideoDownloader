@@ -64,7 +64,7 @@ f5dce2b Legendas automáticas (transcrever a fala)
 831387b Salvar o quadro da prévia como imagem (PNG)
 f554446 Motor de vídeo profissional (motor do Shotcut: prévia = exportação, tela verde transparente)
 0a7e50a Abrir no Shotcut (várias faixas, quadros-chave, legendas automáticas...)
-763459d Limpar a linha do tempo?\n\n(Seus vídeos não são excluídos; você pode recuperar com Desfazer.)
+763459d Criar um novo projeto? As alterações não salvas e o histórico de desfazer serão perdidos. Os vídeos originais serão mantidos.
 83850c8 Abrir projeto
 8732979 Projeto aberto.
 fcc6e5f Usando a prévia simples.

@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.2.6"
+#define APP_VERSION L"6.2.7"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -222,7 +222,7 @@ void RecOnHotkey(int id);
 void RecOnTimer(void);
 BOOL RecBusy(void);
 BOOL RecFinalizing(void);
-void RecStopForExit(void);
+BOOL RecStopForExit(void);
 void RecBufTick(void);
 void LibSelectTab(int t);
 void ShowSectionExt(int s);
@@ -270,7 +270,10 @@ void ProInstallEngine(void);          // motoru (Shotcut klasörü) Shotcut'ı a
 #define WM_YT_REQUEST (WM_APP + 51)
 #define WM_YT_RESULT (WM_APP + 52)
 #define WM_UPD_CONSENT (WM_APP + 50)
-BOOL UpdConsent(BOOL manual);
+#define TIMER_UPDATE 13
+enum { UPD_NO, UPD_YES, UPD_DEFER };
+int UpdConsent(BOOL manual);
+void UpdSchedule(void);
 #define WM_APP_UPD (WM_APP + 47)
 #define WM_APP_HATA (WM_APP + 48)
 // hata.c: çökme/donma/hata raporları

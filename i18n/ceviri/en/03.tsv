@@ -64,7 +64,7 @@ f5dce2b Auto subtitles (transcribe speech)
 831387b Save the preview frame as an image (PNG)
 f554446 Professional video engine (Shotcut engine: preview = export, transparent green screen)
 0a7e50a Open in Shotcut (multiple tracks, keyframes, auto subtitles...)
-763459d Clear the timeline?\n\n(Your videos are not deleted; you can bring it back with Undo.)
+763459d Start a new project? Unsaved edits and undo history will be lost. Your source videos will be kept.
 83850c8 Open project
 8732979 Project opened.
 fcc6e5f Using the simple preview.

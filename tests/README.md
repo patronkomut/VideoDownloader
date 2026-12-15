@@ -17,7 +17,7 @@ sh src/derle.sh
 
 The second build replaces the local test executable with the production configuration. The test configuration accepts test commands and must never be distributed. The release checks compare the repository binaries and manifest. They do not certify a new build.
 
-The portable tests cover project saves, recording recovery, cancellation, overlapping tracks, PCM decoding, HTTP ranges, update consent, release metadata and packaging failures. They use fixtures and selected production C functions. For address and undefined behavior checks on Linux, run `VD_SANITIZE=1 python3 tests/test_media.py` with a compatible compiler.
+The portable tests cover timeline limits, stream-copy eligibility, project saves, recording recovery, cancellation, overlapping tracks, PCM decoding, HTTP ranges, deferred checks, update consent, release metadata and packaging failures. They use fixtures and selected production C functions. For address and undefined behavior checks on Linux, run `VD_SANITIZE=1 python3 tests/test_media.py` with a compatible compiler.
 
 ## Windows checks
 

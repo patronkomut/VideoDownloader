@@ -12,6 +12,13 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.7
+
+- Opening or starting a project clears undo and redo history. If opening fails, the current project and both history stacks stay intact. Subtitles from an earlier project can no longer appear in the new one.
+- Duplicating or pasting a clip at the track limit leaves the project unchanged. Exports use the timeline as it was when you started the export. Clips with effects or keyframes require rendering to preserve the edits.
+- Cancelling the recording save dialog pauses the recording and keeps the captured parts. Press **F9** to save again or **F10** to continue.
+- Manual update checks work during the first minute. Automatic checks wait while the app is hidden or busy and still ask before downloading.
+
 ## 6.2.6
 
 - If media is unavailable or the startup project cannot be read, the editor protects the original autosave. Look for a separate `Recovery-*.vdproje` file in **Videos → VideoDownloader → Edited** (or **Düzenlenenler**). To restore skipped clips, reconnect the drive or restore the files to their original paths and reopen the original project. For the automatic project, restart the app.

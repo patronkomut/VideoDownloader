@@ -5,3 +5,4 @@ a713c24	Baixar o VideoDownloader %ls do GitHub e preparar a instalação?
 eab0712	Verificar e instalar atualizações do yt-dlp
 eab0713	yt-dlp está atualizado.
 17b38c5	Não foi possível carregar todo o projeto. O original está protegido. Salve com outro nome. Restaure os arquivos ausentes e reabra o projeto. As alterações são salvas em um arquivo Recovery-*.vdproje separado nesta pasta.\n%ls
+c31181c	Gravação pausada. Pressione F9 para salvar ou F10 para continuar.

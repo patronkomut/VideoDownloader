@@ -344,7 +344,7 @@ f5dce2b	Otomatik altyazı (konuşmayı yazıya dök)
 831387b	Önizlemedeki kareyi resim olarak kaydet (PNG)
 f554446	Profesyonel video motoru (Shotcut motoru: önizleme = dışa aktarma, saydam yeşil ekran)
 0a7e50a	Shotcut'ta aç (çoklu iz, anahtar kare, otomatik altyazı...)
-763459d	Zaman çizelgesi temizlensin mi?\n\n(Videoların silinmez; Geri al ile geri getirebilirsin.)
+763459d	Yeni proje açılsın mı? Kaydetmediğiniz düzenlemeler ve geri alma geçmişi silinir. Kaynak videolar korunur.
 83850c8	Proje aç
 8732979	Proje açıldı.
 fcc6e5f	Basit önizleme kullanılıyor.
@@ -857,3 +857,4 @@ a713c24	VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın
 eab0712	yt-dlp güncellemelerini denetle ve yükle
 eab0713	yt-dlp güncel.
 17b38c5	Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls
+c31181c	Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10.

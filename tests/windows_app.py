@@ -169,13 +169,51 @@ try:
     assert autosave.read_bytes().count(b'\nV\t') == 2
     assert recovery.read_bytes() == copy
     print('PASS both clips recovered after reconnect')
-    send('SEC 1\nAUDIO 0 0\nREC')
+
+    # A successful switch creates a history boundary. A failed one must not.
+    project_b = work/'project-b.vdproje'
+    project_b.write_bytes(original)
+    send('EDACTION SELECT\nEDACTION DUP', 'EDITOR DUP video=3 undo=1 redo=0')
+    send(f'EDLOAD {project_b}\nEDACTION UNDO\nEDACTION SAVE', 'EDITOR SAVE video=2 undo=0 redo=0')
+    saved = project_b.read_bytes()
+    assert b'Restored' not in saved and saved.count(b'\nV\t') == 2 and b'\nX\t1\t' in saved
+    send('EDACTION SELECT\nEDACTION DUP\nEDACTION UNDO', 'EDITOR UNDO video=2 undo=0 redo=1')
+    send(f'EDLOAD {bad}', 'PROJECT rejected')
+    send('EDACTION REDO', 'EDITOR REDO video=3 undo=1 redo=0')
+    print('PASS project switch, save and failed-open history')
+
+    # Exercise the last valid slot with the real parser, clipboard and UI.
+    full = work/'full.vdproje'
+    lines = original.splitlines(keepends=True)
+    clip = next(line for line in lines if line.startswith(b'V\t0\t'))
+    full.write_bytes(b''.join(lines[:3]) + clip*256)
+    send(f'EDLOAD {full}', 'PROJECT loaded')
+    send('EDACTION SELECT\nEDACTION COPY\nEDACTION DUP\nEDACTION PASTE',
+         'EDITOR PASTE video=256 undo=0 redo=0')
+    send('EDACTION NEW', 'EDITOR NEW video=0 undo=0 redo=0')
+    send(f'EDADD {downloaded}\nEDKFV 1 0 bri 0.2 3\nEDACTION STATE',
+         'EDITOR STATE video=1 undo=2 redo=0 lossless=0')
+    send('EDACTION UNDO', 'EDITOR UNDO video=1 undo=1 redo=1 lossless=1')
+    send('EDFX 0 1 50\nEDACTION STATE', 'EDITOR STATE video=1 undo=1 redo=1 lossless=0')
+    snap = work/'snapshot.mp4'
+    send(f'EDEXP 0 360 0 {snap}\nEDCLEAR', 'dışa aktarma bitti',90)
+    probe(snap,av,4.8)
+    print('PASS full timeline, stream-copy limits and export while switching projects')
+
+    send('SEC 1\nAUDIO 0 0\nRECASK 1\nREC')
     time.sleep(6)
     send('PAUSE',timeout=100)
     time.sleep(1)
     send('PAUSE')
     time.sleep(4)
+    start = len(logs())
     send('REC')
+    dialog = wait_for(lambda: user.FindWindowW('#32770', 'Where should the recording be saved?'),
+                      'recording save dialog', 35)
+    assert user.PostMessageW(dialog, 16, 0, 0)
+    wait_for(lambda: 'REC save paused' in logs()[start:], 'cancel keeps recording paused', 20)
+    assert not list(recordings.glob('*.mp4'))
+    send('RECASK 0\nREC')
     capture = wait_for(lambda: next(recordings.glob('*.mp4'),None), 'virtual desktop pause and resume',100)
     probe(capture,{'video'},2)
     send('QUIT')

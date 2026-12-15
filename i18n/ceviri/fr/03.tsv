@@ -64,7 +64,7 @@ f5dce2b Sous-titres automatiques (transcrire la parole)
 831387b Enregistrer l'image de l'aperçu (PNG)
 f554446 Moteur vidéo professionnel (moteur Shotcut : aperçu = export, fond vert transparent)
 0a7e50a Ouvrir dans Shotcut (multipiste, images clés, sous-titres automatiques...)
-763459d Vider la timeline ?\n\n(Tes vidéos ne sont pas supprimées ; Annuler permet de tout récupérer.)
+763459d Créer un projet ? Les modifications non enregistrées et l’historique des annulations seront perdus. Les vidéos sources seront conservées.
 83850c8 Ouvrir un projet
 8732979 Projet ouvert.
 fcc6e5f Aperçu simple utilisé.

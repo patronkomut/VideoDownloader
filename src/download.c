@@ -156,7 +156,7 @@ BOOL DlCommand(int id) {
         if (HataMenuSec(c, 40)) return TRUE;
         if (c == 1) { D_shrink = !D_shrink; SaveSettingInt(L"IndirKucult2", D_shrink); }
         else if (c >= 21 && c <= 23) { D_uyum = c - 21; SaveSettingInt(L"IndirUyum", D_uyum); }
-        else if (c == 30) SaveSettingInt(L"OtoGuncelle", !GetSettingInt(L"OtoGuncelle", 1));
+        else if (c == 30) { SaveSettingInt(L"OtoGuncelle", !GetSettingInt(L"OtoGuncelle", 1)); UpdSchedule(); }
         else if (c == 31) UpdCheck(TRUE);
         else if (c == 32) SendMessageW(g_hwnd, WM_YT_REQUEST, 0, 0);
         else if (c == 24) ShellExecuteW(g_hwnd, L"open", L"ms-windows-store://pdp/?ProductId=9MVZQVXJBQ9V", NULL, NULL, SW_SHOWNORMAL);

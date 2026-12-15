@@ -64,7 +64,7 @@ f5dce2b Automatische ondertiteling (spraak uitschrijven)
 831387b Huidig voorbeeldbeeld opslaan als afbeelding (PNG)
 f554446 Professionele video-engine (Shotcut-engine: voorbeeld = export, transparant greenscreen)
 0a7e50a Openen in Shotcut (meerdere sporen, keyframes, automatische ondertiteling...)
-763459d Tijdlijn leegmaken?\n\n(Je video's worden niet verwijderd; met Ongedaan maken haal je alles terug.)
+763459d Een nieuw project starten? Niet-opgeslagen wijzigingen en de geschiedenis voor het ongedaan maken gaan verloren. De bronvideo’s blijven behouden.
 83850c8 Project openen
 8732979 Project geopend.
 fcc6e5f Eenvoudig voorbeeld wordt gebruikt.
