@@ -1,4 +1,4 @@
-name: Windows application and upgrade checks
+name: Application, upgrade and release checks
 on:
   push:
     branches: ['reliability/release-*']
@@ -23,3 +23,22 @@ jobs:
           bash src/ci-build.sh test
       - name: Check Windows application, media operations and release upgrade
         run: python -u tests/windows_app.py
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test media helpers with address, leak and undefined behavior checks
+        run: VD_SANITIZE=1 ASAN_OPTIONS=detect_leaks=1 python3 tests/test_media.py
+      - name: Check release files, packaging, recovery, updater and translations
+        run: |
+          set -euo pipefail
+          for test in tests/test_*.py; do python3 "$test"; done
+          python3 i18n/dil_uret.py --strict
+          git diff --exit-code -- src/lang_data.h
+          version=$(awk '$1=="surum" {print $2}' guncelleme/surum.txt)
+          python3 tools/release_inventory.py | cmp - "tests/inventory-$version.json"

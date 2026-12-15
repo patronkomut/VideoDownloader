@@ -6,7 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
-import shutil
+from urllib.request import urlopen
 import subprocess as sp
 import sys
 from threading import Thread
@@ -159,7 +159,18 @@ old.write_bytes(sp.check_output(['git','show','v6.2.3:VideoDownloader.exe']))
 assert hashlib.sha256(old.read_bytes()).hexdigest() == json.loads(
     (root/'tests/inventory-6.2.3.json').read_text())['files'][0]['sha256']
 candidate = work / 'VideoDownloader 6.2.4.exe'
-shutil.copyfile(exe, candidate)
+# Fetch the exact candidate through the public update host. The running 6.2.3
+# still points at main, so stage the verified bytes in its normal pending state.
+base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/guncelleme/"
+for name in ('surum.txt', 'app.exe'):
+    expected = sp.check_output(['git', 'show', 'HEAD:guncelleme/' + name])
+    with urlopen(base + name, timeout=45) as response:
+        assert response.status == 200 and response.geturl().startswith('https://')
+        data = response.read(len(expected) + 1)
+    assert data == expected, name
+    if name == 'app.exe':
+        candidate.write_bytes(data)
+    print('PASS update host', name, hashlib.sha256(data).hexdigest())
 ini.write_text(settings + f'GuncellemeHazir={candidate}\nGuncellemeSurum=60204\n',encoding='utf-16')
 assert sp.run([old],cwd=work,timeout=45).returncode == 0
 wait_for(window,'production 6.2.4 window')

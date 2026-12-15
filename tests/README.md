@@ -23,7 +23,11 @@ The portable tests cover project saves, recording recovery, cancellation, overla
 
 Run `python tests/windows_smoke.py` on Windows with Clang and the Windows SDK. On other systems the script only cross-compiles. The Windows workflow runs a small harness for actual process creation, cancellation, pipe isolation and UTF-16 playlist files. The harness does not launch the full desktop app.
 
-## Manual coverage before publishing
+The separate [release workflow](../.github/workflows/release-checks.yml) runs a full test build in a disposable Windows profile. It extracts the bundled tools, downloads a generated five-second video from a local HTTP server, opens the player, exercises project handling and exports, and records the virtual desktop with a pause. It does not collect desktop recordings as artifacts.
+
+For the upgrade check it reads the candidate manifest and application from the public update host at the tested commit. It compares both files with the checkout before staging the update for the original 6.2.3 executable. The test verifies that the production application starts at the expected path, retains settings and clears the pending flag. It does not change the previous executable's built-in update URL or exercise its daily timer. The Linux job checks the inventory, translations and portable tests, including sanitized media helpers.
+
+## Additional manual coverage
 
 - During a download, open the library delete dialog for a disposable file. Trigger a refresh by adding another file. Confirm that only the original selection goes to the Recycle Bin.
 - Record desktop and microphone audio, pause, resume and stop. Check each source and synchronization. Repeat with an unavailable audio device and inspect the error.
