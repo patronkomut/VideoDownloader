@@ -1,5 +1,5 @@
 // Bu dosya araclar/dil_uret.py ile üretilir; elle düzenleme.
-#define LD_N 860
+#define LD_N 861
 static const wchar_t *const LD_SRC[LD_N] = {
     L"Otomatik algıla",
     L"İnternete bağlanılamadı.",
@@ -861,6 +861,7 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"yt-dlp güncel.",
     L"Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls",
     L"Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10.",
+    L"Önceki proje tam olarak açılamadı (kullandığı dosyalardan bazıları silinmiş ya da taşınmış olabilir). Projenin eksiksiz bir kopyası şuraya kaydedildi:\n%ls\n\nDosyalar yerine gelince bu kopyayı Proje > Proje aç... ile açabilirsin.",
 };
 static const wchar_t *const LD_en[LD_N] = {
     L"Detect automatically",
@@ -1723,6 +1724,7 @@ static const wchar_t *const LD_en[LD_N] = {
     L"yt-dlp is up to date.",
     L"The project could not be fully loaded. The original is protected. Save under a new name. Restore the missing files and reopen the project to recover the clips. Edits are saved in a separate Recovery-*.vdproje file in the following folder.\n%ls",
     L"Recording paused. Press F9 to save or F10 to resume.",
+    L"The previous project could not be opened completely (some of the files it uses may have been deleted or moved). A complete copy of the project was saved here:\n%ls\n\nWhen the files are back, you can open this copy with Project > Open project...",
 };
 static const wchar_t *const LD_de[LD_N] = {
     L"Automatisch erkennen",
@@ -2585,6 +2587,7 @@ static const wchar_t *const LD_de[LD_N] = {
     L"yt-dlp ist aktuell.",
     L"Das Projekt konnte nur teilweise geladen werden. Das Original ist geschützt. Wählen Sie beim Speichern einen neuen Namen. Stellen Sie fehlende Dateien wieder her und öffnen Sie das Projekt erneut. Änderungen werden separat als Recovery-*.vdproje in diesem Ordner gespeichert.\n%ls",
     L"Aufnahme pausiert. F9 zum Speichern oder F10 zum Fortsetzen drücken.",
+    L"Das vorherige Projekt konnte nicht vollständig geöffnet werden (einige der verwendeten Dateien wurden vielleicht gelöscht oder verschoben). Eine vollständige Kopie des Projekts wurde hier gespeichert:\n%ls\n\nSobald die Dateien wieder da sind, kannst du diese Kopie mit Projekt > Projekt öffnen... öffnen.",
 };
 static const wchar_t *const LD_fr[LD_N] = {
     L"Détection automatique",
@@ -3447,6 +3450,7 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"yt-dlp est à jour.",
     L"Le projet n’a pas pu être chargé en entier. L’original est protégé. Enregistrez sous un autre nom. Restaurez les fichiers manquants et rouvrez le projet. Les modifications sont enregistrées séparément dans un fichier Recovery-*.vdproje dans ce dossier.\n%ls",
     L"Enregistrement en pause. Appuyez sur F9 pour enregistrer ou sur F10 pour reprendre.",
+    L"Le projet précédent n'a pas pu être ouvert entièrement (certains des fichiers qu'il utilise ont peut-être été supprimés ou déplacés). Une copie complète du projet a été enregistrée ici :\n%ls\n\nQuand les fichiers seront de retour, tu pourras ouvrir cette copie avec Projet > Ouvrir un projet...",
 };
 static const wchar_t *const LD_es[LD_N] = {
     L"Detectar automáticamente",
@@ -4309,6 +4313,7 @@ static const wchar_t *const LD_es[LD_N] = {
     L"yt-dlp está actualizado.",
     L"No se pudo cargar todo el proyecto. El original está protegido. Guarda con otro nombre. Restaura los archivos que faltan y vuelve a abrir el proyecto. Los cambios se guardan por separado en un archivo Recovery-*.vdproje en esta carpeta.\n%ls",
     L"Grabación en pausa. Pulsa F9 para guardar o F10 para continuar.",
+    L"No se pudo abrir el proyecto anterior por completo (puede que algunos de los archivos que usa se hayan eliminado o movido). Se guardó una copia completa del proyecto aquí:\n%ls\n\nCuando los archivos vuelvan a estar en su sitio, puedes abrir esta copia con Proyecto > Abrir proyecto...",
 };
 static const wchar_t *const LD_pt[LD_N] = {
     L"Detectar automaticamente",
@@ -5171,6 +5176,7 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"yt-dlp está atualizado.",
     L"Não foi possível carregar todo o projeto. O original está protegido. Salve com outro nome. Restaure os arquivos ausentes e reabra o projeto. As alterações são salvas em um arquivo Recovery-*.vdproje separado nesta pasta.\n%ls",
     L"Gravação pausada. Pressione F9 para salvar ou F10 para continuar.",
+    L"Não foi possível abrir o projeto anterior por completo (alguns dos arquivos que ele usa podem ter sido excluídos ou movidos). Uma cópia completa do projeto foi salva aqui:\n%ls\n\nQuando os arquivos voltarem, você pode abrir esta cópia em Projeto > Abrir projeto...",
 };
 static const wchar_t *const LD_it[LD_N] = {
     L"Rileva automaticamente",
@@ -6033,6 +6039,7 @@ static const wchar_t *const LD_it[LD_N] = {
     L"yt-dlp è aggiornato.",
     L"Impossibile caricare tutto il progetto. L’originale è protetto. Salva con un nuovo nome. Ripristina i file mancanti e riapri il progetto. Le modifiche vengono salvate in un file Recovery-*.vdproje separato in questa cartella.\n%ls",
     L"Registrazione in pausa. Premi F9 per salvare o F10 per riprendere.",
+    L"Non è stato possibile aprire del tutto il progetto precedente (alcuni dei file che usa potrebbero essere stati eliminati o spostati). Una copia completa del progetto è stata salvata qui:\n%ls\n\nQuando i file saranno di nuovo al loro posto, puoi aprire questa copia con Progetto > Apri progetto...",
 };
 static const wchar_t *const LD_nl[LD_N] = {
     L"Automatisch herkennen",
@@ -6895,6 +6902,7 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"yt-dlp is bijgewerkt.",
     L"Het project kon niet volledig worden geladen. Het origineel is beschermd. Sla op onder een andere naam. Herstel de ontbrekende bestanden en open het project opnieuw. Wijzigingen worden apart opgeslagen in een bestand Recovery-*.vdproje in deze map.\n%ls",
     L"Opname gepauzeerd. Druk op F9 om op te slaan of F10 om verder te gaan.",
+    L"Het vorige project kon niet volledig worden geopend (sommige bestanden die het gebruikt zijn misschien verwijderd of verplaatst). Een volledige kopie van het project is hier opgeslagen:\n%ls\n\nZodra de bestanden terug zijn, kun je deze kopie openen met Project > Project openen...",
 };
 static const wchar_t *const LD_ru[LD_N] = {
     L"Определить автоматически",
@@ -7757,6 +7765,7 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"yt-dlp обновлён.",
     L"Проект загружен не полностью. Оригинал защищён. Сохраните под другим именем. Восстановите недостающие файлы и откройте проект снова. Изменения сохраняются отдельно в файле Recovery-*.vdproje в этой папке.\n%ls",
     L"Запись приостановлена. Нажмите F9, чтобы сохранить, или F10, чтобы продолжить.",
+    L"Не удалось полностью открыть предыдущий проект (возможно, некоторые используемые в нём файлы были удалены или перемещены). Полная копия проекта сохранена здесь:\n%ls\n\nКогда файлы вернутся на место, вы сможете открыть эту копию через Проект > Открыть проект...",
 };
 static const wchar_t *const LD_ar[LD_N] = {
     L"اكتشاف تلقائي",
@@ -8619,6 +8628,7 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"yt-dlp محدّث.",
     L"تعذر تحميل المشروع بالكامل. الملف الأصلي محمي. اختر اسماً جديداً للحفظ. استعد الملفات المفقودة وأعد فتح المشروع. تُحفظ التعديلات في ملف مستقل باسم Recovery-*.vdproje في هذا المجلد.\n%ls",
     L"تم إيقاف التسجيل مؤقتًا. اضغط على F9 للحفظ أو F10 للمتابعة.",
+    L"تعذّر فتح المشروع السابق بالكامل (ربما حُذفت بعض الملفات التي يستخدمها أو نُقلت). حُفظت نسخة كاملة من المشروع هنا:\n%ls\n\nعندما تعود الملفات إلى مكانها، يمكنك فتح هذه النسخة من المشروع > فتح مشروع...",
 };
 static const wchar_t *const LD_hi[LD_N] = {
     L"अपने-आप पहचानें",
@@ -9481,6 +9491,7 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"yt-dlp अपडेट है।",
     L"पूरा प्रोजेक्ट लोड नहीं हो सका। मूल फ़ाइल सुरक्षित है। नए नाम से सहेजें। गुम फ़ाइलें वापस लाकर प्रोजेक्ट फिर खोलें। बदलाव इस फ़ोल्डर में अलग Recovery-*.vdproje फ़ाइल में सहेजे जाते हैं।\n%ls",
     L"रिकॉर्डिंग रुकी हुई है। सहेजने के लिए F9 या जारी रखने के लिए F10 दबाएँ।",
+    L"पिछला प्रोजेक्ट पूरी तरह नहीं खुल सका (इसकी कुछ फ़ाइलें शायद हटा दी गई हैं या कहीं और ले जाई गई हैं)। प्रोजेक्ट की पूरी कॉपी यहाँ सहेजी गई है:\n%ls\n\nफ़ाइलें वापस आने पर आप यह कॉपी प्रोजेक्ट > प्रोजेक्ट खोलें... से खोल सकते हैं।",
 };
 static const wchar_t *const LD_zh[LD_N] = {
     L"自动检测",
@@ -10343,6 +10354,7 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"yt-dlp 已是最新版本。",
     L"项目未能完整加载。原文件已受保护，请另存为新名称。恢复缺失的文件后重新打开项目。编辑内容会单独保存到以下文件夹中的 Recovery-*.vdproje 文件。\n%ls",
     L"录制已暂停。按 F9 保存，按 F10 继续录制。",
+    L"无法完整打开上一个项目（它使用的部分文件可能已被删除或移动）。项目的完整副本已保存到：\n%ls\n\n文件恢复后，可以通过 项目 > 打开项目... 打开此副本。",
 };
 static const wchar_t *const LD_ja[LD_N] = {
     L"自動検出",
@@ -11205,6 +11217,7 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"yt-dlp は最新です。",
     L"プロジェクトを完全に読み込めませんでした。元のファイルは保護されています。別名で保存してください。不足しているファイルを復元し、プロジェクトを開き直してください。変更内容は次のフォルダー内に Recovery-*.vdproje として別途保存されます。\n%ls",
     L"録画を一時停止しました。F9 で保存、F10 で再開します。",
+    L"前回のプロジェクトを完全には開けませんでした（使用しているファイルの一部が削除または移動された可能性があります）。プロジェクトの完全なコピーを次の場所に保存しました：\n%ls\n\nファイルが元に戻ったら、プロジェクト > プロジェクトを開く... でこのコピーを開けます。",
 };
 static const wchar_t *const LD_ko[LD_N] = {
     L"자동 감지",
@@ -12067,5 +12080,6 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"yt-dlp가 최신 버전입니다.",
     L"프로젝트를 완전히 불러오지 못했습니다. 원본은 보호됩니다. 다른 이름으로 저장하세요. 누락된 파일을 복원하고 프로젝트를 다시 여세요. 변경 사항은 다음 폴더에 별도의 Recovery-*.vdproje 파일로 저장됩니다.\n%ls",
     L"녹화가 일시 중지되었습니다. 저장하려면 F9, 계속하려면 F10을 누르세요.",
+    L"이전 프로젝트를 완전히 열지 못했습니다(사용하는 파일 중 일부가 삭제되었거나 이동되었을 수 있습니다). 프로젝트의 전체 사본을 다음 위치에 저장했습니다:\n%ls\n\n파일이 원래 위치로 돌아오면 프로젝트 > 프로젝트 열기...에서 이 사본을 열 수 있습니다.",
 };
 static const wchar_t *const *const LD_TAB[] = { 0, LD_en, LD_de, LD_fr, LD_es, LD_pt, LD_it, LD_nl, LD_ru, LD_ar, LD_hi, LD_zh, LD_ja, LD_ko };

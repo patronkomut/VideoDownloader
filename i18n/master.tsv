@@ -858,3 +858,4 @@ eab0712	yt-dlp güncellemelerini denetle ve yükle
 eab0713	yt-dlp güncel.
 17b38c5	Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls
 c31181c	Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10.
+e34f34f	Önceki proje tam olarak açılamadı (kullandığı dosyalardan bazıları silinmiş ya da taşınmış olabilir). Projenin eksiksiz bir kopyası şuraya kaydedildi:\n%ls\n\nDosyalar yerine gelince bu kopyayı Proje > Proje aç... ile açabilirsin.

@@ -275,11 +275,19 @@ try:
     assert kernel.WaitForSingleObject(ctypes.c_void_p(process), 25000) == 0
 finally:
     kernel.CloseHandle(ctypes.c_void_p(process))
-assert live_project.read_bytes() == source.read_bytes()
-print('PASS original autosave survives production shutdown with missing media')
+# The startup file is copied once, unchanged. Autosave then keeps the available clip,
+# so the next start opens without a warning and later edits are restored.
+def backups(data):
+    return [file for file in edited.glob('Recovery-*.vdproje') if file.read_bytes() == data]
+assert len(backups(source.read_bytes())) == 1
+kept = live_project.read_bytes()
+assert kept.count(b'\nV\t') == 1 and b'\nX\t0\t' in kept
+assert str(offline).encode() not in kept and str(fixture).encode() in kept
+print('PASS startup project with missing media copied once and autosave keeps the available clip')
 
 # Also exercise a corrupt startup file and a restored project in production.
 for label, data in [('unreadable', bad.read_bytes()), ('restored', original)]:
+    earlier = len(backups(data))
     live_project.write_bytes(data)
     live = sp.Popen([candidate], cwd=work)
     try:
@@ -291,5 +299,11 @@ for label, data in [('unreadable', bad.read_bytes()), ('restored', original)]:
         if live.poll() is None:
             live.kill()
             live.wait()
-    assert live_project.read_bytes() == data
-    print('PASS unchanged', label, 'autosave after shutdown')
+    if label == 'unreadable':
+        replaced = live_project.read_bytes()
+        assert len(backups(data)) == earlier + 1
+        assert replaced != data and replaced.startswith(b'VDPROJE\t4\nP\t') and b'\nV\t' not in replaced
+        print('PASS unreadable startup project copied once and replaced by an empty autosave')
+    else:
+        assert live_project.read_bytes() == data and len(backups(data)) == earlier
+        print('PASS unchanged', label, 'autosave after shutdown')

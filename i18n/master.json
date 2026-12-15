@@ -4298,5 +4298,10 @@
   "id": "c31181c",
   "tr": "Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10.",
   "at": "recorder.c:846"
+ },
+ {
+  "id": "e34f34f",
+  "tr": "Önceki proje tam olarak açılamadı (kullandığı dosyalardan bazıları silinmiş ya da taşınmış olabilir). Projenin eksiksiz bir kopyası şuraya kaydedildi:\\n%ls\\n\\nDosyalar yerine gelince bu kopyayı Proje > Proje aç... ile açabilirsin.",
+  "at": "editor_project.h"
  }
 ]

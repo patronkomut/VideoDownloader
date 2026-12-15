@@ -874,7 +874,15 @@ static BOOL FinishRecording(BOOL exiting) {
         PathJoin(f->out, g_dirR, name);
     }
     SetStatusText(TR(L"Kayıt dosyası hazırlanıyor..."));
-    if (exiting) return FinishThread(f) == 0;
+    if (exiting) {
+        // Kapanışta dosya ana iş parçacığında hazırlanır; uzun kayıtta bu birkaç saniyeden uzun sürebilir.
+        // Pencere bu sırada gizli kalsın: "Yanıt vermiyor" görünmesin ve donma raporu sayılmasın (hata.c gizli pencereyi saymaz).
+        // Hazırlanamazsa program açık kalır ve pencere geri gelir; kullanıcı uyarıyı görür.
+        ShowWindow(g_hwnd, SW_HIDE);
+        if (FinishThread(f) == 0) return TRUE;
+        ShowWindow(g_hwnd, SW_RESTORE); SetForegroundWindow(g_hwnd);
+        return FALSE;
+    }
     HANDLE worker = CreateThread(NULL, 0, FinishThread, f, 0, NULL);
     if (worker) CloseHandle(worker); else FinishThread(f);
     return TRUE;

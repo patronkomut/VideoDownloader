@@ -3,8 +3,12 @@
 
 // A partial or unreadable startup project must survive even if a different
 // project is opened later in the same session. Named files are independent.
+// The startup file is first copied to a Recovery-*.vdproje file. When that copy
+// succeeds, autosave continues normally, so the warning is shown only once and
+// later edits are restored on the next start. Without a copy the original stays
+// protected for the whole session.
 static BOOL E_guardAuto, E_partial, E_notice, E_savePending;
-static wchar_t E_recovery[MAX_PATH];
+static wchar_t E_recovery[MAX_PATH], E_backup[MAX_PATH];
 
 static BOOL WriteProjectLine(HANDLE f, const char *line, int n) {
     DWORD written;
@@ -206,7 +210,7 @@ static BOOL ReadProject(const wchar_t *path) {
     E_partial = missing;
     if (missing && !lstrcmpiW(path, E_proj)) E_guardAuto = TRUE;
     E_notice = missing;
-    E_recovery[0] = 0;
+    E_recovery[0] = E_backup[0] = 0;
     E_savePending = FALSE;
     free(previous); free(buf);
     for (int i = savedMedia; i < nM; i++) Analyze(i);
@@ -218,28 +222,6 @@ invalid:
     free(previous); free(buf);
     return FALSE;
 }
-static void RestoreProject(void) {
-    if (!E_proj[0]) return;
-    DWORD attr = GetFileAttributesW(E_proj);
-    if (attr == INVALID_FILE_ATTRIBUTES && GetLastError() == ERROR_FILE_NOT_FOUND) return;
-    BOOL loaded = ReadProject(E_proj);
-    E_guardAuto = !loaded || E_partial;
-    E_notice = E_guardAuto;
-}
-
-static void ProjectNotice(void) {
-    if (!E_notice) return;
-    E_notice = FALSE;
-#ifdef VD_TEST
-    TestLog("PROJECT protected");
-#else
-    wchar_t message[MAX_PATH + 512];
-    _snwprintf(message, MAX_PATH + 511, TR(L"Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls"), g_dirE);
-    message[MAX_PATH + 511] = 0;
-    Msg(NULL, message, MB_ICONWARNING);
-#endif
-}
-
 // Create the first recovery file without replacing any existing file. All
 // subsequent edits to this project update the same file atomically.
 static BOOL SaveRecovery(void) {
@@ -264,4 +246,59 @@ static void AutoSave(void) {
     BOOL ok = (E_guardAuto || E_partial) ? SaveRecovery() : WriteProject(E_proj, TRUE);
     if (ok) E_savePending = FALSE;
     else SetStatusText(TR(L"Proje dosyası yazılamadı."));
+}
+
+// Copy the startup file without replacing any existing file.
+static BOOL BackupStartupProject(void) {
+    E_backup[0] = 0;
+    if (!g_dirE[0] || wcslen(g_dirE) + 48 >= MAX_PATH) return FALSE;
+    SHCreateDirectoryExW(NULL, g_dirE, NULL);
+    SYSTEMTIME t;
+    GetLocalTime(&t);
+    wchar_t path[MAX_PATH];
+    for (int k = 0; k < 100; ++k) {
+        wsprintfW(path, L"%s\\Recovery-%04d%02d%02d-%02d%02d%02d-%02d.vdproje",
+                  g_dirE, t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, k);
+        if (CopyFileW(E_proj, path, TRUE)) { lstrcpynW(E_backup, path, MAX_PATH); return TRUE; }
+        DWORD code = GetLastError();
+        if (code != ERROR_FILE_EXISTS && code != ERROR_ALREADY_EXISTS) return FALSE;
+    }
+    return FALSE;
+}
+
+static void RestoreProject(void) {
+    if (!E_proj[0]) return;
+    DWORD attr = GetFileAttributesW(E_proj);
+    if (attr == INVALID_FILE_ATTRIBUTES && GetLastError() == ERROR_FILE_NOT_FOUND) return;
+    BOOL loaded = ReadProject(E_proj);
+    E_guardAuto = !loaded || E_partial;
+    E_notice = E_guardAuto;
+    if (E_guardAuto && BackupStartupProject()) {
+        // The complete original is safe in the copy: keep only the available clips from now on.
+        E_guardAuto = E_partial = FALSE;
+        E_savePending = TRUE;
+        AutoSave();
+    }
+}
+
+static void ProjectNotice(void) {
+    if (!E_notice) return;
+    E_notice = FALSE;
+#ifdef VD_TEST
+    if (E_backup[0]) {
+        char line[MAX_PATH * 3 + 32], *path = ToUtf8(E_backup);
+        snprintf(line, sizeof line, "PROJECT backup %s", path ? path : "?");
+        free(path);
+        TestLog(line);
+    } else TestLog("PROJECT protected");
+#else
+    wchar_t message[MAX_PATH + 512];
+    if (E_backup[0])
+        _snwprintf(message, MAX_PATH + 511, TR(L"Önceki proje tam olarak açılamadı (kullandığı dosyalardan bazıları silinmiş ya da taşınmış olabilir). Projenin eksiksiz bir kopyası şuraya kaydedildi:\n%ls\n\nDosyalar yerine gelince bu kopyayı Proje > Proje aç... ile açabilirsin."), E_backup);
+    else
+        _snwprintf(message, MAX_PATH + 511, TR(L"Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls"), g_dirE);
+    message[MAX_PATH + 511] = 0;
+    Msg(NULL, message, MB_ICONWARNING);
+#endif
+    E_backup[0] = 0;
 }

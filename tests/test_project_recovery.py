@@ -16,8 +16,8 @@ code = r'''
 #include <wchar.h>
 typedef int DWORD, BOOL;
 typedef struct { int wYear,wMonth,wDay,wHour,wMinute,wSecond; } SYSTEMTIME;
-enum { TRUE=1,FALSE=0,MAX_PATH=260,INVALID_FILE_ATTRIBUTES=-1,ERROR_FILE_NOT_FOUND=2 };
-static wchar_t E_proj[]=L"auto", g_dirE[]=L"edited", E_recovery[MAX_PATH];
+enum { TRUE=1,FALSE=0,MAX_PATH=260,INVALID_FILE_ATTRIBUTES=-1,ERROR_FILE_NOT_FOUND=2,ERROR_FILE_EXISTS=80,ERROR_ALREADY_EXISTS=183 };
+static wchar_t E_proj[]=L"auto", g_dirE[]=L"edited", E_recovery[MAX_PATH], E_backup[MAX_PATH];
 static BOOL E_partial,E_guardAuto,E_notice,E_savePending;
 static int attrs, error, mockLoaded, success=1, attempts, originals, replace, warnings, taken;
 #define GetFileAttributesW(p) attrs
@@ -28,12 +28,21 @@ static int attrs, error, mockLoaded, success=1, attempts, originals, replace, wa
 #define FileExists(p) (taken-- > 0)
 #define lstrcpynW(out,s,n) wcscpy(out,s)
 #define SetStatusText(s) (++warnings)
+static int copyOk, copyTaken, copies;
+static BOOL CopyStub(void) {
+    if (copyTaken > 0) { copyTaken--; error = ERROR_FILE_EXISTS; return FALSE; }
+    if (!copyOk) { error = 5; return FALSE; }
+    copies++;
+    return TRUE;
+}
+#define CopyFileW(from,to,failIfExists) CopyStub()
+#define SHCreateDirectoryExW(a,b,c) 0
 static BOOL WriteProject(const wchar_t *p, BOOL overwrite) {
     attempts++; replace=overwrite;
     if(!wcscmp(p,E_proj)) originals++;
     return success;
 }
-''' + function('static void RestoreProject(') + function('static BOOL SaveRecovery(') + function('static void AutoSave(') + r'''
+''' + function('static BOOL SaveRecovery(') + function('static void AutoSave(') + function('static BOOL BackupStartupProject(') + function('static void RestoreProject(') + r'''
 int main(void) {
     attrs=INVALID_FILE_ATTRIBUTES; error=ERROR_FILE_NOT_FOUND;
     RestoreProject(); AutoSave();
@@ -65,10 +74,23 @@ int main(void) {
     E_partial=1; E_savePending=1;
     AutoSave();
     assert(originals==1);
+    // Once the startup file is copied, autosave continues on the original path.
+    int before=originals;
+    E_guardAuto=0; E_partial=1; E_notice=0; E_savePending=0; mockLoaded=1; copyOk=1; copyTaken=1; attrs=0;
+    RestoreProject();
+    assert(!E_guardAuto && !E_partial && E_notice && E_backup[0] && copies==1 && copyTaken==0);
+    assert(originals==before+1 && replace && !E_savePending);
+    E_partial=0; E_notice=0; mockLoaded=0;
+    RestoreProject();
+    assert(!E_guardAuto && E_notice && copies==2 && originals==before+2);
+    // Without a copy, the unreadable original stays protected.
+    E_notice=0; E_backup[0]=0; copyOk=0;
+    RestoreProject();
+    assert(E_guardAuto && E_notice && !E_backup[0] && copies==2 && originals==before+2);
 }
 '''
 with tempfile.TemporaryDirectory() as d:
     binary = str(Path(d) / 'recovery')
     subprocess.run(['cc', '-std=c11', '-x', 'c', '-', '-o', binary], input=code, text=True, check=True)
     subprocess.run([binary], check=True)
-print('Startup, recovery, collision, failed write and retry checks passed')
+print('Startup backup, recovery, collision, failed write and retry checks passed')

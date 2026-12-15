@@ -12,6 +12,12 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.8
+
+- If the editor's startup project cannot be opened completely (for example because a source video was deleted or moved), VideoDownloader now copies the original once to a `Recovery-*.vdproje` file in **Videos → VideoDownloader → Edited** (or **Düzenlenenler**), keeps the available clips and continues saving your edits automatically. When the files are back, open that copy with **Project → Open project...**. In 6.2.6 and 6.2.7 the warning came back on every start, later edits were not restored and each session created another recovery file.
+- Closing the program during a recording no longer shows a "Not responding" window while the recording file is being finished, and no longer reports a false freeze. If the file cannot be finished, the program stays open and shows the warning.
+- Update notes longer than the dialog allows are shortened instead of showing unreadable characters.
+
 ## 6.2.7
 
 - Opening or starting a project clears undo and redo history. If opening fails, the current project and both history stacks stay intact. Subtitles from an earlier project can no longer appear in the new one.

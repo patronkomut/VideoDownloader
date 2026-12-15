@@ -6,3 +6,4 @@ eab0712	Updates voor yt-dlp zoeken en installeren
 eab0713	yt-dlp is bijgewerkt.
 17b38c5	Het project kon niet volledig worden geladen. Het origineel is beschermd. Sla op onder een andere naam. Herstel de ontbrekende bestanden en open het project opnieuw. Wijzigingen worden apart opgeslagen in een bestand Recovery-*.vdproje in deze map.\n%ls
 c31181c	Opname gepauzeerd. Druk op F9 om op te slaan of F10 om verder te gaan.
+e34f34f	Het vorige project kon niet volledig worden geopend (sommige bestanden die het gebruikt zijn misschien verwijderd of verplaatst). Een volledige kopie van het project is hier opgeslagen:\n%ls\n\nZodra de bestanden terug zijn, kun je deze kopie openen met Project > Project openen...

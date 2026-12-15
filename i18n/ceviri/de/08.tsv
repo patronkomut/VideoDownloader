@@ -6,3 +6,4 @@ eab0712	yt-dlp-Updates suchen und installieren
 eab0713	yt-dlp ist aktuell.
 17b38c5	Das Projekt konnte nur teilweise geladen werden. Das Original ist geschützt. Wählen Sie beim Speichern einen neuen Namen. Stellen Sie fehlende Dateien wieder her und öffnen Sie das Projekt erneut. Änderungen werden separat als Recovery-*.vdproje in diesem Ordner gespeichert.\n%ls
 c31181c	Aufnahme pausiert. F9 zum Speichern oder F10 zum Fortsetzen drücken.
+e34f34f	Das vorherige Projekt konnte nicht vollständig geöffnet werden (einige der verwendeten Dateien wurden vielleicht gelöscht oder verschoben). Eine vollständige Kopie des Projekts wurde hier gespeichert:\n%ls\n\nSobald die Dateien wieder da sind, kannst du diese Kopie mit Projekt > Projekt öffnen... öffnen.

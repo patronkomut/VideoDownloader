@@ -168,6 +168,7 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         else if (!LangIsTr() && noteEn[0]) lstrcpynA(note, noteEn, 600);
         MultiByteToWideChar(CP_UTF8, 0, ver, -1, U_newVer, 32);
         MultiByteToWideChar(CP_UTF8, 0, note, -1, U_note, 400);
+        U_note[399] = 0;   // 400 karakterden uzun not dönüştürülemez: sonu kesilsin, sonlandırıcısız kalmasın
         for (wchar_t *c = U_newVer; *c; c++) if (!((*c >= L'0' && *c <= L'9') || *c == L'.')) { *c = 0; break; }
         if (!U_newVer[0] || VerNum(U_newVer) <= VerNum(APP_VERSION)) { result = 0; goto done; }
         if (appSize <= 0 || appSize >= (32LL << 20) || strlen(appSha) != 64 ||

@@ -6,3 +6,4 @@ eab0712	Buscar e instalar actualizaciones de yt-dlp
 eab0713	yt-dlp está actualizado.
 17b38c5	No se pudo cargar todo el proyecto. El original está protegido. Guarda con otro nombre. Restaura los archivos que faltan y vuelve a abrir el proyecto. Los cambios se guardan por separado en un archivo Recovery-*.vdproje en esta carpeta.\n%ls
 c31181c	Grabación en pausa. Pulsa F9 para guardar o F10 para continuar.
+e34f34f	No se pudo abrir el proyecto anterior por completo (puede que algunos de los archivos que usa se hayan eliminado o movido). Se guardó una copia completa del proyecto aquí:\n%ls\n\nCuando los archivos vuelvan a estar en su sitio, puedes abrir esta copia con Proyecto > Abrir proyecto...
