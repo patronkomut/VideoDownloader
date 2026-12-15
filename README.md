@@ -14,7 +14,8 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ## 6.2.9
 
-- Updating from 6.2.3 or older now moves the old `VideoDownloader.exe` to the Recycle Bin, as updates from newer versions already did. Before, the old file stayed next to the new one, so opening it again from the same folder started the old version and downloaded the update once more.
+- Updating from 6.2.3 or older now moves the old `VideoDownloader.exe` to the Recycle Bin, as updates from newer versions already did. Before, the old file stayed next to the new one, so opening it again from the same folder or from a shortcut started the old version and downloaded the update once more.
+- Desktop shortcuts that opened the replaced file now open the new version instead of breaking. Only shortcuts pointing exactly to that file are changed.
 - Other files in the folder, including older versions you kept on purpose, are never touched.
 
 ## 6.2.8

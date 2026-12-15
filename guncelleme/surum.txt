@@ -1,6 +1,6 @@
 surum 6.2.9
-app 3438592 417fbf8212343354a3ab1eca4ef7373c238c87ec49c12147299bf6100ce5f662
+app 3439616 75d03d60f988f1588623bb15b6573ef4f795c0c244ccefa84729804be933d27d
 paket 0
 tam 0 -
-not 6.2.3 ve önceki sürümlerden güncellenince eski VideoDownloader.exe artık Geri Dönüşüm Kutusu'na taşınıyor; önceden yerinde kalıyor ve açılınca yine eski sürüm çalışıyordu. 6.2.8'in düzeltmeleri de içinde: editörde eksik dosyalı proje her açılışta uyarı vermiyor, kayıt sürerken kapatınca pencere donmuyor.
-not-en After updating from 6.2.3 or older, the old VideoDownloader.exe is now moved to the Recycle Bin; before, it stayed in place and opening it started the old version again. Also includes the 6.2.8 fixes: no editor warning on every start for a project with missing files, and no frozen window when closing during a recording.
+not 6.2.3 ve önceki sürümlerden güncellenince eski VideoDownloader.exe artık Geri Dönüşüm Kutusu'na taşınıyor ve masaüstü kısayolun yeni sürümü açıyor; önceden eski dosya kalıyor ve yine eski sürüm açılıyordu. 6.2.8'in düzeltmeleri de içinde: editörde eksik dosyalı proje her açılışta uyarı vermiyor, kayıt sürerken kapatınca pencere donmuyor.
+not-en After updating from 6.2.3 or older, the old VideoDownloader.exe is now moved to the Recycle Bin and your desktop shortcut opens the new version; before, the old file stayed and the old version opened again. Also includes the 6.2.8 fixes: no editor warning on every start for a project with missing files, and no frozen window when closing during a recording.

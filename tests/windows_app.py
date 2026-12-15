@@ -317,11 +317,25 @@ legacy = legacy_dir / 'VideoDownloader.exe'
 legacy.write_bytes(sp.check_output(['git', 'show', 'v6.2.3:VideoDownloader.exe']))
 fresh = legacy_dir / candidate.name
 fresh.write_bytes(candidate.read_bytes())
+# A desktop shortcut to the old file follows the update; one to another file is left alone.
+def shell(command):
+    return sp.check_output(['powershell', '-NoProfile', '-Command', command], text=True, timeout=60).strip()
+desktop = Path(shell("[Environment]::GetFolderPath('Desktop')"))
+desktop.mkdir(parents=True, exist_ok=True)
+shortcuts = {desktop / 'VideoDownloader old.lnk': legacy, desktop / 'VideoDownloader other.lnk': candidate}
+def target(link):
+    return shell(f"(New-Object -ComObject WScript.Shell).CreateShortcut('{link}').TargetPath")
+for link, path in shortcuts.items():
+    shell(f"$s = (New-Object -ComObject WScript.Shell).CreateShortcut('{link}'); $s.TargetPath = '{path}'; $s.Save()")
+    assert target(link) == str(path), link
 ini.write_text(settings + f'GuncellemeHazir={fresh}\nGuncellemeSurum={version_number(version)}\n', encoding='utf-16')
 assert sp.run([legacy], cwd=legacy_dir, timeout=45).returncode == 0
 wait_for(window, f'6.2.3 opened {version}')
 wait_for(lambda: 'GuncellemeHazir=' not in ini.read_text(encoding='utf-16'), 'pending state from 6.2.3 cleared')
 wait_for(lambda: not legacy.exists(), '6.2.3 executable moved to the Recycle Bin', 45)
-assert fresh.exists()
+wait_for(lambda: target(desktop / 'VideoDownloader old.lnk') == str(fresh), 'desktop shortcut opens the new version', 30)
+assert target(desktop / 'VideoDownloader other.lnk') == str(candidate) and fresh.exists()
 close_window('VideoDownloaderWnd')
-print('PASS update started by 6.2.3 removes the old executable')
+for link in shortcuts:
+    link.unlink()
+print('PASS update started by 6.2.3 removes the old executable and keeps its desktop shortcut working')

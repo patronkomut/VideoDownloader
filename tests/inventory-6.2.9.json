@@ -4,8 +4,8 @@
   "files": [
     {
       "file": "VideoDownloader.exe",
-      "bytes": 3438592,
-      "sha256": "417fbf8212343354a3ab1eca4ef7373c238c87ec49c12147299bf6100ce5f662",
+      "bytes": 3439616,
+      "sha256": "75d03d60f988f1588623bb15b6573ef4f795c0c244ccefa84729804be933d27d",
       "certificate_table": false,
       "windows_trust": "not_checked"
     },

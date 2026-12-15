@@ -12,6 +12,7 @@
 #include "common.h"
 #include <wininet.h>
 #include <wincrypt.h>
+#include <shobjidl.h>
 
 // Yayın yeri (sonu / ile biter). Boşsa güncelleme kapalıdır.
 #ifndef UPD_BASE
@@ -323,6 +324,39 @@ BOOL UpdSwitchPending(void) {
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return TRUE;
 }
+// Eski exe Geri Dönüşüm Kutusu'na gitti: masaüstünde tam olarak onu gösteren kısayolları yeni sürüme çevir,
+// yoksa kullanıcının kendi kısayolu bozulurdu. Başka hiçbir kısayola dokunulmaz.
+static void UpdRetargetShortcuts(const wchar_t *old, const wchar_t *self) {
+    wchar_t *desk = NULL, pat[MAX_PATH], lnk[MAX_PATH], cur[MAX_PATH], icon[MAX_PATH];
+    if (FAILED(SHGetKnownFolderPath(&FOLDERID_Desktop, 0, NULL, &desk))) return;
+    size_t dl = wcslen(desk);
+    HRESULT ci = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    WIN32_FIND_DATAW fd; HANDLE h = INVALID_HANDLE_VALUE;
+    if (dl + 8 < MAX_PATH) { PathJoin(pat, desk, L"*.lnk"); h = FindFirstFileW(pat, &fd); }
+    if (h != INVALID_HANDLE_VALUE) {
+        do {
+            if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || dl + wcslen(fd.cFileName) + 2 >= MAX_PATH) continue;
+            PathJoin(lnk, desk, fd.cFileName);
+            IShellLinkW *sl = NULL; IPersistFile *pf = NULL;
+            if (FAILED(CoCreateInstance(&CLSID_ShellLink, NULL, CLSCTX_INPROC_SERVER, &IID_IShellLinkW, (void **)&sl))) break;
+            if (SUCCEEDED(sl->lpVtbl->QueryInterface(sl, &IID_IPersistFile, (void **)&pf))) {
+                cur[0] = 0;
+                if (SUCCEEDED(pf->lpVtbl->Load(pf, lnk, STGM_READ)) && sl->lpVtbl->GetPath(sl, cur, MAX_PATH, NULL, 0) == S_OK &&
+                    !lstrcmpiW(cur, old)) {
+                    int idx = 0; icon[0] = 0;
+                    if (SUCCEEDED(sl->lpVtbl->GetIconLocation(sl, icon, MAX_PATH, &idx)) && !lstrcmpiW(icon, old))
+                        sl->lpVtbl->SetIconLocation(sl, self, idx);
+                    if (SUCCEEDED(sl->lpVtbl->SetPath(sl, self))) pf->lpVtbl->Save(pf, lnk, TRUE);
+                }
+                pf->lpVtbl->Release(pf);
+            }
+            sl->lpVtbl->Release(sl);
+        } while (FindNextFileW(h, &fd));
+        FindClose(h);
+    }
+    if (SUCCEEDED(ci)) CoUninitialize();
+    CoTaskMemFree(desk);
+}
 // 3) Yeni sürüm sorunsuz açıldı: eski exe'yi Geri Dönüşüm Kutusu'na gönder, bekleyen güncelleme kaydını temizle
 static DWORD WINAPI UpdCleanupThread(LPVOID a) {
     wchar_t *old = (wchar_t *)a; Sleep(3000);
@@ -338,6 +372,7 @@ static DWORD WINAPI UpdCleanupThread(LPVOID a) {
             if (SHFileOperationW(&op) == 0 && !FileExists(old)) break;
             Sleep(2000);   // eski sürümün oynatıcısı hâlâ açık olabilir
         }
+        if (!FileExists(old)) UpdRetargetShortcuts(old, self);
     }
     free(old);
     return 0;
