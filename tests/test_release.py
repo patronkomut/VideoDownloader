@@ -65,4 +65,12 @@ assert exe == (root / "guncelleme/app.exe").read_bytes()
 assert manifest[1] == f"app {len(exe)} {hashlib.sha256(exe).hexdigest()}"
 assert version.encode("utf-16le") in exe
 assert "vd_test_cmd.txt".encode("utf-16le") not in exe
+metadata = (src / "app.rc").read_text(encoding="utf8")
+for field in ("FILEVERSION", "PRODUCTVERSION"):
+    assert f"{field} {version.replace('.', ',')},0" in metadata
+for field in ("FileVersion", "ProductVersion"):
+    assert f'VALUE "{field}", "{version}"' in metadata
+identity = f'name="VideoDownloader" version="{version}.0"'
+assert identity in (src / "app.manifest").read_text(encoding="utf8")
+assert identity.encode() in exe
 print("Release files and version verified", version)

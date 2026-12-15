@@ -1,5 +1,5 @@
 surum 6.2.4
-app 3417088 0a8b405bb71abde43aa1fabbebaad36c269c49024e8c019c6104eadff831f48b
+app 3417088 867566928148bd7f52f863141e67c53dc943c426be5de36fe9547fb68cb9c58b
 paket 0
 tam 0 -
 not Kayıt kurtarma, proje kaydetme, indirme, oynatma ve dışa aktarma düzeltmeleri. Bu sürümden itibaren yeni uygulama dosyası indirilmeden önce onayınız istenir.
