@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 
 if os.name != 'nt' or os.getenv('GITHUB_ACTIONS') != 'true' or os.getenv('RUNNER_ENVIRONMENT') != 'github-hosted':
     raise SystemExit("Requires a disposable GitHub-hosted Windows runner")
+sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'tools'))
 from release_inventory import payload
@@ -140,9 +141,11 @@ try:
     for audio, name in [(0,'render.mp4'),(1,'sound.mp3')]:
         send(f'EDEXP 0 360 {audio} {work/name}','dışa aktarma bitti',90)
         probe(work/name,{'audio'} if audio else av,3)
+    # CMD is logged before dispatch. Wait for the next action to finish so the
+    # test never opens a project file during its atomic replacement on Windows.
     # Build a real two-clip project with offline media and a valid second clip.
     # A failed subsequent open must preserve both the timeline and its save mode.
-    send(f'EDCLEAR\nEDADD {downloaded}\nEDADD {fixture}\nEDFX 1 1 50\nEDTRIM 1 0.5 4')
+    send(f'EDCLEAR\nEDADD {downloaded}\nEDADD {fixture}\nEDFX 1 1 50\nEDTRIM 1 0.5 4\nEDACTION STATE', 'EDITOR STATE video=2 ')
     wait_for(lambda: autosave.exists() and autosave.read_bytes().count(b'\nV\t') == 2
              and b'0.500\t4.000' in autosave.read_bytes(), 'two saved clips')
     original = autosave.read_bytes()
@@ -152,7 +155,7 @@ try:
     assert source.read_bytes() != original
     bad = work/'invalid.vdproje'
     bad.write_bytes(b'VDPROJE\t4\nP\t0\t0\t0\nV\tbogus\n')
-    send(f'EDLOAD {source}\nEDLOAD {bad}\nEDTXT Preserve')
+    send(f'EDLOAD {source}\nEDLOAD {bad}\nEDTXT Preserve\nEDACTION STATE', 'EDITOR STATE video=1 ')
     def recovered():
         for file in edited.glob('Recovery-*.vdproje'):
             if b'Preserve' in file.read_bytes():
@@ -164,7 +167,7 @@ try:
     assert autosave.read_bytes() == original
     assert source.read_bytes() == original.replace(str(downloaded).encode(), str(offline).encode())
     offline.write_bytes(downloaded.read_bytes())
-    send(f'EDLOAD {source}\nEDTXT Restored')
+    send(f'EDLOAD {source}\nEDTXT Restored\nEDACTION STATE', 'EDITOR STATE video=2 ')
     wait_for(lambda: b'Restored' in autosave.read_bytes(), 'edits after reconnect')
     assert autosave.read_bytes().count(b'\nV\t') == 2
     assert recovery.read_bytes() == copy
