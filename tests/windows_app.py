@@ -307,3 +307,21 @@ for label, data in [('unreadable', bad.read_bytes()), ('restored', original)]:
     else:
         assert live_project.read_bytes() == data and len(backups(data)) == earlier
         print('PASS unchanged', label, 'autosave after shutdown')
+
+# Builds up to 6.2.3 never recorded GuncellemeOnceki. Start the real 6.2.3 with this update
+# pending: the new version must still move the file that started it to the Recycle Bin,
+# otherwise people keep opening the old build from the same folder.
+legacy_dir = work / 'legacy'
+legacy_dir.mkdir()
+legacy = legacy_dir / 'VideoDownloader.exe'
+legacy.write_bytes(sp.check_output(['git', 'show', 'v6.2.3:VideoDownloader.exe']))
+fresh = legacy_dir / candidate.name
+fresh.write_bytes(candidate.read_bytes())
+ini.write_text(settings + f'GuncellemeHazir={fresh}\nGuncellemeSurum={version_number(version)}\n', encoding='utf-16')
+assert sp.run([legacy], cwd=legacy_dir, timeout=45).returncode == 0
+wait_for(window, f'6.2.3 opened {version}')
+wait_for(lambda: 'GuncellemeHazir=' not in ini.read_text(encoding='utf-16'), 'pending state from 6.2.3 cleared')
+wait_for(lambda: not legacy.exists(), '6.2.3 executable moved to the Recycle Bin', 45)
+assert fresh.exists()
+close_window('VideoDownloaderWnd')
+print('PASS update started by 6.2.3 removes the old executable')

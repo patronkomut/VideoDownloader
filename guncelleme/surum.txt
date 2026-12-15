@@ -1,6 +1,6 @@
-surum 6.2.8
-app 3438592 fbdf644efee33754635f235f2be6153e41e924284c79f48d9fe6738c865a2c73
+surum 6.2.9
+app 3438592 417fbf8212343354a3ab1eca4ef7373c238c87ec49c12147299bf6100ce5f662
 paket 0
 tam 0 -
-not Editör: silinen ya da taşınan bir dosya yüzünden tam açılamayan önceki proje artık her açılışta uyarı vermiyor; eksiksiz kopyası Düzenlenenler klasörüne kaydediliyor ve düzenlemeler yine otomatik kaydediliyor. Kayıt sürerken program kapatılınca pencere artık donmuş görünmüyor.
-not-en Editor: a startup project that could not be opened completely because a file was deleted or moved no longer warns on every start; a complete copy is saved in the Edited folder and edits are saved automatically again. Closing the program during a recording no longer shows a frozen window.
+not 6.2.3 ve önceki sürümlerden güncellenince eski VideoDownloader.exe artık Geri Dönüşüm Kutusu'na taşınıyor; önceden yerinde kalıyor ve açılınca yine eski sürüm çalışıyordu. 6.2.8'in düzeltmeleri de içinde: editörde eksik dosyalı proje her açılışta uyarı vermiyor, kayıt sürerken kapatınca pencere donmuyor.
+not-en After updating from 6.2.3 or older, the old VideoDownloader.exe is now moved to the Recycle Bin; before, it stayed in place and opening it started the old version again. Also includes the 6.2.8 fixes: no editor warning on every start for a project with missing files, and no frozen window when closing during a recording.

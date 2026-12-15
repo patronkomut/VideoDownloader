@@ -12,6 +12,11 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.9
+
+- Updating from 6.2.3 or older now moves the old `VideoDownloader.exe` to the Recycle Bin, as updates from newer versions already did. Before, the old file stayed next to the new one, so opening it again from the same folder started the old version and downloaded the update once more.
+- Other files in the folder, including older versions you kept on purpose, are never touched.
+
 ## 6.2.8
 
 - If the editor's startup project cannot be opened completely (for example because a source video was deleted or moved), VideoDownloader now copies the original once to a `Recovery-*.vdproje` file in **Videos → VideoDownloader → Edited** (or **Düzenlenenler**), keeps the available clips and continues saving your edits automatically. When the files are back, open that copy with **Project → Open project...**. In 6.2.6 and 6.2.7 the warning came back on every start, later edits were not restored and each session created another recovery file.

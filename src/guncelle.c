@@ -355,7 +355,9 @@ void UpdAfterStart(const wchar_t *oldExe) {
         wchar_t t[300]; wsprintfW(t, TR(L"VideoDownloader %s sürümüne güncellendi."), APP_VERSION); SetStatusText(t);
         const wchar_t *leaf = wcsrchr(self, L'\\');
         const wchar_t *oldLeaf = wcsrchr(oldExe, L'\\');
-        if (!leaf || !oldLeaf || lstrcmpiW(previous, oldExe) || leaf-self != oldLeaf-oldExe ||
+        // 6.2.3 ve öncesi GuncellemeOnceki yazmıyordu; onların verdiği "--guncellendi" yolu bizi indiren exe'nin
+        // kendisi. Kayıt hiç yoksa ona güven: yoksa eski exe yerinde kalıyor, kullanıcı hep eski sürümü açıyordu.
+        if (!leaf || !oldLeaf || (previous[0] && lstrcmpiW(previous, oldExe)) || leaf-self != oldLeaf-oldExe ||
             _wcsnicmp(self, oldExe, (size_t)(leaf-self))) return;
         wchar_t *copy = _wcsdup(oldExe);
         if (!copy) return;
