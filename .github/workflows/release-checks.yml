@@ -3,6 +3,7 @@ on:
   push:
     branches: ['reliability/release-*']
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -14,6 +15,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Check process isolation and playlists
+        run: python tests/windows_smoke.py
       - name: Build the test-only GUI in the disposable Windows runner
         shell: bash
         run: |

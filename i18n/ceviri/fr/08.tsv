@@ -4,3 +4,4 @@ f4faf67 Le téléchargeur s'est fermé de façon inattendue (code 0x%08X).
 a713c24	Télécharger VideoDownloader %ls depuis GitHub et préparer son installation ?
 eab0712	Rechercher et installer les mises à jour de yt-dlp
 eab0713	yt-dlp est à jour.
+17b38c5	Le projet n’a pas pu être chargé en entier. L’original est protégé. Enregistrez sous un autre nom. Restaurez les fichiers manquants et rouvrez le projet. Les modifications sont enregistrées séparément dans un fichier Recovery-*.vdproje dans ce dossier.\n%ls

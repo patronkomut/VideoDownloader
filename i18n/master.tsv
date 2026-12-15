@@ -856,3 +856,4 @@ f4faf67	İndirici beklenmedik şekilde kapandı (kod 0x%08X).
 a713c24	VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın mı?
 eab0712	yt-dlp güncellemelerini denetle ve yükle
 eab0713	yt-dlp güncel.
+17b38c5	Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls

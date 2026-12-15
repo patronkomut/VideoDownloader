@@ -21,29 +21,34 @@ typedef unsigned int DWORD;
 #define TRUE 1
 #define MAX_PATH 260
 #define INVALID_HANDLE_VALUE (-1)
-static int fail, replaced, removed;
+static int fail, replaced, removed, flags;
+#define MOVEFILE_WRITE_THROUGH 8
+#define MOVEFILE_REPLACE_EXISTING 1
 #define GetFullPathNameW(path,cap,dir,name) (*(name)=(dir), 3)
 #define GetTempFileNameW(...) (fail!=1)
 #define CreateFileW(...) (fail==2?-1:1)
 #define WriteFile(f,line,n,w,x) (*(w)=(n)-(fail==3),fail!=4)
 #define FlushFileBuffers(f) (fail!=5)
 #define CloseHandle(f) (fail!=6)
-#define MoveFileExW(...) (replaced=(fail!=7))
+#define MoveFileExW(a,b,f) (flags=(f),replaced=(fail!=7))
 #define DeleteFileW(...) (removed=1)
 """
-code += section("editor.c", "static BOOL WriteProjectLine(", "static BOOL SerializeProject(")
+code += section("editor_project.h", "static BOOL WriteProjectLine(", "static BOOL SerializeProject(")
 code += 'static BOOL SerializeProject(HANDLE f) { return WriteProjectLine(f,"abc",3); }\n'
-code += section("editor.c", "static BOOL WriteProject(", "static BOOL ProjectFrame(")
+code += section("editor_project.h", "static BOOL WriteProject(", "static BOOL ProjectFrame(")
 code += section("download.c", "static BOOL DownloadSucceeded(", "// The UI owns the Job")
 code += r"""
 int main(void) {
     for (fail=0; fail<=7; fail++) {
         replaced=removed=0;
-        assert(WriteProject(L"file") == (fail==0));
+        assert(WriteProject(L"file",TRUE) == (fail==0));
         assert(replaced == (fail==0));
         assert(removed == (fail>=2));
     }
-    assert(!WriteProject(L""));
+    fail=0;
+    assert(WriteProject(L"file",TRUE) && flags==9);
+    assert(WriteProject(L"copy",FALSE) && flags==8);
+    assert(!WriteProject(L"",TRUE));
     assert(!WriteProjectLine(0,"",-1));
     assert(!WriteProjectLine(0,"",8192));
     for (int exited=0; exited<2; exited++)

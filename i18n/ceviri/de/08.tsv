@@ -4,3 +4,4 @@ f4faf67 Der Downloader wurde unerwartet beendet (Code 0x%08X).
 a713c24	VideoDownloader %ls von GitHub herunterladen und zur Installation vorbereiten?
 eab0712	yt-dlp-Updates suchen und installieren
 eab0713	yt-dlp ist aktuell.
+17b38c5	Das Projekt konnte nur teilweise geladen werden. Das Original ist geschützt. Wählen Sie beim Speichern einen neuen Namen. Stellen Sie fehlende Dateien wieder her und öffnen Sie das Projekt erneut. Änderungen werden separat als Recovery-*.vdproje in diesem Ordner gespeichert.\n%ls

@@ -422,6 +422,8 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_APP_UPS: UpsOnMsg(w, l); return 0;
     case WM_APP_SUB: EdSubOnMsg(w, l); return 0;
     case WM_YT_REQUEST: {   // w: 0 elle, 1 otomatik
+        // Recheck after the startup delay. The user may have opted out or updated manually.
+        if (w && (!GetSettingInt(L"OtoGuncelle", 1) || GetSettingInt(L"YtdlpGuncellemeGunu", 0) == Today())) return 0;
         if (!g_ready || g_updating || DlActiveCount()) return 0;   // indirme sürüyorsa yt-dlp kullanımda: sonraki açılışa kalsın
         g_updating = TRUE;
         HANDLE worker = CreateThread(NULL, 0, YtUpdateThread, (LPVOID)w, 0, NULL);

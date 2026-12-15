@@ -50,7 +50,7 @@ static int g_njobs=1, starts, removed;
 #define Msg(...) ((void)0)
 static wchar_t g_dirE[]=L"dir", E_expOut[MAX_PATH];
 static int error=2, queries, taken=1;
-''' + function("editor.c","static BOOL ProjectFrame(") + function("editor.c","static BOOL SelectExportPath(") + (
+''' + function("editor_project.h","static BOOL ProjectFrame(") + function("editor.c","static BOOL SelectExportPath(") + (
     function("util.c","char *ReadTextFile(") + function("util.c","BOOL CommitFile(") +
     function("recorder.c","static BOOL RecoverSegments(") +
     function("download.c","void DlCancel(") + function("download.c","void DlResume(")

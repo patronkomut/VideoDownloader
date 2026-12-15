@@ -12,6 +12,13 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.6
+
+- If media is unavailable or the startup project cannot be read, the editor protects the original autosave. Look for a separate `Recovery-*.vdproje` file in **Videos → VideoDownloader → Edited** (or **Düzenlenenler**). To restore skipped clips, reconnect the drive or restore the files to their original paths and reopen the original project. For the automatic project, restart the app.
+- When a project opens with missing media, use a new name to save the available clips. Keep the original until all media is back.
+- The download engine checks the automatic update preference again after its startup delay.
+- The GitHub release workflow now requires the Windows upgrade and recovery tests, packaging checks and translation checks to pass before publishing a portable download.
+
 ## 6.2.5
 
 - The download engine (yt-dlp) is updated automatically again, once a day, while **Options → Check for updates automatically** is on. In 6.2.4 it was only updated by hand, so YouTube downloads could stop working after a few weeks. The manual **Check for and install yt-dlp updates** command is still there.

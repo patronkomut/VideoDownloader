@@ -18,6 +18,7 @@ if os.name != 'nt' or os.getenv('GITHUB_ACTIONS') != 'true' or os.getenv('RUNNER
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'tools'))
 from release_inventory import payload
+from release_versions import current_version, inventory, previous_release, version_number
 work = Path(os.environ['RUNNER_TEMP']) / 'vd-check'
 work.mkdir()
 media = work / 'media'
@@ -29,7 +30,7 @@ incoming.mkdir()
 profile = Path(os.environ['LOCALAPPDATA']) / 'VideoDownloader'
 profile.mkdir()
 ini = profile / 'ayarlar.ini'
-settings = (f'[Ayarlar]\nDil=en\nDenoKur2=0\nOtoGuncelle=0\nHataRaporu=2\nEditorMotor=0\n'
+settings = (f'[Ayarlar]\nDil=en\nKlasorAdlari=en\nDenoKur2=0\nOtoGuncelle=0\nHataRaporu=2\nEditorMotor=0\n'
             f'KayitKucult=0\nKayitSonraKucult=0\nIndirmeKlasoru={incoming}\nKayitKlasoru={recordings}\n')
 ini.write_text(settings, encoding='utf-16')
 downloads = Path.home() / 'Downloads'
@@ -89,10 +90,18 @@ zip_path.write_bytes(archive.getbuffer())
 tools = profile / f'araclar-{zip_path.stat().st_size}'
 app = work / 'GUI-test.exe'
 sp.run([sys.executable, root / 'src/araclar/paketle.py', root / 'src/app.exe', zip_path, app], check=True)
-snapshot = json.loads((root / 'tests/inventory-6.2.4.json').read_text())
+version = current_version(root)
+previous = previous_release(root)
+snapshot = inventory(root, version)
+print('Testing', previous, '->', version)
 exe = root / 'VideoDownloader.exe'
 assert exe.read_bytes() == (root / 'guncelleme/app.exe').read_bytes()
 assert 'vd_test_cmd.txt'.encode('utf-16le') not in exe.read_bytes()
+autosave = profile / 'editor_projesi.txt.test'
+videos = sp.check_output(['powershell', '-NoProfile', '-Command',
+                          "[Environment]::GetFolderPath('MyVideos')"], text=True).strip()
+assert videos
+edited = Path(videos) / 'VideoDownloader' / 'Edited'
 gui = sp.Popen([app], cwd=work)
 try:
     wait_for(lambda: log.exists() and (tools/'hazir.txt').exists() and window(), 'first launch and tool extraction', 100)
@@ -131,6 +140,35 @@ try:
     for audio, name in [(0,'render.mp4'),(1,'sound.mp3')]:
         send(f'EDEXP 0 360 {audio} {work/name}','dışa aktarma bitti',90)
         probe(work/name,{'audio'} if audio else av,3)
+    # Build a real two-clip project with offline media and a valid second clip.
+    # A failed subsequent open must preserve both the timeline and its save mode.
+    send(f'EDCLEAR\nEDADD {downloaded}\nEDADD {fixture}\nEDFX 1 1 50\nEDTRIM 1 0.5 4')
+    wait_for(lambda: autosave.exists() and autosave.read_bytes().count(b'\nV\t') == 2
+             and b'0.500\t4.000' in autosave.read_bytes(), 'two saved clips')
+    original = autosave.read_bytes()
+    source = work/'original.vdproje'
+    offline = media/'disconnected.mp4'
+    source.write_bytes(original.replace(str(downloaded).encode(), str(offline).encode()))
+    assert source.read_bytes() != original
+    bad = work/'invalid.vdproje'
+    bad.write_bytes(b'VDPROJE\t4\nP\t0\t0\t0\nV\tbogus\n')
+    send(f'EDLOAD {source}\nEDLOAD {bad}\nEDTXT Preserve')
+    def recovered():
+        for file in edited.glob('Recovery-*.vdproje'):
+            if b'Preserve' in file.read_bytes():
+                return file
+    recovery = wait_for(recovered, 'separate recovery after missing media and failed open')
+    copy = recovery.read_bytes()
+    assert copy.count(b'\nV\t') == 1 and str(fixture).encode() in copy
+    assert b'0.500\t4.000' in copy and b'\nX\t0\t' in copy
+    assert autosave.read_bytes() == original
+    assert source.read_bytes() == original.replace(str(downloaded).encode(), str(offline).encode())
+    offline.write_bytes(downloaded.read_bytes())
+    send(f'EDLOAD {source}\nEDTXT Restored')
+    wait_for(lambda: b'Restored' in autosave.read_bytes(), 'edits after reconnect')
+    assert autosave.read_bytes().count(b'\nV\t') == 2
+    assert recovery.read_bytes() == copy
+    print('PASS both clips recovered after reconnect')
     send('SEC 1\nAUDIO 0 0\nREC')
     time.sleep(6)
     send('PAUSE',timeout=100)
@@ -155,12 +193,10 @@ finally:
 
 # Start the real previous build with its update already downloaded.
 old = work / 'VideoDownloader.exe'
-old.write_bytes(sp.check_output(['git','show','v6.2.3:VideoDownloader.exe']))
-assert hashlib.sha256(old.read_bytes()).hexdigest() == json.loads(
-    (root/'tests/inventory-6.2.3.json').read_text())['files'][0]['sha256']
-candidate = work / 'VideoDownloader 6.2.4.exe'
-# Fetch the exact candidate through the public update host. The running 6.2.3
-# still points at main, so stage the verified bytes in its normal pending state.
+old.write_bytes(sp.check_output(['git','show',f'v{previous}:VideoDownloader.exe']))
+assert hashlib.sha256(old.read_bytes()).hexdigest() == inventory(root, previous)['files'][0]['sha256']
+candidate = work / f'VideoDownloader {version}.exe'
+# Stage the verified update in the previous version's normal pending state.
 base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/guncelleme/"
 for name in ('surum.txt', 'app.exe'):
     expected = sp.check_output(['git', 'show', 'HEAD:guncelleme/' + name])
@@ -171,9 +207,16 @@ for name in ('surum.txt', 'app.exe'):
     if name == 'app.exe':
         candidate.write_bytes(data)
     print('PASS update host', name, hashlib.sha256(data).hexdigest())
-ini.write_text(settings + f'GuncellemeHazir={candidate}\nGuncellemeSurum=60204\n',encoding='utf-16')
+digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
+assert digest == snapshot['files'][0]['sha256']
+ini.write_text(settings + f'GuncellemeHazir={candidate}\nGuncellemeSurum={version_number(version)}\n'
+               f'GuncellemeSHA256={digest}\nGuncellemeOnceki={old}\n', encoding='utf-16')
+# Start the actual production binary with a temporarily missing media file.
+live_project = profile / 'editor_projesi.txt'
+offline.unlink()
+live_project.write_bytes(source.read_bytes())
 assert sp.run([old],cwd=work,timeout=45).returncode == 0
-wait_for(window,'production 6.2.4 window')
+wait_for(window,f'production {version} window')
 wait_for(lambda: 'GuncellemeHazir=' not in ini.read_text(encoding='utf-16'), 'pending state cleared')
 assert downloaded.exists() and 'DenoKur2=0' in ini.read_text(encoding='utf-16')
 hwnd = window()
@@ -181,5 +224,31 @@ pid = ctypes.c_ulong()
 user.GetWindowThreadProcessId(ctypes.c_void_p(hwnd),ctypes.byref(pid))
 image = sp.check_output(['powershell','-NoProfile','-Command',f'(Get-Process -Id {pid.value}).Path'],text=True).strip()
 assert Path(image) == candidate, image
-print('PASS 6.2.3 to 6.2.4 and saved settings')
-close_window('VideoDownloaderWnd')
+print('PASS', previous, 'to', version, 'and saved settings')
+kernel = ctypes.WinDLL('kernel32')
+kernel.OpenProcess.restype = ctypes.c_void_p
+process = kernel.OpenProcess(0x00100000, False, pid.value)  # SYNCHRONIZE
+assert process
+try:
+    close_window('VideoDownloaderWnd')
+    assert kernel.WaitForSingleObject(ctypes.c_void_p(process), 25000) == 0
+finally:
+    kernel.CloseHandle(ctypes.c_void_p(process))
+assert live_project.read_bytes() == source.read_bytes()
+print('PASS original autosave survives production shutdown with missing media')
+
+# Also exercise a corrupt startup file and a restored project in production.
+for label, data in [('unreadable', bad.read_bytes()), ('restored', original)]:
+    live_project.write_bytes(data)
+    live = sp.Popen([candidate], cwd=work)
+    try:
+        wait_for(window, label + ' startup')
+        assert live.poll() is None
+        close_window('VideoDownloaderWnd')
+        assert live.wait(timeout=25) == 0
+    finally:
+        if live.poll() is None:
+            live.kill()
+            live.wait()
+    assert live_project.read_bytes() == data
+    print('PASS unchanged', label, 'autosave after shutdown')

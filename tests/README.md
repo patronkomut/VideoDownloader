@@ -25,7 +25,11 @@ Run `python tests/windows_smoke.py` on Windows with Clang and the Windows SDK. O
 
 The separate [release workflow](../.github/workflows/release-checks.yml) runs a full test build in a disposable Windows profile. It extracts the bundled tools, downloads a generated five-second video from a local HTTP server, opens the player, exercises project handling and exports, and records the virtual desktop with a pause. It does not collect desktop recordings as artifacts.
 
-For the upgrade check it reads the candidate manifest and application from the public update host at the tested commit. It compares both files with the checkout before staging the update for the original 6.2.3 executable. The test verifies that the production application starts at the expected path, retains settings and clears the pending flag. It does not change the previous executable's built-in update URL or exercise its daily timer. The Linux job checks the inventory, translations and portable tests, including sanitized media helpers.
+For the upgrade check it reads the candidate manifest and application from the public update host at the tested commit. It compares both files with the checkout before staging the update for the preceding release executable, selected from reachable version tags. The test verifies that the production application starts at the expected path, retains settings and clears the pending flag. It does not change the previous executable's built-in update URL or exercise its daily timer. The Linux job checks the inventory, translations and portable tests, including sanitized media helpers.
+
+For each release, run `python3 tools/release_inventory.py` against the finished binaries and store its JSON in `tests/inventory-X.Y.Z.json` using the version from `guncelleme/surum.txt`. Keep earlier inventories for upgrade tests. Use `python3 tests/release_versions.py` in a clone with release tags to check the selected versions.
+
+The recovery scenario removes a source from a two-clip project, checks the remaining trim and effect, then reconnects the file and verifies both clips return. The production executable also opens and closes with missing media, a malformed project and an intact autosave. The publication job depends on these checks. Run them on a `reliability/release-*` branch before updating main, since installed clients read the main branch directly.
 
 ## Additional manual coverage
 

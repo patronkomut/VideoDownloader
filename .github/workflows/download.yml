@@ -5,18 +5,24 @@ on:
     paths:
       - VideoDownloader.exe
       - guncelleme/surum.txt
+      - guncelleme/app.exe
       - .github/workflows/download.yml
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: portable-download
   cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: ./.github/workflows/release-checks.yml
   publish:
+    needs: checks
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -38,7 +44,8 @@ jobs:
           [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
           echo "$hash  VideoDownloader.exe" | sha256sum --check
           if gh release view "v$version" >/dev/null 2>&1; then
-            gh release view "v$version" --json assets -q '.assets[].name' | grep -Fx VideoDownloader.exe
+            gh release download "v$version" --pattern VideoDownloader.exe --dir "$RUNNER_TEMP"
+            cmp VideoDownloader.exe "$RUNNER_TEMP/VideoDownloader.exe"
             exit 0
           fi
           gh release create "v$version" VideoDownloader.exe --target "$GITHUB_SHA" \

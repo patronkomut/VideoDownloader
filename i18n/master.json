@@ -4288,5 +4288,10 @@
   "id": "eab0713",
   "tr": "yt-dlp güncel.",
   "at": "main.c"
+ },
+ {
+  "id": "17b38c5",
+  "tr": "Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\\n%ls",
+  "at": "editor_project.h"
  }
 ]
