@@ -1,6 +1,6 @@
-surum 6.2.3
-app 3400192 a4ca8828ddccc20e2e3e4bd780edb9ce668c3fb8260f7cf6872d5e5612b72807
-paket 146656595
+surum 6.2.4
+app 3417088 0a8b405bb71abde43aa1fabbebaad36c269c49024e8c019c6104eadff831f48b
+paket 0
 tam 0 -
-not Antivirüs uyumu: program artık gizli PowerShell çalıştırmıyor ve güncellemeyi Temp klasörüne exe olarak indirmiyor. Bitdefender gibi antivirüslerin programı yanlışlıkla engelleme ihtimali azaldı.
-not-en Antivirus compatibility: the program no longer runs hidden PowerShell and no longer downloads updates as an exe into the Temp folder, so antivirus tools such as Bitdefender are less likely to block it by mistake.
+not Kayıt kurtarma, proje kaydetme, indirme, oynatma ve dışa aktarma düzeltmeleri. Bu sürümden itibaren yeni uygulama dosyası indirilmeden önce onayınız istenir.
+not-en Fixes for recording recovery, project saves, downloads, playback and exports. Starting with this version, you will be asked before a new app is downloaded.

@@ -1,0 +1,97 @@
+{
+  "release": "6.2.4",
+  "package_sha256": "5dafaf80e2f5e257c0020b9c30163aac5135a7c117fbcda45ac449e0c5ae568c",
+  "files": [
+    {
+      "file": "VideoDownloader.exe",
+      "bytes": 3417088,
+      "sha256": "0a8b405bb71abde43aa1fabbebaad36c269c49024e8c019c6104eadff831f48b",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "WebView2Loader.dll",
+      "bytes": 195424,
+      "sha256": "37996d81f0f3a13e93549f74f722fce25d70b00e93e4a470c34b75d7231bfd1d",
+      "certificate_table": true,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "avcodec-63.dll",
+      "bytes": 123425280,
+      "sha256": "cd48e6473aac7afeb8060c55e679146f8aea3c7d74ab8961b6c941e5ee960a3c",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "avdevice-63.dll",
+      "bytes": 4950528,
+      "sha256": "b297c50a9d6ad24f4c655b55251d53db1cbad52de1b2eb1e77ad05378eb899a7",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "avfilter-12.dll",
+      "bytes": 38180864,
+      "sha256": "91be3b2882eeeeae4054f4465759cd042ce406f691168c4a202f8a6d46d40b0e",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "avformat-63.dll",
+      "bytes": 23347712,
+      "sha256": "94bd1282213e5c17c8b0d7a092789cb6c2fb9d15b91b5f739bf49f75e4a94a75",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "avutil-61.dll",
+      "bytes": 3063808,
+      "sha256": "cd1dce4d910045cdd0840752f13ef1d361836ae6b6e3ae48b6baad4180e36de5",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "ffmpeg.exe",
+      "bytes": 578560,
+      "sha256": "96b448939231613c354cb978d064c4cf38bdc5f52bda51fa2fa3fd2f80b64d10",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "ffprobe.exe",
+      "bytes": 279040,
+      "sha256": "e020b110ba918b9e631408cb8cb7d0449f38baa6e81f346e8387a4ce793e3761",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "libmpv-2.dll",
+      "bytes": 117140992,
+      "sha256": "44af8b7f5ff45cf50db49b9866fe9238e84c4d935122576c4c6f7ce859226e8a",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "swresample-7.dll",
+      "bytes": 754688,
+      "sha256": "76e756daf507f19b948f9d5ac4bf73860e0d7d79e9b7b30b71c40583ea869094",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "swscale-10.dll",
+      "bytes": 2528768,
+      "sha256": "7505a036196078a1d01341107c74f99c5c9b02e910811d2d03cb554a06de14a0",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    },
+    {
+      "file": "yt-dlp.exe",
+      "bytes": 23634477,
+      "sha256": "ac8abef21e2c2a6a341cff7969b05497aad40390b22beb5ab1bd1cdcf8792df5",
+      "certificate_table": false,
+      "windows_trust": "not_checked"
+    }
+  ]
+}

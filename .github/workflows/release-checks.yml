@@ -1,0 +1,25 @@
+name: Windows application and upgrade checks
+on:
+  push:
+    branches: ['reliability/release-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Build the test-only GUI in the disposable Windows runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install ziglang==0.17.1
+          sed 's/python3 -m ziglang/python -m ziglang/g' src/derle.sh > src/ci-build.sh
+          bash src/ci-build.sh test
+      - name: Check Windows application, media operations and release upgrade
+        run: python -u tests/windows_app.py

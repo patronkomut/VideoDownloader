@@ -12,6 +12,13 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.4
+
+- Recordings keep recoverable segments if merging fails. Saving a project now protects the previous copy against incomplete writes.
+- Library deletion follows the files you confirmed even if the list refreshes. The player rejects incomplete playlists.
+- Concurrent downloads, recordings and exports use independent communication channels. Cancelling one task no longer leaves other tasks waiting on its output.
+- Updates ask for confirmation before downloading the next app version. The Windows executable is unsigned.
+
 ## 6.2.3
 
 - Antivirus-friendlier: the program never starts PowerShell any more (ZIP files are extracted with Windows' own ZIP support), and updates download directly next to the program instead of into the Temp folder. The file properties now show the publisher and the project page.
@@ -203,9 +210,9 @@ On Turkish systems the folder names are Turkish (Videolar, Ses, Kayıtlar, Oynat
 
 ## Updates
 
-In this development branch, automatic checks read version information once a day. VideoDownloader asks before downloading a new executable. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Options → Check for updates now** for a manual check.
+Starting with 6.2.4, automatic checks read version information once a day. VideoDownloader asks before downloading a new executable. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Options → Check for updates now** for a manual check.
 
-The download engine has a separate **Options → Check for and install yt-dlp updates** command. Use it regularly when no downloads are active. The currently published 6.2.3 build still uses automatic downloads.
+The download engine has a separate **Options → Check for and install yt-dlp updates** command. Use it regularly when no downloads are active. Clients running 6.2.3 can still download this update automatically.
 
 Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
 
@@ -317,7 +324,7 @@ SignTool must sign and verify the timestamped EXE before the staging directory i
 
 ### Release inventory and security reports
 
-Run `python tools/release_inventory.py` to check the two published downloads, the package manifest, each split archive part, and individual packaged executables and libraries. No inspected binary is executed. The [6.2.3 inventory](tests/inventory-6.2.3.json) records file names and SHA-256 values for comparison with a security alert. A certificate table only indicates embedded metadata. Windows trust requires independent verification.
+Run `python tools/release_inventory.py` to check the two published downloads, the package manifest, each split archive part, and individual packaged executables and libraries. No inspected binary is executed. The [6.2.4 inventory](tests/inventory-6.2.4.json) records file names and SHA-256 values for comparison with a security alert. A certificate table only indicates embedded metadata. Windows trust requires independent verification.
 
 Windows staging also runs SignTool on each component and produces `inventory.json`. Review any unverified dependencies before publishing. This report covers the base package and WebView2 loader. Later component updates and optional downloads may differ. In this branch Deno uses release v2.9.9, its own directory and separate SHA-256 checks for the official archive and executable. Review upstream updates regularly and update both digests together.
 
