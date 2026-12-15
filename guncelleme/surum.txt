@@ -1,6 +1,6 @@
-surum 6.2.4
-app 3417088 867566928148bd7f52f863141e67c53dc943c426be5de36fe9547fb68cb9c58b
+surum 6.2.5
+app 3417600 9ba9bdacfdeecc72e645d3eb582f6ea618dbd8bf4be515095371293861f5c51d
 paket 0
 tam 0 -
-not Kayıt kurtarma, proje kaydetme, indirme, oynatma ve dışa aktarma düzeltmeleri. Bu sürümden itibaren yeni uygulama dosyası indirilmeden önce onayınız istenir.
-not-en Fixes for recording recovery, project saves, downloads, playback and exports. Starting with this version, you will be asked before a new app is downloaded.
+not İndirici (yt-dlp) yine her gün kendiliğinden güncelleniyor. Silinen ya da taşınan bir video yüzünden editör projesinin açılmaması ve kayıttan sonra çıkan yanlış "Dosya yazılamadı" uyarısı düzeltildi.
+not-en The downloader (yt-dlp) updates itself every day again. Fixed editor projects not opening when a video was deleted or moved, and a false "Could not write the file" warning after recording.

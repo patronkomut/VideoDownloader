@@ -119,6 +119,10 @@ unzip:
     return ToolsReady();
 }
 static DWORD WINAPI CleanOldVersions(LPVOID p);
+static int Today(void) {   // UTC gün numarası (günde bir kez yapılan işler için)
+    FILETIME ft; GetSystemTimeAsFileTime(&ft);
+    return (int)((((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime) / 864000000000ULL);
+}
 static DWORD WINAPI PrepareThread(LPVOID p) {
     (void)p;
     wchar_t marker[MAX_PATH];
@@ -133,17 +137,25 @@ static DWORD WINAPI PrepareThread(LPVOID p) {
 #ifndef VD_TEST
     if (ok) CleanOldVersions(NULL);   // test derlemesi kullanıcının kendi sürümünün araç klasörünü silmesin
 #endif
+    // yt-dlp (indirici) güncellemesi: YouTube sık değişir, güncellenmeyen yt-dlp birkaç hafta içinde indirememeye başlar.
+    // "Güncellemeleri otomatik denetle" açıkken günde en fazla bir kez, açılıştan biraz sonra ve indirme yokken yapılır.
+    // Karar ve başlatma ana iş parçacığında (WM_YT_REQUEST): indirme listesi yalnız orada güvenle okunur.
+    if (ok && GetSettingInt(L"OtoGuncelle", 1) && GetSettingInt(L"YtdlpGuncellemeGunu", 0) != Today()) {
+        Sleep(20000);                                            // açılış bitsin
+        if (Online()) PostMessageW(g_hwnd, WM_YT_REQUEST, 1, 0);
+    }
     return 0;
 }
 
+// arg: 0 elle (Seçenekler menüsü), 1 otomatik (günde bir kez, sessiz)
 static DWORD WINAPI YtUpdateThread(LPVOID arg) {
-    (void)arg;
+    if (arg) VdBackgroundThread(IDLE_PRIORITY_CLASS);           // otomatik güncelleme bilgisayarı yormasın
     wchar_t exe[MAX_PATH], cmd[MAX_PATH + 16];
     PathJoin(exe, g_tools, L"yt-dlp.exe");
     wsprintfW(cmd, L"\"%s\" -U", exe);
     DWORD result = RunHidden(cmd, g_tools, 60000);
     g_updating = FALSE;
-    PostMessageW(g_hwnd, WM_YT_RESULT, result, 0);
+    PostMessageW(g_hwnd, WM_YT_RESULT, result, (LPARAM)arg);
     return 0;
 }
 
@@ -409,16 +421,17 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_APP_PRO: ProOnMsg(w, l); return 0;
     case WM_APP_UPS: UpsOnMsg(w, l); return 0;
     case WM_APP_SUB: EdSubOnMsg(w, l); return 0;
-    case WM_YT_REQUEST: {
-        if (!g_ready || g_updating || DlActiveCount()) return 0;
+    case WM_YT_REQUEST: {   // w: 0 elle, 1 otomatik
+        if (!g_ready || g_updating || DlActiveCount()) return 0;   // indirme sürüyorsa yt-dlp kullanımda: sonraki açılışa kalsın
         g_updating = TRUE;
-        HANDLE worker = CreateThread(NULL, 0, YtUpdateThread, NULL, 0, NULL);
-        if (worker) { CloseHandle(worker); SetStatusText(TR(L"İndirici güncelleniyor...")); }
-        else { g_updating = FALSE; SetStatusText(TR(L"Güncelleme denetlenemedi.")); }
+        HANDLE worker = CreateThread(NULL, 0, YtUpdateThread, (LPVOID)w, 0, NULL);
+        if (worker) { CloseHandle(worker); if (!w) SetStatusText(TR(L"İndirici güncelleniyor...")); }
+        else { g_updating = FALSE; if (!w) SetStatusText(TR(L"Güncelleme denetlenemedi.")); }
         return 0;
     }
     case WM_YT_RESULT:
-        SetStatusText(w == 0 ? TR(L"yt-dlp güncel.") : TR(L"Güncelleme denetlenemedi."));
+        if (w == 0) SaveSettingInt(L"YtdlpGuncellemeGunu", Today());
+        if (!l) SetStatusText(w == 0 ? TR(L"yt-dlp güncel.") : TR(L"Güncelleme denetlenemedi."));
         return 0;
     case WM_UPD_CONSENT: return UpdConsent((BOOL)w);
     case WM_APP_UPD: UpdOnMsg(w, l); return 0;

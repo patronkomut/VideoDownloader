@@ -12,6 +12,13 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.5
+
+- The download engine (yt-dlp) is updated automatically again, once a day, while **Options → Check for updates automatically** is on. In 6.2.4 it was only updated by hand, so YouTube downloads could stop working after a few weeks. The manual **Check for and install yt-dlp updates** command is still there.
+- An editor project whose source video was deleted, moved or renamed opens again: only the clips of the missing file are left out. In 6.2.4 the whole timeline failed to load and the next autosave could replace it.
+- Pausing and resuming a recording quickly no longer shows a false "Could not write the file." warning after the recording was saved, and the temporary recording parts are cleaned up.
+- The YouTube helper (Deno) is checked once per session instead of before every download, and the unused copy left by 6.2.3 and earlier (about 100 MB) is removed.
+
 ## 6.2.4
 
 - Recordings keep recoverable segments if merging fails. Saving a project now protects the previous copy against incomplete writes.
@@ -212,7 +219,7 @@ On Turkish systems the folder names are Turkish (Videolar, Ses, Kayıtlar, Oynat
 
 Starting with 6.2.4, automatic checks read version information once a day. VideoDownloader asks before downloading a new executable. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Options → Check for updates now** for a manual check.
 
-The download engine has a separate **Options → Check for and install yt-dlp updates** command. Use it regularly when no downloads are active. Clients running 6.2.3 can still download this update automatically.
+The download engine (yt-dlp) needs frequent updates because sites such as YouTube change often. While **Options → Check for updates automatically** is on, it is updated once a day, shortly after the program starts and only when no download is running. You can also run **Options → Check for and install yt-dlp updates** at any time.
 
 Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
 
@@ -247,7 +254,7 @@ Their Windows probably lacks AV1 or HEVC support. Right-click the video → **Sa
 Enable saved browser sessions in Options, sign in to the site in Firefox, close Firefox and press **Retry**. Or use **Options → Sign in to a site (in-app browser)** inside the program. Chrome's newer cookie encryption cannot be read by any external program.
 
 **A site stopped working.**
-Check for yt-dlp updates under Options and retry once the update completes.
+The download engine (yt-dlp) updates itself once a day. To update it right away, use **Options → Check for and install yt-dlp updates**, then press **Retry**.
 
 **My antivirus complains.**
 The program is not signed yet, and portable programs that download tools are sometimes flagged by mistake. You can check the file on [VirusTotal](https://www.virustotal.com).

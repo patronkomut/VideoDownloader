@@ -19,7 +19,25 @@ static void DenoDir(wchar_t *out) {
     wchar_t *la = NULL; out[0] = 0;
     if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, NULL, &la))) { if (wcslen(la) + 50 < MAX_PATH) PathJoin(out, la, L"VideoDownloader\\deno\\2.9.9"); CoTaskMemFree(la); }
 }
-BOOL DenoPath(wchar_t *out) { wchar_t d[MAX_PATH]; DenoDir(d); if (!d[0]) return FALSE; PathJoin(out, d, L"deno.exe"); return FileExists(out) && DenoMatches(out, DENO_EXE_SHA); }
+// deno.exe ~100 MB: özeti oturumda bir kez doğrulanır (her indirmenin başında yeniden okunmasın)
+static volatile LONG D_verified = 0;
+BOOL DenoPath(wchar_t *out) {
+    wchar_t d[MAX_PATH]; DenoDir(d); if (!d[0]) return FALSE;
+    PathJoin(out, d, L"deno.exe");
+    if (!FileExists(out)) { InterlockedExchange(&D_verified, 0); return FALSE; }
+    if (D_verified) return TRUE;
+    if (!DenoMatches(out, DENO_EXE_SHA)) return FALSE;
+    InterlockedExchange(&D_verified, 1);
+    return TRUE;
+}
+// 6.2.3 ve öncesi Deno'yu "deno\deno.exe" olarak kuruyordu; sürümlü klasöre geçildikten sonra o kopya (~100 MB) kullanılmıyor
+static void DenoCleanOld(void) {
+    wchar_t *la = NULL, old[MAX_PATH];
+    if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, NULL, &la))) {
+        if (wcslen(la) + 40 < MAX_PATH) { PathJoin(old, la, L"VideoDownloader\\deno\\deno.exe"); DeleteFileW(old); }
+        CoTaskMemFree(la);
+    }
+}
 
 static DWORD DenoRun(const wchar_t *cmd, const wchar_t *cwd) {
     STARTUPINFOW si = { sizeof(si) }; PROCESS_INFORMATION pi; static wchar_t cl[MAX_PATH * 4]; lstrcpynW(cl, cmd, MAX_PATH * 4);
@@ -80,6 +98,7 @@ static DWORD WINAPI DenoThread(LPVOID a) {
     { char b[80]; snprintf(b, sizeof b, "DENO hazir=%d", DenoPath(exe)); TestLog(b); }
 #endif
 out:
+    if (DenoPath(current)) DenoCleanOld();
     InterlockedExchange(&D_busy, 0);
     return 0;
 }

@@ -491,6 +491,9 @@ static BOOL ReadProject(const wchar_t *path) {
     *previous = T;
     memset(&T, 0, sizeof(T));
     int map[MAXM]; int nmap = 0, ver = 1;
+    // Dosyası silinmiş ya da taşınmış medyanın klipleri atlanır, projenin geri kalanı açılır. Dosyadaki klip sırası ->
+    // yüklenen klip (-1: atlandı): efekt, anahtar kare ve iz satırları doğru klibe uygulansın.
+    int vmap[MAXV], amap[MAXA], omap[MAXO]; int nvf = 0, naf = 0, nof = 0;
     char *line = buf;
     while (*line) {
         char *nl = strchr(line, '\n'); if (nl) *nl = 0;
@@ -506,12 +509,12 @@ static BOOL ReadProject(const wchar_t *path) {
                     fps < 0 || w < 0 || h < 0) goto invalid;
             } else if (ver == 4) goto invalid;
             wchar_t *wp = FromUtf8(line + 2);
+            if (!wp) goto invalid;
             int idx = -1;
-            if (wp && wcslen(wp) < MAX_PATH && FileExists(wp)) { idx = FindMedia(wp); if (idx < 0) { idx = AddMediaRaw(wp, dur, w, h, fps, ha, im || IsImageExt(wp)); } }
+            if (wcslen(wp) < MAX_PATH && FileExists(wp)) { idx = FindMedia(wp); if (idx < 0) { idx = AddMediaRaw(wp, dur, w, h, fps, ha, im || IsImageExt(wp)); } }
             free(wp);
-            if (idx < 0) goto invalid;
-            map[nmap++] = idx;
-        } else if (line[0] == 'V' && line[1] == '\t' && T.nv < MAXV) {
+            map[nmap++] = idx;   // -1: dosya yok, bu medyanın klipleri atlanır
+        } else if (line[0] == 'V' && line[1] == '\t' && nvf < MAXV) {
             VClip c; memset(&c, 0, sizeof(c)); c.speed = 1; c.tdur = 1; c.zoom = 100; c.zoom2 = 100; c.ease = 1;
             int got = sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%d\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d",
                              &c.m, &c.in, &c.out, &c.vol, &c.mute, &c.speed, &c.rot, &c.flip, &c.bri, &c.con, &c.sat, &c.fin, &c.fout, &c.trans, &c.tdur,
@@ -521,20 +524,23 @@ static BOOL ReadProject(const wchar_t *path) {
             if (got < 31) { c.zoom2 = 100; c.panx2 = c.pany2 = 0; c.ease = 1; if (c.kb == 3) c.kb = 0; }
             if (c.speed <= 0) c.speed = 1; if (c.zoom < 100) c.zoom = 100; if (c.zoom2 < 100) c.zoom2 = 100; if (c.kb < 0 || c.kb > 3) c.kb = 0;
             if (c.trans < 0 || c.trans >= NTRANS) c.trans = 0; if (c.filter < 0 || c.filter >= NFILT) c.filter = 0; if (c.fit < 0 || c.fit > 2) c.fit = 0;
-            if (got >= (ver == 4 ? 31 : 5) && isfinite(c.in) && isfinite(c.out) && c.in >= 0 && isfinite(c.tdur) && isfinite(c.speed) && isfinite(c.vol) && c.out > c.in && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.v[T.nv++] = c; }
-            else goto invalid;
-        } else if (line[0] == 'A' && line[1] == '\t' && T.na < MAXA) {
+            if (got >= (ver == 4 ? 31 : 5) && isfinite(c.in) && isfinite(c.out) && c.in >= 0 && isfinite(c.tdur) && isfinite(c.speed) && isfinite(c.vol) && c.out > c.in && c.m >= 0 && c.m < nmap) {
+                if (map[c.m] >= 0) { c.m = map[c.m]; vmap[nvf++] = T.nv; T.v[T.nv++] = c; } else vmap[nvf++] = -1;
+            } else goto invalid;
+        } else if (line[0] == 'A' && line[1] == '\t' && naf < MAXA) {
             AClip c; memset(&c, 0, sizeof(c));
             if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.fin, &c.fout) == 7 && isfinite(c.in) && isfinite(c.out) && c.in >= 0 && c.out > c.in
-                && isfinite(c.start) && isfinite(c.vol) && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.a[T.na++] = c; }
-            else goto invalid;
-        } else if (line[0] == 'O' && line[1] == '\t' && T.no < MAXO) {
+                && isfinite(c.start) && isfinite(c.vol) && c.m >= 0 && c.m < nmap) {
+                if (map[c.m] >= 0) { c.m = map[c.m]; amap[naf++] = T.na; T.a[T.na++] = c; } else amap[naf++] = -1;
+            } else goto invalid;
+        } else if (line[0] == 'O' && line[1] == '\t' && nof < MAXO) {
             OClip c; memset(&c, 0, sizeof(c)); c.ksim = 25;
             if (sscanf(line + 2, "%d\t%lf\t%lf\t%lf\t%lf\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d", &c.m, &c.in, &c.out, &c.start, &c.vol, &c.x, &c.y, &c.scale, &c.op, &c.fin, &c.fout, &c.key, &c.ksim) >= (ver == 4 ? 13 : 11)
                 && isfinite(c.in) && isfinite(c.out) && c.in >= 0 && c.out > c.in && isfinite(c.start) && isfinite(c.vol)
                 && (c.key >= 0 && c.key <= 2) && (c.ksim >= 1 && c.ksim <= 80)
-                && c.m >= 0 && c.m < nmap && map[c.m] >= 0) { c.m = map[c.m]; T.o[T.no++] = c; }
-            else goto invalid;
+                && c.m >= 0 && c.m < nmap) {
+                if (map[c.m] >= 0) { c.m = map[c.m]; omap[nof++] = T.no; T.o[T.no++] = c; } else omap[nof++] = -1;
+            } else goto invalid;
         } else if (line[0] == 'K' && line[1] == '\t' && T.nmk < MAXMK) {
             double mark;
             if (sscanf(line + 2, "%lf", &mark) != 1 || !isfinite(mark) || mark < 0) goto invalid;
@@ -542,18 +548,26 @@ static BOOL ReadProject(const wchar_t *path) {
         }
         else if (line[0] == 'X' && line[1] == '\t') {   // efekt
             int j = -1, q = -1, fx = 0, a = 0;
-            if (sscanf(line + 2, "%d\t%d\t%d\t%d", &j, &q, &fx, &a) == 4 && j >= 0 && j < T.nv && q >= 0 && q < 4 && fx > 0 && fx < NFX) { T.v[j].fx[q] = fx; T.v[j].fxa[q] = a < 0 ? 0 : a > 100 ? 100 : a; }
-            else goto invalid;
+            if (sscanf(line + 2, "%d\t%d\t%d\t%d", &j, &q, &fx, &a) == 4 && j >= 0 && j < nvf && q >= 0 && q < 4 && fx > 0 && fx < NFX) {
+                if ((j = vmap[j]) >= 0) { T.v[j].fx[q] = fx; T.v[j].fxa[q] = a < 0 ? 0 : a > 100 ? 100 : a; }
+            } else goto invalid;
         }
         else if (line[0] == 'F' && line[1] == '\t') {   // anahtar kare
             int ty = 0, j = -1, key = 0; double t = 0, v = 0;
             if (sscanf(line + 2, "%d\t%d\t%d\t%lf\t%lf", &ty, &j, &key, &t, &v) == 5 && KfKey(ty, key) && isfinite(t) && isfinite(v) && t >= 0) {
-                if (ty == 1 && j >= 0 && j < T.nv) KfSet(T.v[j].kf, &T.v[j].nkf, key, t, v);
-                else if (ty == 4 && j >= 0 && j < T.no) KfSet(T.o[j].kf, &T.o[j].nkf, key, t, v);
+                if (ty == 1 && j >= 0 && j < nvf) { if ((j = vmap[j]) >= 0) KfSet(T.v[j].kf, &T.v[j].nkf, key, t, v); }
+                else if (ty == 4 && j >= 0 && j < nof) { if ((j = omap[j]) >= 0) KfSet(T.o[j].kf, &T.o[j].nkf, key, t, v); }
                 else goto invalid;
             } else goto invalid;
         }
-        else if (line[0] == 'R' && line[1] == '\t') { int t = 0, j = -1, r = 0; if (sscanf(line + 2, "%d\t%d\t%d", &t, &j, &r) == 3 && t >= 2 && t <= 4 && j >= 0 && j < SpN(t) && r >= 0 && r < MAXTRK) *SpTrk(t, j) = r; else goto invalid; }
+        else if (line[0] == 'R' && line[1] == '\t') {   // iz numarası: 2 müzik, 3 yazı, 4 katman (dosyadaki sıraya göre)
+            int t = 0, j = -1, r = 0;
+            if (sscanf(line + 2, "%d\t%d\t%d", &t, &j, &r) != 3 || t < 2 || t > 4 || j < 0 || r < 0 || r >= MAXTRK) goto invalid;
+            if (t == 2) { if (j >= naf) goto invalid; j = amap[j]; }
+            else if (t == 4) { if (j >= nof) goto invalid; j = omap[j]; }
+            else if (j >= T.nt) goto invalid;
+            if (j >= 0) *SpTrk(t, j) = r;
+        }
         else if (line[0] == 'T' && line[1] == '\t' && T.nt < MAXT) {
             TClip c; memset(&c, 0, sizeof(c));
             int nf = ver >= 3 ? 8 : 6;

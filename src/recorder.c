@@ -572,7 +572,9 @@ static DWORD WINAPI FinishThread(LPVOID p) {
         R_segCodecs[k++] = R_segCodecs[i];
     }
     if (!k) { free(f); R_lastFile[0] = 0; PostMessageW(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_R_SHOW + 101, 0), 0); return 0; }
-    BOOL partial = k != R_nseg;
+    // 2 KB'tan küçük parçalarda görüntü yoktur (ör. duraklat/devam arasında hemen kapanan parça): atlanmaları kayıp değildir.
+    // "partial" yalnızca parçalar kurtarma yerine taşınamadığında (aşağıda) hata sayılır.
+    BOOL partial = FALSE;
     R_nseg = k;
     wchar_t dir[MAX_PATH], tmp[MAX_PATH] = L"";
     lstrcpynW(dir, f->out, MAX_PATH);
