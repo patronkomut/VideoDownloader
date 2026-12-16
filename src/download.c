@@ -631,7 +631,7 @@ void DlTestAdd(int scope, int fmt, int q, const wchar_t *url) {
 }
 #endif
 #ifdef VD_TEST
-void DlTestDest(const wchar_t *name) { SetDest(name); UpdateLabels(); }
+void DlTestDest(const wchar_t *name) { wchar_t d[MAX_PATH]; SetDest(name); if (DestDir(d)) SHCreateDirectoryExW(NULL, d, NULL); UpdateLabels(); }
 #endif
 void DlAddUrl(const wchar_t *url) {
     if (!UrlOk(url)) { Msg(NULL, TR(L"Bu bir video bağlantısı değil.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı (https:// ile başlayan) kopyala."), MB_ICONINFORMATION); return; }
