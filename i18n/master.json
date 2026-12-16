@@ -4303,5 +4303,10 @@
   "id": "e34f34f",
   "tr": "Önceki proje tam olarak açılamadı (kullandığı dosyalardan bazıları silinmiş ya da taşınmış olabilir). Projenin eksiksiz bir kopyası şuraya kaydedildi:\\n%ls\\n\\nDosyalar yerine gelince bu kopyayı Proje > Proje aç... ile açabilirsin.",
   "at": "editor_project.h"
+ },
+ {
+  "id": "0813c02",
+  "tr": "Anahtar kareleri korumak için Proje menüsünden profesyonel video motorunu açın ve GIF dışında bir biçim seçin.",
+  "at": "editor.c:2500"
  }
 ]

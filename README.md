@@ -12,6 +12,14 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.2.10
+
+- Splitting a selected audio, overlay or text clip outside its time range or at the track limit leaves the underlying video intact.
+- The basic renderer now applies all ten effects from the effects browser. For animated properties, use the professional engine and a format other than GIF. A warning prevents exports that would silently omit the keyframes.
+- Exports appear under their final name only after successful encoding. A file that takes the same name during rendering is preserved.
+- YouTube playlist links work regardless of the order of the query parameters. Pasting multiple links selects the first HTTP or HTTPS link.
+- Invalid recording settings fall back to supported values. Update checks reject incomplete version information and preserve existing files with the same name.
+
 ## 6.2.9
 
 - Updating from 6.2.3 or older now moves the old `VideoDownloader.exe` to the Recycle Bin, as updates from newer versions already did. Before, the old file stayed next to the new one, so opening it again from the same folder or from a shortcut started the old version and downloaded the update once more.

@@ -1,6 +1,6 @@
-surum 6.2.9
-app 3439616 75d03d60f988f1588623bb15b6573ef4f795c0c244ccefa84729804be933d27d
+surum 6.2.10
+app 3446272 03042ef5ab3b45fbfa5e3b303ad82a8ab20e9b1c0791d398d94521922312a356
 paket 0
 tam 0 -
-not 6.2.3 ve önceki sürümlerden güncellenince eski VideoDownloader.exe artık Geri Dönüşüm Kutusu'na taşınıyor ve masaüstü kısayolun yeni sürümü açıyor; önceden eski dosya kalıyor ve yine eski sürüm açılıyordu. 6.2.8'in düzeltmeleri de içinde: editörde eksik dosyalı proje her açılışta uyarı vermiyor, kayıt sürerken kapatınca pencere donmuyor.
-not-en After updating from 6.2.3 or older, the old VideoDownloader.exe is now moved to the Recycle Bin and your desktop shortcut opens the new version; before, the old file stayed and the old version opened again. Also includes the 6.2.8 fixes: no editor warning on every start for a project with missing files, and no frozen window when closing during a recording.
+not Klip bölme ve efektli dışa aktarma düzeltildi. Yarım kalan dışa aktarmalar son dosya adıyla görünmez. Oynatma listesi bağlantıları, kayıt ayarları ve güncelleme dosyaları daha dikkatli denetlenir.
+not-en Fixes clip splitting and effect rendering. Incomplete exports no longer appear under the final file name. Improves playlist detection, recording settings and update file checks.

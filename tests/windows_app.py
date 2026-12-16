@@ -196,11 +196,31 @@ try:
     send('EDACTION NEW', 'EDITOR NEW video=0 undo=0 redo=0')
     send(f'EDADD {downloaded}\nEDKFV 1 0 bri 0.2 3\nEDACTION STATE',
          'EDITOR STATE video=1 undo=2 redo=0 lossless=0')
+    unsupported = work/'unsupported.mp4'
+    send(f'EDEXP 0 360 0 {unsupported}', 'EXPORT requires keyframe renderer')
+    assert not unsupported.exists()
     send('EDACTION UNDO', 'EDITOR UNDO video=1 undo=1 redo=1 lossless=1')
-    send('EDFX 0 1 50\nEDACTION STATE', 'EDITOR STATE video=1 undo=1 redo=1 lossless=0')
+    collision = work/'collision.mp4'
+    collision.write_bytes(b'file belonging to the user')
+    send(f'EDLOSS {collision}', 'EXPORT failed',90)
+    assert collision.read_bytes()==b'file belonging to the user' and not list(work.glob('vde-*'))
+    print('PASS existing file survives export collision')
+    send('EDFX 0 3 100\nEDACTION STATE', 'EDITOR STATE video=1 undo=1 redo=1 lossless=0')
     snap = work/'snapshot.mp4'
     send(f'EDEXP 0 360 0 {snap}\nEDCLEAR', 'dışa aktarma bitti',90)
     probe(snap,av,4.8)
+    # The input is a saturated test pattern. Examine actual decoded pixels
+    # so that skipping the black-and-white effect cannot pass a duration test.
+    def color_difference(path):
+        frame = sp.check_output([tools/'ffmpeg.exe','-v','error','-ss','1','-i',path,
+                                 '-frames:v','1','-vf','scale=64:36','-pix_fmt','rgb24',
+                                 '-f','rawvideo','pipe:1'], timeout=30)
+        assert len(frame)==64*36*3
+        return sum(abs(r-g) + abs(g-b) for r,g,b in zip(frame[::3],frame[1::3],frame[2::3]))/(64*36)
+    before, after = color_difference(downloaded), color_difference(snap)
+    assert before > 60 and after < 8, (before,after)
+    assert not list(work.glob('vde-*'))
+    print('PASS decoded effect and stage cleanup',before,after)
     print('PASS full timeline, stream-copy limits and export while switching projects')
 
     send('SEC 1\nAUDIO 0 0\nRECASK 1\nREC')

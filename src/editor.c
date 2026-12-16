@@ -479,6 +479,23 @@ static int BuildVChain(int i, int W, int H, double tOff, double tDur, char *o, i
     if (c->sharp > 0) { SEP(); CA("unsharp=5:5:%.2f", c->sharp / 50.0); }
     if (c->blur > 0) { SEP(); CA("gblur=sigma=%.2f", c->blur / 8.0); }
     if (c->vign > 0) { SEP(); CA("vignette=angle=%.3f", 0.2 + c->vign / 100.0 * 0.9); }
+    // Use the same effect definitions and parameter mapping as the MLT renderer.
+    for (int slot = 0; slot < 4; ++slot) {
+        int id = c->fx[slot];
+        if (id <= 0 || id >= NFX) continue;
+        const FxDef *fx = &FX[id];
+        SEP(); CA("%s=", fx->filt);
+        for (int q = 0; q < 2; ++q) {
+            const char *param = q ? fx->p2 : fx->p1;
+            if (!param) continue;
+            double value = (q ? fx->a2 : fx->a1) + (q ? fx->b2 : fx->b1) * c->fxa[slot];
+            CA("%s%s=", q ? ":" : "", param);
+            if (q ? fx->int2 : fx->int1) CA("%d", (int)floor(value + 0.5));
+            else CA("%.4f", value);
+        }
+        if (fx->fk) CA(":%s=%s", fx->fk, fx->fv);
+        if (fx->fk2) CA(":%s=%s", fx->fk2, fx->fv2);
+    }
     return n;
 }
 static const char *DenoiseAF(void) { return "highpass=f=80,afftdn=nf=-25"; }
@@ -933,23 +950,30 @@ static void OpenFiles(int kind) {   // 0 video/foto, 1 müzik, 2 katman
     else for (; *p; p += wcslen(p) + 1) { wchar_t full[MAX_PATH]; PathJoin(full, dir, p); fn(full); }
 }
 static void Split(void) {
-    if ((selType == 2 || selType == 4) && selIdx >= 0) {
+    // Never fall through to the video track when the selected clip cannot split.
+    if (selType == 2 || selType == 4) {
         int n = selType == 2 ? T.na : T.no, mx = selType == 2 ? MAXA : MAXO;
+        if (selIdx < 0 || selIdx >= n) return;
+        if (n >= mx) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
         double s = SpStart(selType, selIdx), loc = playhead - s;
-        if (loc > 0.1 && loc < SpDur(selType, selIdx) - 0.1 && n < mx) {
+        if (loc > 0.1 && loc < SpDur(selType, selIdx) - 0.1) {
             PushUndo();
             if (selType == 2) { AClip b = T.a[selIdx]; b.in += loc; b.start = playhead; T.a[selIdx].out = T.a[selIdx].in + loc; T.a[selIdx].fout = 0; b.fin = 0; T.a[T.na++] = b; }
             else { OClip b = T.o[selIdx]; b.in += loc; b.start = playhead; T.o[selIdx].out = T.o[selIdx].in + loc; T.o[selIdx].fout = 0; b.fin = 0; KfSplit(T.o[selIdx].kf, &T.o[selIdx].nkf, b.kf, &b.nkf, loc); T.o[T.no++] = b; }
-            Changed(); return;
+            Changed();
         }
+        return;
     }
-    if (selType == 3 && selIdx >= 0) {
+    if (selType == 3) {
+        if (selIdx < 0 || selIdx >= T.nt) return;
+        if (T.nt >= MAXT) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
         TClip *t = &T.t[selIdx]; double loc = playhead - t->start;
-        if (loc > 0.1 && loc < t->dur - 0.1 && T.nt < MAXT) {
+        if (loc > 0.1 && loc < t->dur - 0.1) {
             PushUndo(); t = &T.t[selIdx];
             TClip b = *t; b.start = playhead; b.dur = t->dur - loc; t->dur = loc;
-            T.t[T.nt++] = b; Changed(); return;
+            T.t[T.nt++] = b; Changed();
         }
+        return;
     }
     double loc; int i = ClipAt(playhead, &loc);
     if (i < 0 || loc < 0.1 || loc > VEff(i) - 0.1 || T.nv >= MAXV) { SetStatusText(TR(L"Bölmek için kırmızı çizgiyi bir klibin ortasına getir.")); return; }
@@ -2017,6 +2041,40 @@ static int HwEnc(void) {
     SaveSettingInt(L"EditorDonanim", v); SaveSettingInt(L"EditorDonanimSurum", 2);
     return v;
 }
+// Only the worker writes to the staging folder. The final name remains free
+// until a completed file is moved into place without replacing anything.
+static _Thread_local wchar_t E_renderFile[MAX_PATH];
+
+static BOOL ExportHasData(const wchar_t *path) {
+    WIN32_FILE_ATTRIBUTE_DATA fa;
+    return GetFileAttributesExW(path, GetFileExInfoStandard, &fa) &&
+           !(fa.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && (fa.nFileSizeLow || fa.nFileSizeHigh);
+}
+
+static BOOL BeginExportFile(const wchar_t *out, wchar_t *folder, wchar_t *file) {
+    const wchar_t *leaf = wcsrchr(out, L'\\');
+    const wchar_t *ext = leaf ? wcsrchr(leaf, L'.') : NULL;
+    if (!ext || !ext[1]) return FALSE;
+    int prefix = (int)(leaf - out + 1);
+    for (int i = 0; i < 100; ++i) {
+        int n = _snwprintf(folder, MAX_PATH, L"%.*lsvde-%08x-%02d", prefix, out,
+                           (unsigned)GetCurrentProcessId(), i);
+        if (n < 0 || n >= MAX_PATH) return FALSE;
+        n = _snwprintf(file, MAX_PATH, L"%ls\\render%ls", folder, ext);
+        if (n < 0 || n >= MAX_PATH) return FALSE;
+        if (CreateDirectoryW(folder, NULL)) return TRUE;
+        if (GetLastError() != ERROR_ALREADY_EXISTS) return FALSE;
+    }
+    return FALSE;
+}
+
+static DWORD FinishExportFile(const wchar_t *file, const wchar_t *out, DWORD error, BOOL cancelled) {
+    if (cancelled) error = 2;
+    if (!error && ExportHasData(file) && MoveFileExW(file, out, MOVEFILE_WRITE_THROUGH)) return 0;
+    DeleteFileW(file);
+    return error ? error : 1;
+}
+
 static DWORD WINAPI ExportThread(LPVOID p) {
     ExpCfg *c = (ExpCfg *)p;
     wchar_t tmp[MAX_PATH], script[MAX_PATH];
@@ -2187,12 +2245,12 @@ static DWORD WINAPI ExportThread(LPVOID p) {
         else { char a[32], b[32]; Fmt(o->in, a); Fmt(o->out, b); wsprintfW(part, L"-ss %S -to %S -i \"%s\" ", a, b, M[o->m].path); }
         ADDIN(part);
     }
-    if (tooLong) { free(cmd); free(c); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 3); return 0; }
+    if (tooLong) { free(cmd); free(c); return 3; }
     size_t baseLen = wcslen(cmd);
     int hw = (c->codec == 0 || c->codec == 1) && !c->audioOnly ? HwEnc() : 0;   // ekran kartıyla kodlama: 1 NVIDIA, 2 Intel, 3 AMD
     DWORD code = 1;
     for (int attempt = 0; attempt < 2; attempt++) {
-    if (attempt == 1) { if (!hw || E_expCancel) break; hw = 0; E_expPct = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 0, 0); }   // ekran kartı başaramadıysa işlemciyle tekrar
+    if (attempt == 1) { if (!hw || E_expCancel) break; DeleteFileW(E_renderFile); hw = 0; E_expPct = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 0, 0); }   // ekran kartı başaramadıysa işlemciyle tekrar
     cmd[baseLen] = 0;
     wchar_t tail[MAX_PATH * 2 + 600], venc[320];
     if (c->codec == 1) {
@@ -2207,14 +2265,14 @@ static DWORD WINAPI ExportThread(LPVOID p) {
         else wsprintfW(venc, L"-c:v libx264 -preset medium -crf %d", c->crf);
     }
     if (c->audioOnly)
-        wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[aout]\" -c:a libmp3lame -q:a 2 -progress pipe:1 -nostats \"%s\"", script, E_expOut);
+        wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[aout]\" -c:a libmp3lame -q:a 2 -progress pipe:1 -nostats \"%s\"", script, E_renderFile);
     else if (c->codec == 2)
-        wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[vout]\" -loop 0 -progress pipe:1 -nostats \"%s\"", script, E_expOut);
+        wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[vout]\" -loop 0 -progress pipe:1 -nostats \"%s\"", script, E_renderFile);
     else if (c->codec == 3)   // AV1: aynı kalitede H.264'ün yaklaşık üçte biri boyut
         wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[vout]\" -map \"[aout]\" -c:v libsvtav1 -preset 7 -crf %d -pix_fmt yuv420p10le -svtav1-params tune=0 "
-                        L"-c:a libopus -b:a 128k -movflags +faststart -progress pipe:1 -nostats \"%s\"", script, c->crf + 7, E_expOut);
+                        L"-c:a libopus -b:a 128k -movflags +faststart -progress pipe:1 -nostats \"%s\"", script, c->crf + 7, E_renderFile);
     else
-        wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[vout]\" -map \"[aout]\" %s -c:a aac -b:a 192k -movflags +faststart -progress pipe:1 -nostats \"%s\"", script, venc, E_expOut);
+        wsprintfW(tail, L"-/filter_complex \"%s\" -map \"[vout]\" -map \"[aout]\" %s -c:a aac -b:a 192k -movflags +faststart -progress pipe:1 -nostats \"%s\"", script, venc, E_renderFile);
     wcscat(cmd, tail);
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
     HANDLE rd, wrp; if (!CreatePipe(&rd, &wrp, &sa, 0)) break; SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
@@ -2225,7 +2283,7 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     BOOL ok = StartPiped(cmd, CREATE_NO_WINDOW, g_tools, &si, &pi);
     if (!ok) SacKontrol(GetLastError(), 0);
     CloseHandle(wrp); if (logf != INVALID_HANDLE_VALUE) CloseHandle(logf);
-    if (!ok) { CloseHandle(rd); free(cmd); free(c); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
+    if (!ok) { CloseHandle(rd); free(cmd); free(c); return 1; }
     TrackTask(&E_expProc, pi.hProcess, &E_expCancel, FALSE);
     char buf[4096], line[512]; int ln = 0; DWORD got;
     while (ReadFile(rd, buf, sizeof(buf), &got, NULL) && got > 0) {
@@ -2244,17 +2302,15 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     WaitForSingleObject(pi.hProcess, INFINITE);
     code = 1; GetExitCodeProcess(pi.hProcess, &code); SacKontrol(0, code);
     ReleaseTask(&E_expProc); CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
-    if (code == 0 && FileExists(E_expOut)) break;
+    if (code == 0 && ExportHasData(E_renderFile)) break;
+    code = 1;
     if (hw) E_hwFail = 1;   // bu kodlayıcı bu oturumda başarısız: bu oturumda doğrudan işlemci (eskiden kalıcı kapatılıyordu, dışa aktarma hep yavaş kalıyordu)
     }
     free(cmd); free(c);
-    if (E_expCancel) { DeleteFileW(E_expOut); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); }
-    else PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
-    return 0;
+    return code == 0 ? 0 : 1;
 exportError:
     free(g); free(ch); free(c);
-    PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1);
-    return 0;
+    return 1;
 }
 
 // ---------- dışa aktarma: MLT motoruyla (melt.exe) — önizlemede görülenin birebir aynısı ----------
@@ -2266,7 +2322,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
     DWORD code = 1;
     int hw = (c->codec == 0 || c->codec == 1) && !c->audioOnly ? HwEnc() : 0;
     for (int attempt = 0; attempt < 2; attempt++) {
-        if (attempt == 1) { if (!hw || E_expCancel) break; hw = 0; E_expPct = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 0, 0); }
+        if (attempt == 1) { if (!hw || E_expCancel) break; DeleteFileW(E_renderFile); hw = 0; E_expPct = 0; PostMessageW(g_hwnd, WM_ED_EXPORT, 0, 0); }
         wchar_t venc[300];
         if (c->audioOnly) lstrcpyW(venc, L"f=mp3 acodec=libmp3lame aq=2 vn=1 video_off=1");
         else if (c->codec == 3) wsprintfW(venc, L"f=mp4 vcodec=libsvtav1 preset=7 crf=%d pix_fmt=yuv420p10le acodec=libopus ab=128k movflags=+faststart", c->crf + 7);
@@ -2282,7 +2338,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         SYSTEM_INFO si0; GetSystemInfo(&si0); int thr = (int)si0.dwNumberOfProcessors; if (thr < 2) thr = 2; if (thr > 8) thr = 8;
         size_t cap = 4096; wchar_t *cmd = (wchar_t *)malloc(sizeof(wchar_t) * cap);
         if (!cmd) break;
-        _snwprintf(cmd, cap - 1, L"\"%s\\melt.exe\" -progress \"%s\" -consumer avformat:\"%s\" %s ar=48000 channels=2 rescale=hyper real_time=-%d threads=0", EngRoot(), proj, E_expOut, venc, thr);
+        _snwprintf(cmd, cap - 1, L"\"%s\\melt.exe\" -progress \"%s\" -consumer avformat:\"%s\" %s ar=48000 channels=2 rescale=hyper real_time=-%d threads=0", EngRoot(), proj, E_renderFile, venc, thr);
         cmd[cap - 1] = 0;
         SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
         HANDLE rd, wrp; if (!CreatePipe(&rd, &wrp, &sa, 0)) { free(cmd); break; } SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
@@ -2315,7 +2371,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         code = 1; GetExitCodeProcess(pi.hProcess, &code); SacKontrol(0, code);
         ReleaseTask(&E_expProc); CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
         // melt bazen hata olsa da 0 döner: dosya gerçekten oluştu mu?
-        WIN32_FILE_ATTRIBUTE_DATA fa; BOOL has = GetFileAttributesExW(E_expOut, GetFileExInfoStandard, &fa) && (fa.nFileSizeLow > 2048 || fa.nFileSizeHigh);
+        WIN32_FILE_ATTRIBUTE_DATA fa; BOOL has = GetFileAttributesExW(E_renderFile, GetFileExInfoStandard, &fa) && (fa.nFileSizeLow > 2048 || fa.nFileSizeHigh);
         if (code == 0 && has) break;
         code = code ? code : 1;
         if (hw) E_hwFail = 1;
@@ -2327,9 +2383,7 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         if (E_expCancel) break;
     }
     free(c);
-    if (E_expCancel) { DeleteFileW(E_expOut); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); }
-    else PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
-    return 0;
+    return code == 0 ? 0 : 1;
 }
 // ---------- kayıpsız hızlı dışa aktarma (LosslessCut gibi): yeniden kodlamadan, saniyeler içinde ----------
 // Yalnızca efektsiz kesme/birleştirme projelerinde: kliplerde hız, filtre, döndürme, geçiş, belir/kaybol yok; yazı, katman, müzik yok.
@@ -2353,7 +2407,7 @@ static DWORD WINAPI LosslessThread(LPVOID p) {
     (void)p;
     wchar_t tmp[MAX_PATH], list[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); PathJoin(list, tmp, L"videodownloader_kayipsiz.txt");
     HANDLE f = CreateFileW(list, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) { PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
+    if (f == INVALID_HANDLE_VALUE) { return 1; }
     const char *hd = "ffconcat version 1.0\n"; BOOL ok = WriteBytes(f, hd, (DWORD)strlen(hd));
     for (int i = 0; ok && i < T.nv; i++) {
         char *u = ToUtf8(M[T.v[i].m].path), line[MAX_PATH * 4 + 120], q[MAX_PATH * 4]; int k = 0;
@@ -2363,12 +2417,12 @@ static DWORD WINAPI LosslessThread(LPVOID p) {
         int n = snprintf(line, sizeof(line), "file '%s'\ninpoint %.3f\noutpoint %.3f\n", q, T.v[i].in, T.v[i].out);
         ok = n > 0 && n < (int)sizeof(line) && WriteBytes(f, line, (DWORD)n); free(u);
     }
-    if (!CloseHandle(f) || !ok) { DeleteFileW(list); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1); return 0; }
-    const wchar_t *extension = wcsrchr(E_expOut, L'.');
+    if (!CloseHandle(f) || !ok) { DeleteFileW(list); return 1; }
+    const wchar_t *extension = wcsrchr(E_renderFile, L'.');
     BOOL mp4 = extension && (!lstrcmpiW(extension, L".mp4") || !lstrcmpiW(extension, L".mov"));
     static wchar_t cmd[MAX_PATH * 3 + 256];
     wsprintfW(cmd, L"\"%s\\ffmpeg.exe\" -v error -y -f concat -safe 0 -i \"%s\" -map 0:v:0 -map 0:a? -c copy -avoid_negative_ts make_zero %s\"%s\"",
-              g_tools, list, mp4 ? L"-movflags +faststart " : L"", E_expOut);
+              g_tools, list, mp4 ? L"-movflags +faststart " : L"", E_renderFile);
     PostMessageW(g_hwnd, WM_ED_EXPORT, 0, 50);
     DWORD code = 1;
     STARTUPINFOW si = {sizeof(si)};
@@ -2379,12 +2433,9 @@ static DWORD WINAPI LosslessThread(LPVOID p) {
         if (WaitForSingleObject(pi.hProcess, 600000) == WAIT_OBJECT_0) GetExitCodeProcess(pi.hProcess, &code);
         else { TerminateProcess(pi.hProcess, 1); WaitForSingleObject(pi.hProcess, 5000); }
         ReleaseTask(&E_expProc); CloseHandle(pi.hProcess);
-        if (E_expCancel) DeleteFileW(E_expOut);
     } else if (!E_expCancel) SacKontrol(GetLastError(), 0);
     DeleteFileW(list);
-    if (E_expCancel) { PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); return 0; }
-    PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
-    return 0;
+    return code == 0 ? 0 : 1;
 }
 // proje kare hızı: kliplerin en yükseği (60 FPS oyun kaydı, 25 FPS bir videoyla birleşince 25'e düşmesin), en fazla 60
 static double ProjFps(void) {
@@ -2396,11 +2447,18 @@ typedef struct { TL timeline; LPTHREAD_START_ROUTINE routine; ExpCfg *cfg; } Exp
 
 static DWORD WINAPI RenderSnapshot(LPVOID arg) {
     ExportJob *job = (ExportJob *)arg;
-    E_render = &job->timeline;
-    DWORD result = job->routine(job->cfg);  // the selected encoder owns cfg
-    E_render = NULL;
+    wchar_t folder[MAX_PATH];
+    DWORD result = 1;
+    if (BeginExportFile(E_expOut, folder, E_renderFile)) {
+        E_render = &job->timeline;
+        result = job->routine(job->cfg);  // the selected encoder owns cfg
+        E_render = NULL;
+        result = FinishExportFile(E_renderFile, E_expOut, result, E_expCancel);
+        RemoveDirectoryW(folder);
+    } else free(job->cfg);
     free(job);
-    return result;
+    PostMessageW(g_hwnd, WM_ED_EXPORT, result ? 2 : 1, result);
+    return 0;
 }
 
 static void StartExportWorker(LPTHREAD_START_ROUTINE routine, ExpCfg *cfg) {
@@ -2418,6 +2476,46 @@ static void StartExportWorker(LPTHREAD_START_ROUTINE routine, ExpCfg *cfg) {
         free(cfg);
         PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1);
     }
+}
+
+// The basic renderer has no animation curves. Audio-only and GIF exports
+// need just the keyframes belonging to the streams they actually export.
+static BOOL NeedsKeyframeRenderer(int codec, BOOL audioOnly) {
+    for (int i = 0; i < T.nv; i++) for (int k = 0; k < T.v[i].nkf; k++) {
+        BOOL audio = T.v[i].kf[k].key == K_VOL;
+        if (audio ? codec != 2 : !audioOnly) return TRUE;
+    }
+    for (int i = 0; i < T.no; i++) for (int k = 0; k < T.o[i].nkf; k++) {
+        BOOL audio = T.o[i].kf[k].key == K_OVOL;
+        if (audio ? codec != 2 : !audioOnly) return TRUE;
+    }
+    return FALSE;
+}
+
+static BOOL CanRenderProject(int codec, BOOL audioOnly) {
+    if ((E_eng && codec != 2) || !NeedsKeyframeRenderer(codec, audioOnly)) return TRUE;
+#ifdef VD_TEST
+    TestLog("EXPORT requires keyframe renderer");
+#else
+    Msg(NULL, TR(L"Anahtar kareleri korumak için Proje menüsünden profesyonel video motorunu açın ve GIF dışında bir biçim seçin."), MB_ICONWARNING);
+#endif
+    return FALSE;
+}
+
+static void StartConfiguredExport(ExpCfg *cfg) {
+    if (E_eng && cfg->codec != 2) {
+        wchar_t tmp[MAX_PATH], proj[MAX_PATH];
+        GetTempPathW(MAX_PATH, tmp); PathJoin(proj, tmp, L"VideoDownloader_disa_aktarma.mlt");
+        MW_short = cfg->W < cfg->H ? cfg->W : cfg->H;
+        BOOL ok = WriteMltFull(proj);
+        MW_short = 1080;
+        if (!ok) {
+            free(cfg);
+            PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 1);
+            return;
+        }
+        StartExportWorker(MeltExportThread, cfg);
+    } else StartExportWorker(ExportThread, cfg);
 }
 
 static BOOL SelectExportPath(const wchar_t *name, const wchar_t *ext) {
@@ -2493,6 +2591,7 @@ static void Export(void) {
     }
     BOOL audioOnly = (c == 5);
     int codec = (c == 6 || c == 7) ? 1 : c == 8 ? 2 : (c >= 13 && c <= 15) ? 3 : 0;
+    if (!CanRenderProject(codec, audioOnly)) return;
     int ss = c == 2 || c == 6 || c == 14 ? 1080 : c == 3 ? 720 : c == 4 || c == 7 || c == 15 ? 2160 : c == 8 ? 480 : srcShort;
     ProjWH(ss, &W, &H);
     int ifps = (int)(fps + 0.5); if (ifps < 10) ifps = 30; if (ifps > 60) ifps = 60;
@@ -2511,12 +2610,7 @@ static void Export(void) {
     E_exporting = 1; E_expPct = 0; E_expCancel = FALSE;
     SetWindowTextW(E_b[13], TR(L"  İptal  (%0)")); InvalidateRect(E_b[13], NULL, FALSE);
     SetStatusText(TR(L"Dışa aktarılıyor..."));
-    if (E_eng && codec != 2) {   // motorla: önizlemenin birebir aynısı
-        wchar_t tmp[MAX_PATH], proj[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); PathJoin(proj, tmp, L"VideoDownloader_disa_aktarma.mlt");
-        MW_short = W < H ? W : H; BOOL okw = WriteMltFull(proj); MW_short = 1080;
-        if (okw) { StartExportWorker(MeltExportThread, cfg); return; }
-    }
-    StartExportWorker(ExportThread, cfg);
+    StartConfiguredExport(cfg);
 }
 void EdOnExport(WPARAM w, LPARAM l) {
     if (w == 0) {
@@ -2543,6 +2637,10 @@ void EdOnExport(WPARAM w, LPARAM l) {
             }
         }
     } else {
+#ifdef VD_TEST
+        TestLog(l == 2 ? "EXPORT cancelled" : "EXPORT failed");
+        return;
+#endif
         SetStatusText(l == 2 ? TR(L"Dışa aktarma iptal edildi.") : TR(L"Dışa aktarma başarısız oldu."));
         if (l == 3) Msg(NULL, TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene."), MB_ICONWARNING);
         else if (l != 2) {
@@ -2709,7 +2807,7 @@ void EdTestAction(const char *action) {
 void EdTestLossless(const wchar_t *outPath) {
     char b[64]; snprintf(b, 64, "LosslessOK=%d nv=%d", LosslessOK(), T.nv); TestLog(b);
     if (!LosslessOK() || E_exporting) return;
-    lstrcpynW(E_expOut, outPath, MAX_PATH); E_exporting = 1;
+    lstrcpynW(E_expOut, outPath, MAX_PATH); E_exporting = 1; E_expCancel = FALSE;
     StartExportWorker(LosslessThread, NULL);
 }
 void EdTestClear(void) { NewProject(); }
@@ -2720,7 +2818,7 @@ void EdTestOvlKey(const wchar_t *path) {
 void EdTestKf(int i, int z1, int x1, int y1, int z2, int x2, int y2) { if (i >= 0 && i < T.nv) { VClip *c = &T.v[i]; c->kb = 3; c->zoom = z1; c->panx = x1; c->pany = y1; c->zoom2 = z2; c->panx2 = x2; c->pany2 = y2; c->ease = 1; Changed(); } }
 void EdTestTrim(int i, double in, double out) { if (i >= 0 && i < T.nv) { T.v[i].in = in; T.v[i].out = out; Changed(); Relayout(); } }
 void EdTestExport(int codec, int shortSide, int audioOnly, const wchar_t *outPath) {
-    if (!T.nv || E_exporting) return;
+    if (!T.nv || E_exporting || !CanRenderProject(codec, audioOnly)) return;
     int W, H; ProjWH(shortSide, &W, &H);
     lstrcpynW(E_expOut, outPath, MAX_PATH);
     ExpCfg *cfg = (ExpCfg *)malloc(sizeof(ExpCfg));
@@ -2728,12 +2826,7 @@ void EdTestExport(int codec, int shortSide, int audioOnly, const wchar_t *outPat
     double fps = ProjFps(); int ifps = (int)(fps + 0.5); if (ifps < 10) ifps = 30; if (ifps > 60) ifps = 60;
     cfg->W = W; cfg->H = H; cfg->fps = ifps; cfg->audioOnly = audioOnly; cfg->codec = codec; cfg->crf = 23;
     E_exporting = 1; E_expPct = 0; E_expCancel = FALSE;
-    if (E_eng && codec != 2) {
-        wchar_t tmp[MAX_PATH], proj[MAX_PATH]; GetTempPathW(MAX_PATH, tmp); PathJoin(proj, tmp, L"VideoDownloader_disa_aktarma.mlt");
-        MW_short = W < H ? W : H; WriteMltFull(proj); MW_short = 1080;
-        StartExportWorker(MeltExportThread, cfg); return;
-    }
-    StartExportWorker(ExportThread, cfg);
+    StartConfiguredExport(cfg);
 }
 // test: motoru zorla aç (ENG komutu) ve önizleme konumundaki kareyi bildir
 void EdTestEngine(int on) { SaveSettingInt(L"EditorMotor", on); if (on) EdEngineReady(); }

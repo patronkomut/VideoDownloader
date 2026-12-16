@@ -5,11 +5,12 @@ import tempfile
 
 src = (Path(__file__).resolve().parents[1] / "src/guncelle.c").read_text(encoding="utf8")
 def function(name):
-    a = src.index(("int " if name == "UpdConsent" else "BOOL ") + name + "(")
+    a = src.index(("int " if name in {"UpdConsent", "VerNum"} else "BOOL ") + name + "(")
     return src[a:src.index("\n}", a)+2]
 
 code = r"""
 #include <wchar.h>
+#include <string.h>
 #include <assert.h>
 typedef int BOOL, DWORD;
 #define TRUE 1
@@ -41,9 +42,21 @@ static wchar_t U_newVer[]=L"6.2.4", digest[65];
 #define Sha256File(...) readable
 #define MultiByteToWideChar(a,b,c,d,out,e) (wmemset(out,L'a',64),out[64]=0,65)
 """
-code += "\n".join(function(n) for n in ["UpdCanPrompt","UpdCountsForDay","UpdConsent","PendingIntact","UpdateBlocked"])
+code += "\n".join(function(n) for n in ["VerNum","ParseAppEntry","UpdCanPrompt","UpdCountsForDay","UpdConsent","PendingIntact","UpdateBlocked"])
 code += r"""
 int main(void) {
+    assert(VerNum(L"6.2.10")==60210 && VerNum(L"6.2.9")<VerNum(L"6.2.10"));
+    assert(VerNum(L"")<0 && VerNum(L"6.2")<0 && VerNum(L"6..1")<0);
+    assert(VerNum(L"6.2.100")<0 && VerNum(L"6.2.10x")<0 && VerNum(L"6.-2.1")<0);
+    char sha[65], entry[128]="3439616 ";
+    long long bytes=0;
+    memset(entry+8,'a',64);
+    assert(ParseAppEntry(entry,&bytes,sha) && bytes==3439616 && strlen(sha)==64);
+    entry[72]='a'; assert(!ParseAppEntry(entry,&bytes,sha));
+    entry[72]=0; entry[8]='z'; assert(!ParseAppEntry(entry,&bytes,sha));
+    entry[8]='b'; entry[71]=0; assert(!ParseAppEntry(entry,&bytes,sha));
+    assert(!ParseAppEntry("999999999999999999999999 sha",&bytes,sha));
+    assert(!ParseAppEntry("0 -",&bytes,sha));
     hidden=1; answer=IDYES;
     assert(UpdConsent(0)==UPD_DEFER && !prompted);
     hidden=0; busy=1;

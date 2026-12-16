@@ -25,7 +25,33 @@ static long long U_progDone = -1, U_progTotal = 0;   // ilk açılışta araç p
 
 static const char U_MAGIC[8] = { 'Y', 'T', 'H', 'Z', 'P', 'A', 'Y', 'L' };
 
-static int VerNum(const wchar_t *v) { int a = 0, b = 0, c = 0; swscanf(v, L"%d.%d.%d", &a, &b, &c); return a * 10000 + b * 100 + c; }
+// Match the three one- or two-digit components used by the release tools.
+static int VerNum(const wchar_t *v) {
+    int version = 0;
+    for (int i = 0; i < 3; i++) {
+        if (*v < L'0' || *v > L'9') return -1;
+        int value = *v++ - L'0';
+        if (*v >= L'0' && *v <= L'9') value = value * 10 + (*v++ - L'0');
+        version = version * 100 + value;
+        if (i < 2 && *v++ != L'.') return -1;
+    }
+    return *v ? -1 : version;
+}
+
+static BOOL ParseAppEntry(const char *line, long long *size, char *sha) {
+    const char *p = line;
+    long long bytes = 0;
+    while (*p >= '0' && *p <= '9') {
+        bytes = bytes * 10 + (*p++ - '0');
+        if (bytes >= (32LL << 20)) return FALSE;
+    }
+    if (!bytes || *p++ != ' ' || strlen(p) != 64 ||
+        strspn(p, "0123456789abcdefABCDEF") != 64) return FALSE;
+    *size = bytes;
+    memcpy(sha, p, 65);
+    return TRUE;
+}
+
 BOOL UpdAvailable(void) { return U_base[0] != 0; }
 
 #ifdef VD_TEST
@@ -139,19 +165,32 @@ static DWORD WINAPI UpdThread(LPVOID a) {
     U_err[0] = 0; U_newVer[0] = 0; U_note[0] = 0; U_ready[0] = 0;
     int result = 0;   // 0 güncel, 1 hazır, 2 hata, 3 reddedildi, 4 ertelendi
     wchar_t tmp[MAX_PATH], man[MAX_PATH], self[MAX_PATH], dir[MAX_PATH];
-    GetTempPathW(MAX_PATH, tmp); PathJoin(man, tmp, L"vd_surum.txt");
-    GetModuleFileNameW(NULL, self, MAX_PATH); lstrcpynW(dir, self, MAX_PATH); { wchar_t *b = wcsrchr(dir, L'\\'); if (b) *b = 0; }
-    if (!UFetch(L"surum.txt", man, 64 * 1024)) { lstrcpyW(U_err, TR(L"Güncelleme bilgisine ulaşılamadı (internet bağlantısını kontrol et).")); result = 2; goto done; }
+    DWORD nTmp = GetTempPathW(MAX_PATH, tmp);
+    if (!nTmp || nTmp >= MAX_PATH || !GetTempFileNameW(tmp, L"vdu", 0, man)) {
+        result = 2; goto done;
+    }
+    DWORD selfLength = GetModuleFileNameW(NULL, self, MAX_PATH);
+    if (!selfLength || selfLength >= MAX_PATH) { DeleteFileW(man); result = 2; goto done; }
+    lstrcpynW(dir, self, MAX_PATH);
+    wchar_t *leaf = wcsrchr(dir, L'\\');
+    if (!leaf) { DeleteFileW(man); result = 2; goto done; }
+    leaf[1] = 0;
+    if (!UFetch(L"surum.txt", man, 64 * 1024)) { DeleteFileW(man); lstrcpyW(U_err, TR(L"Güncelleme bilgisine ulaşılamadı (internet bağlantısını kontrol et).")); result = 2; goto done; }
     {
         char *txt = ReadTextFile(man, 64 * 1024);
         DeleteFileW(man);
         if (!txt) { result = 2; goto done; }
         char ver[32] = "", appSha[80] = "", note[600] = "", noteL[600] = "", noteEn[600] = ""; long long appSize = 0;
+        BOOL invalid = FALSE;
         for (char *q = txt; *q; ) {
             char *e = strchr(q, '\n'); if (e) *e = 0;
             size_t n = strlen(q); if (n && q[n - 1] == '\r') q[n - 1] = 0;
-            if (!strncmp(q, "surum ", 6)) lstrcpynA(ver, q + 6, 32);
-            else if (!strncmp(q, "app ", 4)) sscanf(q + 4, "%lld %64s", &appSize, appSha);
+            if (!strncmp(q, "surum ", 6)) {
+                if (ver[0] || !q[6] || strlen(q + 6) >= sizeof ver) invalid = TRUE;
+                else lstrcpynA(ver, q + 6, 32);
+            } else if (!strncmp(q, "app ", 4)) {
+                if (appSize || !ParseAppEntry(q + 4, &appSize, appSha)) invalid = TRUE;
+            }
             else if (!strncmp(q, "not ", 4)) lstrcpynA(note, q + 4, 600);
             else if (!strncmp(q, "not-", 4)) {   // "not-de ..." gibi dile özel açıklama; yoksa Türkçe dışındaki dillerde "not-en"
                 const char *sp = strchr(q + 4, ' ');
@@ -167,21 +206,19 @@ static DWORD WINAPI UpdThread(LPVOID a) {
         free(txt);
         if (noteL[0]) lstrcpynA(note, noteL, 600);
         else if (!LangIsTr() && noteEn[0]) lstrcpynA(note, noteEn, 600);
-        MultiByteToWideChar(CP_UTF8, 0, ver, -1, U_newVer, 32);
-        MultiByteToWideChar(CP_UTF8, 0, note, -1, U_note, 400);
-        U_note[399] = 0;   // 400 karakterden uzun not dönüştürülemez: sonu kesilsin, sonlandırıcısız kalmasın
-        for (wchar_t *c = U_newVer; *c; c++) if (!((*c >= L'0' && *c <= L'9') || *c == L'.')) { *c = 0; break; }
-        if (!U_newVer[0] || VerNum(U_newVer) <= VerNum(APP_VERSION)) { result = 0; goto done; }
-        if (appSize <= 0 || appSize >= (32LL << 20) || strlen(appSha) != 64 ||
-            strspn(appSha, "0123456789abcdefABCDEF") != 64) { result = 2; goto done; }
+        if (invalid || !appSize || !MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, ver, -1, U_newVer, 32) ||
+            VerNum(U_newVer) < 0) { result = 2; goto done; }
+        wchar_t fullNote[600];
+        if (MultiByteToWideChar(CP_UTF8, 0, note, -1, fullNote, 600)) lstrcpynW(U_note, fullNote, 400);
+        if (VerNum(U_newVer) <= VerNum(APP_VERSION)) { result = 0; goto done; }
         LRESULT decision = SendMessageW(g_hwnd, WM_UPD_CONSENT, manual, 0);
         if (decision != UPD_YES) {
             result = decision == UPD_DEFER ? 4 : 3; goto done;
         }
-        wchar_t nm[64], dst[MAX_PATH], part[MAX_PATH + 16];
-        _snwprintf(nm, 63, L"VideoDownloader %ls.exe", U_newVer); nm[63] = 0;
-        if (wcslen(dir) + wcslen(nm) + 14 >= MAX_PATH) { result = 2; goto done; }
-        PathJoin(dst, dir, nm); wsprintfW(part, L"%s.indiriliyor", dst);
+        wchar_t nm[64], dst[MAX_PATH], part[MAX_PATH];
+        if (!GetTempFileNameW(dir, L"vdu", 0, part)) {
+            lstrcpyW(U_err, TR(L"Yeni sürüm diske yazılamadı.")); result = 2; goto done;
+        }
         char sh[65];
         if (!UFetch(L"app.exe", part, appSize) || FSize64(part) != appSize ||
             !Sha256File(part, sh) || _stricmp(sh, appSha) || !LooksLikeExe(part)) {
@@ -189,7 +226,18 @@ static DWORD WINAPI UpdThread(LPVOID a) {
             lstrcpyW(U_err, TR(L"Yeni sürüm indirilemedi ya da dosya bozuk geldi. Sonra tekrar denenecek."));
             result = 2; goto done;
         }
-        if (!MoveFileExW(part, dst, MOVEFILE_REPLACE_EXISTING)) { DeleteFileW(part); lstrcpyW(U_err, TR(L"Yeni sürüm diske yazılamadı.")); result = 2; goto done; }
+        // A user may already have a file with this name. Never replace it.
+        BOOL moved = FALSE;
+        for (int i = 1; i <= 999; ++i) {
+            if (i == 1) wsprintfW(nm, L"VideoDownloader %s.exe", U_newVer);
+            else wsprintfW(nm, L"VideoDownloader %s (%d).exe", U_newVer, i);
+            if (wcslen(dir) + wcslen(nm) + 2 > MAX_PATH) break;
+            PathJoin(dst, dir, nm);
+            if (MoveFileExW(part, dst, MOVEFILE_WRITE_THROUGH)) { moved = TRUE; break; }
+            DWORD error = GetLastError();
+            if (error != ERROR_FILE_EXISTS && error != ERROR_ALREADY_EXISTS) break;
+        }
+        if (!moved) { DeleteFileW(part); lstrcpyW(U_err, TR(L"Yeni sürüm diske yazılamadı.")); result = 2; goto done; }
         lstrcpynW(U_ready, dst, MAX_PATH);
         wchar_t digest[65];
         MultiByteToWideChar(CP_UTF8, 0, sh, -1, digest, 65);

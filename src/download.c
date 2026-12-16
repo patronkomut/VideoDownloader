@@ -18,7 +18,65 @@ static void UseAppSession(void) {
 }
 static int D_nact = 0, D_nextId = 1;
 static BOOL D_loginAsk = FALSE;
-static BOOL IsYouTube(const wchar_t *u) { return wcsstr(u, L"youtube.com/") || wcsstr(u, L"youtu.be/") || wcsstr(u, L"music.youtube.com"); }
+// Match the host, not a substring of a path or a nested URL.
+static BOOL IsYouTube(const wchar_t *url) {
+    const wchar_t *h = wcsstr(url, L"://");
+    if (!h) return FALSE;
+    h += 3;
+    size_t n = wcscspn(h, L"/?#");
+    for (size_t i = 0; i < n; ++i) if (h[i] == L'@') {
+        h += i + 1; n -= i + 1; break;
+    }
+    size_t port = wcscspn(h, L":");
+    if (port < n) n = port;
+    if (n && h[n-1] == L'.') n--;
+    static const wchar_t *domains[] = { L"youtube.com", L"youtu.be", L"youtube-nocookie.com" };
+    for (int i = 0; i < 3; i++) {
+        size_t len = wcslen(domains[i]);
+        if (n >= len && (n == len || h[n-len-1] == L'.') &&
+            !_wcsnicmp(h+n-len, domains[i], len)) return TRUE;
+    }
+    return FALSE;
+}
+
+static BOOL HasPlaylistId(const wchar_t *url) {
+    const wchar_t *p = wcspbrk(url, L"?#");
+    while (p && *p != L'#') {
+        ++p;
+        size_t n = wcscspn(p, L"&#");
+        if (n > 5 && !wcsncmp(p, L"list=", 5)) return TRUE;
+        p += n;
+        if (!*p) break;
+    }
+    return FALSE;
+}
+
+static BOOL IsPlaylistPage(const wchar_t *url) {
+    const wchar_t *h = wcsstr(url, L"://");
+    const wchar_t *p = h ? wcspbrk(h+3, L"/?#") : NULL;
+    return p && !wcsncmp(p, L"/playlist", 9) &&
+           (p[9] == L'?' || (p[9] == L'/' && p[10] == L'?'));
+}
+
+static BOOL ClipboardUrl(const wchar_t *text, wchar_t *out, size_t cap) {
+    const wchar_t *s = text + wcsspn(text, L" \t\r\n\"<");
+    const wchar_t *start = s;
+    for (; *s; ++s) {
+        if (!_wcsnicmp(s, L"https://", 8) || !_wcsnicmp(s, L"http://", 7)) break;
+    }
+    BOOL bare = !*s;
+    if (bare) {
+        s = start;
+        if (_wcsnicmp(s, L"www.", 4) && _wcsnicmp(s, L"youtu.be/", 9) && _wcsnicmp(s, L"m.", 2)) return FALSE;
+    }
+    size_t n = wcscspn(s, L" \t\r\n\"<>");
+    size_t prefix = bare ? 8 : 0;
+    if (prefix + n >= cap || prefix + n > 2000) return FALSE;
+    if (bare) wmemcpy(out, L"https://", 8);
+    wmemcpy(out + prefix, s, n);
+    out[prefix+n] = 0;
+    return TRUE;
+}
 
 static const wchar_t *QNAMES[9] = { L"En iyi", L"4K (2160p)", L"2K (1440p)", L"1080p", L"720p", L"480p", L"360p", L"240p", L"144p" };
 static const int QH[9] = { 0, 2160, 1440, 1080, 720, 480, 360, 240, 144 };
@@ -52,6 +110,8 @@ static void UpdateLabels(void) {
 void DlInit(void) {
     D_scopeV = GetSettingInt(L"Kapsam", 0); D_fmtV = GetSettingInt(L"Bicim", 0);
     D_qV = GetSettingInt(L"Kalite", 3); D_subV = GetSettingInt(L"Altyazi", 0);
+    if (D_scopeV != 1) D_scopeV = 0;
+    if (D_fmtV != 1) D_fmtV = 0;
     if (D_qV < 0 || D_qV > 8) D_qV = 3;
     if (D_subV < 0 || D_subV > 3) D_subV = 0;
     D_shrink = GetSettingInt(L"IndirKucult2", 0);   // 5.9.7: varsayılan kapalı (siteden gelen video zaten sıkıştırılmış; yeniden sıkıştırmak görüntüyü bozar)
@@ -503,7 +563,7 @@ void DlAddUrl(const wchar_t *url) {
     if (!UrlOk(url)) { Msg(NULL, TR(L"Bu bir video bağlantısı değil.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı (https:// ile başlayan) kopyala."), MB_ICONINFORMATION); return; }
     if (g_njobs >= 64) { Msg(NULL, TR(L"Kuyrukta çok fazla indirme var. Biraz bekle."), MB_ICONINFORMATION); return; }
     BOOL yt = IsYouTube(url);   // liste denetimi yalnızca YouTube bağlantılarında; diğer sitelerde kararı indirici verir
-    BOOL hasList = !yt || wcsstr(url, L"list=") != NULL, pureList = yt && wcsstr(url, L"playlist?list=") != NULL;
+    BOOL hasList = !yt || HasPlaylistId(url), pureList = yt && IsPlaylistPage(url);
     if (D_scopeV == 1 && !hasList) {
         Msg(NULL, TR(L"Bu bağlantı bir oynatma listesi değil.\n\nTek video indirmek için \"Tür\" menüsünden \"Tek video\"yu seç."), MB_ICONINFORMATION);
         return;
@@ -525,24 +585,24 @@ void DlAddUrl(const wchar_t *url) {
 }
 void DlPasteAndGo(void) {
     if (!g_ready) { Msg(NULL, TR(L"Program hâlâ hazırlanıyor, birkaç saniye bekle."), MB_ICONINFORMATION); return; }
-    wchar_t url[2048] = L"";
+    wchar_t fixed[2048];
+    BOOL found = FALSE;
     if (OpenClipboard(g_hwnd)) {
         HANDLE h = GetClipboardData(CF_UNICODETEXT);
-        if (h) { wchar_t *t = (wchar_t *)GlobalLock(h); if (t) { lstrcpynW(url, t, 2048); GlobalUnlock(h); } }
+        if (h) {
+            const wchar_t *t = (const wchar_t *)GlobalLock(h);
+            if (t) {
+                if (wmemchr(t, 0, GlobalSize(h) / sizeof(*t))) found = ClipboardUrl(t, fixed, 2048);
+                GlobalUnlock(h);
+            }
+        }
         CloseClipboard();
     }
-    wchar_t *s = url; while (*s && wcschr(L" \t\r\n\"<", *s)) s++;
-    size_t n = wcslen(s); while (n && wcschr(L" \t\r\n\">", s[n - 1])) s[--n] = 0;
-    // panodaki metnin içinde bir bağlantı varsa onu al (ör. "şuna bak: https://...")
-    { wchar_t *h = wcsstr(s, L"https://"); if (!h) h = wcsstr(s, L"http://"); if (h) s = h; }
-    wchar_t fixed[2048];
-    if (!wcsncmp(s, L"www.", 4) || !wcsncmp(s, L"youtu.be/", 9) || !wcsncmp(s, L"m.", 2)) { wsprintfW(fixed, L"https://%.2000s", s); s = fixed; }
-    if (wcsncmp(s, L"http://", 7) && wcsncmp(s, L"https://", 8)) {
+    if (!found) {
         Msg(NULL, TR(L"Panoda bir video bağlantısı yok.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı kopyala (Ctrl+C), sonra \"Bağlantıyı Yapıştır\"a bas."), MB_ICONINFORMATION);
         return;
     }
-    for (wchar_t *c = s; *c; c++) if (*c == L'"' || *c == L' ' || *c == L'\r' || *c == L'\n' || *c == L'\t' || *c == L'>') { *c = 0; break; }
-    DlAddUrl(s);
+    DlAddUrl(fixed);
 }
 void DlPause(int i) {
     if (i < 0 || i >= g_njobs) return;

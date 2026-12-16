@@ -7,3 +7,4 @@ eab0713	yt-dlp is up to date.
 17b38c5	The project could not be fully loaded. The original is protected. Save under a new name. Restore the missing files and reopen the project to recover the clips. Edits are saved in a separate Recovery-*.vdproje file in the following folder.\n%ls
 c31181c	Recording paused. Press F9 to save or F10 to resume.
 e34f34f	The previous project could not be opened completely (some of the files it uses may have been deleted or moved). A complete copy of the project was saved here:\n%ls\n\nWhen the files are back, you can open this copy with Project > Open project...
+0813c02	To preserve keyframes, enable the professional video engine in the Project menu and select a format other than GIF.

@@ -94,10 +94,26 @@ static DWORD WINAPI LogThread(LPVOID p) {
 }
 
 // ---------- ayarlar ----------
+static int RecordingFps(int fps) {
+    return fps == 15 || fps == 24 || fps == 30 || fps == 60 || fps == 120 ? fps : 30;
+}
+
+// Treat the cached capture mode as one unit. A partial or invalid cache
+// must not index the encoder tables or change the codec used for a segment.
+static void LoadCaptureMethod(void) {
+    if (R_method >= 0 || GetSettingInt(L"KayitYontemSurum", 0) != 6) return;
+    int method = GetSettingInt(L"KayitYontem", -1);
+    int cap = GetSettingInt(L"KayitYakalama", 0);
+    int codec = GetSettingInt(L"KayitKodek", 0);
+    if (method < 0 || method > 4 || cap < 0 || cap > 1 || codec < 0 || codec > 2) return;
+    if (method == 2 && codec == 2) return;
+    R_cap = cap; R_codec = codec; R_method = method;
+}
+
 static void RecLoad(void) {
-    R_fps = GetSettingInt(L"KayitFPS", 30); R_q = GetSettingInt(L"KayitKalite", 1); if (R_q < 0 || R_q > 3) R_q = 1;
+    R_fps = RecordingFps(GetSettingInt(L"KayitFPS", 30)); R_q = GetSettingInt(L"KayitKalite", 1); if (R_q < 0 || R_q > 3) R_q = 1;
     R_cursor = GetSettingInt(L"KayitImlec", 1); R_sys = GetSettingInt(L"KayitSistemSesi", 1);
-    R_bicim = GetSettingInt(L"KayitBicim", 0);
+    R_bicim = GetSettingInt(L"KayitBicim", 0) == 1;
     R_after = GetSettingInt(L"KayitSonraKucult", 1);
     R_mic = GetSettingInt(L"KayitMikrofon", 0); R_ask = GetSettingInt(L"KayitSor", 0); R_min = GetSettingInt(L"KayitKucult", 1);
     GetPrivateProfileStringW(L"Ayarlar", L"KayitMikId", L"", R_micId, 256, g_ini);
@@ -716,7 +732,7 @@ static void PanelUpdate(void) {
 
 // ---------- anlık tekrar ----------
 static void EnsureMethod(void) {
-    if (R_method < 0 && GetSettingInt(L"KayitYontemSurum", 0) == 6) { R_method = GetSettingInt(L"KayitYontem", -1); R_cap = GetSettingInt(L"KayitYakalama", 0); R_codec = GetSettingInt(L"KayitKodek", 0); }
+    LoadCaptureMethod();
     if (R_method < 0 || R_method > 4) {
         SetStatusText(TR(L"Bu bilgisayar için en akıcı kayıt yöntemi seçiliyor (yalnızca ilk kayıtta, birkaç saniye)..."));
         HANDLE t = CreateThread(NULL, 0, MethodTest, NULL, 0, NULL); WaitForSingleObject(t, 60000); CloseHandle(t);
@@ -976,7 +992,7 @@ void RecPaint(HDC dc, int w, int h) {
     wchar_t enc[200];
     static const wchar_t *MN[5] = { L"Intel Quick Sync (akıcı 60 FPS)", L"NVIDIA NVENC (akıcı 60 FPS)", L"AMD (akıcı 60 FPS)",
                                     L"ekran kartıyla yakalama", L"klasik (GDI)" };
-    if (R_method < 0 && GetSettingInt(L"KayitYontemSurum", 0) == 6) { R_method = GetSettingInt(L"KayitYontem", -1); R_cap = GetSettingInt(L"KayitYakalama", 0); R_codec = GetSettingInt(L"KayitKodek", 0); }
+    LoadCaptureMethod();
     int mm = (R_srcType == 1 && R_cap != 1) ? 4 : R_method;
     if (mm < 0 || mm > 4) wsprintfW(enc, TR(L"Kayıt yöntemi: ilk kayıtta bu bilgisayara göre seçilir"));
     else if (mm == 4) wsprintfW(enc, TR(L"Kayıt yöntemi: klasik (GDI)%s"), R_nvenc == 1 ? TR(L" + NVIDIA kodlama") : L" + x264");

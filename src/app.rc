@@ -3,8 +3,8 @@
 1 24 "app.manifest"
 200 RCDATA "wv/WebView2Loader.dll"
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 6,2,9,0
-PRODUCTVERSION 6,2,9,0
+FILEVERSION 6,2,10,0
+PRODUCTVERSION 6,2,10,0
 FILEOS 0x40004
 FILETYPE 0x1
 BEGIN
@@ -18,8 +18,8 @@ BEGIN
       VALUE "LegalCopyright", "Copyright (C) 2026 patronkomut"
       VALUE "Comments", "https://github.com/patronkomut/VideoDownloader"
       VALUE "FileDescription", "VideoDownloader"
-      VALUE "FileVersion", "6.2.9"
-      VALUE "ProductVersion", "6.2.9"
+      VALUE "FileVersion", "6.2.10"
+      VALUE "ProductVersion", "6.2.10"
       VALUE "OriginalFilename", "VideoDownloader.exe"
     END
   END
