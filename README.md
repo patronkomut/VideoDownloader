@@ -12,6 +12,15 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.3.0
+
+- **Rename** videos and playlists from the right-click menu or with **F2**. Subtitle files with the same name are renamed with the video.
+- **Your own order**: drag and drop videos and playlists, or use **Alt+↑ / Alt+↓** and the **Change order** menu. The order is saved per tab and per playlist and stays after restarts (**Sort → Manual**). Drop videos onto a playlist to move them into it.
+- **Thumbnails and covers**: pick an image from your computer or a moment from the video as a video's thumbnail, and set a playlist cover from an image or from one of its videos.
+- **Download straight into a playlist**: choose a playlist (or create one) in the **Save to** menu, or right-click a playlist and download the copied link into it.
+- **More sites**: when a site is not recognized automatically, VideoDownloader opens the page in its built-in browser; play the video there (confirm the age check or sign in if asked) and it captures the stream and downloads it with the same session. Clearer messages for age-restricted and blocked pages.
+- **Subtitles in the player**: the subtitle button now lists the video's subtitle tracks. If there are none, it says why, and lets you load an `.srt`/`.vtt`/`.ass` file or download subtitles from the video's site. Before, it silently did nothing when the video had no subtitles. Downloads that could not fetch subtitles now say so instead of finishing silently.
+
 ## 6.2.9
 
 - Updating from 6.2.3 or older now moves the old `VideoDownloader.exe` to the Recycle Bin, as updates from newer versions already did. Before, the old file stayed next to the new one, so opening it again from the same folder or from a shortcut started the old version and downloaded the update once more.

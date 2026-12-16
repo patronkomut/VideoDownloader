@@ -1,0 +1,84 @@
+f8654a6	Na playlist:  %.60s  ▾
+8818cb5	Baixa o link de vídeo que você copiou no navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e mais de 1800 sites; em sites não reconhecidos, o vídeo é capturado com o navegador integrado (Ctrl+V)
+5f96891	Pasta dos arquivos baixados, ou uma playlist para baixar direto nela
+0612722	Capturar o vídeo de uma página (navegador integrado)...
+a6b4a7f	Baixar na pasta de downloads (sem playlist)
+3738193	Baixar direto em uma playlist
+bd85cab	Os downloads irão para a pasta de downloads.
+4636aa2	Os novos downloads irão direto para a playlist \"%.200s\".
+8e3eae6	o site disse que há solicitações demais, tente de novo daqui a pouco
+082a2b7	não há legendas no idioma escolhido para este vídeo
+f0fe81b	não foi possível baixar o arquivo de legendas
+705514a	Nenhum vídeo foi encontrado automaticamente nesta página. Com \"TENTAR NOVAMENTE\" na linha, você pode reproduzir o vídeo no navegador integrado e capturá-lo.
+01bed68	Vídeo capturado, baixando.
+1eac034	Download concluído, mas as legendas não foram obtidas (%.150s): %.200s
+f730ff9	Download concluído e adicionado à playlist \"%.100s\": %.200s
+8177e8e	Nenhum vídeo foi encontrado automaticamente neste site.\n\nAbrir a página no navegador integrado? Reproduza o vídeo na janela que abrir (confirme a verificação de idade ou entre na conta se precisar). O programa captura o vídeo que a página reproduz; clique em \"Baixar o vídeo encontrado\" para começar o download.
+3f7b47e	Esta playlist vem da biblioteca do 4K Video Downloader+; você pode renomeá-la nesse programa.
+280fa1f	Novo nome da playlist:
+1638af1	Este nome é longo demais.
+067bd3a	Não foi possível renomear: %ls
+378322d	um arquivo da playlist está aberto em outro programa. Feche-o e tente de novo.
+55458f3	O Windows não aceitou este nome.
+7c9f023	Renomeado.
+c5bae3e	Novo nome do vídeo:
+ced0f57	Já existe um arquivo com este nome nesta pasta.
+c482cca	o arquivo está aberto em outro programa (ex.: o editor ou a redução). Feche-o e tente de novo.
+b6ed0f3	Imagens (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0Todos os arquivos\0*.*\0
+ef356b4	Escolha a imagem para a miniatura
+8d25c85	Miniatura alterada.
+9c786ad	Não foi possível ler esta imagem. Escolha uma imagem JPG, PNG, WEBP ou BMP.
+8699b1b	Qual momento do vídeo será a miniatura? (minutos:segundos, ex.: 1:25)
+302ee87	Esse momento não existe no vídeo. Escreva como minutos:segundos, ex.: 1:25.
+8fd45d0	Não foi possível capturar um quadro nesse momento.
+2f2d644	Capa da playlist alterada.
+d916feb	A miniatura deste vídeo ainda não está pronta. Tente de novo em alguns segundos.
+541b874	Não foi possível salvar a capa da playlist.
+e6d9a88	Capa da playlist voltou ao padrão.
+8b62c22	Limpe a pesquisa primeiro para mudar a ordem.
+d68a16f	Renomear...\tF2
+d012c50	Mover para cima\tAlt+↑
+1be7716	Mover para baixo\tAlt+↓
+983b3ac	Mover para o topo
+aa11cd3	Mover para o fim
+5ab0eb0	Mudar a ordem (ou arrastar e soltar)
+121592c	Escolher uma imagem do computador...
+468a650	Voltar à capa padrão
+300302e	Mudar a capa da playlist
+afca695	Baixar o link copiado nesta playlist
+514954c	Escolher um momento do vídeo...
+9b2e8bf	Usar esta imagem como capa da playlist
+cd2697a	Voltar à miniatura padrão
+b86b97c	Mudar a miniatura
+675dd0c	Miniatura voltou ao padrão.
+ba86e68	Clique duplo: reproduzir · Arrastar e soltar: mudar a ordem ou mover para uma playlist · F2: renomear · Clique direito ou ⋮: miniatura, excluir, adicionar à playlist, abrir no editor
+100fc6b	Selecione um único item para renomear.
+bc171cc	  Baixar o vídeo encontrado (%d)
+c2b8796	  Procurando o vídeo...
+90eb767	Capturar o vídeo de uma página – VideoDownloader
+be46145	Reproduza o vídeo na página abaixo (confirme a verificação de idade ou entre na conta se precisar). Quando o vídeo for encontrado, o botão verde é ativado; clique nele para começar o download.
+348eef7	Para capturar vídeos é preciso atualizar o componente Microsoft Edge WebView2. Execute o Windows Update e tente de novo.
+87da8bd	Legendas %d (%ls)
+1d58147	Legendas %d
+f9ca122	  · arquivo
+d4debdc	Não foi possível abrir o arquivo de legendas: %ls\n\n%ls\n\nO arquivo pode estar danificado ou em um formato não suportado (suportados: SRT, VTT, ASS, SSA, SUB).
+de4279a	Arquivos de legendas (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0Todos os arquivos\0*.*\0
+30f0c69	Legendas carregadas
+f4392ef	Legendas baixadas e ativadas
+3048cf4	Nenhuma legenda foi encontrada no site para este vídeo.
+6fcc18e	O site diz que há solicitações demais agora. Tente de novo em alguns minutos.
+7da8575	O site pede login para as legendas. Entre com Opções > Entrar em um site (navegador integrado) na janela principal e tente de novo.
+652b198	Não foi possível conectar ao site. Verifique sua conexão com a internet.
+e629c6b	Baixando legendas, aguarde...
+25e336d	O endereço de onde este vídeo foi baixado é desconhecido (pode ser uma gravação de tela, uma exportação do editor ou baixado com outro programa), então não dá para buscar legendas na internet.\n\nCom \"Carregar arquivo de legendas\" você pode abrir um arquivo .srt do seu computador.
+ad68996	Baixando legendas...
+242744c	Este vídeo não tem legendas. Com o botão de legendas você pode carregar um arquivo ou baixá-las da fonte.
+cd03f3e	Legendas desativadas
+c8ccce7	Legendas: %ls
+2611060	Este vídeo não tem legendas
+b01f374	(a opção \"Legendas\" estava desativada no download, ou o site não tem)
+e556c32	Carregar arquivo de legendas (.srt, .vtt, .ass)...
+445bc08	Baixar legendas do site do vídeo
+d016e01	Não foi possível ativar estas legendas. A faixa pode estar danificada; tente carregar um arquivo.
+0c471f9	Ativar/desativar legendas, carregar de um arquivo ou baixar do site (V: próximas legendas)
+3e5b13c	Manual (arrastar e soltar)

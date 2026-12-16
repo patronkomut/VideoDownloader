@@ -1,0 +1,84 @@
+f8654a6	In Playlist:  %.60s  ▾
+8818cb5	Lädt den Videolink herunter, den du im Browser kopiert hast: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo und über 1800 Seiten; auf unbekannten Seiten wird das Video mit dem eingebauten Browser erfasst (Strg+V)
+5f96891	Ordner für heruntergeladene Dateien oder eine Playlist, in die direkt geladen wird
+0612722	Video von einer Seite erfassen (eingebauter Browser)...
+a6b4a7f	In den Download-Ordner laden (keine Playlist)
+3738193	Direkt in eine Playlist laden
+bd85cab	Downloads landen im Download-Ordner.
+4636aa2	Neue Downloads landen direkt in der Playlist \"%.200s\".
+8e3eae6	die Seite meldet zu viele Anfragen, versuch es etwas später
+082a2b7	für dieses Video gibt es keine Untertitel in der gewählten Sprache
+f0fe81b	die Untertiteldatei konnte nicht geladen werden
+705514a	Auf dieser Seite wurde kein Video automatisch gefunden. Mit \"ERNEUT VERSUCHEN\" in der Zeile kannst du das Video im eingebauten Browser abspielen und erfassen.
+01bed68	Video erfasst, wird heruntergeladen.
+1eac034	Download fertig, aber Untertitel fehlen (%.150s): %.200s
+f730ff9	Download fertig und zur Playlist \"%.100s\" hinzugefügt: %.200s
+8177e8e	Auf dieser Seite wurde kein Video automatisch gefunden.\n\nSeite im eingebauten Browser öffnen? Spiel das Video im neuen Fenster ab (bestätige bei Bedarf die Altersprüfung oder melde dich an). Das Programm erfasst das Video, das die Seite abspielt; mit \"Gefundenes Video herunterladen\" startet der Download.
+3f7b47e	Diese Playlist stammt aus der Bibliothek von 4K Video Downloader+; du kannst sie dort umbenennen.
+280fa1f	Neuer Name der Playlist:
+1638af1	Dieser Name ist zu lang.
+067bd3a	Umbenennen fehlgeschlagen: %ls
+378322d	eine Datei der Playlist ist in einem anderen Programm geöffnet. Schließe es und versuch es erneut.
+55458f3	Windows hat diesen Namen nicht akzeptiert.
+7c9f023	Umbenannt.
+c5bae3e	Neuer Name des Videos:
+ced0f57	In diesem Ordner gibt es schon eine Datei mit diesem Namen.
+c482cca	die Datei ist in einem anderen Programm geöffnet (z. B. Editor oder Verkleinern). Schließe es und versuch es erneut.
+b6ed0f3	Bilder (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0Alle Dateien\0*.*\0
+ef356b4	Bild für das Vorschaubild wählen
+8d25c85	Vorschaubild geändert.
+9c786ad	Dieses Bild konnte nicht gelesen werden. Wähle ein JPG-, PNG-, WEBP- oder BMP-Bild.
+8699b1b	Welcher Moment des Videos soll das Vorschaubild sein? (Minuten:Sekunden, z. B. 1:25)
+302ee87	Diese Zeit gibt es im Video nicht. Schreib sie als Minuten:Sekunden, z. B. 1:25.
+8fd45d0	An dieser Stelle konnte kein Bild entnommen werden.
+2f2d644	Playlist-Cover geändert.
+d916feb	Das Vorschaubild dieses Videos ist noch nicht fertig. Versuch es in ein paar Sekunden erneut.
+541b874	Playlist-Cover konnte nicht gespeichert werden.
+e6d9a88	Playlist-Cover auf Standard zurückgesetzt.
+8b62c22	Lösche zuerst die Suche, um die Reihenfolge zu ändern.
+d68a16f	Umbenennen...\tF2
+d012c50	Nach oben\tAlt+↑
+1be7716	Nach unten\tAlt+↓
+983b3ac	Ganz nach oben
+aa11cd3	Ganz nach unten
+5ab0eb0	Reihenfolge ändern (oder ziehen und ablegen)
+121592c	Bild vom Computer wählen...
+468a650	Zurück zum Standard-Cover
+300302e	Playlist-Cover ändern
+afca695	Kopierten Link in diese Playlist laden
+514954c	Moment aus dem Video wählen...
+9b2e8bf	Dieses Bild als Playlist-Cover nutzen
+cd2697a	Zurück zum Standard-Vorschaubild
+b86b97c	Vorschaubild ändern
+675dd0c	Vorschaubild auf Standard zurückgesetzt.
+ba86e68	Doppelklick: abspielen · Ziehen und ablegen: Reihenfolge ändern oder in Playlist verschieben · F2: umbenennen · Rechtsklick oder ⋮: Vorschaubild, löschen, zur Playlist, im Editor öffnen
+100fc6b	Wähle zum Umbenennen ein einzelnes Element.
+bc171cc	  Gefundenes Video herunterladen (%d)
+c2b8796	  Suche nach dem Video...
+90eb767	Video von einer Seite erfassen – VideoDownloader
+be46145	Spiel das Video auf der Seite unten ab (bestätige bei Bedarf die Altersprüfung oder melde dich an). Sobald das Video gefunden ist, wird die grüne Schaltfläche aktiv; damit startet der Download.
+348eef7	Zum Erfassen von Videos muss die Komponente Microsoft Edge WebView2 aktualisiert werden. Führe Windows Update aus und versuch es erneut.
+87da8bd	Untertitel %d (%ls)
+1d58147	Untertitel %d
+f9ca122	  · Datei
+d4debdc	Untertiteldatei konnte nicht geöffnet werden: %ls\n\n%ls\n\nDie Datei ist vielleicht beschädigt oder hat ein nicht unterstütztes Format (unterstützt: SRT, VTT, ASS, SSA, SUB).
+de4279a	Untertiteldateien (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0Alle Dateien\0*.*\0
+30f0c69	Untertitel geladen
+f4392ef	Untertitel heruntergeladen und eingeschaltet
+3048cf4	Für dieses Video wurden auf der Seite keine Untertitel gefunden.
+6fcc18e	Die Seite meldet gerade zu viele Anfragen. Versuch es in ein paar Minuten erneut.
+7da8575	Die Seite verlangt für Untertitel eine Anmeldung. Melde dich im Hauptfenster unter Optionen > Bei einer Seite anmelden (In-App-Browser) an und versuch es erneut.
+652b198	Keine Verbindung zur Seite. Prüfe deine Internetverbindung.
+e629c6b	Untertitel werden geladen, bitte warten...
+25e336d	Die Adresse, von der dieses Video stammt, ist unbekannt (vielleicht eine Bildschirmaufnahme, ein Editor-Export oder mit einem anderen Programm geladen), daher können keine Untertitel aus dem Internet geholt werden.\n\nMit \"Untertiteldatei laden\" kannst du eine .srt-Datei von deinem Computer öffnen.
+ad68996	Untertitel werden geladen...
+242744c	Dieses Video hat keine Untertitel. Über die Untertitel-Schaltfläche kannst du eine Datei laden oder sie von der Quelle holen.
+cd03f3e	Untertitel aus
+c8ccce7	Untertitel: %ls
+2611060	Dieses Video hat keine Untertitel
+b01f374	(beim Download war \"Untertitel\" aus oder die Seite hat keine)
+e556c32	Untertiteldatei laden (.srt, .vtt, .ass)...
+445bc08	Untertitel von der Seite des Videos laden
+d016e01	Diese Untertitel lassen sich nicht einschalten. Die Spur ist vielleicht beschädigt; lade sie aus einer Datei.
+0c471f9	Untertitel ein/aus, aus Datei laden oder von der Seite holen (V: nächste Untertitel)
+3e5b13c	Manuell (ziehen und ablegen)

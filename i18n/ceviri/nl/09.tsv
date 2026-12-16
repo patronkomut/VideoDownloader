@@ -1,0 +1,84 @@
+f8654a6	In afspeellijst:  %.60s  ▾
+8818cb5	Downloadt de videolink die je in je browser hebt gekopieerd: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo en meer dan 1800 sites; op onbekende sites wordt de video met de ingebouwde browser vastgelegd (Ctrl+V)
+5f96891	Map voor gedownloade bestanden, of een afspeellijst om direct in te downloaden
+0612722	Video van een pagina vastleggen (ingebouwde browser)...
+a6b4a7f	Downloaden naar de downloadmap (geen afspeellijst)
+3738193	Direct in een afspeellijst downloaden
+bd85cab	Downloads gaan naar de downloadmap.
+4636aa2	Nieuwe downloads gaan direct naar de afspeellijst \"%.200s\".
+8e3eae6	de site meldt te veel verzoeken, probeer het iets later
+082a2b7	er zijn geen ondertitels in de gekozen taal voor deze video
+f0fe81b	het ondertitelbestand kon niet worden gedownload
+705514a	Op deze pagina is niet automatisch een video gevonden. Met \"OPNIEUW\" in de rij kun je de video in de ingebouwde browser afspelen en vastleggen.
+01bed68	Video vastgelegd, wordt gedownload.
+1eac034	Download klaar, maar ondertitels konden niet worden opgehaald (%.150s): %.200s
+f730ff9	Download klaar en toegevoegd aan de afspeellijst \"%.100s\": %.200s
+8177e8e	Op deze site is niet automatisch een video gevonden.\n\nDe pagina openen in de ingebouwde browser? Speel de video af in het venster dat opent (bevestig zo nodig de leeftijdscontrole of log in). Het programma legt de video vast die de pagina afspeelt; druk op \"Gevonden video downloaden\" om de download te starten.
+3f7b47e	Deze afspeellijst komt uit de bibliotheek van 4K Video Downloader+; je kunt hem in dat programma hernoemen.
+280fa1f	Nieuwe naam van de afspeellijst:
+1638af1	Deze naam is te lang.
+067bd3a	Hernoemen mislukt: %ls
+378322d	een bestand in de afspeellijst is geopend in een ander programma. Sluit het en probeer opnieuw.
+55458f3	Windows accepteerde deze naam niet.
+7c9f023	Hernoemd.
+c5bae3e	Nieuwe naam van de video:
+ced0f57	Er staat al een bestand met deze naam in deze map.
+c482cca	het bestand is geopend in een ander programma (bijv. de editor of verkleinen). Sluit het en probeer opnieuw.
+b6ed0f3	Afbeeldingen (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0Alle bestanden\0*.*\0
+ef356b4	Kies de afbeelding voor de miniatuur
+8d25c85	Miniatuur gewijzigd.
+9c786ad	Deze afbeelding kon niet worden gelezen. Kies een JPG-, PNG-, WEBP- of BMP-afbeelding.
+8699b1b	Welk moment van de video wordt de miniatuur? (minuten:seconden, bijv. 1:25)
+302ee87	Dit tijdstip zit niet in de video. Schrijf het als minuten:seconden, bijv. 1:25.
+8fd45d0	Op dit moment kon geen beeld worden genomen.
+2f2d644	Cover van de afspeellijst gewijzigd.
+d916feb	De miniatuur van deze video is nog niet klaar. Probeer het over een paar seconden opnieuw.
+541b874	Cover van de afspeellijst kon niet worden opgeslagen.
+e6d9a88	Cover van de afspeellijst teruggezet.
+8b62c22	Wis eerst de zoekopdracht om de volgorde te wijzigen.
+d68a16f	Hernoemen...\tF2
+d012c50	Omhoog\tAlt+↑
+1be7716	Omlaag\tAlt+↓
+983b3ac	Bovenaan zetten
+aa11cd3	Onderaan zetten
+5ab0eb0	Volgorde wijzigen (of slepen en neerzetten)
+121592c	Afbeelding van de computer kiezen...
+468a650	Terug naar standaardcover
+300302e	Cover van de afspeellijst wijzigen
+afca695	Gekopieerde link in deze afspeellijst downloaden
+514954c	Moment uit de video kiezen...
+9b2e8bf	Deze afbeelding als cover gebruiken
+cd2697a	Terug naar standaardminiatuur
+b86b97c	Miniatuur wijzigen
+675dd0c	Miniatuur teruggezet.
+ba86e68	Dubbelklik: afspelen · Slepen en neerzetten: volgorde wijzigen of naar een afspeellijst verplaatsen · F2: hernoemen · Rechtsklik of ⋮: miniatuur, verwijderen, aan afspeellijst toevoegen, openen in editor
+100fc6b	Selecteer één item om te hernoemen.
+bc171cc	  Gevonden video downloaden (%d)
+c2b8796	  Video zoeken...
+90eb767	Video van een pagina vastleggen – VideoDownloader
+be46145	Speel de video af op de pagina hieronder (bevestig zo nodig de leeftijdscontrole of log in). Zodra de video is gevonden, wordt de groene knop actief; druk erop om de download te starten.
+348eef7	Voor het vastleggen van video's moet het onderdeel Microsoft Edge WebView2 worden bijgewerkt. Voer Windows Update uit en probeer opnieuw.
+87da8bd	Ondertitels %d (%ls)
+1d58147	Ondertitels %d
+f9ca122	  · bestand
+d4debdc	Ondertitelbestand kon niet worden geopend: %ls\n\n%ls\n\nHet bestand is misschien beschadigd of heeft een niet-ondersteund formaat (ondersteund: SRT, VTT, ASS, SSA, SUB).
+de4279a	Ondertitelbestanden (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0Alle bestanden\0*.*\0
+30f0c69	Ondertitels geladen
+f4392ef	Ondertitels gedownload en ingeschakeld
+3048cf4	Er zijn op de site geen ondertitels voor deze video gevonden.
+6fcc18e	De site meldt nu te veel verzoeken. Probeer het over een paar minuten opnieuw.
+7da8575	De site wil dat je inlogt voor ondertitels. Log in via Opties > Inloggen op een site (ingebouwde browser) in het hoofdvenster en probeer opnieuw.
+652b198	Kan geen verbinding maken met de site. Controleer je internetverbinding.
+e629c6b	Ondertitels downloaden, even geduld...
+25e336d	Het adres waarvan deze video is gedownload is onbekend (schermopname, editor-export of gedownload met een ander programma), dus ondertitels kunnen niet van internet worden gehaald.\n\nMet \"Ondertitelbestand laden\" kun je een .srt-bestand van je computer openen.
+ad68996	Ondertitels downloaden...
+242744c	Deze video heeft geen ondertitels. Met de ondertitelknop kun je een bestand laden of ze van de bron downloaden.
+cd03f3e	Ondertitels uit
+c8ccce7	Ondertitels: %ls
+2611060	Deze video heeft geen ondertitels
+b01f374	(de optie \"Ondertitels\" stond uit bij het downloaden, of de site heeft ze niet)
+e556c32	Ondertitelbestand laden (.srt, .vtt, .ass)...
+445bc08	Ondertitels van de site van de video downloaden
+d016e01	Deze ondertitels konden niet worden ingeschakeld. Het spoor is misschien beschadigd; probeer een bestand te laden.
+0c471f9	Ondertitels aan/uit, uit bestand laden of van de site downloaden (V: volgende ondertitels)
+3e5b13c	Handmatig (slepen en neerzetten)

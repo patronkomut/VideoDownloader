@@ -1,0 +1,84 @@
+f8654a6	Nella playlist:  %.60s  ▾
+8818cb5	Scarica il link video che hai copiato nel browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e oltre 1800 siti; sui siti non riconosciuti il video viene catturato con il browser integrato (Ctrl+V)
+5f96891	Cartella dei file scaricati, o una playlist in cui scaricare direttamente
+0612722	Cattura il video da una pagina (browser integrato)...
+a6b4a7f	Scarica nella cartella download (senza playlist)
+3738193	Scarica direttamente in una playlist
+bd85cab	I download andranno nella cartella download.
+4636aa2	I nuovi download andranno direttamente nella playlist \"%.200s\".
+8e3eae6	il sito ha segnalato troppe richieste, riprova tra poco
+082a2b7	non ci sono sottotitoli nella lingua scelta per questo video
+f0fe81b	non è stato possibile scaricare il file dei sottotitoli
+705514a	Nessun video trovato automaticamente in questa pagina. Con \"RIPROVA\" nella sua riga puoi riprodurre il video nel browser integrato e catturarlo.
+01bed68	Video catturato, download in corso.
+1eac034	Download completato, ma i sottotitoli non sono stati ottenuti (%.150s): %.200s
+f730ff9	Download completato e aggiunto alla playlist \"%.100s\": %.200s
+8177e8e	Nessun video trovato automaticamente su questo sito.\n\nAprire la pagina nel browser integrato? Riproduci il video nella finestra che si apre (conferma la verifica dell'età o accedi se serve). Il programma cattura il video riprodotto dalla pagina; premi \"Scarica il video trovato\" per avviare il download.
+3f7b47e	Questa playlist viene dalla libreria di 4K Video Downloader+; puoi rinominarla in quel programma.
+280fa1f	Nuovo nome della playlist:
+1638af1	Questo nome è troppo lungo.
+067bd3a	Impossibile rinominare: %ls
+378322d	un file della playlist è aperto in un altro programma. Chiudilo e riprova.
+55458f3	Windows non ha accettato questo nome.
+7c9f023	Rinominato.
+c5bae3e	Nuovo nome del video:
+ced0f57	In questa cartella esiste già un file con questo nome.
+c482cca	il file è aperto in un altro programma (es. l'editor o la riduzione). Chiudilo e riprova.
+b6ed0f3	Immagini (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0Tutti i file\0*.*\0
+ef356b4	Scegli l'immagine da usare come miniatura
+8d25c85	Miniatura cambiata.
+9c786ad	Impossibile leggere questa immagine. Scegli un'immagine JPG, PNG, WEBP o BMP.
+8699b1b	Quale momento del video come miniatura? (minuti:secondi, es. 1:25)
+302ee87	Questo momento non c'è nel video. Scrivilo come minuti:secondi, es. 1:25.
+8fd45d0	Impossibile prendere un fotogramma in questo momento.
+2f2d644	Copertina della playlist cambiata.
+d916feb	La miniatura di questo video non è ancora pronta. Riprova tra qualche secondo.
+541b874	Impossibile salvare la copertina della playlist.
+e6d9a88	Copertina della playlist ripristinata.
+8b62c22	Cancella prima la ricerca per cambiare l'ordine.
+d68a16f	Rinomina...\tF2
+d012c50	Sposta su\tAlt+↑
+1be7716	Sposta giù\tAlt+↓
+983b3ac	Sposta in cima
+aa11cd3	Sposta in fondo
+5ab0eb0	Cambia ordine (o trascina e rilascia)
+121592c	Scegli un'immagine dal computer...
+468a650	Torna alla copertina predefinita
+300302e	Cambia copertina della playlist
+afca695	Scarica il link copiato in questa playlist
+514954c	Scegli un momento del video...
+9b2e8bf	Usa questa immagine come copertina
+cd2697a	Torna alla miniatura predefinita
+b86b97c	Cambia miniatura
+675dd0c	Miniatura ripristinata.
+ba86e68	Doppio clic: riproduci · Trascina e rilascia: cambia ordine o sposta in una playlist · F2: rinomina · Clic destro o ⋮: miniatura, elimina, aggiungi a playlist, apri nell'editor
+100fc6b	Seleziona un solo elemento da rinominare.
+bc171cc	  Scarica il video trovato (%d)
+c2b8796	  Ricerca del video...
+90eb767	Cattura il video da una pagina – VideoDownloader
+be46145	Riproduci il video nella pagina qui sotto (conferma la verifica dell'età o accedi se serve). Quando il video viene trovato, il pulsante verde si attiva; premilo per avviare il download.
+348eef7	Per catturare i video bisogna aggiornare il componente Microsoft Edge WebView2. Esegui Windows Update e riprova.
+87da8bd	Sottotitoli %d (%ls)
+1d58147	Sottotitoli %d
+f9ca122	  · file
+d4debdc	Impossibile aprire il file dei sottotitoli: %ls\n\n%ls\n\nIl file potrebbe essere danneggiato o in un formato non supportato (supportati: SRT, VTT, ASS, SSA, SUB).
+de4279a	File di sottotitoli (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0Tutti i file\0*.*\0
+30f0c69	Sottotitoli caricati
+f4392ef	Sottotitoli scaricati e attivati
+3048cf4	Nessun sottotitolo trovato sul sito per questo video.
+6fcc18e	Il sito segnala troppe richieste in questo momento. Riprova tra qualche minuto.
+7da8575	Il sito chiede l'accesso per i sottotitoli. Accedi con Opzioni > Accedi a un sito (browser integrato) nella finestra principale e riprova.
+652b198	Impossibile collegarsi al sito. Controlla la connessione a Internet.
+e629c6b	Download dei sottotitoli, attendi...
+25e336d	L'indirizzo da cui è stato scaricato questo video è sconosciuto (registrazione schermo, esportazione dell'editor o scaricato con un altro programma), quindi i sottotitoli non possono essere presi da internet.\n\nCon \"Carica file di sottotitoli\" puoi aprire un file .srt dal tuo computer.
+ad68996	Download dei sottotitoli...
+242744c	Questo video non ha sottotitoli. Con il pulsante dei sottotitoli puoi caricare un file o scaricarli dalla fonte.
+cd03f3e	Sottotitoli disattivati
+c8ccce7	Sottotitoli: %ls
+2611060	Questo video non ha sottotitoli
+b01f374	(l'opzione \"Sottotitoli\" era disattivata durante il download, o il sito non li ha)
+e556c32	Carica file di sottotitoli (.srt, .vtt, .ass)...
+445bc08	Scarica i sottotitoli dal sito del video
+d016e01	Impossibile attivare questi sottotitoli. La traccia potrebbe essere danneggiata; prova a caricare un file.
+0c471f9	Attiva/disattiva sottotitoli, carica da file o scarica dal sito (V: sottotitoli successivi)
+3e5b13c	Manuale (trascina e rilascia)

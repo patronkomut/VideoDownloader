@@ -4303,5 +4303,425 @@
   "id": "e34f34f",
   "tr": "Önceki proje tam olarak açılamadı (kullandığı dosyalardan bazıları silinmiş ya da taşınmış olabilir). Projenin eksiksiz bir kopyası şuraya kaydedildi:\\n%ls\\n\\nDosyalar yerine gelince bu kopyayı Proje > Proje aç... ile açabilirsin.",
   "at": "editor_project.h"
+ },
+ {
+  "id": "f8654a6",
+  "tr": "Listeye indir:  %.60s  ▾",
+  "at": "download.c"
+ },
+ {
+  "id": "8818cb5",
+  "tr": "Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site; tanınmayan sitelerde video program içi tarayıcıyla yakalanır (Ctrl+V)",
+  "at": "download.c"
+ },
+ {
+  "id": "5f96891",
+  "tr": "İndirilen dosyaların kaydedileceği klasör ya da doğrudan indirilecek oynatma listesi",
+  "at": "download.c"
+ },
+ {
+  "id": "0612722",
+  "tr": "Videoyu sayfadan yakala (program içi tarayıcı)...",
+  "at": "download.c"
+ },
+ {
+  "id": "a6b4a7f",
+  "tr": "İndirilenler klasörüne indir (listeye ekleme)",
+  "at": "download.c"
+ },
+ {
+  "id": "3738193",
+  "tr": "Doğrudan oynatma listesine indir",
+  "at": "download.c"
+ },
+ {
+  "id": "bd85cab",
+  "tr": "İndirmeler İndirilenler klasörüne gidecek.",
+  "at": "download.c"
+ },
+ {
+  "id": "4636aa2",
+  "tr": "Yeni indirmeler doğrudan \\\"%.200s\\\" listesine gidecek.",
+  "at": "download.c"
+ },
+ {
+  "id": "8e3eae6",
+  "tr": "site çok fazla istek olduğunu söyledi, biraz sonra tekrar dene",
+  "at": "download.c"
+ },
+ {
+  "id": "082a2b7",
+  "tr": "bu video için seçilen dilde altyazı yok",
+  "at": "download.c"
+ },
+ {
+  "id": "f0fe81b",
+  "tr": "altyazı dosyası indirilemedi",
+  "at": "download.c"
+ },
+ {
+  "id": "705514a",
+  "tr": "Bu sayfada video otomatik bulunamadı. Satırdaki \\\"TEKRAR DENE\\\" ile videoyu program içi tarayıcıda oynatıp yakalayabilirsin.",
+  "at": "download.c"
+ },
+ {
+  "id": "01bed68",
+  "tr": "Video yakalandı, indiriliyor.",
+  "at": "download.c"
+ },
+ {
+  "id": "1eac034",
+  "tr": "İndirme tamamlandı, ama altyazı alınamadı (%.150s): %.200s",
+  "at": "download.c"
+ },
+ {
+  "id": "f730ff9",
+  "tr": "İndirme tamamlandı ve \\\"%.100s\\\" listesine eklendi: %.200s",
+  "at": "download.c"
+ },
+ {
+  "id": "8177e8e",
+  "tr": "Bu sitede video otomatik bulunamadı.\\n\\nSayfayı program içi tarayıcıda açmak ister misin? Açılan pencerede videoyu oynat (gerekirse yaş doğrulamasını onayla ya da giriş yap). Program sayfanın oynattığı videoyu yakalar; \\\"Bulunan videoyu indir\\\"e basınca indirme başlar.",
+  "at": "download.c"
+ },
+ {
+  "id": "3f7b47e",
+  "tr": "Bu liste 4K Video Downloader+ kitaplığından geliyor; adını o programda değiştirebilirsin.",
+  "at": "library.c"
+ },
+ {
+  "id": "280fa1f",
+  "tr": "Oynatma listesinin yeni adı:",
+  "at": "library.c"
+ },
+ {
+  "id": "1638af1",
+  "tr": "Bu ad çok uzun.",
+  "at": "library.c"
+ },
+ {
+  "id": "067bd3a",
+  "tr": "Yeniden adlandırılamadı: %ls",
+  "at": "library.c"
+ },
+ {
+  "id": "378322d",
+  "tr": "listedeki bir dosya başka bir programda açık. O programı kapatıp tekrar dene.",
+  "at": "library.c"
+ },
+ {
+  "id": "55458f3",
+  "tr": "Windows bu adı kabul etmedi.",
+  "at": "library.c"
+ },
+ {
+  "id": "7c9f023",
+  "tr": "Yeniden adlandırıldı.",
+  "at": "library.c"
+ },
+ {
+  "id": "c5bae3e",
+  "tr": "Videonun yeni adı:",
+  "at": "library.c"
+ },
+ {
+  "id": "ced0f57",
+  "tr": "Bu klasörde bu adda bir dosya zaten var.",
+  "at": "library.c"
+ },
+ {
+  "id": "c482cca",
+  "tr": "dosya başka bir programda açık (ör. editör ya da küçültme). Kapatıp tekrar dene.",
+  "at": "library.c"
+ },
+ {
+  "id": "b6ed0f3",
+  "tr": "Resimler (*.jpg, *.png, *.webp, *.bmp)\\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\\0Tüm dosyalar\\0*.*\\0",
+  "at": "library.c"
+ },
+ {
+  "id": "ef356b4",
+  "tr": "Küçük resim olarak kullanılacak resmi seç",
+  "at": "library.c"
+ },
+ {
+  "id": "8d25c85",
+  "tr": "Küçük resim değiştirildi.",
+  "at": "library.c"
+ },
+ {
+  "id": "9c786ad",
+  "tr": "Bu resim okunamadı. JPG, PNG, WEBP ya da BMP biçiminde bir resim seç.",
+  "at": "library.c"
+ },
+ {
+  "id": "8699b1b",
+  "tr": "Videonun hangi anı küçük resim olsun? (dakika:saniye, ör. 1:25)",
+  "at": "library.c"
+ },
+ {
+  "id": "302ee87",
+  "tr": "Bu zaman videoda yok. Dakika:saniye biçiminde yaz, ör. 1:25.",
+  "at": "library.c"
+ },
+ {
+  "id": "8fd45d0",
+  "tr": "Bu andan kare alınamadı.",
+  "at": "library.c"
+ },
+ {
+  "id": "2f2d644",
+  "tr": "Liste kapağı değiştirildi.",
+  "at": "library.c"
+ },
+ {
+  "id": "d916feb",
+  "tr": "Bu videonun küçük resmi henüz hazır değil. Birkaç saniye sonra tekrar dene.",
+  "at": "library.c"
+ },
+ {
+  "id": "541b874",
+  "tr": "Liste kapağı kaydedilemedi.",
+  "at": "library.c"
+ },
+ {
+  "id": "e6d9a88",
+  "tr": "Liste kapağı varsayılana döndü.",
+  "at": "library.c"
+ },
+ {
+  "id": "8b62c22",
+  "tr": "Sırayı değiştirmek için önce aramayı temizle.",
+  "at": "library.c"
+ },
+ {
+  "id": "d68a16f",
+  "tr": "Yeniden adlandır...\\tF2",
+  "at": "library.c"
+ },
+ {
+  "id": "d012c50",
+  "tr": "Yukarı taşı\\tAlt+↑",
+  "at": "library.c"
+ },
+ {
+  "id": "1be7716",
+  "tr": "Aşağı taşı\\tAlt+↓",
+  "at": "library.c"
+ },
+ {
+  "id": "983b3ac",
+  "tr": "En üste taşı",
+  "at": "library.c"
+ },
+ {
+  "id": "aa11cd3",
+  "tr": "En alta taşı",
+  "at": "library.c"
+ },
+ {
+  "id": "5ab0eb0",
+  "tr": "Sırasını değiştir (ya da sürükleyip bırak)",
+  "at": "library.c"
+ },
+ {
+  "id": "121592c",
+  "tr": "Bilgisayardan resim seç...",
+  "at": "library.c"
+ },
+ {
+  "id": "468a650",
+  "tr": "Varsayılan kapağa dön",
+  "at": "library.c"
+ },
+ {
+  "id": "300302e",
+  "tr": "Liste kapağını değiştir",
+  "at": "library.c"
+ },
+ {
+  "id": "afca695",
+  "tr": "Panodaki bağlantıyı bu listeye indir",
+  "at": "library.c"
+ },
+ {
+  "id": "514954c",
+  "tr": "Videonun bir anından seç...",
+  "at": "library.c"
+ },
+ {
+  "id": "9b2e8bf",
+  "tr": "Bu resmi liste kapağı yap",
+  "at": "library.c"
+ },
+ {
+  "id": "cd2697a",
+  "tr": "Varsayılan küçük resme dön",
+  "at": "library.c"
+ },
+ {
+  "id": "b86b97c",
+  "tr": "Küçük resmi değiştir",
+  "at": "library.c"
+ },
+ {
+  "id": "675dd0c",
+  "tr": "Küçük resim varsayılana döndü.",
+  "at": "library.c"
+ },
+ {
+  "id": "ba86e68",
+  "tr": "Çift tıkla: oynat · Sürükle-bırak: sırayı değiştir ya da listeye taşı · F2: yeniden adlandır · Sağ tık ya da ⋮: küçük resim, sil, listeye ekle, editörde aç",
+  "at": "library.c"
+ },
+ {
+  "id": "100fc6b",
+  "tr": "Yeniden adlandırmak için tek bir öğe seç.",
+  "at": "library.c"
+ },
+ {
+  "id": "bc171cc",
+  "tr": "  Bulunan videoyu indir (%d)",
+  "at": "login.c"
+ },
+ {
+  "id": "c2b8796",
+  "tr": "  Video aranıyor...",
+  "at": "login.c"
+ },
+ {
+  "id": "90eb767",
+  "tr": "Videoyu sayfadan yakala – VideoDownloader",
+  "at": "login.c"
+ },
+ {
+  "id": "be46145",
+  "tr": "Videoyu aşağıdaki sayfada oynat (gerekirse yaş doğrulamasını onayla ya da giriş yap). Video bulununca yeşil düğme açılır; ona basınca indirme başlar.",
+  "at": "login.c"
+ },
+ {
+  "id": "348eef7",
+  "tr": "Video yakalama için Microsoft Edge WebView2 bileşeninin güncellenmesi gerekiyor. Windows Update'i çalıştırıp tekrar dene.",
+  "at": "login.c"
+ },
+ {
+  "id": "87da8bd",
+  "tr": "Altyazı %d (%ls)",
+  "at": "player.c"
+ },
+ {
+  "id": "1d58147",
+  "tr": "Altyazı %d",
+  "at": "player.c"
+ },
+ {
+  "id": "f9ca122",
+  "tr": "  · dosya",
+  "at": "player.c"
+ },
+ {
+  "id": "d4debdc",
+  "tr": "Altyazı dosyası açılamadı: %ls\\n\\n%ls\\n\\nDosya bozuk olabilir ya da desteklenmeyen bir biçimde olabilir (desteklenenler: SRT, VTT, ASS, SSA, SUB).",
+  "at": "player.c"
+ },
+ {
+  "id": "de4279a",
+  "tr": "Altyazı dosyaları (*.srt, *.vtt, *.ass, *.ssa, *.sub)\\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\\0Tüm dosyalar\\0*.*\\0",
+  "at": "player.c"
+ },
+ {
+  "id": "30f0c69",
+  "tr": "Altyazı yüklendi",
+  "at": "player.c"
+ },
+ {
+  "id": "f4392ef",
+  "tr": "Altyazı indirildi ve açıldı",
+  "at": "player.c"
+ },
+ {
+  "id": "3048cf4",
+  "tr": "Bu video için sitede altyazı bulunamadı.",
+  "at": "player.c"
+ },
+ {
+  "id": "6fcc18e",
+  "tr": "Site şu an çok fazla istek olduğunu söylüyor. Birkaç dakika sonra tekrar dene.",
+  "at": "player.c"
+ },
+ {
+  "id": "7da8575",
+  "tr": "Site altyazı için giriş istiyor. Ana pencerede Seçenekler > Siteye giriş yap ile giriş yapıp tekrar dene.",
+  "at": "player.c"
+ },
+ {
+  "id": "652b198",
+  "tr": "Siteye bağlanılamadı. İnternet bağlantını kontrol et.",
+  "at": "player.c"
+ },
+ {
+  "id": "e629c6b",
+  "tr": "Altyazı indiriliyor, lütfen bekle...",
+  "at": "player.c"
+ },
+ {
+  "id": "25e336d",
+  "tr": "Bu videonun indirildiği adres bilinmiyor (ekran kaydı, editör çıktısı ya da başka programla indirilmiş olabilir), bu yüzden altyazı internetten alınamıyor.\\n\\n\\\"Altyazı dosyası yükle\\\" ile bilgisayarındaki bir .srt dosyasını açabilirsin.",
+  "at": "player.c"
+ },
+ {
+  "id": "ad68996",
+  "tr": "Altyazı indiriliyor...",
+  "at": "player.c"
+ },
+ {
+  "id": "242744c",
+  "tr": "Bu videoda altyazı yok. Altyazı düğmesinden dosya yükleyebilir ya da kaynaktan indirebilirsin.",
+  "at": "player.c"
+ },
+ {
+  "id": "cd03f3e",
+  "tr": "Altyazı kapalı",
+  "at": "player.c"
+ },
+ {
+  "id": "c8ccce7",
+  "tr": "Altyazı: %ls",
+  "at": "player.c"
+ },
+ {
+  "id": "2611060",
+  "tr": "Bu videoda altyazı yok",
+  "at": "player.c"
+ },
+ {
+  "id": "b01f374",
+  "tr": "(indirirken \\\"Altyazı\\\" seçeneği kapalıydı ya da sitede altyazı yok)",
+  "at": "player.c"
+ },
+ {
+  "id": "e556c32",
+  "tr": "Altyazı dosyası yükle (.srt, .vtt, .ass)...",
+  "at": "player.c"
+ },
+ {
+  "id": "445bc08",
+  "tr": "Videonun sitesinden altyazı indir",
+  "at": "player.c"
+ },
+ {
+  "id": "d016e01",
+  "tr": "Bu altyazı açılamadı. Altyazı izi bozuk olabilir; dosyadan yüklemeyi dene.",
+  "at": "player.c"
+ },
+ {
+  "id": "0c471f9",
+  "tr": "Altyazıyı aç/kapat, dosyadan yükle ya da sitesinden indir (V: sıradaki altyazı)",
+  "at": "player.c"
+ },
+ {
+  "id": "3e5b13c",
+  "tr": "Elle (sürükle-bırak)",
+  "at": "library.c"
  }
 ]

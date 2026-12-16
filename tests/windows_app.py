@@ -129,7 +129,56 @@ try:
     send(f'OPENP {downloaded}')
     wait_for(lambda: window('VDPlayerTest'), 'player window')
     time.sleep(3)
+    send('PSUBS', 'PLAYER SUBS count=0')
     close_window('VDPlayerTest')
+    # The subtitle button lists embedded tracks instead of silently cycling.
+    srt = media/'line.srt'
+    srt.write_text('1\n00:00:00,500 --> 00:00:04,000\nHello subtitle\n', encoding='utf-8')
+    subbed = work/'subbed.mp4'
+    sp.run([tools/'ffmpeg.exe','-v','error','-i',fixture,'-i',srt,'-map','0','-map','1','-c','copy','-c:s','mov_text',
+            '-metadata:s:s:0','language=eng',subbed],check=True,timeout=45)
+    send(f'OPENP {subbed}')
+    wait_for(lambda: window('VDPlayerTest'), 'player window with subtitles')
+    time.sleep(3)
+    send('PSUBS', 'PLAYER SUBS count=1')
+    close_window('VDPlayerTest')
+    print('PASS subtitle tracks reported')
+
+    # Library: rename, manual order that survives a restart of the list, custom thumbnail and playlist cover.
+    vdroot = Path(videos) / 'VideoDownloader'
+    for name in ('Alpha', 'Beta', 'Gamma'):
+        (incoming/f'{name}.mp4').write_bytes(fixture.read_bytes())
+    (incoming/'Beta.en.srt').write_bytes(srt.read_bytes())
+    send('LIBTAB 1\nLIBSORT 1\nLIBDUMP', 'LIB sort=1 rows:')
+    send(f'LIBMOVE 0 {incoming/"Gamma.mp4"}', 'LIBMOVE ok')
+    send('LIBDUMP', 'LIB sort=4 rows: [Gamma]')
+    send(f'LIBREN {incoming/"Beta.mp4"}|Delta', 'LIBREN ok')
+    assert (incoming/'Delta.mp4').exists() and not (incoming/'Beta.mp4').exists()
+    assert (incoming/'Delta.en.srt').exists(), 'subtitle file follows the rename'
+    order = (vdroot/'.vd'/'sira.tsv').read_text(encoding='utf-8')
+    assert 'delta.mp4' in order and 'beta.mp4' not in order, order
+    send('LIBTAB 0\nLIBTAB 1\nLIBDUMP', 'LIB sort=4 rows: [Gamma]')
+    send(f'THUMB {incoming/"Alpha.mp4"}|1.5', 'THUMB ok')
+    print('PASS rename, manual order and thumbnail')
+
+    # Download straight into a chosen playlist.
+    send('DLDEST Test list', 'DLDEST ok')
+    playlist = vdroot/'Playlists'/'Test list'
+    (media/'second.mp4').write_bytes(fixture.read_bytes())
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(media))) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        send(f'DL 0 0 3 http://127.0.0.1:{server.server_port}/second.mp4')
+        listed = wait_for(lambda: next(playlist.glob('*.mp4'),None),'download into playlist',80)
+        server.shutdown()
+    time.sleep(2)
+    probe(listed,av,4.9)
+    send('DLDEST')
+    send(f'THUMB {listed}|1', 'THUMB ok')
+    send(f'COVER {playlist}|{listed}', 'COVER ok')
+    send(f'LIBTAB 3\nLIBREN {playlist}|Renamed list', 'LIBREN ok')
+    assert (vdroot/'Playlists'/'Renamed list'/listed.name).exists()
+    assert (vdroot/'Playlists'/'Renamed list'/'.kapak.bmp').exists()
+    print('PASS download into playlist, cover and playlist rename')
     send(f'SEC 2\nEDCLEAR\nEDADD {downloaded}')
     send(f'EDLOSS {work/"copy.mp4"}','dışa aktarma bitti')
     probe(work/'copy.mp4',av,4.9)

@@ -7,12 +7,13 @@
 #include "common.h"
 #include "ui.h"
 #include <dxgi.h>
+#include <commdlg.h>
 
 #define MPVFN(name) static __typeof__(name) *p_##name
 MPVFN(mpv_create); MPVFN(mpv_initialize); MPVFN(mpv_set_option_string); MPVFN(mpv_command);
 MPVFN(mpv_set_property_string); MPVFN(mpv_observe_property); MPVFN(mpv_wait_event);
 MPVFN(mpv_set_wakeup_callback); MPVFN(mpv_terminate_destroy); MPVFN(mpv_error_string);
-MPVFN(mpv_hook_add); MPVFN(mpv_hook_continue); MPVFN(mpv_get_property);
+MPVFN(mpv_hook_add); MPVFN(mpv_hook_continue); MPVFN(mpv_get_property); MPVFN(mpv_free);
 
 static BOOL LoadMpv(void) {
     static HMODULE h = NULL;
@@ -31,6 +32,7 @@ static BOOL LoadMpv(void) {
     p_mpv_hook_add = (__typeof__(mpv_hook_add) *)(void *)GetProcAddress(h, "mpv_hook_add");
     p_mpv_hook_continue = (__typeof__(mpv_hook_continue) *)(void *)GetProcAddress(h, "mpv_hook_continue");
     p_mpv_get_property = (__typeof__(mpv_get_property) *)(void *)GetProcAddress(h, "mpv_get_property");
+    p_mpv_free = (__typeof__(mpv_free) *)(void *)GetProcAddress(h, "mpv_free");
     return TRUE;
 }
 
@@ -341,9 +343,216 @@ static void ToggleFs(void) {
     P.lastMove = GetTickCount();
     PlayerLayout();
 }
-static void CycleSub(void) {
-    MpvCmd("cycle", "sub", NULL, NULL);
+// ---------- altyazılar ----------
+// Düğme bir menü açar: videodaki altyazılar, kapat, dosyadan yükle, kaynaktan indir. Altyazı yoksa ya da
+// yüklenemezse kullanıcıya nedeni söylenir (eskiden "cycle sub" hiçbir şey olmadan geçiyordu).
+static char *MpvStr(const char *prop) {
+    char *v = NULL;
+    if (P.mpv && p_mpv_get_property && p_mpv_free && p_mpv_get_property(P.mpv, prop, MPV_FORMAT_STRING, &v) >= 0) return v;
+    return NULL;
 }
+static int64_t MpvInt(const char *prop, int64_t def) { int64_t v = def; if (!P.mpv || !p_mpv_get_property || p_mpv_get_property(P.mpv, prop, MPV_FORMAT_INT64, &v) < 0) return def; return v; }
+typedef struct { int id, sel, ext; wchar_t label[200]; } SubTrack;
+static int SubTracks(SubTrack *t, int cap) {
+    int n = (int)MpvInt("track-list/count", 0), k = 0;
+    for (int i = 0; i < n && k < cap; i++) {
+        char pr[64]; snprintf(pr, sizeof pr, "track-list/%d/type", i);
+        char *ty = MpvStr(pr); BOOL sub = ty && !strcmp(ty, "sub"); if (ty) p_mpv_free(ty);
+        if (!sub) continue;
+        SubTrack *s = &t[k++]; memset(s, 0, sizeof(*s));
+        snprintf(pr, sizeof pr, "track-list/%d/id", i); s->id = (int)MpvInt(pr, 0);
+        snprintf(pr, sizeof pr, "track-list/%d/selected", i); { char *v = MpvStr(pr); s->sel = v && !strcmp(v, "yes"); if (v) p_mpv_free(v); }
+        snprintf(pr, sizeof pr, "track-list/%d/external", i); { char *v = MpvStr(pr); s->ext = v && !strcmp(v, "yes"); if (v) p_mpv_free(v); }
+        char *title, *lang;
+        snprintf(pr, sizeof pr, "track-list/%d/title", i); title = MpvStr(pr);
+        snprintf(pr, sizeof pr, "track-list/%d/lang", i); lang = MpvStr(pr);
+        wchar_t *wt = title ? FromUtf8(title) : NULL, *wl = lang ? FromUtf8(lang) : NULL;
+        const wchar_t *ln = NULL;
+        if (wl) { if (!_wcsnicmp(wl, L"tr", 2)) ln = L"Türkçe"; else if (!_wcsnicmp(wl, L"en", 2)) ln = TR(L"İngilizce"); }
+        if (wt && wt[0]) _snwprintf(s->label, 199, L"%ls%ls%ls%ls", wt, wl ? L" (" : L"", wl ? wl : L"", wl ? L")" : L"");
+        else if (ln) _snwprintf(s->label, 199, L"%ls (%ls)", ln, wl);
+        else if (wl && wl[0]) _snwprintf(s->label, 199, TR(L"Altyazı %d (%ls)"), k, wl);
+        else _snwprintf(s->label, 199, TR(L"Altyazı %d"), k);
+        s->label[199] = 0;
+        if (s->ext) wcsncat(s->label, TR(L"  · dosya"), 199 - wcslen(s->label));
+        free(wt); free(wl); if (title) p_mpv_free(title); if (lang) p_mpv_free(lang);
+    }
+    return k;
+}
+static void Osd(const wchar_t *w, int ms) { char *m = ToUtf8(w); char d[16]; snprintf(d, sizeof d, "%d", ms); if (m) { MpvCmd("show-text", m, d, NULL); free(m); } }
+static const wchar_t *CurPath(void) { return (P.plpos >= 0 && P.plpos < P.n) ? P.items[P.plpos].path : (P.n ? P.items[0].path : NULL); }
+// videonun indirildiği adres: önce dosyanın içindeki bilgi (yt-dlp --embed-metadata), yoksa kitaplık kaydı
+static BOOL SourceUrl(wchar_t *out, int cap) {
+    out[0] = 0;
+    static const char *keys[] = { "metadata/by-key/purl", "metadata/by-key/comment", "metadata/by-key/PURL", "metadata/by-key/COMMENT" };
+    for (int i = 0; i < 4 && !out[0]; i++) {
+        char *v = MpvStr(keys[i]);
+        if (v) { if (!strncmp(v, "http", 4)) { wchar_t *w = FromUtf8(v); if (w) { lstrcpynW(out, w, cap); free(w); } } p_mpv_free(v); }
+    }
+    const wchar_t *cur = CurPath();
+    if (!out[0] && cur && g_root[0]) {
+        wchar_t db[MAX_PATH]; PathJoin(db, g_root, L".vd\\meta.tsv");
+        char *buf = ReadTextFile(db, 64u << 20), *want = ToUtf8(cur);
+        if (buf && want) {
+            size_t wl = strlen(want);
+            for (char *line = buf; *line && !out[0];) {
+                char *nl = strchr(line, '\n'); if (nl) *nl = 0;
+                char *f[14] = { 0 }; int k = 0; char *c = line; f[k++] = c;
+                while (*c && k < 14) { if (*c == '\t') { *c = 0; f[k++] = c + 1; } c++; }
+                if (k >= 12 && strlen(f[1]) == wl && !_strnicmp(f[1], want, wl) && !strncmp(f[11], "http", 4)) { wchar_t *w = FromUtf8(f[11]); if (w) { lstrcpynW(out, w, cap); free(w); } }
+                if (!nl) break; line = nl + 1;
+            }
+        }
+        free(buf); free(want);
+    }
+    return out[0] != 0;
+}
+static BOOL AddSubFile(const wchar_t *file, BOOL select, BOOL quiet) {
+    char *u = ToUtf8(file); if (!u || !P.mpv) { free(u); return FALSE; }
+    const char *args[] = { "sub-add", u, select ? "select" : "auto", NULL };
+    int r = p_mpv_command(P.mpv, args);
+    free(u);
+    if (r < 0 && !quiet) {
+        wchar_t m[700]; const char *es = p_mpv_error_string ? p_mpv_error_string(r) : "?"; wchar_t *we = FromUtf8(es);
+        _snwprintf(m, 699, TR(L"Altyazı dosyası açılamadı: %ls\n\n%ls\n\nDosya bozuk olabilir ya da desteklenmeyen bir biçimde olabilir (desteklenenler: SRT, VTT, ASS, SSA, SUB)."), file, we ? we : L"?"); m[699] = 0;
+        free(we);
+        Msg(P.wnd, m, MB_ICONWARNING);
+    }
+    return r >= 0;
+}
+static void LoadSubFile(void) {
+    wchar_t f[MAX_PATH] = L"";
+    OPENFILENAMEW of = { sizeof(of) }; of.hwndOwner = P.wnd; of.lpstrFile = f; of.nMaxFile = MAX_PATH;
+    of.lpstrFilter = TR(L"Altyazı dosyaları (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0Tüm dosyalar\0*.*\0");
+    of.Flags = OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
+    if (!GetOpenFileNameW(&of)) return;
+    if (AddSubFile(f, TRUE, FALSE)) Osd(TR(L"Altyazı yüklendi"), 1500);
+}
+// kaynaktan altyazı indirme (arka planda yt-dlp)
+typedef struct { wchar_t path[MAX_PATH], url[2048]; char *out; } SubJob;
+static volatile LONG P_subBusy = 0;
+static DWORD WINAPI SubDlThread(LPVOID a) {
+    SubJob *j = (SubJob *)a;
+    wchar_t base[MAX_PATH]; lstrcpynW(base, j->path, MAX_PATH);
+    { wchar_t *d = wcsrchr(base, L'.'); if (d && d > wcsrchr(base, L'\\')) *d = 0; }
+    wchar_t js[MAX_PATH + 64] = L"", jp[MAX_PATH];
+    if (DenoPath(jp)) _snwprintf(js, MAX_PATH + 63, L"--js-runtimes \"deno:%ls\" ", jp);
+    const wchar_t *lc = LangCode(LangCur());
+    wchar_t *cmd = (wchar_t *)malloc(sizeof(wchar_t) * 8192);
+    if (cmd) {
+        wchar_t tmpl[MAX_PATH * 2]; int k = 0;
+        for (const wchar_t *c = base; *c && k < MAX_PATH * 2 - 3; c++) { if (*c == L'%') tmpl[k++] = L'%'; tmpl[k++] = *c; }
+        tmpl[k] = 0;
+        _snwprintf(cmd, 8191, L"\"%ls\\yt-dlp.exe\" --ignore-config --no-colors --encoding utf-8 --skip-download --no-playlist --write-subs --write-auto-subs "
+                   L"--sub-langs \"%ls.*,%ls,en.*,en,-live_chat\" --sleep-subtitles 1 --convert-subs srt --ffmpeg-location \"%ls\" %ls-o \"%ls.%%(ext)s\" -- \"%ls\"",
+                   g_tools, lc, lc, g_tools, js, tmpl, j->url);
+        cmd[8191] = 0;
+        j->out = RunCapture(cmd, g_tools, 180000);
+        free(cmd);
+    }
+    if (!P.wnd || !PostMessageW(P.wnd, WM_APP + 78, 0, (LPARAM)j)) { free(j->out); free(j); InterlockedExchange(&P_subBusy, 0); }
+    return 0;
+}
+static void SubDlDone(SubJob *j) {
+    InterlockedExchange(&P_subBusy, 0);
+    wchar_t dir[MAX_PATH], base[MAX_PATH]; lstrcpynW(dir, j->path, MAX_PATH);
+    wchar_t *bs = wcsrchr(dir, L'\\'); if (bs) *bs = 0;
+    lstrcpynW(base, bs ? j->path + (bs - dir) + 1 : j->path, MAX_PATH);
+    { wchar_t *d = wcsrchr(base, L'.'); if (d) *d = 0; }
+    int added = 0;
+    wchar_t pat[MAX_PATH];
+    if (wcslen(dir) + wcslen(base) + 10 < MAX_PATH) {
+        _snwprintf(pat, MAX_PATH - 1, L"%ls\\%ls.*", dir, base); pat[MAX_PATH - 1] = 0;
+        BOOL same = CurPath() && !lstrcmpiW(CurPath(), j->path);
+        WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
+        if (h != INVALID_HANDLE_VALUE) {
+            do {
+                const wchar_t *e = wcsrchr(fd.cFileName, L'.');
+                if (!e || (_wcsicmp(e, L".srt") && _wcsicmp(e, L".vtt") && _wcsicmp(e, L".ass"))) continue;
+                wchar_t f[MAX_PATH]; PathJoin(f, dir, fd.cFileName);
+                if (same && AddSubFile(f, added == 0, TRUE)) added++;
+                else if (!same) added++;
+            } while (FindNextFileW(h, &fd));
+            FindClose(h);
+        }
+    }
+    if (added) { Osd(TR(L"Altyazı indirildi ve açıldı"), 2000); }
+    else {
+        const wchar_t *why = TR(L"Bu video için sitede altyazı bulunamadı.");
+        char *o = j->out; wchar_t last[300] = L"";
+        if (o) {
+            static char low[8192]; size_t ol = strlen(o);
+            lstrcpynA(low, o + (ol > 8000 ? ol - 8000 : 0), sizeof low); CharLowerA(low);
+            if (strstr(low, "429") || strstr(low, "too many")) why = TR(L"Site şu an çok fazla istek olduğunu söylüyor. Birkaç dakika sonra tekrar dene.");
+            else if (strstr(low, "sign in") || strstr(low, "login") || strstr(low, "cookies")) why = TR(L"Site altyazı için giriş istiyor. Ana pencerede Seçenekler > Siteye giriş yap ile giriş yapıp tekrar dene.");
+            else if (strstr(low, "unable to download webpage") || strstr(low, "getaddrinfo") || strstr(low, "timed out")) why = TR(L"Siteye bağlanılamadı. İnternet bağlantını kontrol et.");
+            else if (!strstr(low, "no subtitles") && !strstr(low, "there are no")) {
+                char *er = strstr(o, "ERROR:");
+                if (er) { char ln[300]; int k = 0; while (er[k] && er[k] != '\n' && er[k] != '\r' && k < 299) { ln[k] = er[k]; k++; } ln[k] = 0; wchar_t *w = FromUtf8(ln); if (w) { lstrcpynW(last, w, 300); free(w); } }
+            }
+        }
+        wchar_t m[900]; _snwprintf(m, 899, L"%ls%ls%ls", why, last[0] ? L"\n\n" : L"", last); m[899] = 0;
+        Msg(P.wnd, m, MB_ICONINFORMATION);
+    }
+    free(j->out); free(j);
+}
+static void DownloadSubs(void) {
+    const wchar_t *cur = CurPath();
+    if (!cur) return;
+    if (P_subBusy) { Osd(TR(L"Altyazı indiriliyor, lütfen bekle..."), 1500); return; }
+    SubJob *j = (SubJob *)calloc(1, sizeof(SubJob)); if (!j) return;
+    lstrcpynW(j->path, cur, MAX_PATH);
+    if (!SourceUrl(j->url, 2048) || wcschr(j->url, L'"')) {
+        free(j);
+        Msg(P.wnd, TR(L"Bu videonun indirildiği adres bilinmiyor (ekran kaydı, editör çıktısı ya da başka programla indirilmiş olabilir), bu yüzden altyazı internetten alınamıyor.\n\n\"Altyazı dosyası yükle\" ile bilgisayarındaki bir .srt dosyasını açabilirsin."), MB_ICONINFORMATION);
+        return;
+    }
+    InterlockedExchange(&P_subBusy, 1);
+    Osd(TR(L"Altyazı indiriliyor..."), 3000);
+    HANDLE t = CreateThread(NULL, 0, SubDlThread, j, 0, NULL);
+    if (t) CloseHandle(t); else { InterlockedExchange(&P_subBusy, 0); free(j); }
+}
+static void SubMenu(BOOL keyboard) {
+    if (!P.mpv) return;
+    SubTrack t[32]; int n = SubTracks(t, 32);
+    if (keyboard) {   // V tuşu: menü açmadan sıradakine geç
+        if (!n) { Osd(TR(L"Bu videoda altyazı yok. Altyazı düğmesinden dosya yükleyebilir ya da kaynaktan indirebilirsin."), 3500); return; }
+        int cur = -1; for (int i = 0; i < n; i++) if (t[i].sel) cur = i;
+        int next = cur + 1;
+        if (next >= n) { MpvSet("sid", "no"); Osd(TR(L"Altyazı kapalı"), 1200); }
+        else { char b[16]; snprintf(b, sizeof b, "%d", t[next].id); MpvSet("sid", b); MpvSet("sub-visibility", "yes"); wchar_t m[260]; _snwprintf(m, 259, TR(L"Altyazı: %ls"), t[next].label); m[259] = 0; Osd(m, 1500); }
+        return;
+    }
+    HMENU m = CreatePopupMenu();
+    BOOL anySel = FALSE; for (int i = 0; i < n; i++) if (t[i].sel) anySel = TRUE;
+    if (!n) {
+        AppendMenuW(m, MF_STRING | MF_GRAYED, 9, TR(L"Bu videoda altyazı yok"));
+        AppendMenuW(m, MF_STRING | MF_GRAYED, 9, TR(L"(indirirken \"Altyazı\" seçeneği kapalıydı ya da sitede altyazı yok)"));
+    } else {
+        AppendMenuW(m, MF_STRING | (anySel ? 0 : MF_CHECKED), 1, TR(L"Altyazı kapalı"));
+        for (int i = 0; i < n; i++) AppendMenuW(m, MF_STRING | (t[i].sel ? MF_CHECKED : 0), 100 + i, t[i].label);
+    }
+    AppendMenuW(m, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(m, MF_STRING, 2, TR(L"Altyazı dosyası yükle (.srt, .vtt, .ass)..."));
+    AppendMenuW(m, MF_STRING | (P_subBusy ? MF_GRAYED : 0), 3, P_subBusy ? TR(L"Altyazı indiriliyor...") : TR(L"Videonun sitesinden altyazı indir"));
+    RECT br; GetWindowRect(P.btn[PB_SUB - PB_PREV], &br);
+    int c = TrackPopupMenu(m, TPM_RETURNCMD | TPM_BOTTOMALIGN | TPM_RIGHTALIGN, br.right, br.top, 0, P.wnd, NULL);
+    DestroyMenu(m);
+    if (c == 1) { MpvSet("sid", "no"); Osd(TR(L"Altyazı kapalı"), 1200); }
+    else if (c == 2) LoadSubFile();
+    else if (c == 3) DownloadSubs();
+    else if (c >= 100 && c < 100 + n) {
+        char b[16]; snprintf(b, sizeof b, "%d", t[c - 100].id);
+        if (p_mpv_set_property_string(P.mpv, "sid", b) < 0) Msg(P.wnd, TR(L"Bu altyazı açılamadı. Altyazı izi bozuk olabilir; dosyadan yüklemeyi dene."), MB_ICONWARNING);
+        else { MpvSet("sub-visibility", "yes"); wchar_t w[260]; _snwprintf(w, 259, TR(L"Altyazı: %ls"), t[c - 100].label); w[259] = 0; Osd(w, 1500); }
+    }
+}
+#ifdef VD_TEST
+static void SubTestLog(void) {
+    SubTrack t[32]; int n = SubTracks(t, 32); char b[120]; int sel = 0; for (int i = 0; i < n; i++) if (t[i].sel) sel = t[i].id;
+    snprintf(b, sizeof b, "PLAYER SUBS count=%d selected=%d", n, sel); TestLog(b);
+}
+#endif
 static void PlayerKey(WPARAM k) {
     BOOL shift = GetKeyState(VK_SHIFT) < 0;
     switch (k) {
@@ -362,7 +571,7 @@ static void PlayerKey(WPARAM k) {
     case 'P': MpvCmd("playlist-prev", NULL, NULL, NULL); break;
     case 'R': SetLoop(P.loop + 1); break;
     case 'L': P.showList = !P.showList; PlayerLayout(); InvalBtns(); break;
-    case 'V': CycleSub(); break;
+    case 'V': SubMenu(TRUE); break;
     }
 }
 static void ApplyEdit(void) {
@@ -416,6 +625,7 @@ static void HandleMpvEvents(void) {
                 const char *a = cm->args[0];
                 if (!strcmp(a, "vd-fs")) ToggleFs();
                 else if (!strcmp(a, "vd-ai")) SetAI(!P.ai, TRUE);
+                else if (!strcmp(a, "vd-sub")) SubMenu(TRUE);
                 else if (!strcmp(a, "vd-esc")) { if (P.fs) ToggleFs(); }
                 else if (!strcmp(a, "vd-loop")) SetLoop(P.loop + 1);
                 else if (!strcmp(a, "vd-list")) { P.showList = !P.showList; PlayerLayout(); InvalBtns(); }
@@ -561,7 +771,7 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
                 { PB_PREV, TR(L"Önceki video (P)") }, { PB_BACK, TR(L"10 saniye geri (←, Shift+← ile 60 sn)") }, { PB_PLAY, TR(L"Oynat / duraklat (Boşluk ya da videoya tıkla)") },
                 { PB_FWD, TR(L"10 saniye ileri (→, Shift+→ ile 60 sn)") }, { PB_NEXT, TR(L"Sonraki video (N)") }, { PB_SPDOWN, TR(L"Yavaşlat ([ ya da -)") }, { PB_SPUP, TR(L"Hızlandır (] ya da +)") },
                 { PB_LOOP, TR(L"Döngü: kapalı → bu video → tüm liste (R)") }, { PB_MUTE, TR(L"Sesi kapat / aç (M)") }, { PB_LIST, TR(L"Oynatma listesini göster / gizle (L)") },
-                { PB_FS, TR(L"Tam ekran (F ya da videoya çift tıkla, çıkmak için Esc)") }, { PB_SUB, TR(L"Altyazılar arasında geç (V)") },
+                { PB_FS, TR(L"Tam ekran (F ya da videoya çift tıkla, çıkmak için Esc)") }, { PB_SUB, TR(L"Altyazıyı aç/kapat, dosyadan yükle ya da sitesinden indir (V: sıradaki altyazı)") },
                 { PB_AI, TR(L"Yapay zeka ile netleştir: NVIDIA RTX Video Super Resolution (ekran kartı videoyu pencere boyutuna akıllıca büyütür) (Y)") },
             };
             for (size_t i = 0; i < sizeof(tips) / sizeof(tips[0]); i++) AddTip(P.btn[tips[i].id - PB_PREV], tips[i].t);
@@ -627,7 +837,7 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         case PB_MUTE: MpvCmd("cycle", "mute", NULL, NULL); break;
         case PB_LIST: P.showList = !P.showList; PlayerLayout(); InvalBtns(); break;
         case PB_FS: ToggleFs(); break;
-        case PB_SUB: CycleSub(); break;
+        case PB_SUB: SubMenu(FALSE); break;
         case PB_AI: SetAI(!P.ai, TRUE); break;
         default: if (id >= PB_SP025 && id <= PB_SP4) SetSpeed(SP_PRESET[id - PB_SP025]);
         }
@@ -636,6 +846,10 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     }
     case WM_MPV: HandleMpvEvents(); return 0;
     case WM_APP + 77: ApplyAIScale(FALSE); return 0;
+    case WM_APP + 78: SubDlDone((SubJob *)l); return 0;
+#ifdef VD_TEST
+    case WM_APP + 79: SubTestLog(); return 0;
+#endif
     case WM_CLOSE:
         if (P.mpv) { p_mpv_terminate_destroy(P.mpv); P.mpv = NULL; }
         DestroyWindow(h);
@@ -736,7 +950,7 @@ static void OpenPlayerLocal(PItem *items, int n, int start, const wchar_t *title
             { "l", "script-message vd-list" }, { "L", "script-message vd-list" },
             { "[", "script-message vd-slower" }, { "]", "script-message vd-faster" },
             { "-", "script-message vd-slower" }, { "+", "script-message vd-faster" },
-            { "BS", "script-message vd-reset" }, { "y", "script-message vd-ai" }, { "Y", "script-message vd-ai" }, { "v", "cycle sub" }, { "V", "cycle sub" },
+            { "BS", "script-message vd-reset" }, { "y", "script-message vd-ai" }, { "Y", "script-message vd-ai" }, { "v", "script-message vd-sub" }, { "V", "script-message vd-sub" },
         };
         for (size_t i = 0; i < sizeof(kb) / sizeof(kb[0]); i++) MpvCmd("keybind", kb[i][0], kb[i][1], NULL);
         p_mpv_observe_property(P.mpv, 1, "time-pos", MPV_FORMAT_DOUBLE);

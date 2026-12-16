@@ -262,11 +262,18 @@ void MetaSetOrder(const wchar_t *path, int order) {
     if (!m) return;
     MetaLock(); if (m->order != order) { m->order = order; MetaSaveSoon(); } MetaUnlock();
 }
+// kullanıcının seçtiği küçük resim thumbs\c<id>.bmp olarak durur; yeniden incelemede üzerine yazılmaz
+static void CustomThumbPath(int id, wchar_t *out) { wchar_t nm[32]; wsprintfW(nm, L"c%d.bmp", id); PathJoin(out, g_thumbDir, nm); }
 HBITMAP MetaThumb(Meta *m) {
-    if (!m || m->probed != 1) return NULL;
+    if (!m) return NULL;
     if (m->hbm) return m->hbm;
-    wchar_t bmp[MAX_PATH], nm[32]; wsprintfW(nm, L"%d.bmp", m->id);
-    PathJoin(bmp, g_thumbDir, nm);
+    wchar_t bmp[MAX_PATH], nm[32];
+    CustomThumbPath(m->id, bmp);
+    if (!FileExists(bmp)) {
+        if (m->probed != 1) return NULL;
+        wsprintfW(nm, L"%d.bmp", m->id);
+        PathJoin(bmp, g_thumbDir, nm);
+    }
     if (!FileExists(bmp)) return NULL;
     m->hbm = (HBITMAP)LoadImageW(NULL, bmp, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE | LR_CREATEDIBSECTION);
     return m->hbm;
@@ -293,4 +300,61 @@ int MetaImportNew(const wchar_t *tsvPath) {
     }
     free(buf);
     return cnt;
+}
+
+// ---------- küçük resmi değiştirme ----------
+// Kaynaktan (resim dosyası ya da videonun bir anı) 256x144 BMP üretir. Başarılıysa TRUE.
+BOOL MetaMakeThumb(const wchar_t *src, double at, const wchar_t *out) {
+    static wchar_t cmd[MAX_PATH * 3 + 400];
+    wchar_t tmp[MAX_PATH]; _snwprintf(tmp, MAX_PATH - 1, L"%s.yeni.bmp", out); tmp[MAX_PATH - 1] = 0;
+    wchar_t ss[48] = L"";
+    if (at >= 0) { char t[32]; snprintf(t, sizeof t, "%.2f", at); wchar_t w[32]; MultiByteToWideChar(CP_UTF8, 0, t, -1, w, 32); _snwprintf(ss, 47, L"-ss %s ", w); }
+    _snwprintf(cmd, ARRAYSIZE(cmd) - 1, L"\"%s\\ffmpeg.exe\" -v error -y %s-i \"%s\" -frames:v 1 "
+               L"-vf \"scale=256:144:force_original_aspect_ratio=decrease,pad=256:144:(ow-iw)/2:(oh-ih)/2:black\" -pix_fmt bgr24 \"%s\"",
+               g_tools, ss, src, tmp);
+    cmd[ARRAYSIZE(cmd) - 1] = 0;
+    DeleteFileW(tmp);
+    RunHidden(cmd, g_tools, 30000);
+    WIN32_FILE_ATTRIBUTE_DATA fa;
+    if (!GetFileAttributesExW(tmp, GetFileExInfoStandard, &fa) || fa.nFileSizeLow < 1000) { DeleteFileW(tmp); return FALSE; }
+    SetFileAttributesW(out, FILE_ATTRIBUTE_NORMAL);
+    if (!MoveFileExW(tmp, out, MOVEFILE_REPLACE_EXISTING)) { DeleteFileW(tmp); return FALSE; }
+    return TRUE;
+}
+static void DropBitmap(const wchar_t *path) {
+    MetaLock();
+    int k = Find(path);
+    if (k >= 0 && g_m[k]->hbm) { DeleteObject(g_m[k]->hbm); g_m[k]->hbm = NULL; }
+    MetaUnlock();
+}
+// image: resim dosyası (at < 0) ya da videonun kendisi (at saniyesindeki kare)
+BOOL MetaSetThumb(const wchar_t *path, const wchar_t *image, double at) {
+    Meta *m = MetaGet(path, TRUE);
+    if (!m) return FALSE;
+    wchar_t out[MAX_PATH]; CustomThumbPath(m->id, out);
+    if (!MetaMakeThumb(image ? image : path, image ? -1 : at, out)) return FALSE;
+    DropBitmap(path);
+    return TRUE;
+}
+BOOL MetaHasCustomThumb(const wchar_t *path) {
+    Meta *m = MetaGet(path, FALSE);
+    if (!m) return FALSE;
+    wchar_t out[MAX_PATH]; CustomThumbPath(m->id, out);
+    return FileExists(out);
+}
+void MetaResetThumb(const wchar_t *path) {
+    Meta *m = MetaGet(path, FALSE);
+    if (!m) return;
+    wchar_t out[MAX_PATH]; CustomThumbPath(m->id, out);
+    DeleteFileW(out);
+    DropBitmap(path);
+}
+// şu an gösterilen küçük resmin dosyası (özel ya da otomatik)
+BOOL MetaThumbFile(const wchar_t *path, wchar_t *out) {
+    Meta *m = MetaGet(path, FALSE);
+    if (!m) return FALSE;
+    CustomThumbPath(m->id, out);
+    if (FileExists(out)) return TRUE;
+    wchar_t nm[32]; wsprintfW(nm, L"%d.bmp", m->id); PathJoin(out, g_thumbDir, nm);
+    return FileExists(out);
 }

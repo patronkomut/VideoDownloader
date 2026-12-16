@@ -1,17 +1,22 @@
 // VideoDownloader - kitaplık (4K Video Downloader+ benzeri liste)
 #include "common.h"
 #include "ui.h"
+#include <commdlg.h>
+static void CoverPath(const wchar_t *dir, wchar_t *out);
 
 enum { T_ALL = 0, T_VID, T_AUD, T_PL, T_REC, T_ED, T_COUNT };
 enum { ID_F0 = 400, ID_SEARCH = 410, ID_SORT, ID_NEWPL, ID_RECDIR, ID_OPENDIR, ID_BACK, ID_PLAYALL, ID_LIST };
 enum { M_UPS_FAST = 96, M_UPS_BEST = 95, M_UPS_STOP = 94, M_PRO = 93, M_SHARE = 92, M_SHRINK = 91, M_EDIT = 90, M_PLAY = 1, M_PLAYSEL, M_DETAILS, M_SHOW, M_OPENDIR2, M_COPYURL, M_OPENURL, M_DELETE, M_RENAME, M_NEWLIST, M_ENTER,
-       M_SORT0 = 50, M_MOVE_BASE = 1000 };
+       M_SORT0 = 50, M_UP = 60, M_DOWN, M_TOP, M_BOTTOM, M_RENFILE, M_THUMB_IMG, M_THUMB_FRAME, M_THUMB_RESET,
+       M_COVER_IMG, M_COVER_RESET, M_COVER_FROM, M_DL_HERE, M_MOVE_BASE = 1000 };
 
 typedef struct {
     wchar_t path[MAX_PATH], name[MAX_PATH], first[MAX_PATH];
     int isPl, count, w, h; ULONGLONG size, added; double dur, fps;
     wchar_t vcodec[24], channel[128], url[512];
     int order, ext;
+    int man;            // elle verilen sıra (0: yok)
+    HBITMAP cover;      // oynatma listesinin özel kapağı (.kapak.bmp)
 } Ent;
 typedef struct { int type; int idx; } Row;   // type 0: indirme işi, 1: öğe
 
@@ -25,7 +30,10 @@ static RECT L_area;
 static int L_w = 0;
 static ULONGLONG L_totSize; static double L_totDur;
 static const wchar_t *TABNAMES[T_COUNT] = { L"Tümü", L"Video", L"Ses", L"Oynatma listeleri", L"Kayıtlar", L"Düzenlenenler" };
-static const wchar_t *SORTNAMES[4] = { L"Eklenme tarihi", L"Ad", L"Boyut", L"Süre" };
+#define NSORT 5
+#define SORT_MAN 4
+static const wchar_t *SORTNAMES[NSORT] = { L"Eklenme tarihi", L"Ad", L"Boyut", L"Süre", L"Elle (sürükle-bırak)" };
+static BOOL L_dragging = FALSE; static int L_dropRow = -1, L_dropOn = -1;
 #define ROW_H S(72)
 
 // ---------- veri toplama ----------
@@ -104,6 +112,7 @@ static void ScanPlaylistsIn(const wchar_t *root, int ext) {
         if (!c && ext) { nE--; continue; }   // 4K Video Downloader+'ın boş klasörlerini gösterme
         e->count = c; e->size = sz; e->dur = du; e->added = newest;
         lstrcpynW(e->first, first, MAX_PATH);
+        { wchar_t cv[MAX_PATH]; CoverPath(full, cv); if (FileExists(cv)) e->cover = (HBITMAP)LoadImageW(NULL, cv, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE | LR_CREATEDIBSECTION); }
     } while (FindNextFileW(h, &fd));
     FindClose(h);
 }
@@ -113,6 +122,118 @@ static void ScanPlaylists(void) {
 }
 static void ScanExtSingles(int filter) { for (int i = 0; i < ExtRootCount(); i++) { int s = nE; ScanDir(ExtRoot(i), filter, TRUE, NULL, NULL, NULL, NULL); for (int k = s; k < nE; k++) E[k].ext = 1; } }
 static void Lower(const wchar_t *in, wchar_t *out, int cap) { lstrcpynW(out, in, cap); CharLowerBuffW(out, (DWORD)wcslen(out)); }
+// ---------- elle sıralama: <kök>\.vd\sira.tsv satırları "görünüm<TAB>sıra<TAB>yol" ----------
+// Her görünümün (Tümü, Video, Oynatma listeleri... ve liste içi) kendi sırası vardır. Sıra verilmemiş yeni
+// öğeler sekmelerde en üstte (yeni indirilen önde), liste içinde en sonda görünür.
+typedef struct { wchar_t *key; int order; } OrdItem;
+static OrdItem *O = NULL; static int nO = 0, capO = 0, *O_idx = NULL, O_cap = 0; static BOOL O_loaded = FALSE;
+static unsigned OrdHash(const wchar_t *k) { unsigned h = 2166136261u; for (; *k; k++) h = (h ^ (unsigned)*k) * 16777619u; return h; }
+static void OrdKey(const wchar_t *view, const wchar_t *path, wchar_t *out) {
+    _snwprintf(out, MAX_PATH + 15, L"%ls\t%ls", view, path); out[MAX_PATH + 15] = 0;
+    CharLowerBuffW(out, (DWORD)wcslen(out));
+}
+static void OrdReindex(void) {
+    int cap = 64; while (cap < nO * 2 + 16) cap *= 2;
+    int *idx = (int *)malloc(sizeof(int) * cap); if (!idx) return;
+    free(O_idx); O_idx = idx; O_cap = cap;
+    for (int i = 0; i < cap; i++) O_idx[i] = -1;
+    for (int i = 0; i < nO; i++) { unsigned k = OrdHash(O[i].key) & (cap - 1); while (O_idx[k] >= 0) k = (k + 1) & (cap - 1); O_idx[k] = i; }
+}
+static int OrdFind(const wchar_t *key) {
+    if (!O_cap) return -1;
+    unsigned k = OrdHash(key) & (O_cap - 1);
+    while (O_idx[k] >= 0) { if (!wcscmp(O[O_idx[k]].key, key)) return O_idx[k]; k = (k + 1) & (O_cap - 1); }
+    return -1;
+}
+static void OrdPut(const wchar_t *key, int order) {
+    int i = OrdFind(key);
+    if (i >= 0) { O[i].order = order; return; }
+    if (nO == capO) { int c = capO ? capO * 2 : 256; OrdItem *n = realloc(O, sizeof(OrdItem) * c); if (!n) return; O = n; capO = c; }
+    wchar_t *k = _wcsdup(key); if (!k) return;
+    O[nO].key = k; O[nO].order = order; nO++;
+    if (nO * 2 + 16 > O_cap) OrdReindex();
+    else { unsigned h = OrdHash(k) & (O_cap - 1); while (O_idx[h] >= 0) h = (h + 1) & (O_cap - 1); O_idx[h] = nO - 1; }
+}
+static void OrdFile(wchar_t *out) { PathJoin(out, g_root, L".vd\\sira.tsv"); }
+static void OrdLoad(void) {
+    if (O_loaded) return;
+    O_loaded = TRUE;
+    wchar_t f[MAX_PATH]; OrdFile(f);
+    char *buf = ReadTextFile(f, 32u << 20);
+    if (!buf) { OrdReindex(); return; }
+    char *line = buf;
+    while (*line) {
+        char *nl = strchr(line, '\n'); if (nl) *nl = 0;
+        size_t L = strlen(line); if (L && line[L - 1] == '\r') line[L - 1] = 0;
+        char *t1 = strchr(line, '\t'), *t2 = t1 ? strchr(t1 + 1, '\t') : NULL;
+        if (t1 && t2) {
+            *t1 = 0; *t2 = 0;
+            int ord = atoi(t1 + 1);
+            wchar_t *view = FromUtf8(line), *path = FromUtf8(t2 + 1);
+            if (view && path && ord > 0 && wcslen(path) < MAX_PATH) { wchar_t key[MAX_PATH + 16]; OrdKey(view, path, key); OrdPut(key, ord); }
+            free(view); free(path);
+        }
+        if (!nl) break;
+        line = nl + 1;
+    }
+    free(buf);
+    OrdReindex();
+}
+static void OrdSave(void) {
+    wchar_t f[MAX_PATH], tmp[MAX_PATH], dir[MAX_PATH]; OrdFile(f);
+    PathJoin(dir, g_root, L".vd"); SHCreateDirectoryExW(NULL, dir, NULL);
+    _snwprintf(tmp, MAX_PATH - 1, L"%s.tmp", f); tmp[MAX_PATH - 1] = 0;
+    HANDLE h = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (h == INVALID_HANDLE_VALUE) return;
+    BOOL ok = TRUE;
+    for (int i = 0; ok && i < nO; i++) {
+        if (O[i].order <= 0) continue;
+        wchar_t *tab = wcschr(O[i].key, L'\t'); if (!tab) continue;
+        *tab = 0; char *v = ToUtf8(O[i].key), *p = ToUtf8(tab + 1); *tab = L'\t';
+        if (v && p) { char ln[32]; int n = snprintf(ln, sizeof ln, "\t%d\t", O[i].order);
+            ok = WriteBytes(h, v, (DWORD)strlen(v)) && WriteBytes(h, ln, (DWORD)n) && WriteBytes(h, p, (DWORD)strlen(p)) && WriteBytes(h, "\n", 1); }
+        free(v); free(p);
+    }
+    CommitFile(h, tmp, f, ok);
+}
+static int OrdGet(const wchar_t *view, const wchar_t *path) {
+    OrdLoad();
+    wchar_t key[MAX_PATH + 16]; OrdKey(view, path, key);
+    int i = OrdFind(key); return i >= 0 ? O[i].order : 0;
+}
+static void OrdSet(const wchar_t *view, const wchar_t *path, int order) { OrdLoad(); wchar_t key[MAX_PATH + 16]; OrdKey(view, path, key); OrdPut(key, order); }
+// yeniden adlandırma/taşıma: bu yol (ve klasörse içindekiler) bütün görünümlerde yeni yola geçer
+static void OrdRename(const wchar_t *from, const wchar_t *to) {
+    OrdLoad();
+    wchar_t lf[MAX_PATH], lt[MAX_PATH]; lstrcpynW(lf, from, MAX_PATH); lstrcpynW(lt, to, MAX_PATH);
+    CharLowerBuffW(lf, (DWORD)wcslen(lf)); CharLowerBuffW(lt, (DWORD)wcslen(lt));
+    size_t L = wcslen(lf); BOOL changed = FALSE;
+    for (int i = 0; i < nO; i++) {
+        wchar_t *p = wcschr(O[i].key, L'\t'); if (!p) continue; p++;
+        if (wcsncmp(p, lf, L) || (p[L] && p[L] != L'\\')) continue;
+        wchar_t nk[MAX_PATH * 2 + 16];
+        _snwprintf(nk, ARRAYSIZE(nk) - 1, L"%.*ls%ls%ls", (int)(p - O[i].key), O[i].key, lt, p + L); nk[ARRAYSIZE(nk) - 1] = 0;
+        if (wcslen(nk) > MAX_PATH + 15) continue;
+        wchar_t *d = _wcsdup(nk); if (!d) continue;
+        free(O[i].key); O[i].key = d; changed = TRUE;
+    }
+    if (changed) { OrdReindex(); OrdSave(); }
+}
+static void CurView(wchar_t *v) { if (L_inPl) lstrcpyW(v, L"P"); else wsprintfW(v, L"T%d", L_tab); }
+static int L_cmpInPl = 0;
+static int CmpEnt(const void *a, const void *b);
+static int CmpName(const void *a, const void *b);
+static int CmpMan(const void *a, const void *b) {
+    const Ent *x = (const Ent *)a, *y = (const Ent *)b;
+    if (x->isPl != y->isPl) return y->isPl - x->isPl;
+    if (x->man > 0 && y->man > 0 && x->man != y->man) return x->man - y->man;
+    if ((x->man > 0) != (y->man > 0)) return (x->man > 0) == (L_cmpInPl != 0) ? -1 : 1;   // liste içinde sırasızlar sona, sekmelerde başa
+    if (L_cmpInPl) return CmpName(a, b);
+    if (x->added != y->added) return x->added < y->added ? 1 : -1;
+    return lstrcmpiW(x->name, y->name);
+}
+static void FreeCovers(void) { for (int i = 0; i < nE; i++) if (E[i].cover) { DeleteObject(E[i].cover); E[i].cover = NULL; } }
+static void CoverPath(const wchar_t *dir, wchar_t *out) { PathJoin(out, dir, L".kapak.bmp"); }
 static int CmpEnt(const void *a, const void *b) {
     const Ent *x = (const Ent *)a, *y = (const Ent *)b;
     if (x->isPl != y->isPl) return y->isPl - x->isPl;
@@ -260,10 +381,17 @@ void LibRefresh(void) {
             if (path) keep[ns++] = path;
         }
     }
+    FreeCovers();
     nE = 0;
+    wchar_t view[8];
     if (L_inPl) {
         if (!DirExists(L_plPath)) L_inPl = 0;
-        else { ScanDir(L_plPath, 0, TRUE, NULL, NULL, NULL, NULL); if (nE > 1) qsort(E, nE, sizeof(Ent), L_sort == 0 ? CmpName : CmpEnt); }
+        else {
+            ScanDir(L_plPath, 0, TRUE, NULL, NULL, NULL, NULL);
+            CurView(view); for (int i = 0; i < nE; i++) E[i].man = OrdGet(view, E[i].path);
+            L_cmpInPl = 1;
+            if (nE > 1) qsort(E, nE, sizeof(Ent), L_sort == SORT_MAN ? CmpMan : L_sort == 0 ? CmpName : CmpEnt);
+        }
     }
     if (!L_inPl) {
         switch (L_tab) {
@@ -281,7 +409,9 @@ void LibRefresh(void) {
         case T_REC: ScanDir(g_dirR, 0, TRUE, NULL, NULL, NULL, NULL); break;
         case T_ED: ScanDir(g_dirE, 0, TRUE, NULL, NULL, NULL, NULL); break;
         }
-        if (nE > 1) qsort(E, nE, sizeof(Ent), CmpEnt);
+        CurView(view); for (int i = 0; i < nE; i++) E[i].man = OrdGet(view, E[i].path);
+        L_cmpInPl = 0;
+        if (nE > 1) qsort(E, nE, sizeof(Ent), L_sort == SORT_MAN ? CmpMan : CmpEnt);
     }
     BuildRows();
     FillLB();
@@ -333,7 +463,9 @@ static void PlayPlaylistDir(const wchar_t *dir, const wchar_t *name) {
     Ent *bakE = E; int bakN = nE, bakCap = capE;
     E = NULL; nE = 0; capE = 0;
     ScanDir(dir, 0, TRUE, NULL, NULL, NULL, NULL);
-    if (nE > 1) qsort(E, nE, sizeof(Ent), CmpName);
+    for (int i = 0; i < nE; i++) E[i].man = OrdGet(L"P", E[i].path);
+    L_cmpInPl = 1;
+    if (nE > 1) qsort(E, nE, sizeof(Ent), L_sort == SORT_MAN ? CmpMan : CmpName);
     PItem *arr = (PItem *)malloc(sizeof(PItem) * (nE + 1));
     for (int i = 0; arr && i < nE; i++) { lstrcpynW(arr[i].path, E[i].path, MAX_PATH); lstrcpynW(arr[i].name, E[i].name, MAX_PATH); }
     int n = nE;
@@ -413,6 +545,8 @@ static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
                 while (FindNextFileW(h, &fd));
                 FindClose(h);
             }
+            { wchar_t cv[MAX_PATH]; CoverPath(e->path, cv); wchar_t tc[MAX_PATH]; CoverPath(target, tc);
+              if (FileExists(cv)) { if (!FileExists(tc)) MoveFileW(cv, tc); else { SetFileAttributesW(cv, FILE_ATTRIBUTE_NORMAL); DeleteFileW(cv); } } }
             RemoveDirectoryW(e->path);
         } else { if (LibMoveFile(e->path, target)) moved++; }
     }
@@ -453,24 +587,192 @@ static void DeleteEnts(int *ents, int n) {
     SetStatusText(ok ? TR(L"Silindi (geri dönüşüm kutusunda).") : TR(L"Bazı öğeler silinemedi."));
     LibRefresh();
 }
+static BOOL DoRenamePl(const Ent *op, const wchar_t *name);
 static void RenamePl(int e) {
     Ent original = E[e];
-    wchar_t name[MAX_PATH], dst[MAX_PATH];
-    if (!AskName(NULL, TR(L"Yeni ad:"), original.name, name) || wcslen(g_dirP) + wcslen(name) + 2 > MAX_PATH) return;
-    PathJoin(dst, g_dirP, name);
-    if (DirExists(dst)) { Msg(NULL, TR(L"Bu adda bir liste zaten var."), MB_ICONINFORMATION); return; }
+    if (original.ext) { Msg(NULL, TR(L"Bu liste 4K Video Downloader+ kitaplığından geliyor; adını o programda değiştirebilirsin."), MB_ICONINFORMATION); return; }
+    wchar_t name[MAX_PATH];
+    if (!AskName(NULL, TR(L"Oynatma listesinin yeni adı:"), original.name, name)) return;
+    DoRenamePl(&original, name);
+}
+static BOOL DoRenamePl(const Ent *op, const wchar_t *name) {
+    Ent original = *op;
+    wchar_t dst[MAX_PATH], parent[MAX_PATH];
+    lstrcpynW(parent, original.path, MAX_PATH); { wchar_t *bs = wcsrchr(parent, L'\\'); if (bs) *bs = 0; }
+    if (wcslen(parent) + wcslen(name) + 2 > MAX_PATH) { Msg(NULL, TR(L"Bu ad çok uzun."), MB_ICONINFORMATION); return FALSE; }
+    PathJoin(dst, parent, name);
+    if (!lstrcmpW(dst, original.path)) return FALSE;
+    if (lstrcmpiW(dst, original.path) && DirExists(dst)) { Msg(NULL, TR(L"Bu adda bir liste zaten var."), MB_ICONINFORMATION); return FALSE; }
     if (PlayerUses(original.path)) PlayerClose();
     // listedeki dosyaların kayıtlarını yeni yola taşı
     wchar_t old[MAX_PATH]; lstrcpynW(old, original.path, MAX_PATH);
-    if (!MoveFileW(old, dst)) { Msg(NULL, TR(L"Yeniden adlandırılamadı."), MB_ICONERROR); return; }
+    if (!MoveFileW(old, dst)) {
+        wchar_t m[600]; DWORD le = GetLastError();
+        _snwprintf(m, 599, TR(L"Yeniden adlandırılamadı: %ls"), le == ERROR_SHARING_VIOLATION || le == ERROR_ACCESS_DENIED ? TR(L"listedeki bir dosya başka bir programda açık. O programı kapatıp tekrar dene.") : TR(L"Windows bu adı kabul etmedi.")); m[599] = 0;
+        Msg(NULL, m, MB_ICONWARNING); return FALSE;
+    }
     wchar_t pat[MAX_PATH], a[MAX_PATH], b[MAX_PATH]; PathJoin(pat, dst, L"*");
     WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
     if (h != INVALID_HANDLE_VALUE) {
         do { if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) { PathJoin(a, old, fd.cFileName); PathJoin(b, dst, fd.cFileName); MetaMoved(a, b); } } while (FindNextFileW(h, &fd));
         FindClose(h);
     }
+    OrdRename(old, dst);
+    DlPlaylistRenamed(old, dst);
     if (L_inPl && !lstrcmpiW(L_plPath, old)) { lstrcpynW(L_plPath, dst, MAX_PATH); lstrcpynW(L_plName, name, MAX_PATH); }
+    SetStatusText(TR(L"Yeniden adlandırıldı."));
     LibRefresh();
+    return TRUE;
+}
+// videonun adını değiştir: aynı adlı altyazı/küçük resim dosyaları (ör. "ad.tr.srt") da birlikte değişir
+static BOOL DoRenameFile(const Ent *op, const wchar_t *name);
+static void RenameFileEnt(int e) {
+    Ent original = E[e];
+    wchar_t name[MAX_PATH];
+    if (!AskName(NULL, TR(L"Videonun yeni adı:"), original.name, name)) return;
+    DoRenameFile(&original, name);
+}
+static BOOL DoRenameFile(const Ent *op, const wchar_t *name) {
+    Ent original = *op;
+    wchar_t dir[MAX_PATH]; lstrcpynW(dir, original.path, MAX_PATH);
+    wchar_t *bs = wcsrchr(dir, L'\\'); if (!bs) return FALSE; *bs = 0;
+    const wchar_t *ext = wcsrchr(original.path, L'.'); if (!ext || wcschr(ext, L'\\')) ext = L"";
+    wchar_t fname[MAX_PATH], dst[MAX_PATH];
+    if (wcslen(name) + wcslen(ext) + wcslen(dir) + 2 > MAX_PATH) { Msg(NULL, TR(L"Bu ad çok uzun."), MB_ICONINFORMATION); return FALSE; }
+    wsprintfW(fname, L"%s%s", name, ext); PathJoin(dst, dir, fname);
+    if (!lstrcmpW(dst, original.path)) return FALSE;
+    if (lstrcmpiW(dst, original.path) && GetFileAttributesW(dst) != INVALID_FILE_ATTRIBUTES) { Msg(NULL, TR(L"Bu klasörde bu adda bir dosya zaten var."), MB_ICONINFORMATION); return FALSE; }
+    if (PlayerUses(original.path)) PlayerClose();
+    if (!MoveFileW(original.path, dst)) {
+        wchar_t m[600]; DWORD le = GetLastError();
+        _snwprintf(m, 599, TR(L"Yeniden adlandırılamadı: %ls"), le == ERROR_SHARING_VIOLATION || le == ERROR_ACCESS_DENIED ? TR(L"dosya başka bir programda açık (ör. editör ya da küçültme). Kapatıp tekrar dene.") : TR(L"Windows bu adı kabul etmedi.")); m[599] = 0;
+        Msg(NULL, m, MB_ICONWARNING); return FALSE;
+    }
+    MetaMoved(original.path, dst);
+    OrdRename(original.path, dst);
+    // yan dosyalar: "<eski ad>.*"
+    wchar_t oldBase[MAX_PATH]; lstrcpynW(oldBase, original.path, MAX_PATH);
+    { wchar_t *d = wcsrchr(oldBase, L'.'); if (d && d > wcsrchr(oldBase, L'\\')) *d = 0; }
+    const wchar_t *ob = wcsrchr(oldBase, L'\\') + 1; size_t obl = wcslen(ob);
+    wchar_t pat[MAX_PATH]; if (wcslen(oldBase) + 3 < MAX_PATH) {
+        wsprintfW(pat, L"%s.*", oldBase);
+        WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
+        if (h != INVALID_HANDLE_VALUE) {
+            do {
+                if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY || IsMediaExt(fd.cFileName) || _wcsnicmp(fd.cFileName, ob, obl)) continue;
+                wchar_t a[MAX_PATH], nb[MAX_PATH], b[MAX_PATH];
+                if (wcslen(name) + wcslen(fd.cFileName + obl) + wcslen(dir) + 2 > MAX_PATH) continue;
+                PathJoin(a, dir, fd.cFileName); wsprintfW(nb, L"%s%s", name, fd.cFileName + obl); PathJoin(b, dir, nb);
+                MoveFileW(a, b);
+            } while (FindNextFileW(h, &fd));
+            FindClose(h);
+        }
+    }
+    SetStatusText(TR(L"Yeniden adlandırıldı."));
+    LibRefresh();
+    return TRUE;
+}
+// ---------- küçük resim ve liste kapağı ----------
+static BOOL PickImage(wchar_t *out) {
+    out[0] = 0;
+    OPENFILENAMEW of = { sizeof(of) }; of.hwndOwner = g_hwnd; of.lpstrFile = out; of.nMaxFile = MAX_PATH;
+    of.lpstrFilter = TR(L"Resimler (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0Tüm dosyalar\0*.*\0");
+    of.lpstrTitle = TR(L"Küçük resim olarak kullanılacak resmi seç");
+    of.Flags = OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
+    return GetOpenFileNameW(&of);
+}
+static BOOL ParseTime(const wchar_t *t, double *out) {
+    double v = 0, part = 0; int seen = 0; BOOL frac = FALSE; double f = 0.1;
+    for (; *t; t++) {
+        if (*t >= L'0' && *t <= L'9') { if (frac) { part += (*t - L'0') * f; f /= 10; } else part = part * 10 + (*t - L'0'); seen = 1; }
+        else if (*t == L':') { v = (v + part) * 60; part = 0; frac = FALSE; f = 0.1; }
+        else if (*t == L'.' || *t == L',') frac = TRUE;
+        else if (*t != L' ') return FALSE;
+    }
+    *out = v + part; return seen;
+}
+static void ThumbFromImage(const wchar_t *path) {
+    wchar_t img[MAX_PATH];
+    if (!PickImage(img)) return;
+    SetCursor(LoadCursor(NULL, IDC_WAIT));
+    if (MetaSetThumb(path, img, -1)) { SetStatusText(TR(L"Küçük resim değiştirildi.")); LibInvalidate(); }
+    else Msg(NULL, TR(L"Bu resim okunamadı. JPG, PNG, WEBP ya da BMP biçiminde bir resim seç."), MB_ICONWARNING);
+}
+static void ThumbFromFrame(const wchar_t *path, double dur) {
+    wchar_t t[64], def[32]; FmtTime(dur > 0 ? dur * 0.25 : 0, def);
+    if (!AskName(NULL, TR(L"Videonun hangi anı küçük resim olsun? (dakika:saniye, ör. 1:25)"), def, t)) return;
+    double at = 0;
+    if (!ParseTime(t, &at) || (dur > 0 && at > dur)) { Msg(NULL, TR(L"Bu zaman videoda yok. Dakika:saniye biçiminde yaz, ör. 1:25."), MB_ICONINFORMATION); return; }
+    SetCursor(LoadCursor(NULL, IDC_WAIT));
+    if (MetaSetThumb(path, NULL, at)) { SetStatusText(TR(L"Küçük resim değiştirildi.")); LibInvalidate(); }
+    else Msg(NULL, TR(L"Bu andan kare alınamadı."), MB_ICONWARNING);
+}
+static void CoverFromImage(const wchar_t *dir) {
+    wchar_t img[MAX_PATH], cv[MAX_PATH];
+    if (!PickImage(img)) return;
+    SetCursor(LoadCursor(NULL, IDC_WAIT));
+    CoverPath(dir, cv);
+    if (MetaMakeThumb(img, -1, cv)) { SetFileAttributesW(cv, FILE_ATTRIBUTE_HIDDEN); SetStatusText(TR(L"Liste kapağı değiştirildi.")); LibRefresh(); }
+    else Msg(NULL, TR(L"Bu resim okunamadı. JPG, PNG, WEBP ya da BMP biçiminde bir resim seç."), MB_ICONWARNING);
+}
+static void CoverFromVideo(const wchar_t *dir, const wchar_t *video) {
+    wchar_t src[MAX_PATH], cv[MAX_PATH];
+    if (!MetaThumbFile(video, src)) { Msg(NULL, TR(L"Bu videonun küçük resmi henüz hazır değil. Birkaç saniye sonra tekrar dene."), MB_ICONINFORMATION); return; }
+    CoverPath(dir, cv);
+    SetFileAttributesW(cv, FILE_ATTRIBUTE_NORMAL);
+    if (CopyFileW(src, cv, FALSE)) { SetFileAttributesW(cv, FILE_ATTRIBUTE_HIDDEN); SetStatusText(TR(L"Liste kapağı değiştirildi.")); }
+    else Msg(NULL, TR(L"Liste kapağı kaydedilemedi."), MB_ICONWARNING);
+}
+static void CoverReset(const wchar_t *dir) {
+    wchar_t cv[MAX_PATH]; CoverPath(dir, cv);
+    SetFileAttributesW(cv, FILE_ATTRIBUTE_NORMAL); DeleteFileW(cv);
+    SetStatusText(TR(L"Liste kapağı varsayılana döndü.")); LibRefresh();
+}
+// ---------- elle sıralama ----------
+static void SetSortLabel(void) { wchar_t t[160]; wsprintfW(t, TR(L"Sırala: %s  ▾"), TR(SORTNAMES[L_sort])); SetWindowTextW(L_sortBtn, t); InvalidateRect(L_sortBtn, NULL, FALSE); }
+// ents: taşınacak öğeler; insRow: önüne yerleştirilecek satır (nR: en sona). Görünen sıra kaydedilir.
+static BOOL ReorderTo(int *ents, int n, int insRow) {
+    if (L_search[0]) { Msg(NULL, TR(L"Sırayı değiştirmek için önce aramayı temizle."), MB_ICONINFORMATION); return FALSE; }
+    if (n <= 0) return FALSE;
+    int *seq = (int *)malloc(sizeof(int) * (nR + 1)), *mark = (int *)calloc(nE + 1, sizeof(int));
+    if (!seq || !mark) { free(seq); free(mark); return FALSE; }
+    for (int i = 0; i < n; i++) if (ents[i] >= 0 && ents[i] < nE) mark[ents[i]] = 1;
+    int k = 0, pos = 0;
+    for (int r = 0; r < nR; r++) if (R[r].type == 1 && !mark[R[r].idx]) { if (r < insRow) pos++; seq[k++] = R[r].idx; }
+    int m = 0, *moved = (int *)malloc(sizeof(int) * (n + 1));
+    if (!moved) { free(seq); free(mark); return FALSE; }
+    for (int r = 0; r < nR; r++) if (R[r].type == 1 && mark[R[r].idx]) moved[m++] = R[r].idx;
+    wchar_t view[8]; CurView(view);
+    int ord = 1;
+    for (int i = 0; i < pos; i++) OrdSet(view, E[seq[i]].path, ord++);
+    for (int i = 0; i < m; i++) OrdSet(view, E[moved[i]].path, ord++);
+    for (int i = pos; i < k; i++) OrdSet(view, E[seq[i]].path, ord++);
+    free(seq); free(mark); free(moved);
+    OrdSave();
+    if (L_sort != SORT_MAN) { L_sort = SORT_MAN; SaveSettingInt(L"KitaplikSirala", L_sort); SetSortLabel(); }
+    LibRefresh();
+    return TRUE;
+}
+static int RowOfEnt(int e) { for (int r = 0; r < nR; r++) if (R[r].type == 1 && R[r].idx == e) return r; return -1; }
+static void MoveSel(int cmd) {
+    int ents[4096], n = SelEnts(ents, 4096);
+    if (!n) return;
+    int first = nR, last = -1;
+    for (int i = 0; i < n; i++) { int r = RowOfEnt(ents[i]); if (r < 0) continue; if (r < first) first = r; if (r > last) last = r; }
+    int firstEnt = 0; while (firstEnt < nR && R[firstEnt].type != 1) firstEnt++;
+    int ins = -1;
+    if (cmd == M_TOP) ins = firstEnt;
+    else if (cmd == M_BOTTOM) ins = nR;
+    else if (cmd == M_UP) { int r = first - 1; while (r >= 0 && R[r].type == 1 && SendMessageW(L_lb, LB_GETSEL, r, 0) > 0) r--; if (r >= firstEnt) ins = r; }
+    else { int r = last + 1; while (r < nR && SendMessageW(L_lb, LB_GETSEL, r, 0) > 0) r++; if (r < nR) ins = r + 1; }
+    if (ins < 0) return;
+    if (!ReorderTo(ents, n, ins)) return;
+    int sel[1] = { -1 };
+    if (SendMessageW(L_lb, LB_GETSELITEMS, 1, (LPARAM)sel) == 1 && sel[0] >= 0) {
+        SendMessageW(L_lb, LB_SETCARETINDEX, sel[0], FALSE);
+        RECT ir, cr; GetClientRect(L_lb, &cr);
+        if (SendMessageW(L_lb, LB_GETITEMRECT, sel[0], (LPARAM)&ir) != LB_ERR && (ir.top < 0 || ir.bottom > cr.bottom)) SendMessageW(L_lb, LB_SETTOPINDEX, sel[0], 0);
+    }
 }
 static void ShowDetails(int e) {
     Ent *x = &E[e];
@@ -570,7 +872,29 @@ static void ItemMenu(int row, POINT pt) {
     AddTargets(sub, x->isPl ? x->path : parent);
     AppendMenuW(m, MF_POPUP, (UINT_PTR)sub, x->isPl ? (n > 1 ? TR(L"Seçilenleri tek listede birleştir") : TR(L"Başka listeyle birleştir"))
                                                  : (n > 1 ? TR(L"Seçilenleri listeye taşı") : TR(L"Oynatma listesine taşı")));
-    if (x->isPl) AppendMenuW(m, MF_STRING, M_RENAME, TR(L"Yeniden adlandır..."));
+    AppendMenuW(m, MF_STRING | (n == 1 && !(x->isPl && x->ext) ? 0 : MF_GRAYED), x->isPl ? M_RENAME : M_RENFILE, TR(L"Yeniden adlandır...\tF2"));
+    HMENU ord = CreatePopupMenu(), th = CreatePopupMenu();
+    {
+        UINT g = L_search[0] ? MF_GRAYED : 0;
+        AppendMenuW(ord, MF_STRING | g, M_UP, TR(L"Yukarı taşı\tAlt+↑"));
+        AppendMenuW(ord, MF_STRING | g, M_DOWN, TR(L"Aşağı taşı\tAlt+↓"));
+        AppendMenuW(ord, MF_STRING | g, M_TOP, TR(L"En üste taşı"));
+        AppendMenuW(ord, MF_STRING | g, M_BOTTOM, TR(L"En alta taşı"));
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)ord, TR(L"Sırasını değiştir (ya da sürükleyip bırak)"));
+    }
+    if (n == 1 && x->isPl) {
+        wchar_t cv[MAX_PATH]; CoverPath(x->path, cv);
+        AppendMenuW(th, MF_STRING, M_COVER_IMG, TR(L"Bilgisayardan resim seç..."));
+        AppendMenuW(th, MF_STRING | (FileExists(cv) ? 0 : MF_GRAYED), M_COVER_RESET, TR(L"Varsayılan kapağa dön"));
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)th, TR(L"Liste kapağını değiştir"));
+        AppendMenuW(m, MF_STRING, M_DL_HERE, TR(L"Panodaki bağlantıyı bu listeye indir"));
+    } else if (n == 1 && !IsAudioExt(x->path)) {
+        AppendMenuW(th, MF_STRING, M_THUMB_IMG, TR(L"Bilgisayardan resim seç..."));
+        AppendMenuW(th, MF_STRING, M_THUMB_FRAME, TR(L"Videonun bir anından seç..."));
+        if (L_inPl) AppendMenuW(th, MF_STRING, M_COVER_FROM, TR(L"Bu resmi liste kapağı yap"));
+        AppendMenuW(th, MF_STRING | (MetaHasCustomThumb(x->path) ? 0 : MF_GRAYED), M_THUMB_RESET, TR(L"Varsayılan küçük resme dön"));
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)th, TR(L"Küçük resmi değiştir"));
+    } else DestroyMenu(th);
     AppendMenuW(m, MF_SEPARATOR, 0, NULL);
     AppendMenuW(m, MF_STRING, M_DELETE, n > 1 ? TR(L"Seçilenleri sil") : TR(L"Sil..."));
     int cmd = TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTBUTTON, pt.x, pt.y, 0, g_hwnd, NULL);
@@ -610,6 +934,15 @@ static void ItemMenu(int row, POINT pt) {
     case M_COPYURL: SetClipboardTextW(x->url); SetStatusText(TR(L"Bağlantı panoya kopyalandı.")); return;
     case M_OPENURL: if (UrlOk(x->url)) ShellExecuteW(g_hwnd, L"open", x->url, NULL, NULL, SW_SHOWNORMAL); return;
     case M_RENAME: RenamePl(e); return;
+    case M_RENFILE: RenameFileEnt(e); return;
+    case M_UP: case M_DOWN: case M_TOP: case M_BOTTOM: MoveSel(cmd); return;
+    case M_THUMB_IMG: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); ThumbFromImage(pth); return; }
+    case M_THUMB_FRAME: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); ThumbFromFrame(pth, x->dur); return; }
+    case M_THUMB_RESET: MetaResetThumb(x->path); LibInvalidate(); SetStatusText(TR(L"Küçük resim varsayılana döndü.")); return;
+    case M_COVER_IMG: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); CoverFromImage(pth); return; }
+    case M_COVER_RESET: CoverReset(x->path); return;
+    case M_COVER_FROM: CoverFromVideo(L_plPath, x->path); return;
+    case M_DL_HERE: DlPasteTo(x->path); return;
     case M_DELETE: DeleteEnts(ents, n); return;
     case M_NEWLIST: { wchar_t d[MAX_PATH]; if (NewListDir(x->isPl ? x->name : TR(L"Yeni liste"), d) && revision == libraryRevision) MoveEntsTo(ents, n, d); return; }
     }
@@ -617,13 +950,14 @@ static void ItemMenu(int row, POINT pt) {
 }
 static void SortMenu(void) {
     HMENU m = CreatePopupMenu();
-    for (int i = 0; i < 4; i++) AppendMenuW(m, MF_STRING | (L_sort == i ? MF_CHECKED : 0), M_SORT0 + i, TR(SORTNAMES[i]));
+    for (int i = 0; i < NSORT; i++) { if (i == SORT_MAN) AppendMenuW(m, MF_SEPARATOR, 0, NULL); AppendMenuW(m, MF_STRING | (L_sort == i ? MF_CHECKED : 0), M_SORT0 + i, TR(SORTNAMES[i])); }
     RECT br; GetWindowRect(L_sortBtn, &br);
     int cmd = TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTALIGN, br.right, br.bottom, 0, g_hwnd, NULL);
     DestroyMenu(m);
-    if (cmd >= M_SORT0 && cmd < M_SORT0 + 4) {
+    if (cmd >= M_SORT0 && cmd < M_SORT0 + NSORT) {
         L_sort = cmd - M_SORT0;
-        wchar_t t[160]; wsprintfW(t, TR(L"Sırala: %s  ▾"), TR(SORTNAMES[L_sort])); SetWindowTextW(L_sortBtn, t);
+        SaveSettingInt(L"KitaplikSirala", L_sort);
+        SetSortLabel();
         LibRefresh();
     }
 }
@@ -634,6 +968,68 @@ static void JobBtnRects(RECT *row, RECT *b1, RECT *b2) {
     int cy = (row->top + row->bottom) / 2;
     b2->right = row->right - S(14); b2->left = b2->right - S(86); b2->top = cy - S(15); b2->bottom = cy + S(15);
     b1->right = b2->left - S(8); b1->left = b1->right - S(118); b1->top = b2->top; b1->bottom = b2->bottom;
+}
+// ---------- sürükle-bırak: sırayı değiştir ya da videoları bir oynatma listesinin üstüne bırakıp taşı ----------
+static void DragTrack(HWND h, POINT pt, BOOL plDrag) {
+    RECT cr; GetClientRect(h, &cr);
+    int oldRow = L_dropRow, oldOn = L_dropOn;
+    L_dropRow = -1; L_dropOn = -1;
+    if (pt.x >= -S(40) && pt.x <= cr.right + S(40) && nR > 0) {
+        int y = pt.y < 0 ? 0 : pt.y >= cr.bottom ? cr.bottom - 1 : pt.y;
+        DWORD r = (DWORD)SendMessageW(h, LB_ITEMFROMPOINT, 0, MAKELPARAM(S(10), y));
+        int idx = LOWORD(r);
+        if (idx >= nR) idx = nR - 1;
+        RECT ir = {0}; SendMessageW(h, LB_GETITEMRECT, idx, (LPARAM)&ir);
+        int hgt = ir.bottom - ir.top;
+        if (HIWORD(r) && y > ir.bottom) { if (!L_search[0]) L_dropRow = nR; }   // son satırın altı
+        else if (!plDrag && R[idx].type == 1 && E[R[idx].idx].isPl && !SendMessageW(h, LB_GETSEL, idx, 0)
+                 && y > ir.top + hgt / 4 && y < ir.bottom - hgt / 4) L_dropOn = idx;
+        else if (!L_search[0]) L_dropRow = y < ir.top + hgt / 2 ? idx : idx + 1;
+        int first = 0; while (first < nR && R[first].type != 1) first++;
+        if (L_dropRow >= 0 && L_dropRow < first) L_dropRow = first;
+    }
+    SetCursor(LoadCursor(NULL, L_dropOn >= 0 ? IDC_HAND : L_dropRow >= 0 ? IDC_SIZENS : IDC_NO));
+    if (oldRow != L_dropRow || oldOn != L_dropOn) InvalidateRect(h, NULL, FALSE);
+}
+static void DragLoop(HWND h) {
+    int ents[4096], n = SelEnts(ents, 4096);
+    if (!n) return;
+    BOOL plDrag = FALSE; for (int i = 0; i < n; i++) if (E[ents[i]].isPl) plDrag = TRUE;
+    unsigned revision = libraryRevision;
+    L_dragging = TRUE; L_dropRow = L_dropOn = -1;
+    SetCapture(h);
+    SetTimer(h, 77, 50, NULL);
+    BOOL drop = FALSE;
+    MSG msg;
+    for (;;) {
+        if (!GetMessageW(&msg, NULL, 0, 0)) { PostQuitMessage((int)msg.wParam); break; }
+        if (GetCapture() != h) break;
+        if (msg.message == WM_MOUSEMOVE || (msg.message == WM_TIMER && msg.hwnd == h && msg.wParam == 77)) {
+            POINT pt; GetCursorPos(&pt); ScreenToClient(h, &pt);
+            RECT cr; GetClientRect(h, &cr);
+            if (msg.message == WM_TIMER) {   // kenara yaklaşınca kaydır
+                int top = (int)SendMessageW(h, LB_GETTOPINDEX, 0, 0);
+                if (pt.y < S(16) && top > 0) SendMessageW(h, LB_SETTOPINDEX, top - 1, 0);
+                else if (pt.y > cr.bottom - S(16)) SendMessageW(h, LB_SETTOPINDEX, top + 1, 0);
+            }
+            DragTrack(h, pt, plDrag);
+            continue;
+        }
+        if (msg.message == WM_LBUTTONUP) { drop = TRUE; break; }
+        if (msg.message == WM_RBUTTONDOWN || (msg.message == WM_KEYDOWN && msg.wParam == VK_ESCAPE)) break;
+        if (msg.message == WM_KEYDOWN || msg.message == WM_KEYUP || msg.message == WM_CHAR) continue;
+        TranslateMessage(&msg); DispatchMessageW(&msg);
+    }
+    KillTimer(h, 77);
+    if (GetCapture() == h) ReleaseCapture();
+    int row = L_dropRow, on = L_dropOn;
+    L_dragging = FALSE; L_dropRow = L_dropOn = -1;
+    InvalidateRect(h, NULL, FALSE);
+    if (!drop || revision != libraryRevision) return;
+    if (on >= 0 && on < nR && R[on].type == 1 && E[R[on].idx].isPl) {
+        wchar_t target[MAX_PATH]; lstrcpynW(target, E[R[on].idx].path, MAX_PATH);
+        MoveEntsTo(ents, n, target);
+    } else if (row >= 0) ReorderTo(ents, n, row);
 }
 static LRESULT CALLBACK ListProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     if (m == WM_LBUTTONDOWN || m == WM_RBUTTONDOWN) {
@@ -666,6 +1062,17 @@ static LRESULT CALLBACK ListProc(HWND h, UINT m, WPARAM w, LPARAM l) {
                 SendMessageW(h, LB_SETCARETINDEX, idx, FALSE);
                 ClientToScreen(h, &pt);
                 ItemMenu(idx, pt);
+                return 0;
+            }
+            // düz tıklama: seç; fare basılıyken sürüklenirse sırayı değiştir / listeye taşı
+            if (m == WM_LBUTTONDOWN && R[idx].type == 1 && GetKeyState(VK_CONTROL) >= 0 && GetKeyState(VK_SHIFT) >= 0) {
+                BOOL wasSel = SendMessageW(h, LB_GETSEL, idx, 0) > 0;
+                if (!wasSel) { SendMessageW(h, LB_SETSEL, FALSE, -1); SendMessageW(h, LB_SETSEL, TRUE, idx); }
+                SendMessageW(h, LB_SETCARETINDEX, idx, FALSE);
+                SetFocus(h);
+                POINT sp = pt; ClientToScreen(h, &sp);
+                if (DragDetect(h, sp)) DragLoop(h);
+                else if (wasSel) { SendMessageW(h, LB_SETSEL, FALSE, -1); SendMessageW(h, LB_SETSEL, TRUE, idx); SendMessageW(h, LB_SETCARETINDEX, idx, FALSE); }
                 return 0;
             }
         }
@@ -778,8 +1185,16 @@ static void DrawRow(DRAWITEMSTRUCT *d) {
         RECT s2 = tr; OffsetRect(&s2, S(8), -S(4)); s2.right -= S(4);
         RECT s1 = tr; OffsetRect(&s1, S(4), -S(2)); s1.right -= S(2);
         FillRectC(dc, &s2, RGB(64, 64, 64)); FillRectC(dc, &s1, RGB(84, 84, 84));
-        Meta *m = e->first[0] ? MetaGet(e->first, FALSE) : NULL;
-        DrawThumb(dc, &tr, m, e->first);
+        if (e->cover) {
+            HDC md = CreateCompatibleDC(dc); HGDIOBJ o = SelectObject(md, e->cover);
+            BITMAP bm; GetObject(e->cover, sizeof(bm), &bm);
+            SetStretchBltMode(dc, HALFTONE); SetBrushOrgEx(dc, 0, 0, NULL);
+            StretchBlt(dc, tr.left, tr.top, tr.right - tr.left, tr.bottom - tr.top, md, 0, 0, bm.bmWidth, bm.bmHeight, SRCCOPY);
+            SelectObject(md, o); DeleteDC(md);
+        } else {
+            Meta *m = e->first[0] ? MetaGet(e->first, FALSE) : NULL;
+            DrawThumb(dc, &tr, m, e->first);
+        }
         { RECT ov = { tr.right - S(30), tr.top, tr.right, tr.bottom }; FillRectC(dc, &ov, RGB(20, 20, 20)); DrawGlyph(dc, &ov, 0xE8FD, C_WHITE, g_fIcon);
           wchar_t c[16]; wsprintfW(c, L"%d", e->count); RECT cr = ov; cr.top = cr.bottom - S(20); SelectObject(dc, g_fTiny); SetTextColor(dc, C_WHITE); DrawTextW(dc, c, -1, &cr, DT_CENTER | DT_VCENTER | DT_SINGLELINE); }
         SelectObject(dc, g_fNorm); SetTextColor(dc, C_WHITE);
@@ -819,6 +1234,11 @@ static void DrawRow(DRAWITEMSTRUCT *d) {
     }
     RECT dots = { card.right - S(46), card.top, card.right - S(8), card.bottom };
     DrawGlyph(dc, &dots, 0xE712, sel ? C_WHITE : C_GRAY, g_fIcon);
+    if (L_dragging) {
+        if (L_dropOn == i) { HBRUSH b = CreateSolidBrush(C_GREEN); RECT f = card; FrameRect(dc, &f, b); InflateRect(&f, -1, -1); FrameRect(dc, &f, b); DeleteObject(b); }
+        if (L_dropRow == i) { RECT ln = { card.left, card.top, card.right, card.top + S(3) }; FillRectC(dc, &ln, C_GREEN); }
+        if (L_dropRow == nR && i == nR - 1) { RECT ln = { card.left, card.bottom - S(3), card.right, card.bottom }; FillRectC(dc, &ln, C_GREEN); }
+    }
 }
 BOOL LibDrawItem(DRAWITEMSTRUCT *d) {
     if (d->CtlID == ID_LIST) { DrawRow(d); return TRUE; }
@@ -838,7 +1258,9 @@ void LibCreate(HWND h) {
     L_searchEd = CreateWindowW(L"EDIT", L"", WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL, 0, 0, 10, 10, h, (HMENU)ID_SEARCH, NULL, NULL);
     SendMessageW(L_searchEd, WM_SETFONT, (WPARAM)g_fNorm, TRUE);
     SendMessageW(L_searchEd, 0x1501, TRUE, (LPARAM)TR(L"Kitaplıkta ara..."));
+    L_sort = GetSettingInt(L"KitaplikSirala", 0); if (L_sort < 0 || L_sort >= NSORT) L_sort = 0;
     L_sortBtn = Btn(h, TR(L"Sırala: Eklenme tarihi  ▾"), ID_SORT, 0, 0, 10, 10); BtnStyle(L_sortBtn, BST_DROP, FALSE);
+    SetSortLabel();
     L_newPl = Btn(h, TR(L"\uE710  Yeni liste"), ID_NEWPL, 0, 0, 10, 10);
     L_recDir = Btn(h, TR(L"\uE8B7  Kayıt klasörünü değiştir"), ID_RECDIR, 0, 0, 10, 10);
     L_openDir = Btn(h, TR(L"\uE838  Klasörü aç"), ID_OPENDIR, 0, 0, 10, 10);
@@ -859,7 +1281,7 @@ void LibCreate(HWND h) {
     L_lb = CreateWindowW(L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_TABSTOP | LBS_NOTIFY | LBS_EXTENDEDSEL |
                          LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOINTEGRALHEIGHT, 0, 0, 10, 10, h, (HMENU)ID_LIST, NULL, NULL);
     L_oldProc = (WNDPROC)SetWindowLongPtrW(L_lb, GWLP_WNDPROC, (LONG_PTR)ListProc);
-    AddTip(L_lb, TR(L"Çift tıkla: oynat · Listedeki ok: listeyi aç · Sağ tık ya da ⋮: yeniden adlandır, sil, listeye ekle, editörde aç"));
+    AddTip(L_lb, TR(L"Çift tıkla: oynat · Sürükle-bırak: sırayı değiştir ya da listeye taşı · F2: yeniden adlandır · Sağ tık ya da ⋮: küçük resim, sil, listeye ekle, editörde aç"));
 
     (void)SearchProc; (void)L_oldSearch;
 }
@@ -968,9 +1390,17 @@ BOOL LibCommand(int id, int code, HWND ctl) {
     return FALSE;
 }
 BOOL LibHandleKey(MSG *msg) {
-    if (msg->message != WM_KEYDOWN || msg->hwnd != L_lb) return FALSE;
+    if (msg->hwnd != L_lb) return FALSE;
+    if (msg->message == WM_SYSKEYDOWN && (msg->wParam == VK_UP || msg->wParam == VK_DOWN)) { MoveSel(msg->wParam == VK_UP ? M_UP : M_DOWN); return TRUE; }
+    if (msg->message != WM_KEYDOWN) return FALSE;
     int caret = (int)SendMessageW(L_lb, LB_GETCARETINDEX, 0, 0);
     switch (msg->wParam) {
+    case VK_F2: {
+        int e[4096]; int n = SelEnts(e, 4096);
+        if (n == 1) { if (E[e[0]].isPl) RenamePl(e[0]); else RenameFileEnt(e[0]); }
+        else if (n > 1) Msg(NULL, TR(L"Yeniden adlandırmak için tek bir öğe seç."), MB_ICONINFORMATION);
+        return TRUE;
+    }
     case VK_RETURN: Activate(caret); return TRUE;
     case VK_BACK: LeavePl(); return TRUE;
     case VK_DELETE: { int e[4096]; int n = SelEnts(e, 4096); DeleteEnts(e, n); return TRUE; }
@@ -987,3 +1417,28 @@ void LibSelectTab(int t) {
     SendMessageW(L_lb, LB_SETSEL, FALSE, -1);
     LibRefresh();
 }
+
+#ifdef VD_TEST
+static int EntByPath(const wchar_t *p) { for (int i = 0; i < nE; i++) if (!lstrcmpiW(E[i].path, p)) return i; return -1; }
+void LibTestSort(int v) { if (v >= 0 && v < NSORT) { L_sort = v; SetSortLabel(); LibRefresh(); } TestLog("LIBSORT ok"); }
+void LibTestDump(void) {
+    char *b = (char *)malloc(16384); if (!b) return;
+    int k = snprintf(b, 16384, "LIB sort=%d rows:", L_sort);
+    for (int r = 0; r < nR && k < 16000; r++) if (R[r].type == 1) { char *u = ToUtf8(E[R[r].idx].name); if (u) { k += snprintf(b + k, 16384 - k, " [%s]", u); free(u); } }
+    TestLog(b); free(b);
+}
+void LibTestRename(const wchar_t *path, const wchar_t *name) {
+    int e = EntByPath(path);
+    BOOL ok = e >= 0 && (E[e].isPl ? DoRenamePl(&E[e], name) : DoRenameFile(&E[e], name));
+    TestLog(ok ? "LIBREN ok" : "LIBREN fail");
+}
+void LibTestMove(const wchar_t *path, int row) {
+    int e = EntByPath(path);
+    if (e < 0) { TestLog("LIBMOVE yok"); return; }
+    if (row < 0 || row > nR) row = nR;
+    int ents[1] = { e };
+    TestLog(ReorderTo(ents, 1, row) ? "LIBMOVE ok" : "LIBMOVE fail");
+}
+void LibTestEnter(const wchar_t *path) { int e = EntByPath(path); if (e >= 0 && E[e].isPl) EnterPl(e); TestLog(e >= 0 ? "LIBENTER ok" : "LIBENTER yok"); }
+void LibTestCover(const wchar_t *dir, const wchar_t *video) { CoverFromVideo(dir, video); wchar_t cv[MAX_PATH]; CoverPath(dir, cv); TestLog(FileExists(cv) ? "COVER ok" : "COVER fail"); }
+#endif

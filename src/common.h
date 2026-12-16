@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.2.9"
+#define APP_VERSION L"6.3.0"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -159,6 +159,11 @@ void MetaSaveNow(void);
 void MetaKick(void);
 HBITMAP MetaThumb(Meta *m);
 int MetaImportNew(const wchar_t *tsvPath);
+BOOL MetaMakeThumb(const wchar_t *src, double at, const wchar_t *out);
+BOOL MetaSetThumb(const wchar_t *path, const wchar_t *image, double at);
+BOOL MetaHasCustomThumb(const wchar_t *path);
+void MetaResetThumb(const wchar_t *path);
+BOOL MetaThumbFile(const wchar_t *path, wchar_t *out);
 
 // ---------- oynatıcı (player.c) ----------
 typedef struct { wchar_t path[MAX_PATH]; wchar_t name[MAX_PATH]; } PItem;
@@ -196,6 +201,9 @@ typedef struct Job {
     volatile BOOL stop;
     int id, running;           // eşzamanlı indirmeler için
     int imp, ck, errKind, sb, sac;  // imp: tarayıcı gibi bağlan, ck: tarayıcı oturumu (1 Firefox, 2 Edge, 3 Chrome), errKind: 1 engel, 2 giriş, 3 tanınmadı
+    wchar_t dest[MAX_PATH];    // boş değilse doğrudan bu oynatma listesi klasörüne indirilir
+    int caught, subWarn;       // caught: program içi tarayıcıda yakalanan akış; subWarn: altyazı alınamadı
+    wchar_t referer[1024], ua[300], name[MAX_PATH], subErr[200], page[2048];
 } Job;
 extern Job *g_jobs[64];
 extern int g_njobs;
@@ -211,6 +219,9 @@ void DlLayout(int w);
 void DlShow(BOOL show);
 BOOL DlCommand(int id);
 void DlStopAll(void);
+void DlPasteTo(const wchar_t *dir);
+void DlPlaylistRenamed(const wchar_t *from, const wchar_t *to);
+int CatchWindow(const wchar_t *startUrl, wchar_t *media, int mediaCap, wchar_t *title, wchar_t *ua, wchar_t *page);
 
 // ---------- ekran kaydı (recorder.c) ----------
 void RecCreate(HWND h);

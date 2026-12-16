@@ -34,10 +34,12 @@ static int partial, nul, flush=1, closed=1, moves, fail, deleted, flags;
 #define wsprintfW(buf,...) wcscpy(buf,L"out")
 static int R_nseg=2;
 static wchar_t R_lastFile[MAX_PATH];
-typedef struct {int state,running,stop,ck,imp; wchar_t err[300];} Job;
+typedef struct {int state,running,stop,ck,imp,errKind,caught,subWarn; wchar_t err[300],subErr[200];} Job;
 static Job job, *g_jobs[]={&job};
 static int g_njobs=1, starts, removed;
 #define StartNext() (++starts)
+static int catches;
+#define CatchJob(j) (++catches, 0)
 #define RemoveJob(j) (++removed)
 #define StopJob(j,v) ((j)->stop=(v))
 #define LibRefresh() ((void)0)
@@ -85,6 +87,7 @@ int main(void) {
     assert(!removed && !starts && job.stop==2);
     job.running=0; DlResume(0); assert(starts==1 && !job.state);
     DlCancel(0); assert(removed==1);
+    job.state=3; job.errKind=3; DlResume(0); assert(catches==1 && starts==2 && !job.state);
 }
 '''
 

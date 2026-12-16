@@ -1,0 +1,84 @@
+f8654a6	A la lista:  %.60s  ▾
+8818cb5	Descarga el enlace de vídeo que copiaste en el navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo y más de 1800 sitios; en sitios no reconocidos el vídeo se captura con el navegador integrado (Ctrl+V)
+5f96891	Carpeta de los archivos descargados, o una lista a la que descargar directamente
+0612722	Capturar el vídeo de una página (navegador integrado)...
+a6b4a7f	Descargar en la carpeta de descargas (sin lista)
+3738193	Descargar directamente en una lista de reproducción
+bd85cab	Las descargas irán a la carpeta de descargas.
+4636aa2	Las nuevas descargas irán directamente a la lista \"%.200s\".
+8e3eae6	el sitio dijo que hay demasiadas solicitudes, inténtalo un poco más tarde
+082a2b7	no hay subtítulos en el idioma elegido para este vídeo
+f0fe81b	no se pudo descargar el archivo de subtítulos
+705514a	No se encontró ningún vídeo automáticamente en esta página. Con \"REINTENTAR\" en su fila puedes reproducir el vídeo en el navegador integrado y capturarlo.
+01bed68	Vídeo capturado, descargando.
+1eac034	Descarga terminada, pero no se obtuvieron los subtítulos (%.150s): %.200s
+f730ff9	Descarga terminada y añadida a la lista \"%.100s\": %.200s
+8177e8e	No se encontró ningún vídeo automáticamente en este sitio.\n\n¿Abrir la página en el navegador integrado? Reproduce el vídeo en la ventana que se abre (confirma la verificación de edad o inicia sesión si hace falta). El programa captura el vídeo que reproduce la página; pulsa \"Descargar el vídeo encontrado\" para empezar la descarga.
+3f7b47e	Esta lista viene de la biblioteca de 4K Video Downloader+; puedes cambiarle el nombre en ese programa.
+280fa1f	Nuevo nombre de la lista:
+1638af1	Este nombre es demasiado largo.
+067bd3a	No se pudo cambiar el nombre: %ls
+378322d	un archivo de la lista está abierto en otro programa. Ciérralo e inténtalo de nuevo.
+55458f3	Windows no aceptó este nombre.
+7c9f023	Nombre cambiado.
+c5bae3e	Nuevo nombre del vídeo:
+ced0f57	Ya existe un archivo con este nombre en esta carpeta.
+c482cca	el archivo está abierto en otro programa (p. ej. el editor o la reducción). Ciérralo e inténtalo de nuevo.
+b6ed0f3	Imágenes (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0Todos los archivos\0*.*\0
+ef356b4	Elige la imagen para la miniatura
+8d25c85	Miniatura cambiada.
+9c786ad	No se pudo leer esta imagen. Elige una imagen JPG, PNG, WEBP o BMP.
+8699b1b	¿Qué momento del vídeo será la miniatura? (minutos:segundos, p. ej. 1:25)
+302ee87	Ese momento no está en el vídeo. Escríbelo como minutos:segundos, p. ej. 1:25.
+8fd45d0	No se pudo tomar un fotograma en ese momento.
+2f2d644	Portada de la lista cambiada.
+d916feb	La miniatura de este vídeo aún no está lista. Inténtalo de nuevo en unos segundos.
+541b874	No se pudo guardar la portada de la lista.
+e6d9a88	Portada de la lista restablecida.
+8b62c22	Borra primero la búsqueda para cambiar el orden.
+d68a16f	Cambiar nombre...\tF2
+d012c50	Subir\tAlt+↑
+1be7716	Bajar\tAlt+↓
+983b3ac	Mover al principio
+aa11cd3	Mover al final
+5ab0eb0	Cambiar orden (o arrastrar y soltar)
+121592c	Elegir una imagen del ordenador...
+468a650	Volver a la portada predeterminada
+300302e	Cambiar portada de la lista
+afca695	Descargar el enlace copiado en esta lista
+514954c	Elegir un momento del vídeo...
+9b2e8bf	Usar esta imagen como portada de la lista
+cd2697a	Volver a la miniatura predeterminada
+b86b97c	Cambiar miniatura
+675dd0c	Miniatura restablecida.
+ba86e68	Doble clic: reproducir · Arrastrar y soltar: cambiar orden o mover a una lista · F2: cambiar nombre · Clic derecho o ⋮: miniatura, eliminar, añadir a lista, abrir en el editor
+100fc6b	Selecciona un solo elemento para cambiar el nombre.
+bc171cc	  Descargar el vídeo encontrado (%d)
+c2b8796	  Buscando el vídeo...
+90eb767	Capturar el vídeo de una página – VideoDownloader
+be46145	Reproduce el vídeo en la página de abajo (confirma la verificación de edad o inicia sesión si hace falta). Cuando se encuentre el vídeo, se activa el botón verde; púlsalo para empezar la descarga.
+348eef7	Para capturar vídeos hay que actualizar el componente Microsoft Edge WebView2. Ejecuta Windows Update e inténtalo de nuevo.
+87da8bd	Subtítulos %d (%ls)
+1d58147	Subtítulos %d
+f9ca122	  · archivo
+d4debdc	No se pudo abrir el archivo de subtítulos: %ls\n\n%ls\n\nPuede que el archivo esté dañado o en un formato no compatible (compatibles: SRT, VTT, ASS, SSA, SUB).
+de4279a	Archivos de subtítulos (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0Todos los archivos\0*.*\0
+30f0c69	Subtítulos cargados
+f4392ef	Subtítulos descargados y activados
+3048cf4	No se encontraron subtítulos en el sitio para este vídeo.
+6fcc18e	El sitio dice que ahora hay demasiadas solicitudes. Inténtalo en unos minutos.
+7da8575	El sitio pide iniciar sesión para los subtítulos. Inicia sesión con Opciones > Iniciar sesión en un sitio (navegador integrado) en la ventana principal y vuelve a intentarlo.
+652b198	No se pudo conectar con el sitio. Revisa tu conexión a Internet.
+e629c6b	Descargando subtítulos, espera...
+25e336d	No se conoce la dirección de la que se descargó este vídeo (puede ser una grabación de pantalla, una exportación del editor o descargado con otro programa), así que no se pueden obtener subtítulos de internet.\n\nCon \"Cargar archivo de subtítulos\" puedes abrir un archivo .srt de tu ordenador.
+ad68996	Descargando subtítulos...
+242744c	Este vídeo no tiene subtítulos. Con el botón de subtítulos puedes cargar un archivo o descargarlos de la fuente.
+cd03f3e	Subtítulos desactivados
+c8ccce7	Subtítulos: %ls
+2611060	Este vídeo no tiene subtítulos
+b01f374	(la opción \"Subtítulos\" estaba desactivada al descargar, o el sitio no tiene)
+e556c32	Cargar archivo de subtítulos (.srt, .vtt, .ass)...
+445bc08	Descargar subtítulos del sitio del vídeo
+d016e01	No se pudieron activar estos subtítulos. La pista puede estar dañada; prueba a cargar un archivo.
+0c471f9	Activar/desactivar subtítulos, cargar desde archivo o descargar del sitio (V: siguientes subtítulos)
+3e5b13c	Manual (arrastrar y soltar)

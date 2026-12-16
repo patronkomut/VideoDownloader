@@ -1,0 +1,84 @@
+f8654a6	Dans la playlist :  %.60s  ▾
+8818cb5	Télécharge le lien vidéo copié dans ton navigateur : YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo et plus de 1800 sites ; sur les sites inconnus, la vidéo est capturée avec le navigateur intégré (Ctrl+V)
+5f96891	Dossier des fichiers téléchargés, ou playlist dans laquelle télécharger directement
+0612722	Capturer la vidéo d'une page (navigateur intégré)...
+a6b4a7f	Télécharger dans le dossier de téléchargement (sans playlist)
+3738193	Télécharger directement dans une playlist
+bd85cab	Les téléchargements iront dans le dossier de téléchargement.
+4636aa2	Les nouveaux téléchargements iront directement dans la playlist \"%.200s\".
+8e3eae6	le site signale trop de requêtes, réessaie un peu plus tard
+082a2b7	pas de sous-titres dans la langue choisie pour cette vidéo
+f0fe81b	le fichier de sous-titres n'a pas pu être téléchargé
+705514a	Aucune vidéo trouvée automatiquement sur cette page. Avec \"RÉESSAYER\" sur sa ligne, tu peux lire la vidéo dans le navigateur intégré et la capturer.
+01bed68	Vidéo capturée, téléchargement en cours.
+1eac034	Téléchargement terminé, mais sous-titres non récupérés (%.150s) : %.200s
+f730ff9	Téléchargement terminé et ajouté à la playlist \"%.100s\" : %.200s
+8177e8e	Aucune vidéo trouvée automatiquement sur ce site.\n\nOuvrir la page dans le navigateur intégré ? Lis la vidéo dans la fenêtre qui s'ouvre (confirme la vérification d'âge ou connecte-toi si besoin). Le programme capture la vidéo lue par la page ; appuie sur \"Télécharger la vidéo trouvée\" pour lancer le téléchargement.
+3f7b47e	Cette playlist vient de la bibliothèque de 4K Video Downloader+ ; tu peux la renommer dans ce programme.
+280fa1f	Nouveau nom de la playlist :
+1638af1	Ce nom est trop long.
+067bd3a	Impossible de renommer : %ls
+378322d	un fichier de la playlist est ouvert dans un autre programme. Ferme-le et réessaie.
+55458f3	Windows n'a pas accepté ce nom.
+7c9f023	Renommé.
+c5bae3e	Nouveau nom de la vidéo :
+ced0f57	Un fichier de ce nom existe déjà dans ce dossier.
+c482cca	le fichier est ouvert dans un autre programme (p. ex. l'éditeur ou la réduction). Ferme-le et réessaie.
+b6ed0f3	Images (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0Tous les fichiers\0*.*\0
+ef356b4	Choisis l'image à utiliser comme miniature
+8d25c85	Miniature modifiée.
+9c786ad	Impossible de lire cette image. Choisis une image JPG, PNG, WEBP ou BMP.
+8699b1b	Quel moment de la vidéo pour la miniature ? (minutes:secondes, p. ex. 1:25)
+302ee87	Ce moment n'existe pas dans la vidéo. Écris-le en minutes:secondes, p. ex. 1:25.
+8fd45d0	Impossible de prendre une image à ce moment.
+2f2d644	Couverture de la playlist modifiée.
+d916feb	La miniature de cette vidéo n'est pas encore prête. Réessaie dans quelques secondes.
+541b874	Impossible d'enregistrer la couverture de la playlist.
+e6d9a88	Couverture de la playlist remise par défaut.
+8b62c22	Efface d'abord la recherche pour changer l'ordre.
+d68a16f	Renommer...\tF2
+d012c50	Monter\tAlt+↑
+1be7716	Descendre\tAlt+↓
+983b3ac	Mettre en haut
+aa11cd3	Mettre en bas
+5ab0eb0	Changer l'ordre (ou glisser-déposer)
+121592c	Choisir une image sur l'ordinateur...
+468a650	Revenir à la couverture par défaut
+300302e	Changer la couverture de la playlist
+afca695	Télécharger le lien copié dans cette playlist
+514954c	Choisir un moment de la vidéo...
+9b2e8bf	Utiliser cette image comme couverture
+cd2697a	Revenir à la miniature par défaut
+b86b97c	Changer la miniature
+675dd0c	Miniature remise par défaut.
+ba86e68	Double-clic : lire · Glisser-déposer : changer l'ordre ou déplacer dans une playlist · F2 : renommer · Clic droit ou ⋮ : miniature, supprimer, ajouter à une playlist, ouvrir dans l'éditeur
+100fc6b	Sélectionne un seul élément à renommer.
+bc171cc	  Télécharger la vidéo trouvée (%d)
+c2b8796	  Recherche de la vidéo...
+90eb767	Capturer la vidéo d'une page – VideoDownloader
+be46145	Lis la vidéo sur la page ci-dessous (confirme la vérification d'âge ou connecte-toi si besoin). Quand la vidéo est trouvée, le bouton vert s'active ; appuie dessus pour lancer le téléchargement.
+348eef7	La capture de vidéos nécessite une mise à jour du composant Microsoft Edge WebView2. Lance Windows Update et réessaie.
+87da8bd	Sous-titres %d (%ls)
+1d58147	Sous-titres %d
+f9ca122	  · fichier
+d4debdc	Impossible d'ouvrir le fichier de sous-titres : %ls\n\n%ls\n\nLe fichier est peut-être abîmé ou dans un format non pris en charge (pris en charge : SRT, VTT, ASS, SSA, SUB).
+de4279a	Fichiers de sous-titres (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0Tous les fichiers\0*.*\0
+30f0c69	Sous-titres chargés
+f4392ef	Sous-titres téléchargés et activés
+3048cf4	Aucun sous-titre trouvé sur le site pour cette vidéo.
+6fcc18e	Le site signale trop de requêtes pour l'instant. Réessaie dans quelques minutes.
+7da8575	Le site demande une connexion pour les sous-titres. Connecte-toi via Options > Se connecter à un site (navigateur intégré) dans la fenêtre principale, puis réessaie.
+652b198	Impossible de joindre le site. Vérifie ta connexion Internet.
+e629c6b	Téléchargement des sous-titres, patiente...
+25e336d	L'adresse d'origine de cette vidéo est inconnue (enregistrement d'écran, export de l'éditeur ou téléchargée avec un autre programme), donc les sous-titres ne peuvent pas être récupérés en ligne.\n\nAvec \"Charger un fichier de sous-titres\", tu peux ouvrir un fichier .srt de ton ordinateur.
+ad68996	Téléchargement des sous-titres...
+242744c	Cette vidéo n'a pas de sous-titres. Avec le bouton des sous-titres, tu peux charger un fichier ou les télécharger depuis la source.
+cd03f3e	Sous-titres désactivés
+c8ccce7	Sous-titres : %ls
+2611060	Cette vidéo n'a pas de sous-titres
+b01f374	(l'option \"Sous-titres\" était désactivée au téléchargement, ou le site n'en a pas)
+e556c32	Charger un fichier de sous-titres (.srt, .vtt, .ass)...
+445bc08	Télécharger les sous-titres depuis le site de la vidéo
+d016e01	Impossible d'activer ces sous-titres. La piste est peut-être abîmée ; essaie de charger un fichier.
+0c471f9	Activer/désactiver les sous-titres, charger un fichier ou les télécharger depuis le site (V : sous-titres suivants)
+3e5b13c	Manuel (glisser-déposer)

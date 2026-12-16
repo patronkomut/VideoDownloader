@@ -1,6 +1,6 @@
-surum 6.2.9
-app 3439616 75d03d60f988f1588623bb15b6573ef4f795c0c244ccefa84729804be933d27d
+surum 6.3.0
+app 3620352 84dcc9c863c606f57bdf340a4c94edfc25c62b02b63326cf2c81cc8855d25b12
 paket 0
 tam 0 -
-not 6.2.3 ve önceki sürümlerden güncellenince eski VideoDownloader.exe artık Geri Dönüşüm Kutusu'na taşınıyor ve masaüstü kısayolun yeni sürümü açıyor; önceden eski dosya kalıyor ve yine eski sürüm açılıyordu. 6.2.8'in düzeltmeleri de içinde: editörde eksik dosyalı proje her açılışta uyarı vermiyor, kayıt sürerken kapatınca pencere donmuyor.
-not-en After updating from 6.2.3 or older, the old VideoDownloader.exe is now moved to the Recycle Bin and your desktop shortcut opens the new version; before, the old file stayed and the old version opened again. Also includes the 6.2.8 fixes: no editor warning on every start for a project with missing files, and no frozen window when closing during a recording.
+not Videoları ve listeleri yeniden adlandır (F2), sürükle-bırakla sırala, küçük resim ve liste kapağı seç. İndirirken doğrudan bir oynatma listesine indir. Tanınmayan sitelerde video program içi tarayıcıda oynatılıp yakalanır. Oynatıcıdaki altyazı düğmesi artık altyazıları listeler, yoksa nedenini söyler ve dosyadan yükleme ya da siteden indirme sunar.
+not-en Rename videos and playlists (F2), reorder them with drag and drop, and pick thumbnails and playlist covers. Download straight into a playlist. On unrecognized sites, play the video in the built-in browser to capture it. The player's subtitle button now lists subtitles, explains when there are none, and can load a file or download them from the site.

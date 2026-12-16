@@ -17,6 +17,19 @@ static void UseAppSession(void) {
     }
 }
 static int D_nact = 0, D_nextId = 1;
+static wchar_t D_dest[MAX_PATH], D_pasteDest[MAX_PATH];   // indirmelerin doğrudan gideceği oynatma listesinin adı (boş: Videolar klasörü)
+static BOOL DestDir(wchar_t *out) {
+    if (!D_dest[0] || wcslen(g_dirP) + wcslen(D_dest) + 2 > MAX_PATH) return FALSE;
+    PathJoin(out, g_dirP, D_dest);
+    return TRUE;
+}
+static void SetDest(const wchar_t *name) { lstrcpynW(D_dest, name ? name : L"", MAX_PATH); SaveSetting(L"IndirmeListesi", D_dest); }
+// kitaplıkta bir liste yeniden adlandırılınca hedef de onu izlesin
+void DlPlaylistRenamed(const wchar_t *from, const wchar_t *to) {
+    wchar_t cur[MAX_PATH];
+    if (DestDir(cur) && !lstrcmpiW(cur, from)) { const wchar_t *bs = wcsrchr(to, L'\\'); SetDest(bs ? bs + 1 : to); }
+    for (int i = 0; i < g_njobs; i++) if (!g_jobs[i]->running && !lstrcmpiW(g_jobs[i]->dest, from)) lstrcpynW(g_jobs[i]->dest, to, MAX_PATH);
+}
 static BOOL D_loginAsk = FALSE;
 static BOOL IsYouTube(const wchar_t *u) { return wcsstr(u, L"youtube.com/") || wcsstr(u, L"youtu.be/") || wcsstr(u, L"music.youtube.com"); }
 
@@ -41,8 +54,11 @@ static void UpdateLabels(void) {
     wsprintfW(t, TR(L"Kalite:  %s  ▾"), TR(QNAMES[D_qV])); SetWindowTextW(D_q, t);
     if (D_subV >= SubCount()) D_subV = 1;
     wsprintfW(t, TR(L"Altyazı:  %s  ▾"), SubName(D_subV)); SetWindowTextW(D_sub, t);
-    const wchar_t *bs = wcsrchr(g_dirV, L'\\');
-    wsprintfW(t, TR(L"Kayıt yeri:  %.60s  ▾"), bs ? bs + 1 : g_dirV); SetWindowTextW(D_dir, t);
+    wchar_t dd[MAX_PATH];
+    if (DestDir(dd) && !DirExists(dd)) SetDest(NULL);   // liste silinmiş: varsayılana dön
+    if (D_dest[0]) wsprintfW(t, TR(L"Listeye indir:  %.60s  ▾"), D_dest);
+    else { const wchar_t *bs = wcsrchr(g_dirV, L'\\'); wsprintfW(t, TR(L"Kayıt yeri:  %.60s  ▾"), bs ? bs + 1 : g_dirV); }
+    SetWindowTextW(D_dir, t);
     if (g_hwnd) { RECT cr; GetClientRect(g_hwnd, &cr); if (cr.right) DlLayout(cr.right); }
     EnableWindow(D_q, !D_fmtV); EnableWindow(D_sub, !D_fmtV);
     InvalidateRect(D_scope, NULL, FALSE); InvalidateRect(D_fmt, NULL, FALSE); InvalidateRect(D_q, NULL, FALSE);
@@ -59,6 +75,8 @@ void DlInit(void) {
     SessionInit();
     D_cookie = GetSettingInt(L"TarayiciOturumu", 0); D_par = GetSettingInt(L"AyniAndaIndirme", 2);
     if (D_par < 1 || D_par > 4) D_par = 2;
+    GetPrivateProfileStringW(L"Ayarlar", L"IndirmeListesi", L"", D_dest, MAX_PATH, g_ini);
+    SanitizeName(D_dest);
 }
 void DlCreateToolbar(HWND h) {
     D_paste = Btn(h, TR(L"\uE77F  Bağlantıyı yapıştır"), ID_PASTEGO, 0, 0, 10, 10); BtnStyle(D_paste, BST_GREEN, TRUE);
@@ -68,13 +86,13 @@ void DlCreateToolbar(HWND h) {
     D_sub = Btn(h, L"", ID_D_SUB, 0, 0, 10, 10); BtnStyle(D_sub, BST_DROP, TRUE);
     D_dir = Btn(h, L"", ID_D_DIR, 0, 0, 10, 10); BtnStyle(D_dir, BST_DROP, TRUE);
     D_opt = Btn(h, L"", ID_D_OPT, 0, 0, 10, 10); BtnStyle(D_opt, BST_DROP, TRUE);
-    AddTip(D_paste, TR(L"Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site (Ctrl+V)"));
+    AddTip(D_paste, TR(L"Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site; tanınmayan sitelerde video program içi tarayıcıyla yakalanır (Ctrl+V)"));
     AddTip(D_opt, TR(L"İndirince küçültme, reklam bölümlerini çıkarma, giriş isteyen siteler, aynı anda kaç indirme"));
     AddTip(D_scope, TR(L"Bağlantı bir listedeyse: yalnızca bu video mu, bütün oynatma listesi mi"));
     AddTip(D_fmt, TR(L"Video (MP4) ya da yalnızca ses (MP3)"));
     AddTip(D_q, TR(L"En iyi: videonun en yüksek çözünürlüğü ve 60 fps. Düşük seçim daha küçük dosya demek"));
     AddTip(D_sub, TR(L"Varsa Türkçe ve/veya İngilizce altyazıyı da indir"));
-    AddTip(D_dir, TR(L"İndirilen dosyaların kaydedileceği klasör"));
+    AddTip(D_dir, TR(L"İndirilen dosyaların kaydedileceği klasör ya da doğrudan indirilecek oynatma listesi"));
     UpdateLabels();
 }
 void DlLayout(int w) {
@@ -92,6 +110,8 @@ void DlShow(BOOL show) {
     for (int i = 0; i < 7; i++) ShowWindow(hs[i], show ? SW_SHOW : SW_HIDE);
 }
 static void StartNext(void);
+static void RemoveJob(Job *j);
+static BOOL CatchJob(Job *j);
 static int PopupAt(HWND btn, HMENU m) {
     RECT br; GetWindowRect(btn, &br);
     int c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom + 2, 0, g_hwnd, NULL);
@@ -143,6 +163,7 @@ BOOL DlCommand(int id) {
         AppendMenuW(m, MF_STRING | (D_cookie == 1 ? MF_CHECKED : 0), 3, TR(L"Giriş isteyen sitelerde kayıtlı oturumu kullan (program içi giriş, Firefox, Edge, Chrome)"));
         AppendMenuW(m, MF_STRING, 4, TR(L"Siteye giriş yap (program içi tarayıcı)..."));
         AppendMenuW(m, MF_STRING, 5, TR(L"Oturum dosyası yükle (cookies.txt)..."));
+        AppendMenuW(m, MF_STRING, 7, TR(L"Videoyu sayfadan yakala (program içi tarayıcı)..."));
         { wchar_t cf[MAX_PATH]; LoginPaths(NULL, cf); AppendMenuW(m, MF_STRING | (FileExists(cf) ? 0 : MF_GRAYED), 6, TR(L"Kayıtlı girişleri unut")); }
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
         for (int i = 1; i <= 4; i++) { wchar_t t[200]; wsprintfW(t, i == 1 ? TR(L"Aynı anda 1 indirme (sırayla)") : TR(L"Aynı anda %d indirme"), i); AppendMenuW(m, MF_STRING | (D_par == i ? MF_CHECKED : 0), 10 + i, t); }
@@ -169,6 +190,20 @@ BOOL DlCommand(int id) {
             int n = LoginWindow(u);
             if (n > 0) { UseAppSession(); SetStatusText(TR(L"Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.")); }
         }
+        else if (c == 7) {
+            wchar_t u[2048] = L"";
+            if (OpenClipboard(g_hwnd)) { HANDLE hc = GetClipboardData(CF_UNICODETEXT); if (hc) { wchar_t *t = (wchar_t *)GlobalLock(hc); if (t) { if (!wcsncmp(t, L"http", 4)) lstrcpynW(u, t, 2048); GlobalUnlock(hc); } } CloseClipboard(); }
+            for (wchar_t *q = u; *q; q++) if (*q == L'\r' || *q == L'\n' || *q == L' ') { *q = 0; break; }
+            if (g_njobs >= 64) return TRUE;
+            Job *j = (Job *)calloc(1, sizeof(Job));
+            if (!j) return TRUE;
+            lstrcpynW(j->url, u[0] ? u : L"https://www.google.com", 2048);
+            j->audio = D_fmtV; j->quality = D_qV; j->id = D_nextId++; j->state = 3; j->errKind = 3;
+            { wchar_t dd[MAX_PATH]; if (DestDir(dd)) { SHCreateDirectoryExW(NULL, dd, NULL); lstrcpynW(j->dest, dd, MAX_PATH); } }
+            SHCreateDirectoryExW(NULL, g_dirV, NULL); SHCreateDirectoryExW(NULL, g_dirA, NULL);
+            g_jobs[g_njobs++] = j;
+            if (!CatchJob(j)) { RemoveJob(j); LibRefresh(); }
+        }
         else if (c == 5) {
             wchar_t f[MAX_PATH] = L""; OPENFILENAMEW of = { sizeof(of) }; of.hwndOwner = g_hwnd; of.lpstrFile = f; of.nMaxFile = MAX_PATH;
             of.lpstrFilter = TR(L"Çerez dosyası (*.txt)\0*.txt\0Tüm dosyalar\0*.*\0"); of.Flags = OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
@@ -186,17 +221,52 @@ BOOL DlCommand(int id) {
         return TRUE;
     case ID_D_DIR: {
         m = CreatePopupMenu();
-        wchar_t cur[MAX_PATH + 32]; wsprintfW(cur, TR(L"Şu an: %s"), g_dirV);
+        wchar_t cur[MAX_PATH + 32], dd[MAX_PATH];
+        wsprintfW(cur, TR(L"Şu an: %s"), DestDir(dd) ? dd : g_dirV);
         AppendMenuW(m, MF_STRING | MF_GRAYED, 9, cur);
+        AppendMenuW(m, MF_SEPARATOR, 0, NULL);
+        AppendMenuW(m, MF_STRING | (D_dest[0] ? 0 : MF_CHECKED), 6, TR(L"İndirilenler klasörüne indir (listeye ekleme)"));
+        HMENU pl = CreatePopupMenu();
+        int npl = 0;
+        {
+            wchar_t pat[MAX_PATH]; PathJoin(pat, g_dirP, L"*");
+            WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
+            if (h != INVALID_HANDLE_VALUE) {
+                do {
+                    if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || fd.cFileName[0] == L'.' || npl >= 500) continue;
+                    AppendMenuW(pl, MF_STRING | (!lstrcmpiW(fd.cFileName, D_dest) ? MF_CHECKED : 0), 100 + npl, fd.cFileName);
+                    npl++;
+                } while (FindNextFileW(h, &fd));
+                FindClose(h);
+            }
+        }
+        if (npl) AppendMenuW(pl, MF_SEPARATOR, 0, NULL);
+        AppendMenuW(pl, MF_STRING, 7, TR(L"+ Yeni oynatma listesi..."));
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)pl, TR(L"Doğrudan oynatma listesine indir"));
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
         AppendMenuW(m, MF_STRING, 1, TR(L"Klasörü aç"));
         AppendMenuW(m, MF_STRING, 2, TR(L"Başka bir klasör seç..."));
         AppendMenuW(m, MF_STRING, 3, TR(L"Varsayılana dön (Videolar\\VideoDownloader)"));
-        c = PopupAt(D_dir, m);
+        RECT br; GetWindowRect(D_dir, &br);
+        c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom + 2, 0, g_hwnd, NULL);
+        wchar_t nm[MAX_PATH] = L"";
+        if (c >= 100) GetMenuStringW(pl, c, nm, MAX_PATH, MF_BYCOMMAND);
+        DestroyMenu(m);
         wchar_t d[MAX_PATH];
-        if (c == 1) { SHCreateDirectoryExW(NULL, g_dirV, NULL); ShellExecuteW(g_hwnd, L"open", g_dirV, NULL, NULL, SW_SHOWNORMAL); }
-        else if (c == 2 && ChooseFolder(NULL, TR(L"Tek videoların ve seslerin indirileceği klasörü seç:"), d)) { SaveSetting(L"IndirmeKlasoru", d); ApplySettings(); UpdateLabels(); LibRefresh(); }
-        else if (c == 3) { SaveSetting(L"IndirmeKlasoru", L""); ApplySettings(); UpdateLabels(); LibRefresh(); }
+        if (c == 1) { const wchar_t *o = DestDir(d) ? d : g_dirV; SHCreateDirectoryExW(NULL, o, NULL); ShellExecuteW(g_hwnd, L"open", o, NULL, NULL, SW_SHOWNORMAL); }
+        else if (c == 2 && ChooseFolder(NULL, TR(L"Tek videoların ve seslerin indirileceği klasörü seç:"), d)) { SetDest(NULL); SaveSetting(L"IndirmeKlasoru", d); ApplySettings(); UpdateLabels(); LibRefresh(); }
+        else if (c == 3) { SetDest(NULL); SaveSetting(L"IndirmeKlasoru", L""); ApplySettings(); UpdateLabels(); LibRefresh(); }
+        else if (c == 6) { SetDest(NULL); UpdateLabels(); SetStatusText(TR(L"İndirmeler İndirilenler klasörüne gidecek.")); }
+        else if (c == 7) {
+            if (AskName(NULL, TR(L"Oynatma listesinin adı (var olan bir adsa ona eklenir):"), TR(L"Yeni liste"), nm) && wcslen(g_dirP) + wcslen(nm) + 2 <= MAX_PATH) {
+                PathJoin(d, g_dirP, nm); SHCreateDirectoryExW(NULL, d, NULL);
+                if (DirExists(d)) { SetDest(nm); UpdateLabels(); LibRefresh(); }
+            }
+        }
+        else if (c >= 100 && nm[0]) {
+            SetDest(nm); UpdateLabels();
+            wchar_t st[400]; _snwprintf(st, 399, TR(L"Yeni indirmeler doğrudan \"%.200s\" listesine gidecek."), nm); st[399] = 0; SetStatusText(st);
+        }
         return TRUE;
     }
     }
@@ -211,8 +281,15 @@ static void Repaint(void) { PostMessageW(g_hwnd, WM_APP_JOB, 0, 0); }
 static void BuildCmd(Job *j, wchar_t *cmd, size_t cap, const wchar_t *cf) {
     wchar_t fmt[400], extra[900] = L"", sortv[120] = L"", out[MAX_PATH * 2], newtsv[MAX_PATH], nm[40];
     wsprintfW(nm, L".vd\\yeni_%d.tsv", j->id); PathJoin(newtsv, g_root, nm);
-    const wchar_t *outDir = j->playlist ? g_dirP : (j->audio ? g_dirA : g_dirV);
-    if (j->playlist) wsprintfW(out, L"%s\\%%(playlist_title|Oynatma listesi)s\\%%(playlist_index)03d - %%(title)s.%%(ext)s", outDir);
+    const wchar_t *outDir = j->dest[0] ? j->dest : j->playlist ? g_dirP : (j->audio ? g_dirA : g_dirV);
+    if (j->caught && j->name[0]) {   // yakalanan akışın sayfadaki başlığı (yt-dlp şablonu için % iki kez yazılır)
+        wchar_t nm2[MAX_PATH * 2]; int k = 0;
+        for (const wchar_t *c = j->name; *c && k < MAX_PATH - 2; c++) { if (*c == L'%') nm2[k++] = L'%'; nm2[k++] = *c; }
+        nm2[k] = 0;
+        _snwprintf(out, MAX_PATH * 2 - 1, L"%s\\%.150s.%%(ext)s", outDir, nm2); out[MAX_PATH * 2 - 1] = 0;
+    }
+    else if (j->playlist && j->dest[0]) wsprintfW(out, L"%s\\%%(playlist_index)03d - %%(title)s.%%(ext)s", outDir);
+    else if (j->playlist) wsprintfW(out, L"%s\\%%(playlist_title|Oynatma listesi)s\\%%(playlist_index)03d - %%(title)s.%%(ext)s", outDir);
     else wsprintfW(out, L"%s\\%%(title)s.%%(ext)s", outDir);
     // En küçük dosya: aynı çözünürlükte en verimli kodek (AV1 > VP9 > H.264) ve Opus ses seçilir.
     // Ses: MP3 VBR ~130 kbit/sn (kulakla farkı yok, 0 ayarına göre ~%45 daha küçük)
@@ -235,12 +312,12 @@ static void BuildCmd(Job *j, wchar_t *cmd, size_t cap, const wchar_t *cf) {
             if (j->subs == 1) wsprintfW(langs, L"%s.*,%s", lc, lc);
             else if (j->subs == 2) lstrcpyW(langs, L"en.*,en");
             else wsprintfW(langs, L"%s.*,%s,en.*,en", lc, lc);
-            wchar_t s[200]; wsprintfW(s, L"--write-subs --write-auto-subs --sub-langs \"%s\" --embed-subs ", langs);
+            wchar_t s[200]; wsprintfW(s, L"--write-subs --write-auto-subs --sub-langs \"%s,-live_chat\" --sleep-subtitles 1 --embed-subs ", langs);
             wcscat(extra, s);
         }
     }
     // %(...)s şablonlarını wsprintf'e vermeden ekle
-    wchar_t head[4096];
+    wchar_t head[6144];
     // YouTube artık tüm biçimleri görmek için bir JavaScript motoru istiyor (yoksa yüksek çözünürlük/AV1 biçimleri eksik gelir)
     wchar_t js[MAX_PATH + 64] = L"", jp[MAX_PATH];
     if (DenoPath(jp)) wsprintfW(js, L"--js-runtimes \"deno:%s\" ", jp);
@@ -253,8 +330,10 @@ static void BuildCmd(Job *j, wchar_t *cmd, size_t cap, const wchar_t *cf) {
     { char a[600]; WideCharToMultiByte(CP_UTF8, 0, js, -1, a, 600, NULL, NULL); TestLog(a); }
 #endif
     // korumalı siteler (Cloudflare vb.): tarayıcı gibi bağlan; giriş isteyen siteler: kullanıcının kendi tarayıcı oturumu
-    wchar_t net[MAX_PATH + 200] = L"";
+    wchar_t net[MAX_PATH + 1700] = L"";
     if (j->imp) wcscat(net, L"--impersonate chrome ");
+    if (j->referer[0] && !wcschr(j->referer, L'"')) { wcscat(net, L"--referer \""); wcsncat(net, j->referer, 1000); wcscat(net, L"\" "); }
+    if (j->ua[0] && !wcschr(j->ua, L'"')) { wcscat(net, L"--user-agent \""); wcsncat(net, j->ua, 290); wcscat(net, L"\" "); }
     if (j->ck == 1) { wchar_t t[MAX_PATH + 32]; wsprintfW(t, L"--cookies \"%s\" ", cf); wcscat(net, t); }   // program içi giriş penceresinin oturumu
     else if (j->ck) { static const wchar_t *BR[5] = { L"", L"", L"firefox", L"edge", L"chrome" }; wchar_t t[64]; wsprintfW(t, L"--cookies-from-browser %s ", BR[j->ck]); wcscat(net, t); }
     wcscat(net, L"-N 4 --retries 10 --fragment-retries 10 --extractor-retries 3 ");
@@ -265,6 +344,13 @@ static void BuildCmd(Job *j, wchar_t *cmd, size_t cap, const wchar_t *cf) {
     wcsncat(cmd, j->playlist ? L"--yes-playlist " : L"--no-playlist ", cap - wcslen(cmd) - 1);
     wcsncat(cmd, L"-o \"", cap - wcslen(cmd) - 1); wcsncat(cmd, out, cap - wcslen(cmd) - 1); wcsncat(cmd, L"\" ", cap - wcslen(cmd) - 1);
     wcsncat(cmd, L"--progress-template \"download:YUZDE|%(progress._percent_str)s|%(info.playlist_index)s|%(info.n_entries)s|%(info.title)s|%(progress._speed_str)s|%(progress._eta_str)s\" ", cap - wcslen(cmd) - 1);
+    if (j->caught && j->page[0] && !wcschr(j->page, L'"')) {   // kaynak olarak videonun yakalandığı sayfa kaydedilir
+        wchar_t pg[2100]; int k = 0;
+        for (const wchar_t *c = j->page; *c && k < 2090; c++) { if (*c == L'%') pg[k++] = L'%'; pg[k++] = *c; }
+        pg[k] = 0;
+        wcsncat(cmd, L"--print-to-file \"after_move:%(filepath)s\t", cap - wcslen(cmd) - 1); wcsncat(cmd, pg, cap - wcslen(cmd) - 1);
+        wcsncat(cmd, L"\t%(uploader)s\" \"", cap - wcslen(cmd) - 1);
+    } else
     wcsncat(cmd, L"--print-to-file \"after_move:%(filepath)s\t%(webpage_url)s\t%(uploader)s\" \"", cap - wcslen(cmd) - 1);
     wcsncat(cmd, newtsv, cap - wcslen(cmd) - 1); wcsncat(cmd, L"\" -- \"", cap - wcslen(cmd) - 1);
     wcsncat(cmd, j->url, cap - wcslen(cmd) - 2); wcsncat(cmd, L"\"", cap - wcslen(cmd) - 1);
@@ -291,6 +377,13 @@ static void HandleLine(Job *j, char *line) {
     } else if (wcsstr(l, L"[Merger]") || wcsstr(l, L"[ExtractAudio]") || wcsstr(l, L"[EmbedSubtitle]")) {
         lstrcpynW(j->info, wcsstr(l, L"ExtractAudio") ? TR(L"MP3'e dönüştürülüyor...") : TR(L"Görüntü ve ses birleştiriliyor..."), 256);
         Repaint();
+    } else if ((!wcsncmp(l, L"WARNING", 7) || !wcsncmp(l, L"ERROR", 5)) && (wcsstr(l, L"subtitles") || wcsstr(l, L"Subtitles"))) {
+        // altyazı alınamadı: video yine de iner; bitince kullanıcıya sebebi söylenir
+        wchar_t low[1024]; lstrcpynW(low, l, 1024); CharLowerW(low);
+        j->subWarn = 1;
+        if (wcsstr(low, L"429") || wcsstr(low, L"too many")) lstrcpynW(j->subErr, TR(L"site çok fazla istek olduğunu söyledi, biraz sonra tekrar dene"), 200);
+        else if (wcsstr(low, L"no subtitles") || wcsstr(low, L"there are no") || wcsstr(low, L"not available")) lstrcpynW(j->subErr, TR(L"bu video için seçilen dilde altyazı yok"), 200);
+        else if (!j->subErr[0]) lstrcpynW(j->subErr, TR(L"altyazı dosyası indirilemedi"), 200);
     } else if (!wcsncmp(l, L"ERROR", 5)) {
         const wchar_t *msg = l + 5;
         if (*msg == L':') msg++;
@@ -300,10 +393,12 @@ static void HandleLine(Job *j, char *line) {
         if (wcsstr(low, L"http error 404") || wcsstr(low, L"http error 410")) msg = TR(L"Bu adreste video yok (sayfa bulunamadı). Bağlantıyı kontrol et.");
         else if (j->ck) {   // tarayıcı oturumu denemesi sırasında gelen her hata: sıradaki tarayıcıya geç
             msg = TR(L"Bu video giriş gerektiriyor. Videoyu izlediğin tarayıcıda (en iyi Firefox) siteye giriş yap, tarayıcıyı kapat ve TEKRAR DENE'ye bas."); j->errKind = 2;
-        } else if (wcsstr(low, L"unsupported url") || wcsstr(low, L"is not a valid url") || wcsstr(low, L"no video formats") || wcsstr(low, L"no video could be found")) {
-            msg = TR(L"Bu sayfada indirilebilir video bulunamadı. Videonun kendi sayfasının bağlantısını dene."); j->errKind = 3;
+        } else if (wcsstr(low, L"unsupported url") || wcsstr(low, L"is not a valid url") || wcsstr(low, L"no video formats") || wcsstr(low, L"no video could be found")
+                   || wcsstr(low, L"unable to extract") || wcsstr(low, L"no media found")) {
+            msg = TR(L"Bu sayfada video otomatik bulunamadı. Satırdaki \"TEKRAR DENE\" ile videoyu program içi tarayıcıda oynatıp yakalayabilirsin."); j->errKind = 3;
         } else if (wcsstr(low, L"sign in") || wcsstr(low, L"login") || wcsstr(low, L"log in") || wcsstr(low, L"logged-in") || wcsstr(low, L"registered users")
-                   || wcsstr(low, L"age-restricted") || wcsstr(low, L"confirm your age") || wcsstr(low, L"private") || wcsstr(low, L"members only")
+                   || wcsstr(low, L"age-restricted") || wcsstr(low, L"confirm your age") || wcsstr(low, L"age verification") || wcsstr(low, L"age gate") || wcsstr(low, L"18+")
+                   || wcsstr(low, L"private") || wcsstr(low, L"members only") || wcsstr(low, L"premium")
                    || wcsstr(low, L"use --cookies") || wcsstr(low, L"authentication") || wcsstr(low, L"http error 401")) {
             msg = TR(L"Bu video giriş gerektiriyor. Videoyu izlediğin tarayıcıda (en iyi Firefox) siteye giriş yap, tarayıcıyı kapat ve TEKRAR DENE'ye bas."); j->errKind = 2;
         } else if (wcsstr(low, L"http error 403") || wcsstr(low, L"cloudflare") || wcsstr(low, L"impersonat") || wcsstr(low, L"anti-bot") || wcsstr(low, L"http error 429")) {
@@ -457,6 +552,31 @@ static void RemoveJob(Job *j) {
     for (int i = 0; i < g_njobs; i++) if (g_jobs[i] == j) { memmove(&g_jobs[i], &g_jobs[i + 1], sizeof(Job *) * (g_njobs - i - 1)); g_njobs--; break; }
     free(j);
 }
+// Sitede video otomatik bulunamadıysa sayfa program içi tarayıcıda açılır; kullanıcı videoyu oynatınca
+// sayfanın çektiği video akışı (m3u8/mpd/mp4) yakalanır ve aynı oturum, başvuru sayfası ve tarayıcı kimliğiyle indirilir.
+static BOOL CatchJob(Job *j) {
+    if (!g_ready) return FALSE;
+    wchar_t *media = (wchar_t *)calloc(2048, sizeof(wchar_t)), title[MAX_PATH] = L"", ua[300] = L"", page[2048] = L"";
+    if (!media) return FALSE;
+    int r = CatchWindow(j->page[0] ? j->page : j->url, media, 2048, title, ua, page);
+    BOOL ok = r > 0 && media[0];
+    if (ok) {
+        if (!j->page[0]) lstrcpynW(j->page, j->url, 2048);
+        if (page[0]) lstrcpynW(j->page, page, 2048);
+        lstrcpynW(j->url, media, 2048); lstrcpynW(j->referer, j->page, 1024); lstrcpynW(j->ua, ua, 300);
+        lstrcpynW(j->name, title, MAX_PATH); SanitizeName(j->name);
+        if (!j->name[0]) lstrcpyW(j->name, L"Video");
+        lstrcpynW(j->title, j->name, MAX_PATH);
+        wchar_t cf[MAX_PATH]; LoginPaths(NULL, cf);
+        j->caught = 1; j->playlist = 0; j->imp = 0; j->ck = FileExists(cf) ? 1 : 0;
+        if (j->ck) UseAppSession();
+        j->state = 0; j->err[0] = 0; j->errKind = 0; j->pct = 0; j->info[0] = 0;
+        StartNext(); LibRefresh();
+        SetStatusText(TR(L"Video yakalandı, indiriliyor."));
+    }
+    free(media);
+    return ok;
+}
 void DlOnMessage(WPARAM w, LPARAM l) {
     if (w == 1) {
         Job *j = (Job *)l;
@@ -471,7 +591,11 @@ void DlOnMessage(WPARAM w, LPARAM l) {
             SetStatusText(st); RemoveJob(j); StartNext(); LibRefresh(); return;
         }
         if (j->state == 4) {
-            wchar_t st[400]; wsprintfW(st, TR(L"İndirme tamamlandı: %.200s"), j->title[0] ? j->title : j->url);
+            wchar_t st[700];
+            if (j->subWarn) _snwprintf(st, 699, TR(L"İndirme tamamlandı, ama altyazı alınamadı (%.150s): %.200s"), j->subErr, j->title[0] ? j->title : j->url);
+            else if (j->dest[0]) { const wchar_t *bs = wcsrchr(j->dest, L'\\'); _snwprintf(st, 699, TR(L"İndirme tamamlandı ve \"%.100s\" listesine eklendi: %.200s"), bs ? bs + 1 : j->dest, j->title[0] ? j->title : j->url); }
+            else _snwprintf(st, 699, TR(L"İndirme tamamlandı: %.200s"), j->title[0] ? j->title : j->url);
+            st[699] = 0;
             SetStatusText(st);
             RemoveJob(j);
         } else if (j->state == 5) { SetStatusText(TR(L"İndirme iptal edildi.")); RemoveJob(j); }
@@ -486,6 +610,13 @@ void DlOnMessage(WPARAM w, LPARAM l) {
             } else SetStatusText(TR(L"Bir indirme tamamlanamadı. Satırdaki \"TEKRAR DENE\" ile yeniden deneyebilirsin."));
             D_loginAsk = FALSE;
         }
+        else if (j->state == 3 && j->errKind == 3 && !j->caught && !D_loginAsk) {
+            D_loginAsk = TRUE;
+            int r = Msg(NULL, TR(L"Bu sitede video otomatik bulunamadı.\n\nSayfayı program içi tarayıcıda açmak ister misin? Açılan pencerede videoyu oynat (gerekirse yaş doğrulamasını onayla ya da giriş yap). "
+                            L"Program sayfanın oynattığı videoyu yakalar; \"Bulunan videoyu indir\"e basınca indirme başlar."), MB_YESNO | MB_ICONQUESTION);
+            D_loginAsk = FALSE;
+            if (r != IDYES || !CatchJob(j)) SetStatusText(TR(L"Bir indirme tamamlanamadı. Satırdaki \"TEKRAR DENE\" ile yeniden deneyebilirsin."));
+        }
         else if (j->state == 3) SetStatusText(TR(L"Bir indirme tamamlanamadı. Satırdaki \"TEKRAR DENE\" ile yeniden deneyebilirsin."));
         StartNext();
         LibRefresh();
@@ -498,6 +629,9 @@ void DlTestAdd(int scope, int fmt, int q, const wchar_t *url) {
     DlAddUrl(url);
     D_scopeV = a; D_fmtV = b; D_qV = c; D_subV = d;
 }
+#endif
+#ifdef VD_TEST
+void DlTestDest(const wchar_t *name) { SetDest(name); UpdateLabels(); }
 #endif
 void DlAddUrl(const wchar_t *url) {
     if (!UrlOk(url)) { Msg(NULL, TR(L"Bu bir video bağlantısı değil.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı (https:// ile başlayan) kopyala."), MB_ICONINFORMATION); return; }
@@ -517,11 +651,21 @@ void DlAddUrl(const wchar_t *url) {
     lstrcpynW(j->url, url, 2048);
     j->audio = D_fmtV; j->playlist = D_scopeV; j->quality = D_qV; j->subs = D_fmtV ? 0 : D_subV;
     j->id = D_nextId++; j->sb = D_sb && yt && !D_fmtV;
+    { wchar_t dd[MAX_PATH]; if (D_pasteDest[0]) lstrcpynW(j->dest, D_pasteDest, MAX_PATH);
+      else if (DestDir(dd)) { SHCreateDirectoryExW(NULL, dd, NULL); if (DirExists(dd)) lstrcpynW(j->dest, dd, MAX_PATH); } }
     g_jobs[g_njobs++] = j;
     SHCreateDirectoryExW(NULL, g_dirV, NULL); SHCreateDirectoryExW(NULL, g_dirA, NULL); SHCreateDirectoryExW(NULL, g_dirP, NULL);
     SetStatusText(TR(L"İndirme kuyruğa eklendi."));
     StartNext();
     LibRefresh();
+}
+void DlPasteTo(const wchar_t *dir) {   // kitaplıkta bir listenin menüsünden: panodaki bağlantıyı o listeye indir
+    wchar_t keep[MAX_PATH]; lstrcpynW(keep, D_dest, MAX_PATH);
+    const wchar_t *bs = wcsrchr(dir, L'\\');
+    if (!bs || _wcsnicmp(dir, g_dirP, wcslen(g_dirP)) || dir[wcslen(g_dirP)] != L'\\') { lstrcpynW(D_pasteDest, dir, MAX_PATH); D_dest[0] = 0; }
+    else lstrcpynW(D_dest, bs + 1, MAX_PATH);
+    DlPasteAndGo();
+    lstrcpynW(D_dest, keep, MAX_PATH); D_pasteDest[0] = 0;
 }
 void DlPasteAndGo(void) {
     if (!g_ready) { Msg(NULL, TR(L"Program hâlâ hazırlanıyor, birkaç saniye bekle."), MB_ICONINFORMATION); return; }
@@ -553,7 +697,12 @@ void DlPause(int i) {
 void DlResume(int i) {
     if (i < 0 || i >= g_njobs) return;
     Job *j = g_jobs[i];
-    if (!j->running && (j->state == 2 || j->state == 3)) { j->state = 0; j->imp = 0; j->err[0] = 0; j->ck = 0; StartNext(); LibRefresh(); }
+    if (!j->running && j->state == 3 && j->errKind == 3 && !j->caught) { if (CatchJob(j)) return; }
+    if (!j->running && (j->state == 2 || j->state == 3)) {
+        j->state = 0; j->imp = 0; j->err[0] = 0; j->subWarn = 0; j->subErr[0] = 0;
+        if (!j->caught) j->ck = 0;
+        StartNext(); LibRefresh();
+    }
 }
 void DlCancel(int i) {
     if (i < 0 || i >= g_njobs) return;

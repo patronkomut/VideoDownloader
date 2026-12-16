@@ -1,0 +1,84 @@
+f8654a6	Save to playlist:  %.60s  ▾
+8818cb5	Downloads the video link you copied in your browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo and more than 1800 sites; on unrecognized sites the video is captured with the built-in browser (Ctrl+V)
+5f96891	Folder for downloaded files, or a playlist to download straight into
+0612722	Capture the video from a page (built-in browser)...
+a6b4a7f	Download to the downloads folder (no playlist)
+3738193	Download straight into a playlist
+bd85cab	Downloads will go to the downloads folder.
+4636aa2	New downloads will go straight into the \"%.200s\" playlist.
+8e3eae6	the site said there were too many requests, try again a bit later
+082a2b7	there are no subtitles in the chosen language for this video
+f0fe81b	the subtitle file could not be downloaded
+705514a	No video was found on this page automatically. Use \"RETRY\" on its row to play the video in the built-in browser and capture it.
+01bed68	Video captured, downloading.
+1eac034	Download finished, but subtitles could not be fetched (%.150s): %.200s
+f730ff9	Download finished and added to the \"%.100s\" playlist: %.200s
+8177e8e	No video was found on this site automatically.\n\nOpen the page in the built-in browser? Play the video in the window that opens (confirm the age check or sign in if needed). The program captures the video the page plays; press \"Download the found video\" to start the download.
+3f7b47e	This playlist comes from the 4K Video Downloader+ library; you can rename it in that program.
+280fa1f	New name for the playlist:
+1638af1	This name is too long.
+067bd3a	Could not rename: %ls
+378322d	a file in the playlist is open in another program. Close that program and try again.
+55458f3	Windows did not accept this name.
+7c9f023	Renamed.
+c5bae3e	New name for the video:
+ced0f57	A file with this name already exists in this folder.
+c482cca	the file is open in another program (e.g. the editor or shrinking). Close it and try again.
+b6ed0f3	Images (*.jpg, *.png, *.webp, *.bmp)\0*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif\0All files\0*.*\0
+ef356b4	Choose the image to use as the thumbnail
+8d25c85	Thumbnail changed.
+9c786ad	This image could not be read. Choose a JPG, PNG, WEBP or BMP image.
+8699b1b	Which moment of the video should be the thumbnail? (minutes:seconds, e.g. 1:25)
+302ee87	This time is not in the video. Write it as minutes:seconds, e.g. 1:25.
+8fd45d0	Could not grab a frame at this moment.
+2f2d644	Playlist cover changed.
+d916feb	This video's thumbnail is not ready yet. Try again in a few seconds.
+541b874	Could not save the playlist cover.
+e6d9a88	Playlist cover reset to default.
+8b62c22	Clear the search first to change the order.
+d68a16f	Rename...\tF2
+d012c50	Move up\tAlt+↑
+1be7716	Move down\tAlt+↓
+983b3ac	Move to top
+aa11cd3	Move to bottom
+5ab0eb0	Change order (or drag and drop)
+121592c	Choose an image from your computer...
+468a650	Back to the default cover
+300302e	Change playlist cover
+afca695	Download the copied link into this playlist
+514954c	Pick a moment from the video...
+9b2e8bf	Use this image as the playlist cover
+cd2697a	Back to the default thumbnail
+b86b97c	Change thumbnail
+675dd0c	Thumbnail reset to default.
+ba86e68	Double-click: play · Drag and drop: reorder or move into a playlist · F2: rename · Right-click or ⋮: thumbnail, delete, add to playlist, open in editor
+100fc6b	Select a single item to rename.
+bc171cc	  Download the found video (%d)
+c2b8796	  Looking for the video...
+90eb767	Capture the video from a page – VideoDownloader
+be46145	Play the video on the page below (confirm the age check or sign in if needed). When the video is found, the green button turns on; press it to start the download.
+348eef7	Capturing videos needs an updated Microsoft Edge WebView2 component. Run Windows Update and try again.
+87da8bd	Subtitle %d (%ls)
+1d58147	Subtitle %d
+f9ca122	  · file
+d4debdc	Could not open the subtitle file: %ls\n\n%ls\n\nThe file may be damaged or in an unsupported format (supported: SRT, VTT, ASS, SSA, SUB).
+de4279a	Subtitle files (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.ssa;*.sub;*.idx;*.sup\0All files\0*.*\0
+30f0c69	Subtitles loaded
+f4392ef	Subtitles downloaded and turned on
+3048cf4	No subtitles were found on the site for this video.
+6fcc18e	The site says there are too many requests right now. Try again in a few minutes.
+7da8575	The site wants you to sign in for subtitles. Sign in with Options > Sign in to a site (in-app browser) in the main window and try again.
+652b198	Could not connect to the site. Check your internet connection.
+e629c6b	Downloading subtitles, please wait...
+25e336d	The address this video was downloaded from is unknown (it may be a screen recording, an editor export or downloaded with another program), so subtitles cannot be fetched from the internet.\n\nUse \"Load subtitle file\" to open an .srt file from your computer.
+ad68996	Downloading subtitles...
+242744c	This video has no subtitles. Use the subtitle button to load a file or download them from the source.
+cd03f3e	Subtitles off
+c8ccce7	Subtitles: %ls
+2611060	This video has no subtitles
+b01f374	(the \"Subtitles\" option was off when downloading, or the site has none)
+e556c32	Load subtitle file (.srt, .vtt, .ass)...
+445bc08	Download subtitles from the video's site
+d016e01	These subtitles could not be turned on. The subtitle track may be damaged; try loading a file.
+0c471f9	Turn subtitles on/off, load from a file or download from the site (V: next subtitle)
+3e5b13c	Manual (drag and drop)
