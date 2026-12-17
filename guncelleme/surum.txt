@@ -1,5 +1,5 @@
 surum 6.4.0
-app 3700224 91931438519344615e322f74d63d6544ac420a66efe7649fa4daafe32328aeef
+app 3701760 8162215015c5d52636aecb3f0fa039f3c713b13a91af6679b6a7bf0ddfb02821
 paket 0
 tam 0 -
 not Ekranı, bir bölgeyi veya tam web sayfasını PNG olarak kaydet. Görseller sekmesinde fotoğraf ekle, albüm oluştur ve farklı kaydet. Yarım kalan indirmeleri yeniden açılışta sürdür. Seçenekler menüsünden tema ve araç çubuğunu düzenle.

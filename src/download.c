@@ -624,6 +624,9 @@ void DlOnMessage(WPARAM w, LPARAM l) {
         Job *j = (Job *)l;
         if (!j->running) return;
         j->running = 0; D_nact--;
+#ifdef VD_TEST
+        if (j->state==3 && !j->errKind && j->err[0]) TestLog("DOWNLOAD failed");
+#endif
         if (j->stop == 2) j->state = 5;
         wchar_t newtsv[MAX_PATH], nm[40]; wsprintfW(nm, L".vd\\yeni_%d.tsv", j->id); PathJoin(newtsv, g_root, nm);
         if (j->state == 4 || j->state == 3) QueueShrink(newtsv, j);

@@ -265,6 +265,7 @@ BOOL SelectRegion(RECT *out) {
     ShowWindow(g_hwnd, SW_MINIMIZE);
     Sleep(250);
     HWND h = CreateWindowExW(WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"VDSel", L"", WS_POPUP, vx, vy, vw, vh, NULL, NULL, NULL, NULL);
+    if (!h) { ShowWindow(g_hwnd,SW_RESTORE); return FALSE; }
     SetLayeredWindowAttributes(h, RGB(255, 0, 255), 140, LWA_ALPHA | LWA_COLORKEY);
     S_done = S_ok = S_drag = FALSE; SetRectEmpty(&S_sel);
     ShowWindow(h, SW_SHOW); SetForegroundWindow(h); SetFocus(h);
@@ -633,6 +634,7 @@ void PanelDestroyExt(void);
 // ---------- küçük kontrol paneli (kayıt sırasında; kaydın içinde görünmez) ----------
 #define ID_P_PAUSE 680
 #define ID_P_STOP  681
+#define ID_P_SHOT  682
 static HWND P_wnd, P_pause, P_stop;
 static int P_blink = 0;
 static ULONGLONG RecBytes(void) {
@@ -651,6 +653,18 @@ static LRESULT CALLBACK PanelProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_COMMAND:
         if (LOWORD(w) == ID_P_PAUSE) TogglePause();
         else if (LOWORD(w) == ID_P_STOP) StopRec();
+        else if (LOWORD(w) == ID_P_SHOT && (R_state==1 || R_state==2)) {
+            // Some older desktops replace excluded windows with a black rectangle.
+            ShowWindow(h,SW_HIDE); DwmFlush();
+            BOOL saved=PhotoQuickShot();
+            if (h==P_wnd) {
+                ShowWindow(h,SW_SHOWNOACTIVATE);
+                if (saved) { SetDlgItemTextW(h,ID_P_SHOT,L"\uE73E"); SetTimer(h,8,1200,NULL); }
+            }
+        }
+        return 0;
+    case WM_TIMER:
+        if (w==8) { KillTimer(h,8); SetDlgItemTextW(h,ID_P_SHOT,L"\uE722"); }
         return 0;
     case WM_PAINT: {
         PAINTSTRUCT ps; HDC dc0 = BeginPaint(h, &ps);
@@ -676,7 +690,7 @@ static LRESULT CALLBACK PanelProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         DrawTextW(dc, tm, -1, &tr, DT_LEFT | DT_BOTTOM | DT_SINGLELINE);
         wchar_t sz[32], info[200]; FmtSize(RecBytes(), sz);
         wsprintfW(info, TR(L"%s  ·  %s  ·  F9 bitir"), R_state == 2 ? TR(L"DURAKLATILDI") : TR(L"KAYDEDİLİYOR"), sz);
-        RECT ir = { S(38), cy + S(4), w0 - S(240), cr.bottom - S(4) };
+        RECT ir = { S(38), cy + S(4), w0 - S(292), cr.bottom - S(4) };
         SelectObject(dc, g_fTiny); SetTextColor(dc, R_state == 2 ? C_GRAY : RGB(248, 113, 113));
         DrawTextW(dc, info, -1, &ir, DT_LEFT | DT_TOP | DT_SINGLELINE);
         BitBlt(dc0, 0, 0, cr.right, cr.bottom, dc, 0, 0, SRCCOPY);
@@ -692,12 +706,15 @@ static void PanelCreate(void) {
     if (!reg) { WNDCLASSW wc = { 0 }; wc.lpfnWndProc = PanelProc; wc.hInstance = GetModuleHandleW(NULL); wc.lpszClassName = L"VDRecPanel"; wc.hCursor = LoadCursor(NULL, IDC_SIZEALL); RegisterClassW(&wc); reg = TRUE; }
     if (P_wnd) return;
     RECT wa; SystemParametersInfoW(SPI_GETWORKAREA, 0, &wa, 0);
-    int w = S(420), h = S(64);
+    int w = S(506), h = S(64);
     P_wnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"VDRecPanel", TR(L"VideoDownloader kayıt"), WS_POPUP,
                             wa.right - w - S(24), wa.top + S(24), w, h, NULL, NULL, GetModuleHandleW(NULL), NULL);
     // ekran kaydından hariç tut (Windows 10 2004 ve sonrası); eski sürümlerde siyah kutu yerine en azından görünmesin diye denenir
     if (!SetWindowDisplayAffinity(P_wnd, 0x11 /*WDA_EXCLUDEFROMCAPTURE*/)) SetWindowDisplayAffinity(P_wnd, 1 /*WDA_MONITOR*/);
     int corner = 2; DwmSetWindowAttribute(P_wnd, 33 /*DWMWA_WINDOW_CORNER_PREFERENCE*/, &corner, sizeof(corner));
+    HWND shot = CreateWindowW(L"BUTTON",L"\uE722",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,
+        w-S(288),S(12),S(44),S(40),P_wnd,(HMENU)ID_P_SHOT,NULL,NULL);
+    BtnStyle(shot,BST_GRAY,FALSE); AddTip(shot,TR(L"Tüm ekran"));
     P_pause = CreateWindowW(L"BUTTON", TR(L"DURAKLAT"), WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, w - S(236), S(12), S(112), S(40), P_wnd, (HMENU)ID_P_PAUSE, NULL, NULL);
     P_stop = CreateWindowW(L"BUTTON", TR(L"BİTİR"), WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, w - S(116), S(12), S(104), S(40), P_wnd, (HMENU)ID_P_STOP, NULL, NULL);
     AddTip(P_pause, TR(L"Duraklat / sürdür (F10)")); AddTip(P_stop, TR(L"Kaydı bitir (F9)"));

@@ -20,6 +20,8 @@ BOOL PictureDesktop(RECT area, const wchar_t *path);
 BOOL PicturePage(const wchar_t *path);
 BOOL SelectRegion(RECT *out);
 void PictureMenu(HWND anchor);
+BOOL PhotoQuickShot(void);
+BOOL PhotosMeasure(MEASUREITEMSTRUCT *data);
 void PhotosCreate(HWND owner, BOOL trDirs);
 void PhotosLayout(int w, int h);
 void PhotosShow(BOOL visible);
@@ -30,6 +32,8 @@ BOOL PhotosKey(MSG *msg);
 void PhotosDrop(HDROP drop);
 void PhotosDestroy(void);
 void PhotosThumbnail(LPARAM result);
-void PhotosTest(const wchar_t *action, const wchar_t *a, const wchar_t *b);
+#ifdef VD_TEST
+void PhotosTest(const wchar_t *action, const wchar_t *a);
+#endif
 UINT_PTR PageStart(void *view, HWND window, const wchar_t *path);
 void PageCancel(void);

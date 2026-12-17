@@ -144,7 +144,11 @@ try:
     probe(fixture,av,4.9)
     with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(media))) as server:
         Thread(target=server.serve_forever,daemon=True).start()
-        send(f'DL 0 0 3 http://127.0.0.1:{server.server_port}/sample.mp4')
+        fixture.rename(media/'hidden.mp4')
+        send(f'DL 0 0 3 http://127.0.0.1:{server.server_port}/sample.mp4','DOWNLOAD failed',80)
+        assert not list(incoming.glob('*.mp4')) and queue.exists()
+        (media/'hidden.mp4').rename(fixture)
+        send('RETRY','DOWNLOAD retry')
         downloaded = wait_for(lambda: next(incoming.glob('*.mp4'),None),'local video download',80)
         server.shutdown()
     time.sleep(2)
@@ -173,6 +177,12 @@ try:
     send('SEC 1\nPHOTO SCREEN', 'PHOTO preview')
     desktop = next(shots.glob('Screenshot*.png'))
     assert desktop.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
+    send('PHOTO REGION')
+    selector = wait_for(lambda: window('VDSel'), 'region picker')
+    for m,buttons,x,y in [(0x201,1,70,80), (0x200,1,390,280), (0x202,0,390,280)]:
+        assert user.PostMessageW(selector,m,buttons,x | (y << 16))
+    area = wait_for(lambda: next((p for p in shots.glob('Screenshot*.png') if p != desktop), None),'regional PNG')
+    assert struct.unpack('>II',area.read_bytes()[16:24])==(320,200)
     send('PHOTO ALBUM İstanbul 2026', 'PHOTO ok')
     album = images/'İstanbul 2026'
     for i in range(2):
@@ -338,8 +348,15 @@ try:
     probe(snap,av,4.8)
     print('PASS full timeline, stream-copy limits and export while switching projects')
 
+    previous_shots = set(shots.glob('Screenshot*.png'))
     send('SEC 1\nAUDIO 0 0\nRECASK 1\nREC')
-    time.sleep(6)
+    panel = wait_for(lambda: window('VDRecPanel'), 'recording controls', 60)
+    time.sleep(3)
+    camera = user.GetDlgItem(panel,682)
+    assert camera and user.IsWindowVisible(camera)
+    assert user.PostMessageW(camera,0x00F5,0,0)  # BM_CLICK
+    wait_for(lambda: set(shots.glob('Screenshot*.png'))-previous_shots,'screenshot during recording')
+    time.sleep(3)
     send('PAUSE',timeout=100)
     time.sleep(1)
     send('PAUSE')

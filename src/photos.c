@@ -12,6 +12,7 @@ enum { P_ALBUMS=7400, P_FILES, P_VIEW, P_IMPORT, P_CAPTURE, P_NEW, P_SAVE, P_MOR
 static HWND controls[P_END-P_ALBUMS];
 static wchar_t root[MAX_PATH], shots[MAX_PATH], imports[MAX_PATH], current[MAX_PATH];
 static BOOL shown, expanded;
+static wchar_t previous[MAX_PATH];
 typedef struct {
     wchar_t path[MAX_PATH], preview[MAX_PATH];
     ULONGLONG time, bytes;
@@ -156,7 +157,8 @@ static void SelectImage(int idx) {
     generation++; ReleasePicture(&image);
     item=idx>=0 && idx<files.count ? idx : -1;
     imageTried=FALSE; zoom=0; panX=panY=0;
-    for(int id=P_SAVE;id<=P_EXPAND;id++) EnableWindow(CTRL(id),item>=0 || id==P_MORE);
+    for(int id=P_SAVE;id<=P_EXPAND;id++)
+        EnableWindow(CTRL(id),item>=0 || id==P_MORE || (id==P_EXPAND && expanded));
     if (item>=0) SendMessageW(FILES,LB_SETCURSEL,item,0);
     InvalidateRect(VIEW,NULL,FALSE); InvalidateRect(g_hwnd,NULL,FALSE);
     Pump();
@@ -205,6 +207,12 @@ static void Refresh(const wchar_t *select) {
         SendMessageW(FILES,LB_ADDSTRING,0,(LPARAM)Leaf(files.v[i].path));
         if (!_wcsicmp(keep,files.v[i].path)) idx=i;
     }
+    if (!files.count && expanded) {
+        expanded=FALSE;
+        BtnOn(CTRL(P_EXPAND),FALSE);
+        RECT r; GetClientRect(g_hwnd,&r); PhotosLayout(r.right,r.bottom);
+        ShowWindow(ALBUMS,SW_SHOW); ShowWindow(FILES,SW_SHOW);
+    }
     SelectImage(idx);
 }
 static void Text(HDC dc,RECT r,const wchar_t *s,HFONT f,COLORREF color,UINT align) {
@@ -244,6 +252,11 @@ static void DrawView(HDC dc,RECT r) {
     RECT name=foot; name.left+=S(12); name.right-=S(180);
     Text(dc,name,Leaf(files.v[item].path),g_fSemi,C_WHITE,DT_LEFT);
     foot.right-=S(12); Text(dc,foot,details,g_fSmall,C_GRAY,DT_RIGHT);
+}
+BOOL PhotosMeasure(MEASUREITEMSTRUCT *d) {
+    if (d->CtlID!=P_ALBUMS && d->CtlID!=P_FILES) return FALSE;
+    d->itemHeight=S(76);
+    return TRUE;
 }
 BOOL PhotosDraw(DRAWITEMSTRUCT *d) {
     int id=d->CtlID;
@@ -513,13 +526,14 @@ static BOOL Take(int command) {
     }
     taking=FALSE;
     if (ok) {
-        wcscpy(current,shots);
+        wcscpy(current,shots); wcscpy(previous,path);
         if (shown) Refresh(path);
         else if (!RecBusy() && IsWindowVisible(g_hwnd)) ShowSectionExt(SEC_IMAGES);
         SetStatusText(path);
     } else Msg(NULL,TR(L"Dosya yazılamadı."),MB_ICONWARNING);
     return ok;
 }
+BOOL PhotoQuickShot(void) { return Take(1); }
 void PictureMenu(HWND anchor) {
     RECT r; GetWindowRect(anchor,&r);
     HMENU m=CreatePopupMenu();
@@ -555,7 +569,7 @@ BOOL PhotosCommand(int id,int code) {
     case P_MORE: { RECT r; GetWindowRect(CTRL(id),&r); Menu(FALSE,(POINT){r.left,r.bottom}); break; }
     case P_SAVE: SaveSelected(); break;
     case P_ZOOM: ChangeZoom(0); break;
-    case P_EXPAND: Expand(); break;
+    case P_EXPAND: if (expanded || item>=0) Expand(); break;
     }
     return TRUE;
 }
@@ -626,21 +640,26 @@ void PhotosShow(BOOL visible) {
         ShowWindow(CTRL(id),visible && (!expanded || id>=P_VIEW)?SW_SHOW:SW_HIDE);
     if (visible) {
         if (!EnsureFolders()) SetStatusText(TR(L"Dosya yazılamadı."));
-        Refresh(NULL);
-    } else PhotosDestroy();
+        Refresh(previous);
+        SetFocus(item>=0?FILES:ALBUMS);
+    } else {
+        previous[0]=0;
+        if (item>=0) wcscpy(previous,files.v[item].path);
+        PhotosDestroy();
+    }
 }
 #ifdef VD_TEST
-void PhotosTest(const wchar_t *action,const wchar_t *a,const wchar_t *b) {
+void PhotosTest(const wchar_t *action,const wchar_t *a) {
     BOOL ok=FALSE;
     wchar_t path[MAX_PATH];
     if (!wcscmp(action,L"SCREEN")) ok=Take(1);
+    else if (!wcscmp(action,L"REGION")) ok=Take(2);
     else if (!wcscmp(action,L"PAGE")) ok=Take(3);
     else if (shown && !wcscmp(action,L"ALBUM")) ok=MakeAlbum(a);
     else if (shown && !wcscmp(action,L"ADD")) {
         ok=ImportOne(a,ImportTarget(),path);
         if (ok) AfterImport(path,0);
     } else if (shown && !wcscmp(action,L"SAVE") && item>=0) ok=PictureCopy(files.v[item].path,a,FALSE);
-    (void)b;
     TestLog(ok?"PHOTO ok":"PHOTO fail");
 }
 #endif

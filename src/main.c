@@ -394,7 +394,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_PIC_READY: PhotosThumbnail(l); return 0;
     case WM_DROPFILES: PhotosDrop((HDROP)w); return 0;
     case WM_MEASUREITEM:
-        if (w==7400 || w==7401) { ((MEASUREITEMSTRUCT *)l)->itemHeight=S(76); return TRUE; }
+        if (PhotosMeasure((MEASUREITEMSTRUCT *)l)) return TRUE;
         if (LibMeasure((MEASUREITEMSTRUCT *)l)) return TRUE; break;
     case WM_DRAWITEM: {
         DRAWITEMSTRUCT *d = (DRAWITEMSTRUCT *)l;

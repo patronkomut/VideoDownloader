@@ -44,6 +44,9 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         char msg[1100]; snprintf(msg, sizeof(msg), "CMD %s", line); TLog(msg);
         int a = 0, b = 0, c = 0; double d1 = 0; char arg[1024] = "";
         if (sscanf(line, "DL %d %d %d %1023[^\n]", &a, &b, &c, arg) == 4) { wchar_t *w = FromUtf8(arg); DlTestAdd(a, b, c, w); free(w); }
+        else if (!strcmp(line,"RETRY") && g_njobs==1 && !g_jobs[0]->running && g_jobs[0]->state==3) {
+            DlResume(0); TLog("DOWNLOAD retry");
+        }
         else if (!strcmp(line,"QUEUE") && !g_njobs) {
             const wchar_t *url=L"https://example.invalid/movie?private=queue-secret";
             Job *job=calloc(1,sizeof(*job)); job->quality=4; job->subs=1; job->state=1;
@@ -63,7 +66,7 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
             char *path=strchr(line+6,' ');
             if (path) *path++=0;
             wchar_t *action=FromUtf8(line+6), *p=FromUtf8(path?path:"");
-            PhotosTest(action,p,NULL); free(action); free(p);
+            PhotosTest(action,p); free(action); free(p);
         }
         else if (sscanf(line, "SEC %d", &a) == 1) ShowSectionExt(a);
         else if (sscanf(line, "LIBTAB %d", &a) == 1) { LibSelectTab(a); TLog("LIBTAB ok"); }

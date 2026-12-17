@@ -65,7 +65,10 @@ static BOOL Restore(DATA_BLOB plain,int *next) {
         j->audio=t->audio; j->playlist=t->playlist; j->quality=t->quality;
         j->subs=t->subs; j->sb=t->sb;
         wcscpy(j->url,t->url); wcscpy(j->dest,t->dest);
-        if (t->page) wcscpy(j->page,t->url);
+        if (t->page) {
+            wcscpy(j->page,t->url);
+            lstrcpynW(j->err,TR(L"Bu sayfada video otomatik bulunamadı. Satırdaki \"TEKRAR DENE\" ile videoyu program içi tarayıcıda oynatıp yakalayabilirsin."),ARRAYSIZE(j->err));
+        }
         g_jobs[g_njobs++]=j;
     }
     return TRUE;
