@@ -108,6 +108,7 @@ BOOL ShellUnzip(const wchar_t *zip, const wchar_t *dir);
 void ExplorerOpen(const wchar_t *args);
 void VdBackgroundThread(DWORD childPrio);
 char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs);
+char *RunDiagnostics(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs);
 BOOL Online(void);
 void FillRound(HDC dc, RECT *r, COLORREF c, int rad);
 void FillRectC(HDC dc, RECT *r, COLORREF c);
@@ -117,6 +118,7 @@ void FmtTime(double t, wchar_t *out);
 void FmtSize(ULONGLONG b, wchar_t *out);
 void DrawButton(DRAWITEMSTRUCT *d);
 HWND Btn(HWND p, const wchar_t *t, int id, int x, int y, int w, int h);
+BOOL AskText(HWND owner, const wchar_t *prompt, const wchar_t *def, wchar_t *out, int cap);
 BOOL AskName(HWND owner, const wchar_t *prompt, const wchar_t *def, wchar_t *out);
 void SanitizeName(wchar_t *s);
 BOOL ChooseFolder(HWND owner, const wchar_t *title, wchar_t *out);
@@ -162,7 +164,7 @@ int MetaImportNew(const wchar_t *tsvPath);
 BOOL MetaMakeThumb(const wchar_t *src, double at, const wchar_t *out);
 BOOL MetaSetThumb(const wchar_t *path, const wchar_t *image, double at);
 BOOL MetaHasCustomThumb(const wchar_t *path);
-void MetaResetThumb(const wchar_t *path);
+BOOL MetaResetThumb(const wchar_t *path);
 BOOL MetaThumbFile(const wchar_t *path, wchar_t *out);
 
 // ---------- oynatıcı (player.c) ----------
@@ -220,6 +222,7 @@ void DlShow(BOOL show);
 BOOL DlCommand(int id);
 void DlStopAll(void);
 void DlPasteTo(const wchar_t *dir);
+void DlCheckDestination(void);
 void DlPlaylistRenamed(const wchar_t *from, const wchar_t *to);
 int CatchWindow(const wchar_t *startUrl, wchar_t *media, int mediaCap, wchar_t *title, wchar_t *ua, wchar_t *page);
 

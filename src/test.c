@@ -17,6 +17,7 @@ void EdTestAction(const char *action);
 void EdTestExport(int codec, int shortSide, int audioOnly, const wchar_t *outPath);
 void EdTestSubs(int big, int lang); void EdTestTrk(int ty, int j, int r); void EdTestFx(int j, int fx, int amt); void EdTestKfv(int ty, int j, const char *name, double t, double v); void EdTestEngine(int on); void EdTestEngState(void); void EdTestSeek(double t); void EdTestPlay(void); void EdTestSnap(const wchar_t *out); void EdTestText(const wchar_t *t); void EdTestTrans(int i, int tr);
 void LibTestDump(void); void LibTestSort(int v); void LibTestRename(const wchar_t *path, const wchar_t *name); void LibTestMove(const wchar_t *path, int row);
+void LibTestFrame(const wchar_t *path);
 void LibTestEnter(const wchar_t *path); void LibTestCover(const wchar_t *dir, const wchar_t *video); void DlTestDest(const wchar_t *name);
 static wchar_t g_dl[MAX_PATH];
 static void TLog(const char *s) {
@@ -47,6 +48,7 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         else if (sscanf(line, "LIBTAB %d", &a) == 1) { LibSelectTab(a); TLog("LIBTAB ok"); }
         else if (sscanf(line, "LIBSORT %d", &a) == 1) LibTestSort(a);
         else if (!strcmp(line, "LIBDUMP")) { LibRefresh(); LibTestDump(); }
+        else if (sscanf(line, "FRAME %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); LibTestFrame(w); free(w); }
         else if (!strncmp(line, "LIBREN ", 7) && strchr(line + 7, '|')) { char *bar = strchr(line + 7, '|'); *bar = 0; wchar_t *p = FromUtf8(line + 7), *n = FromUtf8(bar + 1); LibTestRename(p, n); free(p); free(n); }
         else if (sscanf(line, "LIBMOVE %d %1023[^\n]", &a, arg) == 2) { wchar_t *w = FromUtf8(arg); LibTestMove(w, a); free(w); }
         else if (sscanf(line, "LIBENTER %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); LibTestEnter(w); free(w); }

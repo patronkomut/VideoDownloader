@@ -15,7 +15,7 @@ static ICoreWebView2 *L_wv;
 static volatile int L_result;     // 0 sürüyor, 1 tamam, 2 iptal
 static wchar_t L_dataDir[MAX_PATH];
 // video yakalama kipi: sayfanın yüklediği video akışları
-static int L_catch = 0, L_nCand = 0;
+static int L_catch = 0, L_nCand = 0, L_picked = -1;
 typedef struct { wchar_t url[2048]; int kind; ULONGLONG size; } Cand;   // kind: 3 m3u8/mpd ana liste, 2 m3u8/mpd, 1 dosya
 static Cand *L_cand = NULL;
 static wchar_t L_pickTitle[MAX_PATH], L_pickUa[300], L_pickPage[2048];
@@ -152,8 +152,15 @@ static void Layout(void) {
 }
 
 // adres değişince kutuyu güncelle
+static void UpdateCatchUi(void);
 static HRESULT STDMETHODCALLTYPE Src_Invoke(ICoreWebView2SourceChangedEventHandler *This, ICoreWebView2 *s, ICoreWebView2SourceChangedEventArgs *a) {
-    (void)This; (void)a;
+    (void)This;
+    if (s != L_wv) return S_OK;
+    BOOL newDoc = FALSE;
+    if (L_catch && L_picked < 0 && SUCCEEDED(ICoreWebView2SourceChangedEventArgs_get_IsNewDocument(a, &newDoc)) && newDoc) {
+        L_nCand = 0;
+        UpdateCatchUi();
+    }
     LPWSTR u = NULL;
     if (SUCCEEDED(ICoreWebView2_get_Source(s, &u)) && u) { SetWindowTextW(L_url, u); CoTaskMemFree(u); }
     return S_OK;
@@ -175,13 +182,16 @@ static void UpdateCatchUi(void) {
     SetWindowTextW(L_done, t); EnableWindow(L_done, L_nCand > 0); InvalidateRect(L_done, NULL, FALSE);
 }
 static void AddCand(const wchar_t *uri, const wchar_t *ctype, ULONGLONG size) {
-    if (!L_cand || wcsncmp(uri, L"http", 4) || wcslen(uri) >= 2048) return;
-    wchar_t path[2048]; lstrcpynW(path, uri, 2048); { wchar_t *q = wcschr(path, L'?'); if (q) *q = 0; }
-    BOOL list = HasI(ctype, L"mpegurl") || HasI(ctype, L"dash+xml") || HasI(path, L".m3u8") || HasI(path, L".mpd");
-    BOOL file = !list && (HasI(ctype, L"video/") || HasI(path, L".mp4") || HasI(path, L".webm") || HasI(path, L".flv") || HasI(path, L".mov"));
+    if (!L_cand || L_picked >= 0 || !UrlOk(uri) || HasI(ctype, L"text/html") || HasI(ctype, L"image/")) return;
+    wchar_t path[2048]; lstrcpynW(path, uri, 2048);
+    path[wcscspn(path, L"?#")] = 0;
+    const wchar_t *ext = wcsrchr(path, L'.');
+    if (!ext) ext = L"";
+    BOOL list = HasI(ctype, L"mpegurl") || HasI(ctype, L"dash+xml") || !_wcsicmp(ext, L".m3u8") || !_wcsicmp(ext, L".mpd");
+    BOOL file = !list && (HasI(ctype, L"video/") || !_wcsicmp(ext, L".mp4") || !_wcsicmp(ext, L".webm") || !_wcsicmp(ext, L".flv") || !_wcsicmp(ext, L".mov"));
     if (!list && !file) return;
     // parça dosyaları (HLS .ts, DASH .m4s) ve küçük önizlemeler tek başına video değildir
-    if (file && (HasI(ctype, L"mp2t") || HasI(ctype, L"iso.segment") || HasI(path, L".ts") || HasI(path, L".m4s") || HasI(path, L"/seg") || HasI(path, L"segment"))) return;
+    if (file && (HasI(ctype, L"mp2t") || HasI(ctype, L"iso.segment") || !_wcsicmp(ext, L".ts") || !_wcsicmp(ext, L".m4s") || HasI(path, L"/seg-") || HasI(path, L"/segment"))) return;
     if (file && size && size < 300 * 1024) return;
     for (int i = 0; i < L_nCand; i++) {
         if (!wcscmp(L_cand[i].url, uri)) { if (size > L_cand[i].size) L_cand[i].size = size; return; }
@@ -202,7 +212,8 @@ static int BestCand(void) {
     return b;
 }
 static HRESULT STDMETHODCALLTYPE Resp_Invoke(ICoreWebView2WebResourceResponseReceivedEventHandler *This, ICoreWebView2 *s, ICoreWebView2WebResourceResponseReceivedEventArgs *a) {
-    (void)This; (void)s;
+    (void)This;
+    if (s != L_wv || L_picked >= 0) return S_OK;
     ICoreWebView2WebResourceRequest *rq = NULL; ICoreWebView2WebResourceResponseView *rs = NULL;
     LPWSTR uri = NULL;
     if (SUCCEEDED(ICoreWebView2WebResourceResponseReceivedEventArgs_get_Request(a, &rq)) && rq && SUCCEEDED(ICoreWebView2WebResourceRequest_get_Uri(rq, &uri)) && uri
@@ -240,7 +251,7 @@ static HRESULT STDMETHODCALLTYPE Ctl_Invoke(ICoreWebView2CreateCoreWebView2Contr
     if (L_catch) {
         ICoreWebView2_2 *w2 = NULL;
         if (SUCCEEDED(ICoreWebView2_QueryInterface(L_wv, &IID_ICoreWebView2_2, (void **)&w2)) && w2) {
-            ICoreWebView2_2_add_WebResourceResponseReceived(w2, &RespH, &t);
+            if (FAILED(ICoreWebView2_2_add_WebResourceResponseReceived(w2, &RespH, &t))) L_result = 4;
             ICoreWebView2_2_Release(w2);
         } else L_result = 4;   // WebView2 çok eski
     }
@@ -326,7 +337,8 @@ static LRESULT CALLBACK LoginProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         else if (LOWORD(w) == ID_LG_DONE) {
             if (!L_wv) { L_result = 2; return 0; }
             if (L_catch) {
-                if (!L_nCand) return 0;
+                if (!L_nCand || L_picked >= 0) return 0;
+                L_picked = BestCand();
                 LPWSTR t = NULL;
                 if (SUCCEEDED(ICoreWebView2_get_DocumentTitle(L_wv, &t)) && t) { lstrcpynW(L_pickTitle, t, MAX_PATH); CoTaskMemFree(t); }
                 if (SUCCEEDED(ICoreWebView2_get_Source(L_wv, &t)) && t) { lstrcpynW(L_pickPage, t, 2048); CoTaskMemFree(t); }
@@ -343,7 +355,7 @@ static LRESULT CALLBACK LoginProc(HWND h, UINT m, WPARAM w, LPARAM l) {
             if (SUCCEEDED(ICoreWebView2_QueryInterface(L_wv, &IID_ICoreWebView2_2, (void **)&w2)) && w2
                 && SUCCEEDED(ICoreWebView2_2_get_CookieManager(w2, &cm)) && cm) {
                 EnableWindow(L_done, FALSE);
-                ICoreWebView2CookieManager_GetCookies(cm, L"", &CkH);   // boş adres: bu penceredeki bütün sitelerin çerezleri
+                if (FAILED(ICoreWebView2CookieManager_GetCookies(cm, L"", &CkH))) L_result = 3;
                 ICoreWebView2CookieManager_Release(cm);
             } else L_result = 3;
             if (w2) ICoreWebView2_2_Release(w2);
@@ -360,19 +372,21 @@ static LRESULT CALLBACK LoginProc(HWND h, UINT m, WPARAM w, LPARAM l) {
 
 // Pencereyi açar, kullanıcı bitirene kadar bekler. Dönüş: kaydedilen çerez sayısı (>0 başarı), 0 iptal, -1 WebView2 yok.
 static int BrowserWindow(const wchar_t *startUrl);
-int LoginWindow(const wchar_t *startUrl) { L_catch = 0; return BrowserWindow(startUrl); }
-// Video yakalama: dönüş 1 bulundu (media/title/ua/page dolu), 0 vazgeçildi, -1 WebView2 yok
+int LoginWindow(const wchar_t *startUrl) { if (L_wnd) return 0; L_catch = 0; return BrowserWindow(startUrl); }
+// Video yakalama: 2 yeni oturumla, 1 oturumsuz, 0 vazgeçildi, -1 WebView2 yok
 int CatchWindow(const wchar_t *startUrl, wchar_t *media, int mediaCap, wchar_t *title, wchar_t *ua, wchar_t *page) {
     media[0] = title[0] = ua[0] = page[0] = 0;
+    if (L_wnd) return 0;
+    L_picked = -1;
     L_cand = (Cand *)calloc(64, sizeof(Cand)); L_nCand = 0;
     if (!L_cand) return 0;
     L_catch = 1; L_pickTitle[0] = L_pickUa[0] = L_pickPage[0] = 0;
     int r = BrowserWindow(startUrl);
-    int b = BestCand();
+    int b = L_picked;
     if (L_result == 1 && b >= 0) {
         lstrcpynW(media, L_cand[b].url, mediaCap);
         lstrcpynW(title, L_pickTitle, MAX_PATH); lstrcpynW(ua, L_pickUa, 300); lstrcpynW(page, L_pickPage, 2048);
-        r = 1;
+        r = r > 0 ? 2 : 1;
     } else if (r > 0) r = 0;
     free(L_cand); L_cand = NULL; L_nCand = 0; L_catch = 0;
     return r;

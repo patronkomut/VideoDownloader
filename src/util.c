@@ -179,14 +179,14 @@ DWORD RunHidden(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return code;
 }
-// komutu çalıştır, çıktısını (stdout) döndür
-char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
+// Veri okuyan çağrılara yalnız başarılı stdout, tanılama için stderr de döndürülür.
+static char *CaptureOutput(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs, BOOL diagnostics) {
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
     HANDLE rd, wr;
     if (!CreatePipe(&rd, &wr, &sa, 0)) return NULL;
     SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
     STARTUPINFOW si = { sizeof(si) };
-    si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = NULL; si.hStdInput = NULL;
+    si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = wr; si.hStdError = diagnostics ? wr : NULL; si.hStdInput = NULL;
     PROCESS_INFORMATION pi;
     if (!StartPiped(cmd, CREATE_NO_WINDOW | t_childPrio, cwd, &si, &pi)) { SacKontrol(GetLastError(), 0); CloseHandle(rd); CloseHandle(wr); return NULL; }
     CloseHandle(wr);
@@ -223,11 +223,19 @@ char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
     } else {
         DWORD ec = 1;
         if (!GetExitCodeProcess(pi.hProcess, &ec) || ec != 0) {
-            SacKontrol(0, ec); free(buf); buf = NULL;
-        } else if (buf) buf[len] = 0;
+            SacKontrol(0, ec);
+            if (!diagnostics) { free(buf); buf = NULL; }
+        }
+        if (buf) buf[len] = 0;
     }
     CloseHandle(rd); CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return buf;
+}
+char *RunCapture(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
+    return CaptureOutput(cmd, cwd, timeoutMs, FALSE);
+}
+char *RunDiagnostics(wchar_t *cmd, const wchar_t *cwd, DWORD timeoutMs) {
+    return CaptureOutput(cmd, cwd, timeoutMs, TRUE);
 }
 BOOL Online(void) {
     static BOOL inited = FALSE;
@@ -519,8 +527,9 @@ void SanitizeName(wchar_t *s) {
     while (*s == L' ' || *s == L'.') memmove(s, s + 1, wcslen(s) * sizeof(wchar_t));
     size_t n = wcslen(s); while (n && (s[n - 1] == L' ' || s[n - 1] == L'.')) s[--n] = 0;
 }
-BOOL AskName(HWND owner, const wchar_t *prompt, const wchar_t *def, wchar_t *out) {
+BOOL AskText(HWND owner, const wchar_t *prompt, const wchar_t *def, wchar_t *out, int cap) {
     static BOOL reg = FALSE;
+    if (cap < 2 || cap > MAX_PATH) return FALSE;
     if (!owner) owner = g_hwnd;
     if (!reg) {
         WNDCLASSW wc = { 0 };
@@ -540,6 +549,7 @@ BOOL AskName(HWND owner, const wchar_t *prompt, const wchar_t *def, wchar_t *out
     g_inEdit = CreateWindowW(L"EDIT", def, WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL | WS_TABSTOP,
                              S(28), S(54), S(404), S(22), h, NULL, NULL, NULL);
     SendMessageW(g_inEdit, WM_SETFONT, (WPARAM)g_fNorm, TRUE);
+    SendMessageW(g_inEdit, EM_SETLIMITTEXT, cap - 1, 0);
     SendMessageW(g_inEdit, EM_SETSEL, 0, -1);
     BtnStyle(Btn(h, TR(L"Tamam"), ID_IN_OK, 232, 104, 100, 36), BST_GREEN, FALSE);
     Btn(h, TR(L"Vazgeç"), ID_IN_CANCEL, 340, 104, 100, 36);
@@ -558,7 +568,11 @@ BOOL AskName(HWND owner, const wchar_t *prompt, const wchar_t *def, wchar_t *out
     EnableWindow(owner, TRUE);
     SetForegroundWindow(owner);
     if (g_inResult != 1) return FALSE;
-    lstrcpynW(out, g_inBuf, MAX_PATH);
+    lstrcpynW(out, g_inBuf, cap);
+    return out[0] != 0;
+}
+BOOL AskName(HWND owner, const wchar_t *prompt, const wchar_t *def, wchar_t *out) {
+    if (!AskText(owner, prompt, def, out, MAX_PATH)) return FALSE;
     SanitizeName(out);
     return out[0] != 0;
 }

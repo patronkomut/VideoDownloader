@@ -41,6 +41,10 @@ command = downloads / 'vd_test_cmd.txt'
 assert not command.exists() and not log.exists()
 user = ctypes.WinDLL('user32')
 user.FindWindowW.restype = ctypes.c_void_p
+user.FindWindowExW.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p]
+user.FindWindowExW.restype = ctypes.c_void_p
+user.SendMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_void_p]
+user.GetDlgItemTextW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p, ctypes.c_int]
 user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
 def window(name='VideoDownloaderWnd'):
     return user.FindWindowW(name, None)
@@ -149,16 +153,29 @@ try:
     for name in ('Alpha', 'Beta', 'Gamma'):
         (incoming/f'{name}.mp4').write_bytes(fixture.read_bytes())
     (incoming/'Beta.en.srt').write_bytes(srt.read_bytes())
+    (incoming/'Beta.pt-BR.vtt').write_text('WEBVTT\n', encoding='utf8')
+    (incoming/'Beta.notes.txt').write_text('Keep this file', encoding='utf8')
+    (incoming/'Beta.2.srt').write_bytes(srt.read_bytes())
     send('LIBTAB 1\nLIBSORT 1\nLIBDUMP', 'LIB sort=1 rows:')
     send(f'LIBMOVE 0 {incoming/"Gamma.mp4"}', 'LIBMOVE ok')
     send('LIBDUMP', 'LIB sort=4 rows: [Gamma]')
     send(f'LIBREN {incoming/"Beta.mp4"}|Delta', 'LIBREN ok')
     assert (incoming/'Delta.mp4').exists() and not (incoming/'Beta.mp4').exists()
     assert (incoming/'Delta.en.srt').exists(), 'subtitle file follows the rename'
+    assert (incoming/'Delta.pt-BR.vtt').exists()
+    assert (incoming/'Beta.notes.txt').read_text(encoding='utf8') == 'Keep this file'
+    assert (incoming/'Beta.2.srt').exists()
     order = (vdroot/'.vd'/'sira.tsv').read_text(encoding='utf-8')
     assert 'delta.mp4' in order and 'beta.mp4' not in order, order
     send('LIBTAB 0\nLIBTAB 1\nLIBDUMP', 'LIB sort=4 rows: [Gamma]')
-    send(f'THUMB {incoming/"Alpha.mp4"}|1.5', 'THUMB ok')
+    # Use the real dialog. File-name sanitizing used to replace the colon with "_".
+    send(f'FRAME {incoming/"Alpha.mp4"}')
+    dialog = wait_for(lambda: window('VDInput'), 'thumbnail time dialog')
+    edit = wait_for(lambda: user.FindWindowExW(dialog, None, 'EDIT', None), 'time field')
+    assert user.SendMessageW(edit, 0x00D5, 0, None) == 63  # EM_GETLIMITTEXT
+    assert user.SendMessageW(edit, 0x000C, 0, ctypes.create_unicode_buffer('0:01,5'))  # WM_SETTEXT
+    assert user.PostMessageW(dialog, 0x0111, 9001, 0)  # WM_COMMAND / ID_IN_OK
+    wait_for(lambda: 'FRAME ok' in logs(), 'thumbnail from minute:second input')
     print('PASS rename, manual order and thumbnail')
 
     # Download straight into a chosen playlist.
@@ -172,12 +189,17 @@ try:
         server.shutdown()
     time.sleep(2)
     probe(listed,av,4.9)
-    send('DLDEST')
     send(f'THUMB {listed}|1', 'THUMB ok')
     send(f'COVER {playlist}|{listed}', 'COVER ok')
     send(f'LIBTAB 3\nLIBREN {playlist}|Renamed list', 'LIBREN ok')
     assert (vdroot/'Playlists'/'Renamed list'/listed.name).exists()
     assert (vdroot/'Playlists'/'Renamed list'/'.kapak.bmp').exists()
+    label = ctypes.create_unicode_buffer(300)
+    assert user.GetDlgItemTextW(window(), 505, label, len(label)) and 'Renamed list' in label.value, label.value
+    send('LIBTAB 0\nLIBDUMP', 'LIB sort=4 rows:')
+    send(f'LIBMOVE 0 {incoming/"Gamma.mp4"}', 'LIBMOVE ok')
+    send('LIBDUMP', 'LIB sort=4 rows: [Gamma]')
+    send('DLDEST', 'DLDEST ok')
     print('PASS download into playlist, cover and playlist rename')
     send(f'SEC 2\nEDCLEAR\nEDADD {downloaded}')
     send(f'EDLOSS {work/"copy.mp4"}','dışa aktarma bitti')
