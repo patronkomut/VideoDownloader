@@ -32,6 +32,7 @@ for file, prefix in [('images.h', '#define PIC_MAX_'), ('upscale.c', '#define CH
 for file, name in [('page_capture.c','static double Attribute('),('page_capture.c','static BOOL PageClip('),
                    ('imaging.c','BOOL PictureSupported('),('imaging.c','static BOOL Dimensions('),
                    ('upscale.c','static int BatchFrames('), ('download.c','static BOOL IsYouTube('),
+                   ('download.c','static int YouTubeList('),('download.c','static wchar_t *FirstWebLink('),
                    ('download.c','static BOOL ConnectionError(')]:
     code += helper(file,name)
 code += r'''
@@ -55,6 +56,16 @@ int main(void) {
     assert(BatchFrames(1280,720,2,gb*8,gb*30)==CHUNK);
     assert(BatchFrames(1920,1080,4,gb,1)==0 && BatchFrames(-1,720,4,gb,gb)==0);
     assert(IsYouTube(L"https://M.YouTube.com/watch?v=x") && IsYouTube(L"https://youtu.be/x"));
+    assert(IsYouTube(L"https://youtube.com.:443/playlist?list=XX"));
+    assert(!IsYouTube(L"https://youtube.com:foo@other.org/"));
+    assert(YouTubeList(L"https://youtube.com/playlist?si=b&list=PL12")==2);
+    assert(YouTubeList(L"https://youtube.com/playlist/?list=A#video")==2);
+    assert(YouTubeList(L"https://youtu.be/123?list=PL2&index=1")==1);
+    assert(!YouTubeList(L"https://youtube.com/watch?v=x&blacklist=abc"));
+    assert(!YouTubeList(L"https://youtube.com/watch?v=x&list=&feature=share"));
+    assert(!YouTubeList(L"https://youtube.com/watch?v=x#&list=PL2"));
+    wchar_t msg[]=L"video HTTP://example.org/a?next=https://example.org/b";
+    assert(FirstWebLink(msg)==msg+6);
     assert(!IsYouTube(L"https://other.org/?next=https://youtube.com/v") && !IsYouTube(L"https://notyoutube.com/"));
     assert(!IsYouTube(L"https://vimeo.com/1234") && !IsYouTube(L"https://www.twitch.tv/channel"));
     assert(ConnectionError(L"getaddrinfo failed") && ConnectionError(L"connection reset by peer"));

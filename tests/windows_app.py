@@ -124,8 +124,15 @@ try:
     print('PASS',len(snapshot['files']),'component hashes')
     for binary, flag in [('yt-dlp.exe','--version'), ('ffmpeg.exe','-version'), ('ffprobe.exe','-version')]:
         print(binary,sp.check_output([tools/binary,flag],timeout=45).decode(errors='replace').splitlines()[0])
-    send('QUEUE','QUEUE restored')
     queue = profile/'queue.dat'
+    for i,backup in enumerate(['queue.dat.bak','queue.dat.1.bak']):
+        queue.write_bytes(bytes([i])*9)
+        send('QUEUEBAD','QUEUE rejected')
+        assert not queue.exists() and (profile/backup).read_bytes()==bytes([i])*9
+    assert (profile/'queue.dat.bak').read_bytes()==bytes(9)
+    send('QUEUEPAGE','QUEUE page restored twice')
+    assert not queue.exists()
+    send('QUEUE','QUEUE restored')
     assert b'queue-secret' not in queue.read_bytes() and 'queue-secret'.encode('utf-16le') not in queue.read_bytes()
     send('CLEARQUEUE','QUEUE cleared')
     assert not queue.exists()
@@ -191,6 +198,15 @@ try:
     saved = work/'export.png'
     send(f'PHOTO SAVE {saved}', 'PHOTO ok')
     assert saved.read_bytes()==desktop.read_bytes()
+    photo = work/'.örnek.jpeg'
+    sp.run([tools/'ffmpeg.exe','-v','error','-i',fixture,'-frames:v','1',photo],check=True,timeout=20)
+    send(f'PHOTO ADD {photo}', 'PHOTO preview')
+    renamed = work/'copy.jpg'
+    send(f'PHOTO SAVE {renamed}', 'PHOTO ok')
+    assert (album/photo.name).read_bytes()==photo.read_bytes()==renamed.read_bytes()
+    send(f'PHOTO SAVE {saved}', 'PHOTO fail')
+    assert saved.read_bytes()==desktop.read_bytes()
+    print('PASS dot-prefixed photo, JPEG export and extension mismatch')
     invalid = work/'invalid.png'
     invalid.write_bytes(b'bad')
     send(f'PHOTO ADD {invalid}', 'PHOTO fail')

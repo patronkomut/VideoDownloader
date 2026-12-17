@@ -34,7 +34,8 @@ static const wchar_t *Leaf(const wchar_t *p) {
     return bs ? bs+1 : p;
 }
 static BOOL ChildPath(wchar_t *out, const wchar_t *dir, const wchar_t *file) {
-    if (!dir[0] || !*file || wcspbrk(file,L"/\\:") || file[0]==L'.' ||
+    if (!dir[0] || !*file || wcspbrk(file,L"/\\:") ||
+        (file[0]==L'.' && !PictureSupported(file)) ||
         wcslen(dir)+wcslen(file)+2 > MAX_PATH) return FALSE;
     PathJoin(out,dir,file);
     return TRUE;
@@ -180,7 +181,7 @@ static void Refresh(const wchar_t *select) {
         WIN32_FIND_DATAW fd; HANDLE h=FindFirstFileW(pat,&fd);
         if (h!=INVALID_HANDLE_VALUE) {
             do {
-                if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ||
+                if (fd.cFileName[0]==L'.' || !(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ||
                     (fd.dwFileAttributes & (FILE_ATTRIBUTE_HIDDEN|FILE_ATTRIBUTE_REPARSE_POINT)) ||
                     !ChildPath(dir,root,fd.cFileName)) continue;
                 Entry *e=Add(&albums); if (!e) break;
@@ -357,7 +358,7 @@ void PhotosDrop(HDROP drop) {
 
 static BOOL MakeAlbum(const wchar_t *name) {
     wchar_t path[MAX_PATH];
-    if (!AlbumFolder(root) || !ChildPath(path,root,name) || wcslen(path)>MAX_PATH-24 ||
+    if (!AlbumFolder(root) || name[0]==L'.' || !ChildPath(path,root,name) || wcslen(path)>MAX_PATH-24 ||
         !CreateDirectoryW(path,NULL)) return FALSE;
     wcscpy(current,path); Refresh(NULL);
     return TRUE;
@@ -446,9 +447,13 @@ static void ChangeZoom(int direction) {
     RECT r; GetClientRect(VIEW,&r);
     double old=Scale(r);
     zoom=direction ? fmin(8.0,fmax(0.01,old*(direction>0?1.25:0.8))) : zoom==0?-1:zoom<0?1:0;
-    double ratio=Scale(r)/old;
-    panX=direction?(int)((panX+r.right/2)*ratio-r.right/2):0;
-    panY=direction?(int)((panY+r.bottom/2)*ratio-r.bottom/2):0;
+    double next=Scale(r),ratio=next/old;
+    // Centered images have letterboxing, which isn't part of the image.
+    int w=r.right,h=max(1,r.bottom-S(40));
+    double centerX=image.width*old<w ? image.width*old/2 : panX+w/2.0;
+    double centerY=image.height*old<h ? image.height*old/2 : panY+h/2.0;
+    panX=direction?(int)fmax(0,centerX*ratio-w/2.0):0;
+    panY=direction?(int)fmax(0,centerY*ratio-h/2.0):0;
     InvalidateRect(VIEW,NULL,FALSE);
 }
 static LRESULT CALLBACK PaneProc(HWND h,UINT m,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR data) {
@@ -459,7 +464,9 @@ static LRESULT CALLBACK PaneProc(HWND h,UINT m,WPARAM w,LPARAM l,UINT_PTR id,DWO
         else if (h!=VIEW) {
             POINT p=pt; ScreenToClient(h,&p);
             LRESULT hit=SendMessageW(h,LB_ITEMFROMPOINT,0,MAKELPARAM(p.x,p.y));
-            if (HIWORD(hit)) return 0;
+            RECT row;
+            if (HIWORD(hit) || SendMessageW(h,LB_GETITEMRECT,LOWORD(hit),(LPARAM)&row)==LB_ERR ||
+                !PtInRect(&row,p)) return 0;
             SendMessageW(h,LB_SETCURSEL,LOWORD(hit),0);
             PhotosCommand((int)id,LBN_SELCHANGE);
         }
@@ -555,7 +562,10 @@ BOOL PhotosCommand(int id,int code) {
         }
         break;
     case P_FILES:
-        if (code==LBN_SELCHANGE) SelectImage((int)SendMessageW(FILES,LB_GETCURSEL,0,0));
+        if (code==LBN_SELCHANGE) {
+            int idx=(int)SendMessageW(FILES,LB_GETCURSEL,0,0);
+            if (idx!=item) SelectImage(idx);
+        }
         if (code==LBN_DBLCLK && item>=0) Expand();
         break;
     case P_CAPTURE: PictureMenu(CTRL(id)); break;

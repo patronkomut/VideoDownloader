@@ -20,6 +20,7 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 - **Queue recovery.** Pending items return paused. Press Resume to restart them. Continuing at the previous byte depends on the server and partial files. Browser captures require selecting the stream again. Windows DPAPI protects the queue in the local user profile. The queue stores the source page for captures and omits session cookies.
 - **Options.** Choose Dark, Midnight blue or High contrast. Under Toolbar, hide individual controls and restore them with Show all. Hidden settings still apply to downloads.
 - **Reliability.** Site checks no longer depend on access to YouTube. AI upscaling adjusts the frame batch to available memory and disk space and retries failed batches once with smaller GPU tiles.
+- **Release fixes.** Browser captures keep their source page across multiple restarts. If a queue is damaged, the app preserves separate backups. YouTube playlist detection now checks the actual list parameter, regardless of its position. Pasting text with multiple links selects the first web address. Photos with names starting with a dot remain visible after import. JPEG and TIFF copies can use either standard filename extension without re-encoding.
 
 ## 6.3.0
 

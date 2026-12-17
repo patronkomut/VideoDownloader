@@ -147,7 +147,12 @@ BOOL PictureNextPath(const wchar_t *folder, const wchar_t *name, wchar_t *out) {
 BOOL PictureCopy(const wchar_t *source, const wchar_t *dest, BOOL replace) {
     wchar_t tmp[MAX_PATH];
     const wchar_t *ext = wcsrchr(source, L'.'), *to = wcsrchr(dest, L'.');
-    if (!ext || !to || _wcsicmp(ext, to) || !_wcsicmp(source, dest) || !TemporarySibling(dest,tmp)) return FALSE;
+    if (!ext || !to || !PictureSupported(source) || !_wcsicmp(source,dest)) return FALSE;
+    BOOL jpeg=(!_wcsicmp(ext,L".jpg") || !_wcsicmp(ext,L".jpeg")) &&
+              (!_wcsicmp(to,L".jpg") || !_wcsicmp(to,L".jpeg"));
+    BOOL tiff=(!_wcsicmp(ext,L".tif") || !_wcsicmp(ext,L".tiff")) &&
+              (!_wcsicmp(to,L".tif") || !_wcsicmp(to,L".tiff"));
+    if ((_wcsicmp(ext,to) && !jpeg && !tiff) || !TemporarySibling(dest,tmp)) return FALSE;
     if (CopyFileW(source,tmp,FALSE)) {
         SetFileAttributesW(tmp, FILE_ATTRIBUTE_NORMAL);
         if (MoveFileExW(tmp,dest,MOVEFILE_WRITE_THROUGH | (replace ? MOVEFILE_REPLACE_EXISTING : 0))) return TRUE;

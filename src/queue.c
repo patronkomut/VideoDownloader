@@ -40,11 +40,13 @@ BOOL QueueSave(void) {
         if (j->state==4 || j->state==5 || j->stop==2) continue;
         Ticket *t=&s->ticket[s->count++];
         t->audio=j->audio; t->playlist=j->playlist; t->quality=j->quality;
-        t->subs=j->subs; t->sb=j->sb; t->page=j->caught;
-        lstrcpynW(t->url,j->caught?j->page:j->url,ARRAYSIZE(t->url));
+        // A restored capture has a page but no live stream until the user
+        // opens it again. Keep this distinction across subsequent restarts.
+        t->subs=j->subs; t->sb=j->sb; t->page=j->caught || j->page[0]!=0;
+        lstrcpynW(t->url,t->page?j->page:j->url,ARRAYSIZE(t->url));
         lstrcpynW(t->dest,j->dest,MAX_PATH);
     }
-    BOOL ok=Store(dir,path,s);
+    BOOL ok=s->count ? Store(dir,path,s) : (DeleteFileW(path) || GetLastError()==ERROR_FILE_NOT_FOUND);
     SecureZeroMemory(s,sizeof(*s)); free(s);
     return ok;
 }
@@ -60,7 +62,7 @@ static BOOL Restore(DATA_BLOB plain,int *next) {
     for (DWORD i=0;i<s->count;i++) {
         const Ticket *t=&s->ticket[i];
         Job *j=calloc(1,sizeof(*j));
-        if (!j) { while (g_njobs) free(g_jobs[--g_njobs]); return FALSE; }
+        if (!j) { while (g_njobs) free(g_jobs[--g_njobs]); blocked=TRUE; return FALSE; }
         j->id=(*next)++; j->state=t->page ? 3 : 2; j->errKind=t->page ? 3 : 0;
         j->audio=t->audio; j->playlist=t->playlist; j->quality=t->quality;
         j->subs=t->subs; j->sb=t->sb;
@@ -78,19 +80,34 @@ BOOL QueueLoad(int *next) {
     if (g_njobs || !Paths(dir,path)) return FALSE;
     HANDLE h=CreateFileW(path,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,0,NULL);
     if (h==INVALID_HANDLE_VALUE) { blocked=GetLastError()!=ERROR_FILE_NOT_FOUND; return !blocked; }
+    SetLastError(NO_ERROR);
     DWORD n=GetFileSize(h,NULL),read=0;
+    BOOL unreadable=n==INVALID_FILE_SIZE && GetLastError()!=NO_ERROR;
     DATA_BLOB in={n,n && n<=sizeof(Snapshot)+4096?malloc(n):NULL}, plain={0};
-    BOOL ok=in.pbData && ReadFile(h,in.pbData,n,&read,NULL) && read==n;
+    if (n && n<=sizeof(Snapshot)+4096 &&
+        (!in.pbData || !ReadFile(h,in.pbData,n,&read,NULL) || read!=n)) unreadable=TRUE;
     CloseHandle(h);
-    if (ok) ok=CryptUnprotectData(&in,NULL,NULL,NULL,NULL,CRYPTPROTECT_UI_FORBIDDEN,&plain);
+    if (unreadable) { free(in.pbData); blocked=TRUE; return FALSE; }
+    BOOL ok=in.pbData && CryptUnprotectData(&in,NULL,NULL,NULL,NULL,CRYPTPROTECT_UI_FORBIDDEN,&plain);
+    blocked=FALSE;
     free(in.pbData);
     if (ok) {
         ok=Restore(plain,next);
         SecureZeroMemory(plain.pbData,plain.cbData); LocalFree(plain.pbData);
     }
-    if (!ok) {
-        wchar_t backup[MAX_PATH]; PathJoin(backup,dir,L"queue.dat.bak");
-        blocked=!MoveFileW(path,backup);
+    if (!ok && !blocked) {
+        // Do not overwrite a previous backup, or let its presence permanently
+        // disable queue persistence when another snapshot becomes invalid.
+        wchar_t backup[MAX_PATH],name[32];
+        blocked=TRUE;
+        for (int i=0;i<1000;i++) {
+            if (i) swprintf(name,ARRAYSIZE(name),L"queue.dat.%d.bak",i);
+            else wcscpy(name,L"queue.dat.bak");
+            PathJoin(backup,dir,name);
+            if (MoveFileW(path,backup)) { blocked=FALSE; break; }
+            DWORD err=GetLastError();
+            if (err!=ERROR_ALREADY_EXISTS && err!=ERROR_FILE_EXISTS) break;
+        }
     }
     return ok;
 }

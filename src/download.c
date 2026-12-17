@@ -44,14 +44,37 @@ static BOOL IsYouTube(const wchar_t *u) {
     const wchar_t *host=wcsstr(u,L"://");
     if (!host) return FALSE;
     host+=3;
-    size_t n=wcscspn(host,L":/?#@");
-    if (host[n]==L'@') return FALSE;
+    size_t authority=wcscspn(host,L"/?#");
+    if (wmemchr(host,L'@',authority)) return FALSE;
+    size_t n=wcscspn(host,L":/?#");
+    if (n && host[n-1]==L'.') --n;
     const wchar_t *domains[]={L"youtube.com",L"youtu.be",L"youtube-nocookie.com"};
     for (int i=0;i<3;i++) {
         size_t len=wcslen(domains[i]);
         if (n>=len && (n==len || host[n-len-1]==L'.') && !_wcsnicmp(host+n-len,domains[i],len)) return TRUE;
     }
     return FALSE;
+}
+// 0 = no non-empty list id, 1 = video in a playlist, 2 = playlist page.
+// Match complete parameters before the fragment, regardless of their order.
+static int YouTubeList(const wchar_t *url) {
+    const wchar_t *host=wcsstr(url,L"://");
+    if (!host) return 0;
+    host+=3;
+    const wchar_t *path=host+wcscspn(host,L"/?#");
+    const wchar_t *query=path+wcscspn(path,L"?#");
+    if (*query!=L'?') return 0;
+    size_t len=(size_t)(query-path);
+    if (len && path[len-1]==L'/') --len;
+    BOOL listPage=len==9 && !wcsncmp(path,L"/playlist",9);
+    const wchar_t *p=query;
+    do {
+        p++;
+        size_t size=wcscspn(p,L"&#");
+        if (size>5 && !wcsncmp(p,L"list=",5)) return listPage ? 2 : 1;
+        p+=size;
+    } while (*p==L'&');
+    return 0;
 }
 static BOOL ConnectionError(const wchar_t *s) {
     return wcsstr(s,L"getaddrinfo") || wcsstr(s,L"timed out") || wcsstr(s,L"name resolution") ||
@@ -682,12 +705,12 @@ static void AddUrlTo(const wchar_t *url, const wchar_t *dir) {
     if (!UrlOk(url)) { Msg(NULL, TR(L"Bu bir video bağlantısı değil.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı (https:// ile başlayan) kopyala."), MB_ICONINFORMATION); return; }
     if (g_njobs >= 64) { Msg(NULL, TR(L"Kuyrukta çok fazla indirme var. Biraz bekle."), MB_ICONINFORMATION); return; }
     BOOL yt = IsYouTube(url);   // liste denetimi yalnızca YouTube bağlantılarında; diğer sitelerde kararı indirici verir
-    BOOL hasList = !yt || wcsstr(url, L"list=") != NULL, pureList = yt && wcsstr(url, L"playlist?list=") != NULL;
-    if (D_scopeV == 1 && !hasList) {
+    int list=yt ? YouTubeList(url) : 0;
+    if (D_scopeV == 1 && yt && !list) {
         Msg(NULL, TR(L"Bu bağlantı bir oynatma listesi değil.\n\nTek video indirmek için \"Tür\" menüsünden \"Tek video\"yu seç."), MB_ICONINFORMATION);
         return;
     }
-    if (D_scopeV == 0 && pureList) {
+    if (D_scopeV == 0 && list==2) {
         Msg(NULL, TR(L"Bu bir oynatma listesi bağlantısı.\n\nListenin tamamını indirmek için \"Tür\" menüsünden \"Oynatma listesi\"ni seç."), MB_ICONINFORMATION);
         return;
     }
@@ -706,6 +729,13 @@ static void AddUrlTo(const wchar_t *url, const wchar_t *dir) {
 }
 void DlAddUrl(const wchar_t *url) { AddUrlTo(url, NULL); }
 void DlPasteAndGo(void) { DlPasteTo(NULL); }
+static wchar_t *FirstWebLink(wchar_t *text) {
+    for (wchar_t *p=text;*p;p++) {
+        if (*p!=L'h' && *p!=L'H') continue;
+        if (!_wcsnicmp(p,L"https://",8) || !_wcsnicmp(p,L"http://",7)) return p;
+    }
+    return text;
+}
 void DlPasteTo(const wchar_t *dir) {
     if (!g_ready) { Msg(NULL, TR(L"Program hâlâ hazırlanıyor, birkaç saniye bekle."), MB_ICONINFORMATION); return; }
     wchar_t url[2048] = L"";
@@ -717,10 +747,10 @@ void DlPasteTo(const wchar_t *dir) {
     wchar_t *s = url; while (*s && wcschr(L" \t\r\n\"<", *s)) s++;
     size_t n = wcslen(s); while (n && wcschr(L" \t\r\n\">", s[n - 1])) s[--n] = 0;
     // panodaki metnin içinde bir bağlantı varsa onu al (ör. "şuna bak: https://...")
-    { wchar_t *h = wcsstr(s, L"https://"); if (!h) h = wcsstr(s, L"http://"); if (h) s = h; }
+    s=FirstWebLink(s);
     wchar_t fixed[2048];
-    if (!wcsncmp(s, L"www.", 4) || !wcsncmp(s, L"youtu.be/", 9) || !wcsncmp(s, L"m.", 2)) { wsprintfW(fixed, L"https://%.2000s", s); s = fixed; }
-    if (wcsncmp(s, L"http://", 7) && wcsncmp(s, L"https://", 8)) {
+    if (!_wcsnicmp(s, L"www.", 4) || !_wcsnicmp(s, L"youtu.be/", 9) || !_wcsnicmp(s, L"m.", 2)) { swprintf(fixed, ARRAYSIZE(fixed), L"https://%.2000ls", s); s = fixed; }
+    if (_wcsnicmp(s, L"http://", 7) && _wcsnicmp(s, L"https://", 8)) {
         Msg(NULL, TR(L"Panoda bir video bağlantısı yok.\n\nTarayıcıda videonun adres çubuğundaki bağlantıyı kopyala (Ctrl+C), sonra \"Bağlantıyı Yapıştır\"a bas."), MB_ICONINFORMATION);
         return;
     }

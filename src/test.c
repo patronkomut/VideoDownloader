@@ -47,6 +47,26 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         else if (!strcmp(line,"RETRY") && g_njobs==1 && !g_jobs[0]->running && g_jobs[0]->state==3) {
             DlResume(0); TLog("DOWNLOAD retry");
         }
+        else if (!strcmp(line,"QUEUEBAD") && !g_njobs) {
+            int next=1;
+            TLog(!QueueLoad(&next) && !g_njobs ? "QUEUE rejected" : "QUEUE fail");
+        }
+        else if (!strcmp(line,"QUEUEPAGE") && !g_njobs) {
+            const wchar_t *page=L"https://example.invalid/page";
+            Job *job=calloc(1,sizeof(*job)); job->caught=1;
+            wcscpy(job->url,L"https://example.invalid/temporary.m3u8"); wcscpy(job->page,page);
+            g_jobs[g_njobs++]=job;
+            int next=10;
+            BOOL ok=TRUE;
+            for (int i=0;i<2 && ok;i++) {
+                ok=QueueSave();
+                free(g_jobs[--g_njobs]);
+                ok=ok && QueueLoad(&next) && g_njobs==1 && g_jobs[0]->state==3 && g_jobs[0]->errKind==3 &&
+                    !g_jobs[0]->caught && !wcscmp(g_jobs[0]->url,page) && !wcscmp(g_jobs[0]->page,page);
+            }
+            if (g_njobs) DlCancel(0);
+            TLog(ok?"QUEUE page restored twice":"QUEUE fail");
+        }
         else if (!strcmp(line,"QUEUE") && !g_njobs) {
             const wchar_t *url=L"https://example.invalid/movie?private=queue-secret";
             Job *job=calloc(1,sizeof(*job)); job->quality=4; job->subs=1; job->state=1;
