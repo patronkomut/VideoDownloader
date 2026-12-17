@@ -11,7 +11,20 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def stage(binary, output, version, thumbprint, timestamp, signtool, run=subprocess.run):
+def candidate_notes(version, data, manifest, tags):
+    lines = manifest.splitlines()
+    current = lines[0].split()[1]
+    if f"v{version}" in tags or tuple(map(int, version.split("."))) < tuple(map(int, current.split("."))):
+        raise ValueError("Refusing to replace an older or tagged release")
+    if version != current:
+        return []
+    expected = f"app {len(data)} {hashlib.sha256(data).hexdigest()}"
+    if lines[1] != expected:
+        raise ValueError("Rebuild or refresh the unsigned candidate manifest before signing")
+    return [line for line in lines[4:] if re.match(r"^not(?:-[a-z]{2})? ", line)]
+
+
+def stage(binary, output, version, thumbprint, timestamp, signtool, run=subprocess.run, notes=()):
     if not re.fullmatch(r"[0-9A-Fa-f]{40}", thumbprint):
         raise ValueError("Expected a public certificate thumbprint from the Windows certificate store")
     if not re.fullmatch(r"https?://[^\s]+", timestamp):
@@ -41,6 +54,7 @@ def stage(binary, output, version, thumbprint, timestamp, signtool, run=subproce
         # Legacy clients append the old payload when paket equals its size.
         # Zero keeps the signed executable intact. paket.txt is independent.
         manifest = f"surum {version}\napp {len(signed)} {digest}\npaket 0\ntam 0 -\n"
+        manifest += "".join(line + "\n" for line in notes)
         (update / "surum.txt").write_bytes(manifest.encode())
         staging.rename(output)
 
@@ -55,15 +69,15 @@ if __name__ == "__main__":
     if not args.signtool.is_absolute() or not args.signtool.is_file():
         parser.error("Provide the absolute path to Windows SDK signtool.exe")
     version = re.search(r'#define APP_VERSION L"([0-9.]+)"', (ROOT / "src/common.h").read_text(encoding="utf8"))[1]
-    current = (ROOT / "guncelleme/surum.txt").read_text(encoding="utf8").splitlines()[0].split()[1]
-    if tuple(map(int, version.split("."))) <= tuple(map(int, current.split("."))):
-        parser.error("Bump the source and resource versions and rebuild before staging a new release")
+    tags = subprocess.check_output(["git", "tag", "--list", "v" + version], cwd=ROOT, text=True).splitlines()
+    notes = candidate_notes(version, (ROOT / "src/app.exe").read_bytes(),
+                            (ROOT / "guncelleme/surum.txt").read_text(encoding="utf8"), tags)
     from release_inventory import inventory
     with tempfile.TemporaryDirectory(dir=args.out.parent) as tmp:
         if args.out.exists():
             raise FileExistsError(args.out)
         candidate = Path(tmp) / "signed"
-        stage(ROOT / "src/app.exe", candidate, version, args.thumbprint, args.timestamp, str(args.signtool))
+        stage(ROOT / "src/app.exe", candidate, version, args.thumbprint, args.timestamp, str(args.signtool), notes=notes)
         report = inventory(candidate / "VideoDownloader.exe", args.signtool)
         if report["files"][0]["windows_trust"] != "verified":
             raise ValueError("Signed application failed verification")

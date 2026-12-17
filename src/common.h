@@ -17,26 +17,32 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.3.0"
+#define APP_VERSION L"6.4.0"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
-#define C_BG      RGB(36, 36, 36)     // pencere zemini
-#define C_HEAD    RGB(27, 27, 27)     // üst başlık ve durum çubuğu
-#define C_PANEL   RGB(46, 46, 46)     // araç çubuğu, kartlar
-#define C_PANEL2  RGB(60, 60, 60)     // düğme zemini
-#define C_HOVER   RGB(72, 72, 72)     // fareyle üzerine gelince
-#define C_ROW     RGB(42, 42, 42)     // liste zemini
-#define C_SEP     RGB(56, 56, 56)     // ince ayırıcı çizgiler
-#define C_EDIT    RGB(58, 58, 58)     // yazı kutuları
-#define C_WHITE   RGB(236, 236, 236)
-#define C_GRAY    RGB(150, 150, 150)
-#define C_DIS     RGB(52, 52, 52)
-#define C_RED     RGB(222, 72, 72)
-#define C_RED_D   RGB(170, 50, 50)
-#define C_GREEN   RGB(84, 176, 46)
-#define C_GREEN_D RGB(66, 142, 34)
-#define C_SELBG   RGB(52, 64, 50)
+typedef struct { COLORREF bg, head, panel, panel2, hover, row, sep, edit, white, gray, dis, red, red_d, green, green_d, selbg; } Palette;
+extern const Palette *g_palette;
+void ThemeInit(void);
+void AppearanceMenu(HMENU root);
+BOOL AppearanceChoose(int id);
+BOOL ToolbarVisible(int i);
+#define C_BG (g_palette->bg)
+#define C_HEAD (g_palette->head)
+#define C_PANEL (g_palette->panel)
+#define C_PANEL2 (g_palette->panel2)
+#define C_HOVER (g_palette->hover)
+#define C_ROW (g_palette->row)
+#define C_SEP (g_palette->sep)
+#define C_EDIT (g_palette->edit)
+#define C_WHITE (g_palette->white)
+#define C_GRAY (g_palette->gray)
+#define C_DIS (g_palette->dis)
+#define C_RED (g_palette->red)
+#define C_RED_D (g_palette->red_d)
+#define C_GREEN (g_palette->green)
+#define C_GREEN_D (g_palette->green_d)
+#define C_SELBG (g_palette->selbg)
 #define C_BLACK   RGB(0, 0, 0)
 #define C_BLUE    RGB(59, 130, 246)
 
@@ -209,6 +215,12 @@ typedef struct Job {
 } Job;
 extern Job *g_jobs[64];
 extern int g_njobs;
+BOOL OrdCommit(void);
+int OrdGet(const wchar_t *view, const wchar_t *path);
+void OrdSet(const wchar_t *view, const wchar_t *path, int order);
+void OrdRename(const wchar_t *from, const wchar_t *to);
+BOOL QueueLoad(int *next);
+BOOL QueueSave(void);
 void DlInit(void);
 void DlPasteAndGo(void);
 void DlAddUrl(const wchar_t *url);

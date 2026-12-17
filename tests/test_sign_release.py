@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from sign_release import stage
+from sign_release import candidate_notes, stage
 
 
 class Packaging(unittest.TestCase):
@@ -20,6 +20,15 @@ class Packaging(unittest.TestCase):
 
     def build(self, run):
         stage(self.exe, self.output, "6.2.4", "a"*40, "https://example.invalid", "signtool", run)
+
+    def test_unpublished_candidate(self):
+        digest = hashlib.sha256(self.original).hexdigest()
+        manifest = f"surum 6.2.4\napp {len(self.original)} {digest}\npaket 0\ntam 0 -\nnot Türkçe\nnot-en English\n"
+        self.assertEqual(candidate_notes("6.2.4", self.original, manifest, []), ["not Türkçe", "not-en English"])
+        for version, data, tags in [("6.2.4", self.original, ["v6.2.4"]),
+                                    ("6.2.3", self.original, []), ("6.2.4", b"changed", [])]:
+            with self.assertRaises(ValueError):
+                candidate_notes(version, data, manifest, tags)
 
     def test_fail_closed(self):
         for step in ["sign", "verify"]:

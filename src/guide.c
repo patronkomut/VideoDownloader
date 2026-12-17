@@ -6,13 +6,16 @@ typedef struct { int k; const wchar_t *t; } GBlock;
 
 static const GBlock G[] = {
     { G_H1, L"Hızlı başlangıç" },
-    { G_P,  L"VideoDownloader dört bölümden oluşur: Kitaplık (indirme ve izleme), Ekran kaydı, Editör ve bu Rehber. Bölümler arasında üstteki sekmelerle geçersin. Herhangi bir düğmenin üstünde fareyi biraz beklettiğinde ne işe yaradığını anlatan kısa bir not çıkar." },
     { G_LI, L"Tarayıcıda videonun adresini kopyala. YouTube'un yanında Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit ve 1800'den fazla site desteklenir. Listede olmayan sitelerde de sayfadaki video bulunmaya çalışılır." },
     { G_LI, L"Giriş isteyen bir videoda (ör. özel Instagram gönderisi) program, bilgisayarındaki tarayıcının oturumunu otomatik dener. En sorunsuz Firefox ile çalışır: siteye Firefox'ta giriş yap, Firefox'u kapat ve TEKRAR DENE'ye bas." },
     { G_LI, L"Seçenekler > \"İndirince küçült\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir." },
     { G_LI, L"Kitaplık sekmesinde \"Bağlantıyı yapıştır\"a bas (ya da Ctrl+V). İndirme hemen başlar ve listenin en üstünde ilerlemesi görünür." },
     { G_LI, L"İndirme bitince videoya çift tıkla: oynatıcı açılır." },
 
+    { G_H1, L"Görseller" },
+    { G_LI, L"Ekran görüntüsü" },
+    { G_P, L"Adresi gir ve Git'e bas. Sayfa yüklenince tüm sayfayı tek PNG olarak kaydet." },
+    { G_P, L"Albüm seçip fotoğrafları sürükle. Çift tıkla ve tekerlekle kaydır. Ctrl ile yakınlaştır. Ctrl+S ile kopyasını kaydet." },
     { G_H1, L"Video ve oynatma listesi indirme" },
     { G_P,  L"Bağlantı düğmesinin yanındaki açılır seçenekler bir sonraki indirmeyi belirler. Seçimlerin hatırlanır." },
     { G_KEY, L"Kapsam\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır." },

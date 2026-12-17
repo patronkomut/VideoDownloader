@@ -417,9 +417,9 @@ void DrawButton(DRAWITEMSTRUCT *d) {
     UINT align = DT_CENTER;
     BOOL fill = TRUE, underline = FALSE;
     switch (style) {
-    case BST_GRAY: if (on) { bg = hov ? RGB(70, 90, 64) : RGB(58, 78, 54); ic = RGB(150, 220, 120); } break;
-    case BST_BIGGRAY: if (on) { bg = hov ? RGB(70, 90, 64) : RGB(58, 78, 54); } f = g_fSemi; break;
-    case BST_GREEN: bg = down ? C_GREEN_D : hov ? RGB(98, 192, 58) : C_GREEN; f = g_fSemi; fg = RGB(255, 255, 255); ic = fg; break;
+    case BST_GRAY: if (on) { bg = hov ? C_HOVER : C_SELBG; ic = C_GREEN; } break;
+    case BST_BIGGRAY: if (on) { bg = hov ? C_HOVER : C_SELBG; } f = g_fSemi; break;
+    case BST_GREEN: bg = down ? C_GREEN_D : C_GREEN; f = g_fSemi; fg = RGB(8, 16, 20); ic = fg; break;
     case BST_RED: bg = on ? C_PANEL2 : (down ? C_RED_D : hov ? RGB(236, 92, 92) : C_RED); f = g_fSemi; break;
     case BST_WHITE: bg = hov ? RGB(255, 255, 255) : RGB(225, 225, 225); fg = ic = RGB(20, 20, 20); break;
     case BST_TAB: fill = FALSE; fg = ic = on ? C_WHITE : hov ? RGB(200, 200, 200) : C_GRAY; underline = on; f = on ? g_fSemi : g_fNorm; break;

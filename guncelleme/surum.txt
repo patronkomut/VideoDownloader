@@ -1,6 +1,6 @@
-surum 6.3.0
-app 3620352 84dcc9c863c606f57bdf340a4c94edfc25c62b02b63326cf2c81cc8855d25b12
+surum 6.4.0
+app 3700224 91931438519344615e322f74d63d6544ac420a66efe7649fa4daafe32328aeef
 paket 0
 tam 0 -
-not Videoları ve listeleri yeniden adlandır (F2), sürükle-bırakla sırala, küçük resim ve liste kapağı seç. İndirirken doğrudan bir oynatma listesine indir. Tanınmayan sitelerde video program içi tarayıcıda oynatılıp yakalanır. Oynatıcıdaki altyazı düğmesi artık altyazıları listeler, yoksa nedenini söyler ve dosyadan yükleme ya da siteden indirme sunar.
-not-en Rename videos and playlists (F2), reorder them with drag and drop, and pick thumbnails and playlist covers. Download straight into a playlist. On unrecognized sites, play the video in the built-in browser to capture it. The player's subtitle button now lists subtitles, explains when there are none, and can load a file or download them from the site.
+not Ekranı, bir bölgeyi veya tam web sayfasını PNG olarak kaydet. Görseller sekmesinde fotoğraf ekle, albüm oluştur ve farklı kaydet. Yarım kalan indirmeleri yeniden açılışta sürdür. Seçenekler menüsünden tema ve araç çubuğunu düzenle.
+not-en Capture your desktop, a region or a full web page as PNG. Import photos, organize albums and save copies in Images. Resume pending downloads after restarting. Customize the theme and toolbar in Options.

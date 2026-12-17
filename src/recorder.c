@@ -2,7 +2,7 @@
 // Görüntü: ffmpeg gfxcapture (Windows Graphics Capture; olmazsa ddagrab, en son gdigrab)
 // Ses: audio.c (WASAPI) -> boru -> ffmpeg   Duraklatma: parçalar halinde kayıt, sonda birleştirme
 // 5.3: oyun tam ekrana geçince / çözünürlük değişince ffmpeg kapanırsa kayıt yeni parçayla kendiliğinden sürer.
-#include "common.h"
+#include "images.h"
 #include "ui.h"
 #include <commdlg.h>
 
@@ -11,14 +11,14 @@ void AudStop(void);
 int AudListMics(wchar_t names[][128], wchar_t ids[][256], int max);
 
 enum { ID_R_START = 600, ID_R_PAUSE, ID_R_STOP, ID_R_SRC, ID_R_FPS, ID_R_Q, ID_R_CUR, ID_R_SYS, ID_R_MIC, ID_R_MICDEV,
-       ID_R_DIR, ID_R_ASK, ID_R_MIN, ID_R_SHOW };
+       ID_R_DIR, ID_R_ASK, ID_R_MIN, ID_R_SHOW, ID_R_SHOT };
 #define HK_START 1
 #define HK_PAUSE 2
 #define HK_REPLAY 3
 #define TIMER_BUF 12
 #define TIMER_REC 7
 
-static HWND B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_ask, B_min, B_show;
+static HWND B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_ask, B_min, B_show, B_shot;
 static int R_srcType = 0;
 static volatile int R_segDda = 0, R_segNv = 0, R_segMeth = 4;
 static int R_method = -1;   // -1: henüz denenmedi   // ddagrab: Masaüstü Çoğaltma (GPU) ile gerçek 60 FPS            // 0 tam ekran, 1 pencere, 2 bölge
@@ -257,7 +257,7 @@ static LRESULT CALLBACK SelProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     }
     return DefWindowProcW(h, m, w, l);
 }
-static BOOL SelectRegion(RECT *out) {
+BOOL SelectRegion(RECT *out) {
     static BOOL reg = FALSE;
     if (!reg) { WNDCLASSW wc = { 0 }; wc.lpfnWndProc = SelProc; wc.hInstance = GetModuleHandleW(NULL); wc.lpszClassName = L"VDSel"; RegisterClassW(&wc); reg = TRUE; }
     int vx = GetSystemMetrics(SM_XVIRTUALSCREEN), vy = GetSystemMetrics(SM_YVIRTUALSCREEN);
@@ -907,6 +907,8 @@ void RecCreate(HWND h) {
     B_dir = Btn(h, L"", ID_R_DIR, 0, 0, 10, 10); BtnStyle(B_dir, BST_DROP, FALSE);
     B_ask = Btn(h, L"", ID_R_ASK, 0, 0, 10, 10);
     B_min = Btn(h, L"", ID_R_MIN, 0, 0, 10, 10);
+    wchar_t shot[120]; swprintf(shot,120,L"%ls  ▾",TR(L"Ekran görüntüsü"));
+    B_shot = Btn(h, shot, ID_R_SHOT, 0, 0, 10, 10); BtnStyle(B_shot,BST_GRAY,TRUE);
     B_show = Btn(h, TR(L"KAYITLARI GÖSTER"), ID_R_SHOW, 0, 0, 10, 10); BtnStyle(B_show, BST_GREEN, FALSE);
     AddTip(B_start, TR(L"Kaydı başlat (F9). Kayıt sırasında küçük bir kontrol paneli görünür"));
     AddTip(B_pause, TR(L"Kaydı duraklat / sürdür (F10)"));
@@ -934,9 +936,10 @@ static int colX[3], colW, rowY0;
 void RecLayout(int w, int h) {
     (void)h;
     int y = S(66);
-    MoveWindow(B_start, S(24), y, S(300), S(44), TRUE);
-    MoveWindow(B_pause, S(334), y, S(210), S(44), TRUE);
-    MoveWindow(B_stop, S(554), y, S(140), S(44), TRUE);
+    MoveWindow(B_start, S(24), y, S(252), S(44), TRUE);
+    MoveWindow(B_pause, S(286), y, S(176), S(44), TRUE);
+    MoveWindow(B_stop, S(472), y, S(118), S(44), TRUE);
+    MoveWindow(B_shot,w-S(230),y,S(206),S(44),TRUE);
     colW = (w - S(48) - S(32)) / 3;
     for (int i = 0; i < 3; i++) colX[i] = S(24) + i * (colW + S(16));
     rowY0 = S(176);
@@ -960,7 +963,7 @@ void RecPaint(HDC dc, int w, int h) {
     // süre göstergesi
     wchar_t tm[32] = L"00:00";
     if (R_state == 1 || R_state == 2) { ULONGLONG ms = R_accum + (R_state == 1 ? GetTickCount64() - R_startTick : 0); FmtTime(ms / 1000.0, tm); }
-    RECT tr = { S(710), S(62), w - S(24), S(114) };
+    RECT tr = { S(600), S(62), w - S(232), S(114) };
     if (R_state == 1) { RECT dot = { tr.left, S(80), tr.left + S(16), S(96) }; HBRUSH b = CreateSolidBrush(C_RED); HGDIOBJ o = SelectObject(dc, b); HPEN p = CreatePen(PS_SOLID, 1, C_RED); HGDIOBJ op = SelectObject(dc, p);
         Ellipse(dc, dot.left, dot.top, dot.right, dot.bottom); SelectObject(dc, o); SelectObject(dc, op); DeleteObject(b); DeleteObject(p); }
     RECT tt = tr; tt.left += S(26);
@@ -1000,8 +1003,8 @@ void RecPaint(HDC dc, int w, int h) {
     DrawTextW(dc, tipT, -1, &tip, DT_LEFT | DT_WORDBREAK);
 }
 void RecShow(BOOL show) {
-    HWND all[] = { B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_ask, B_min, B_show };
-    for (int i = 0; i < 14; i++) ShowWindow(all[i], show ? SW_SHOW : SW_HIDE);
+    HWND all[] = { B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_ask, B_min, B_show, B_shot };
+    for (int i = 0; i < ARRAYSIZE(all); i++) ShowWindow(all[i], show ? SW_SHOW : SW_HIDE);
     if (show) UpdateLabels();
     if (show && R_nvenc < 0 && g_ready) { HANDLE t = CreateThread(NULL, 0, NvencTest, NULL, 0, NULL); if (t) CloseHandle(t); }
 }
@@ -1058,6 +1061,7 @@ BOOL RecCommand(int id) {
         else if (c == 3) { SaveSetting(L"KayitKlasoru", L""); ApplySettings(); UpdateLabels(); }
         return TRUE;
     }
+    case ID_R_SHOT: PictureMenu(B_shot); return TRUE;
     case ID_R_SHOW: ShowSectionExt(0); LibSelectTab(4); return TRUE;
     case ID_R_SHOW + 101: {   // kayıt başarısız
         R_state = 0; UpdateLabels(); SetTitleRec();

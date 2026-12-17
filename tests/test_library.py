@@ -67,7 +67,7 @@ static int L_cmpInPl;
     section('library.c', 'static int CmpName(const void *a, const void *b) {'),
     section('library.c', 'static int CmpMan('),
     section('util.c', 'BOOL UrlOk('),
-    section('login.c', 'static int L_catch', 'void LoginPaths('),
+    section('login.c', 'static int L_catch', 'static const wchar_t *L_page'),
     section('login.c', 'static BOOL HasI('),
     section('login.c', 'static void AddCand(', 'static HRESULT STDMETHODCALLTYPE Resp_Invoke('),
     section('download.c', 'static void TemplateLiteral('),

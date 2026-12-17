@@ -1,5 +1,5 @@
 // Yalnızca test derlemesi (-DVD_TEST): İndirilenler\vd_test_cmd.txt dosyasındaki komutları çalıştırır, sonuçları vd_test_log.txt'ye yazar
-#include "common.h"
+#include "images.h"
 #ifdef VD_TEST
 void DlTestAdd(int scope, int fmt, int q, const wchar_t *url);
 void RecTestAsk(int ask);
@@ -44,6 +44,27 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         char msg[1100]; snprintf(msg, sizeof(msg), "CMD %s", line); TLog(msg);
         int a = 0, b = 0, c = 0; double d1 = 0; char arg[1024] = "";
         if (sscanf(line, "DL %d %d %d %1023[^\n]", &a, &b, &c, arg) == 4) { wchar_t *w = FromUtf8(arg); DlTestAdd(a, b, c, w); free(w); }
+        else if (!strcmp(line,"QUEUE") && !g_njobs) {
+            const wchar_t *url=L"https://example.invalid/movie?private=queue-secret";
+            Job *job=calloc(1,sizeof(*job)); job->quality=4; job->subs=1; job->state=1;
+            wcscpy(job->url,url); wcscpy(job->dest,g_dirP); g_jobs[g_njobs++]=job;
+            BOOL ok=QueueSave();
+            free(job); g_njobs=0;
+            int next=20;
+            ok=ok && QueueLoad(&next) && g_njobs==1 && g_jobs[0]->state==2 && !g_jobs[0]->running &&
+                !wcscmp(g_jobs[0]->url,url) && !wcscmp(g_jobs[0]->dest,g_dirP) && g_jobs[0]->quality==4 && g_jobs[0]->subs==1;
+            TLog(ok?"QUEUE restored":"QUEUE fail");
+        }
+        else if (!strcmp(line,"CLEARQUEUE") && g_njobs==1 && g_jobs[0]->state==2) {
+            DlCancel(0); TLog(!g_njobs?"QUEUE cleared":"QUEUE fail");
+        }
+        else if (sscanf(line,"APPEAR %d",&a)==1 && AppearanceChoose(a)) TLog("APPEAR ok");
+        else if (!strncmp(line,"PHOTO ",6)) {
+            char *path=strchr(line+6,' ');
+            if (path) *path++=0;
+            wchar_t *action=FromUtf8(line+6), *p=FromUtf8(path?path:"");
+            PhotosTest(action,p,NULL); free(action); free(p);
+        }
         else if (sscanf(line, "SEC %d", &a) == 1) ShowSectionExt(a);
         else if (sscanf(line, "LIBTAB %d", &a) == 1) { LibSelectTab(a); TLog("LIBTAB ok"); }
         else if (sscanf(line, "LIBSORT %d", &a) == 1) LibTestSort(a);

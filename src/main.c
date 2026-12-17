@@ -1,9 +1,9 @@
 // VideoDownloader - ana pencere, ayarlar, ilk açılış
-#include "common.h"
+#include "images.h"
 #include "ui.h"
 
 static const char MAGIC[8] = {'Y','T','H','Z','P','A','Y','L'};
-enum { ID_SEC0 = 200, ID_SEC1, ID_SEC2, ID_SEC3, ID_LANG };
+enum { ID_SEC0 = 200, ID_SEC1, ID_SEC2, ID_SEC3, ID_LANG, ID_IMAGES };
 
 HWND g_hwnd;
 HFONT g_fTitle, g_fBig, g_fNorm, g_fSmall, g_fTiny, g_fIcon, g_fIconBig, g_fSemi;
@@ -13,7 +13,7 @@ wchar_t g_tools[MAX_PATH], g_root[MAX_PATH], g_dirV[MAX_PATH], g_dirA[MAX_PATH],
         g_dirE[MAX_PATH], g_dirR[MAX_PATH], g_meta[MAX_PATH], g_ini[MAX_PATH];
 volatile BOOL g_ready = FALSE, g_updating = FALSE;
 
-static HWND g_sec[4], g_langBtn;
+static HWND g_sec[5], g_langBtn;
 static int g_secSel = 0;
 static wchar_t g_status[512] = L"";
 const wchar_t *StatusTextNow(void) { return g_status; }
@@ -223,24 +223,33 @@ static void Layout(void) {
     RECT cr; GetClientRect(g_hwnd, &cr);
     int w = cr.right, h = cr.bottom;
     int x = S(24) + S(28) + S(10) + g_titleW + S(28);
-    for (int i = 0; i < 3; i++) { int bw = BtnFitWidth(g_sec[i]); MoveWindow(g_sec[i], x, 0, bw, S(60), TRUE); x += bw + S(4); }
-    { int bw = BtnFitWidth(g_sec[3]); MoveWindow(g_sec[3], w - bw - S(16), 0, bw, S(60), TRUE);   // Rehber: sağ üstte
-      int lw = BtnFitWidth(g_langBtn); MoveWindow(g_langBtn, w - bw - S(16) - lw - S(4), 0, lw, S(60), TRUE); }   // dil: Rehber'in solunda
+    HWND tabs[]={g_sec[0],g_sec[1],g_sec[2],g_sec[4],g_langBtn,g_sec[3]};
+    int room=w-x-S(16)-5*S(4), total=0;
+    for (int i=0;i<6;i++) total+=BtnFitWidth(tabs[i]);
+    for (int i=0;i<6;i++) {
+        int bw=BtnFitWidth(tabs[i]);
+        if (total>room) bw=MulDiv(bw,room,total);
+        if (i==4 && total<room) x+=room-total;
+        MoveWindow(tabs[i],x,0,bw,S(60),TRUE);
+        x+=bw+S(4);
+    }
     GuideLayout(w, h);
     DlLayout(w);
     LibLayout(w, h);
     RecLayout(w, h);
+    PhotosLayout(w,h);
     EdLayout(w, h);
     InvalidateRect(g_hwnd, NULL, FALSE);
 }
 void ShowSectionExt(int s);
 static void ShowSection(int s) {
     g_secSel = s;
-    for (int i = 0; i < 4; i++) BtnOn(g_sec[i], i == s);
+    for (int i = 0; i < 5; i++) BtnOn(g_sec[i], i == s);
     GuideShow(s == 3);
     DlShow(s == 0);
     LibShow(s == 0);
     RecShow(s == 1);
+    PhotosShow(s==SEC_IMAGES);
     EdShow(s == 2);
     if (s == 0 && LibIsDirty()) LibRefresh();
     InvalidateRect(g_hwnd, NULL, FALSE);
@@ -262,6 +271,7 @@ static void Paint(HWND h) {
     RECT tl = { 0, S(118), cr.right, S(119) }; FillRectC(dc, &tl, C_SEP);
     if (g_secSel == 0) LibPaint(dc, cr.right, cr.bottom);
     else if (g_secSel == 1) RecPaint(dc, cr.right, cr.bottom);
+    else if (g_secSel == SEC_IMAGES) PhotosPaint(dc,cr.right,cr.bottom);
     else if (g_secSel == 2) EdPaint(dc, cr.right, cr.bottom);
     // durum çubuğu
     RECT sb = { 0, cr.bottom - S(32), cr.right, cr.bottom }; FillRectC(dc, &sb, C_HEAD);
@@ -359,11 +369,13 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         AddTip(g_sec[3], TR(L"Programın her özelliğinin nasıl kullanıldığını anlatan rehber ve kısayollar"));
         { wchar_t lb[64]; wsprintfW(lb, L"\uE774  %s", LangNative(LangCur())); g_langBtn = Btn(h, lb, ID_LANG, 0, 0, 10, 10); BtnStyle(g_langBtn, BST_TAB, FALSE);
           AddTip(g_langBtn, LangIsTr() ? L"Programın dili (Language)" : TR(L"Programın dili")); }
-        for (int i = 0; i < 4; i++) BtnStyle(g_sec[i], BST_TAB, FALSE);
+        g_sec[4] = Btn(h, TR(L"\uEB9F  Görseller"), ID_IMAGES, 0, 0, 10, 10);
+        for (int i = 0; i < 5; i++) BtnStyle(g_sec[i], BST_TAB, FALSE);
         BtnOn(g_sec[0], TRUE);
         DlCreateToolbar(h);
         LibCreate(h);
         RecCreate(h);
+        PhotosCreate(h,g_trDirs);
         EdCreate(h);
         GuideCreate(h);
         taskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
@@ -379,9 +391,14 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         } else if (g_sec[0]) Layout();
         return 0;
     case WM_GETMINMAXINFO: { MINMAXINFO *mm = (MINMAXINFO *)l; mm->ptMinTrackSize.x = S(1000); mm->ptMinTrackSize.y = S(560); return 0; }
-    case WM_MEASUREITEM: if (LibMeasure((MEASUREITEMSTRUCT *)l)) return TRUE; break;
+    case WM_PIC_READY: PhotosThumbnail(l); return 0;
+    case WM_DROPFILES: PhotosDrop((HDROP)w); return 0;
+    case WM_MEASUREITEM:
+        if (w==7400 || w==7401) { ((MEASUREITEMSTRUCT *)l)->itemHeight=S(76); return TRUE; }
+        if (LibMeasure((MEASUREITEMSTRUCT *)l)) return TRUE; break;
     case WM_DRAWITEM: {
         DRAWITEMSTRUCT *d = (DRAWITEMSTRUCT *)l;
+        if (PhotosDraw(d)) return TRUE;
         if (d->CtlType == ODT_LISTBOX) { LibDrawItem(d); return TRUE; }
         DrawButton(d); return TRUE;
     }
@@ -392,6 +409,8 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_COMMAND: {
         int id = LOWORD(w);
         if (id >= ID_SEC0 && id <= ID_SEC3) { ShowSection(id - ID_SEC0); return 0; }
+        if (id == ID_IMAGES) { ShowSection(SEC_IMAGES); return 0; }
+        if (PhotosCommand(id,HIWORD(w))) return 0;
         if (id == ID_LANG) { LangMenu(); return 0; }
         if (DlCommand(id)) return 0;
         if (RecCommand(id)) return 0;
@@ -403,6 +422,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         g_ready = (BOOL)w;
         SetStatusText(g_ready ? TR(L"Hazır. Tarayıcıdan bir video bağlantısı kopyala ve \"Bağlantıyı Yapıştır\"a bas (ya da Ctrl+V).")
                               : g_prepErr[0] ? g_prepErr : TR(L"Program dosyaları hazırlanamadı. Antivirüs engellemiş olabilir; programı yeniden aç."));
+        if (g_ready && g_njobs) LibRefresh();
         MetaKick();
         { static BOOL once = FALSE; if (!once) { once = TRUE; TestInit();
             if (g_ready) { ExtImportAsync(); DenoEnsure(); ColorFixAsync(); UpdAfterStart(g_updOld); }
@@ -462,6 +482,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         }
         return 0;
     case WM_DESTROY:
+        PhotosDestroy();
         if (trayReady) Shell_NotifyIconW(NIM_DELETE, &tray);
         trayReady = FALSE;
         DlStopAll();
@@ -554,6 +575,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
     }
     if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_Videos, 0, NULL, &p))) { wsprintfW(g_root, L"%s\\VideoDownloader", p); CoTaskMemFree(p); }
     LangInit();
+    ThemeInit();
     lstrcpynW(g_status, TR(L"Hazırlanıyor, lütfen bekleyin..."), 512);
     ChooseDirNames();
     PathJoin(g_dirP, g_root, DirName(3));
@@ -627,6 +649,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
             if (lstrcmpiW(cls, L"Edit") && (msg.hwnd == g_hwnd || IsChild(g_hwnd, msg.hwnd))) { DlPasteAndGo(); continue; }
         }
         if (LibHandleKey(&msg)) continue;
+        if (g_secSel == SEC_IMAGES && PhotosKey(&msg)) continue;
         if (g_secSel == 2 && EdHandleKey(&msg)) continue;
         if (msg.message == WM_TIMER && msg.hwnd == h && msg.wParam == 1) { MetaSaveNow(); continue; }
         TranslateMessage(&msg);

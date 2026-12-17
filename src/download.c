@@ -16,6 +16,9 @@ static void UseAppSession(void) {
         SaveSettingInt(L"TarayiciOturumu", D_cookie);
     }
 }
+static void SaveJobs(void) {
+    if (!QueueSave()) SetStatusText(TR(L"Dosya yazılamadı."));
+}
 static int D_nact = 0, D_nextId = 1;
 static wchar_t D_dest[MAX_PATH];   // indirmelerin doğrudan gideceği oynatma listesinin adı (boş: Videolar klasörü)
 static BOOL DestDir(wchar_t *out) {
@@ -34,9 +37,27 @@ void DlPlaylistRenamed(const wchar_t *from, const wchar_t *to) {
     wchar_t cur[MAX_PATH];
     if (DestDir(cur) && !lstrcmpiW(cur, from)) { const wchar_t *bs = wcsrchr(to, L'\\'); SetDest(bs ? bs + 1 : to); UpdateLabels(); }
     for (int i = 0; i < g_njobs; i++) if (!g_jobs[i]->running && !lstrcmpiW(g_jobs[i]->dest, from)) lstrcpynW(g_jobs[i]->dest, to, MAX_PATH);
+    SaveJobs();
 }
 static BOOL D_loginAsk = FALSE;
-static BOOL IsYouTube(const wchar_t *u) { return wcsstr(u, L"youtube.com/") || wcsstr(u, L"youtu.be/") || wcsstr(u, L"music.youtube.com"); }
+static BOOL IsYouTube(const wchar_t *u) {
+    const wchar_t *host=wcsstr(u,L"://");
+    if (!host) return FALSE;
+    host+=3;
+    size_t n=wcscspn(host,L":/?#@");
+    if (host[n]==L'@') return FALSE;
+    const wchar_t *domains[]={L"youtube.com",L"youtu.be",L"youtube-nocookie.com"};
+    for (int i=0;i<3;i++) {
+        size_t len=wcslen(domains[i]);
+        if (n>=len && (n==len || host[n-len-1]==L'.') && !_wcsnicmp(host+n-len,domains[i],len)) return TRUE;
+    }
+    return FALSE;
+}
+static BOOL ConnectionError(const wchar_t *s) {
+    return wcsstr(s,L"getaddrinfo") || wcsstr(s,L"timed out") || wcsstr(s,L"name resolution") ||
+        wcsstr(s,L"unable to resolve") || wcsstr(s,L"could not resolve host") ||
+        wcsstr(s,L"connection reset") || wcsstr(s,L"connection refused") || wcsstr(s,L"network is unreachable");
+}
 
 static const wchar_t *QNAMES[9] = { L"En iyi", L"4K (2160p)", L"2K (1440p)", L"1080p", L"720p", L"480p", L"360p", L"240p", L"144p" };
 static const int QH[9] = { 0, 2160, 1440, 1080, 720, 480, 360, 240, 144 };
@@ -78,6 +99,8 @@ void DlInit(void) {
     D_shrink = GetSettingInt(L"IndirKucult2", 0);   // 5.9.7: varsayılan kapalı (siteden gelen video zaten sıkıştırılmış; yeniden sıkıştırmak görüntüyü bozar)
     D_uyum = GetSettingInt(L"IndirUyum", 0); D_sb = GetSettingInt(L"SponsorBlock", 0);
     SessionInit();
+    QueueLoad(&D_nextId);
+    D_scopeV=!!D_scopeV; D_fmtV=!!D_fmtV;
     D_cookie = GetSettingInt(L"TarayiciOturumu", 0); D_par = GetSettingInt(L"AyniAndaIndirme", 2);
     if (D_par < 1 || D_par > 4) D_par = 2;
     GetPrivateProfileStringW(L"Ayarlar", L"IndirmeListesi", L"", D_dest, MAX_PATH, g_ini);
@@ -92,6 +115,7 @@ void DlCreateToolbar(HWND h) {
     D_dir = Btn(h, L"", ID_D_DIR, 0, 0, 10, 10); BtnStyle(D_dir, BST_DROP, TRUE);
     D_opt = Btn(h, L"", ID_D_OPT, 0, 0, 10, 10); BtnStyle(D_opt, BST_DROP, TRUE);
     AddTip(D_paste, TR(L"Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site; tanınmayan sitelerde video program içi tarayıcıyla yakalanır (Ctrl+V)"));
+    DlShow(TRUE);
     AddTip(D_opt, TR(L"İndirince küçültme, reklam bölümlerini çıkarma, giriş isteyen siteler, aynı anda kaç indirme"));
     AddTip(D_scope, TR(L"Bağlantı bir listedeyse: yalnızca bu video mu, bütün oynatma listesi mi"));
     AddTip(D_fmt, TR(L"Video (MP4) ya da yalnızca ses (MP3)"));
@@ -105,14 +129,14 @@ void DlLayout(int w) {
     MoveWindow(D_paste, x, y, S(218), S(44), TRUE); x += S(218) + S(18);
     HWND hs[6] = { D_scope, D_fmt, D_q, D_sub, D_dir, D_opt };
     int ws[6], tot = 0;
-    for (int i = 0; i < 6; i++) { ws[i] = BtnFitWidth(hs[i]); tot += ws[i] + S(4); }
+    for (int i = 0; i < 6; i++) { if (!ToolbarVisible(i)) continue; ws[i] = BtnFitWidth(hs[i]); tot += ws[i] + S(4); }
     int avail = w - S(24) - x;
     double k = tot > avail ? (double)avail / tot : 1.0;
-    for (int i = 0; i < 6; i++) { int bw = (int)(ws[i] * k); MoveWindow(hs[i], x, y + S(4), bw, S(36), TRUE); x += bw + (int)(S(4) * k); }
+    for (int i = 0; i < 6; i++) { if (!ToolbarVisible(i)) continue; int bw = (int)(ws[i] * k); MoveWindow(hs[i], x, y + S(4), bw, S(36), TRUE); x += bw + (int)(S(4) * k); }
 }
 void DlShow(BOOL show) {
     HWND hs[7] = { D_paste, D_scope, D_fmt, D_q, D_sub, D_dir, D_opt };
-    for (int i = 0; i < 7; i++) ShowWindow(hs[i], show ? SW_SHOW : SW_HIDE);
+    for (int i = 0; i < 7; i++) ShowWindow(hs[i], show && ToolbarVisible(i-1) ? SW_SHOW : SW_HIDE);
 }
 static void StartNext(void);
 static void RemoveJob(Job *j);
@@ -155,6 +179,7 @@ BOOL DlCommand(int id) {
         return TRUE;
     case ID_D_OPT:
         m = CreatePopupMenu();
+        AppearanceMenu(m);
         AppendMenuW(m, MF_STRING | (D_shrink ? MF_CHECKED : 0) | (DlCompat() ? MF_GRAYED : 0), 1, DlCompat() ? TR(L"İndirince küçült (uyumlu biçimde kapalı: AV1 bu bilgisayarda/başkasında açılmayabilir)") : TR(L"İndirince küçült – en küçük dosya (AV1, arka planda; zaten verimli olanlara dokunmaz)"));
         {
             HMENU u = CreatePopupMenu();
@@ -179,6 +204,7 @@ BOOL DlCommand(int id) {
                     32, TR(L"yt-dlp güncellemelerini denetle ve yükle"));
         HataMenu(m, 40);
         c = PopupAt(D_opt, m);
+        if (AppearanceChoose(c)) return TRUE;
         if (HataMenuSec(c, 40)) return TRUE;
         if (c == 1) { D_shrink = !D_shrink; SaveSettingInt(L"IndirKucult2", D_shrink); }
         else if (c >= 21 && c <= 23) { D_uyum = c - 21; SaveSettingInt(L"IndirUyum", D_uyum); }
@@ -401,6 +427,7 @@ static void HandleLine(Job *j, char *line) {
         if (!*msg) msg = l;
         wchar_t low[1024]; lstrcpynW(low, l, 1024); CharLowerW(low);
         if (wcsstr(low, L"http error 404") || wcsstr(low, L"http error 410")) msg = TR(L"Bu adreste video yok (sayfa bulunamadı). Bağlantıyı kontrol et.");
+        else if (ConnectionError(low)) msg = TR(L"Bağlantı koptu. İnternetini kontrol et.");
         else if (j->ck) {   // tarayıcı oturumu denemesi sırasında gelen her hata: sıradaki tarayıcıya geç
             msg = TR(L"Bu video giriş gerektiriyor. Videoyu izlediğin tarayıcıda (en iyi Firefox) siteye giriş yap, tarayıcıyı kapat ve TEKRAR DENE'ye bas."); j->errKind = 2;
         } else if (wcsstr(low, L"unsupported url") || wcsstr(low, L"is not a valid url") || wcsstr(low, L"no video formats") || wcsstr(low, L"no video could be found")
@@ -414,7 +441,7 @@ static void HandleLine(Job *j, char *line) {
         } else if (wcsstr(low, L"http error 403") || wcsstr(low, L"cloudflare") || wcsstr(low, L"impersonat") || wcsstr(low, L"anti-bot") || wcsstr(low, L"http error 429")) {
             msg = TR(L"Site indirmeyi engelledi. Biraz sonra TEKRAR DENE'ye bas."); j->errKind = 1;
         } else if (wcsstr(low, L"not available in your country") || wcsstr(low, L"geo restrict")) msg = TR(L"Bu video bulunduğun ülkede yayınlanmıyor.");
-        else if (wcsstr(low, L"getaddrinfo") || wcsstr(low, L"timed out") || wcsstr(low, L"unable to download")) msg = TR(L"Bağlantı koptu. İnternetini kontrol et.");
+        else if (wcsstr(low, L"unable to download")) msg = TR(L"Bağlantı koptu. İnternetini kontrol et.");
         else if (wcsstr(low, L"drm")) msg = TR(L"Bu video kopya korumalı (DRM). Yasal olarak indirilemez; ekran kaydı da korumalı görüntüyü siyah alır.");
         if (!j->err[0] || j->errKind) lstrcpynW(j->err, msg, 300);
     }
@@ -435,7 +462,6 @@ static void StopJob(Job *j, int reason) {
 
 static DWORD WINAPI JobThread(LPVOID p) {
     Job *j = (Job *)p;
-    if (!Online()) { lstrcpyW(j->err, TR(L"İnternete bağlı değilsin.")); j->state = 3; PostMessageW(g_hwnd, WM_APP_JOB, 1, (LPARAM)j); PostMessageW(g_hwnd, WM_APP_OFFLINE, 0, 0); return 0; }
     for (int i = 0; i < 600 && g_updating && !j->stop; i++) { lstrcpyW(j->info, TR(L"İndirici güncelleniyor...")); Repaint(); Sleep(100); }
     const size_t cap = 16384;   // sayfa adresi, başvuru adresi ve akış adresi birlikte sığmalı
     wchar_t *cmd = (wchar_t *)malloc(cap * sizeof(wchar_t));
@@ -567,6 +593,7 @@ int DlActiveCount(void) { int n = 0; for (int i = 0; i < g_njobs; i++) if (g_job
 static void RemoveJob(Job *j) {
     for (int i = 0; i < g_njobs; i++) if (g_jobs[i] == j) { memmove(&g_jobs[i], &g_jobs[i + 1], sizeof(Job *) * (g_njobs - i - 1)); g_njobs--; break; }
     free(j);
+    SaveJobs();
 }
 // Sitede video otomatik bulunamadıysa sayfa program içi tarayıcıda açılır; kullanıcı videoyu oynatınca
 // sayfanın çektiği video akışı (m3u8/mpd/mp4) yakalanır ve aynı oturum, başvuru sayfası ve tarayıcı kimliğiyle indirilir.
@@ -586,7 +613,7 @@ static BOOL CatchJob(Job *j) {
         j->caught = 1; j->playlist = 0; j->imp = 0; j->ck = r == 2;
         j->subWarn = 0; j->subErr[0] = 0;
         j->state = 0; j->err[0] = 0; j->errKind = 0; j->pct = 0; j->info[0] = 0;
-        StartNext(); LibRefresh();
+        SaveJobs(); StartNext(); LibRefresh();
         SetStatusText(TR(L"Video yakalandı, indiriliyor."));
     }
     free(media);
@@ -671,7 +698,7 @@ static void AddUrlTo(const wchar_t *url, const wchar_t *dir) {
     g_jobs[g_njobs++] = j;
     SHCreateDirectoryExW(NULL, g_dirV, NULL); SHCreateDirectoryExW(NULL, g_dirA, NULL); SHCreateDirectoryExW(NULL, g_dirP, NULL);
     SetStatusText(TR(L"İndirme kuyruğa eklendi."));
-    StartNext();
+    SaveJobs(); StartNext();
     LibRefresh();
 }
 void DlAddUrl(const wchar_t *url) { AddUrlTo(url, NULL); }
@@ -720,5 +747,6 @@ void DlCancel(int i) {
     else { RemoveJob(j); LibRefresh(); }
 }
 void DlStopAll(void) {
+    SaveJobs();
     for (int i = 0; i < g_njobs; i++) if (g_jobs[i]->running) StopJob(g_jobs[i], 2);
 }

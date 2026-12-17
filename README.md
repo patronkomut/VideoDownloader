@@ -12,6 +12,15 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.4.0
+
+- **Screenshots.** Open Screen recording or Images and choose Screenshot. Capture the entire desktop, a selected area or a full web page as a PNG. For a page, paste its URL into the built-in WebView2 window, select Go, then Save full page. Scroll once to load deferred content. One snapshot includes the document beyond the screen. Nested scroll areas and infinite feeds can only show content the page renders. Very large pages scale down to a target of 48 megapixels and 32,000 pixels per edge. Extreme sizes can fail.
+- **Images.** Choose New album, then Add photos or drop files into the window. Importing from Screenshots places photos in Imports. Each album is a folder under Videos/VideoDownloader/Images (Görseller on Turkish installations). Originals stay in place. Duplicate names get numbered copies. Right-click to copy between albums or use **Save image as** (Ctrl+S) for a byte-for-byte copy. Double-click to expand, drag or scroll to move, Ctrl+wheel to zoom, arrows to browse, Esc to return and F5 to refresh.
+- **Image support.** PNG, JPG, BMP, GIF, TIFF and WebP use Windows Imaging Component. WebP requires the corresponding Windows codec. Previews show the first frame. Images are limited to 64 megapixels and 32,760 pixels on either edge.
+- **Queue recovery.** Pending items return paused. Press Resume to restart them. Continuing at the previous byte depends on the server and partial files. Browser captures require selecting the stream again. Windows DPAPI protects the queue in the local user profile. The queue stores the source page for captures and omits session cookies.
+- **Options.** Choose Dark, Midnight blue or High contrast. Under Toolbar, hide individual controls and restore them with Show all. Hidden settings still apply to downloads.
+- **Reliability.** Site checks no longer depend on access to YouTube. AI upscaling adjusts the frame batch to available memory and disk space and retries failed batches once with smaller GPU tiles.
+
 ## 6.3.0
 
 - **Rename** videos and playlists from the right-click menu or with **F2**. Subtitle files with the same name are renamed with the video.
@@ -354,7 +363,7 @@ VideoDownloader includes or downloads the following open-source tools. Each keep
 
 ### Staging a signed update on Windows
 
-The current release is unsigned. To stage a signed release, bump the version in common.h, app.rc and app.manifest, build the production EXE, and use a trusted code-signing certificate available to Windows SDK SignTool through the current user's certificate store. Never add private keys or passwords to this repository.
+The current build is unsigned. Fetch tags before signing. A candidate already in the update manifest can be signed if its hash matches and the version has no local release tag. To stage a signed release, bump the version in common.h, app.rc and app.manifest, build the production EXE, and use a trusted code-signing certificate available to Windows SDK SignTool through the current user's certificate store. Never add private keys or passwords to this repository.
 
 Run the following in a Windows terminal using your SDK path, public certificate thumbprint and timestamp provider's RFC 3161 URL.
 

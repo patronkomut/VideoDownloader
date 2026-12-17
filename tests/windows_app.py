@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.request import urlopen
 import subprocess as sp
 import sys
+import struct
 from threading import Thread
 import time
 import xml.etree.ElementTree as ET
@@ -46,6 +47,12 @@ user.FindWindowExW.restype = ctypes.c_void_p
 user.SendMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_void_p]
 user.GetDlgItemTextW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p, ctypes.c_int]
 user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+user.GetDlgItem.argtypes = [ctypes.c_void_p, ctypes.c_int]
+user.GetDlgItem.restype = ctypes.c_void_p
+user.IsWindowEnabled.argtypes = [ctypes.c_void_p]
+user.IsWindowVisible.argtypes = [ctypes.c_void_p]
+
+
 def window(name='VideoDownloaderWnd'):
     return user.FindWindowW(name, None)
 
@@ -117,6 +124,18 @@ try:
     print('PASS',len(snapshot['files']),'component hashes')
     for binary, flag in [('yt-dlp.exe','--version'), ('ffmpeg.exe','-version'), ('ffprobe.exe','-version')]:
         print(binary,sp.check_output([tools/binary,flag],timeout=45).decode(errors='replace').splitlines()[0])
+    send('QUEUE','QUEUE restored')
+    queue = profile/'queue.dat'
+    assert b'queue-secret' not in queue.read_bytes() and 'queue-secret'.encode('utf-16le') not in queue.read_bytes()
+    send('CLEARQUEUE','QUEUE cleared')
+    assert not queue.exists()
+    for theme in [2001, 2002, 2000]:
+        send(f'APPEAR {theme}', 'APPEAR ok')
+        assert f'Tema={theme-2000}' in ini.read_text(encoding='utf-16')
+    send('APPEAR 2014', 'APPEAR ok')
+    assert not user.IsWindowVisible(user.GetDlgItem(window(),505))
+    send('APPEAR 2020', 'APPEAR ok')
+    assert user.IsWindowVisible(user.GetDlgItem(window(),505))
     fixture = media/'sample.mp4'
     sp.run([tools/'ffmpeg.exe','-v','error','-f','lavfi','-i','testsrc2=size=640x360:rate=24',
             '-f','lavfi','-i','sine=frequency=440:sample_rate=48000','-t','5','-c:v','libx264',
@@ -147,6 +166,51 @@ try:
     send('PSUBS', 'PLAYER SUBS count=1')
     close_window('VDPlayerTest')
     print('PASS subtitle tracks reported')
+
+    # Test the real WIC and WebView2 paths in the Windows UI.
+    images = Path(videos)/'VideoDownloader'/'Images'
+    shots = images/'Screenshots'
+    send('SEC 1\nPHOTO SCREEN', 'PHOTO preview')
+    desktop = next(shots.glob('Screenshot*.png'))
+    assert desktop.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
+    send('PHOTO ALBUM İstanbul 2026', 'PHOTO ok')
+    album = images/'İstanbul 2026'
+    for i in range(2):
+        send(f'PHOTO ADD {desktop}', 'PHOTO preview')
+    assert len(list(album.glob('*.png')))==2
+    saved = work/'export.png'
+    send(f'PHOTO SAVE {saved}', 'PHOTO ok')
+    assert saved.read_bytes()==desktop.read_bytes()
+    invalid = work/'invalid.png'
+    invalid.write_bytes(b'bad')
+    send(f'PHOTO ADD {invalid}', 'PHOTO fail')
+    assert not (album/invalid.name).exists()
+    print('PASS desktop, duplicate names, album, preview, export and corrupt input')
+    (media/'tall.html').write_text('<!doctype html><body style="margin:0">'
+        '<div style="height:3200px;background:#0000ff"></div>'
+        '<div style="height:300px;background:#ff0000"></div>', encoding='utf-8')
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(media))) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        send('PHOTO PAGE','PAGE ready')
+        dialog = window('VDGiris')
+        address = user.GetDlgItem(dialog,900)
+        done = user.GetDlgItem(dialog,902)
+        assert address and done and not user.IsWindowEnabled(done)
+        url = f'http://127.0.0.1:{server.server_port}/tall.html'
+        assert user.SendMessageW(address,0x000C,0,ctypes.create_unicode_buffer(url))
+        assert user.PostMessageW(dialog,0x111,901,0)
+        wait_for(lambda: user.IsWindowEnabled(done),'page loaded')
+        assert user.PostMessageW(dialog,0x111,902,0)
+        wait_for(lambda: not window('VDGiris'),'page saved')
+        server.shutdown()
+    page = next(shots.glob('Page*.png'))
+    width,height = struct.unpack('>II',page.read_bytes()[16:24])
+    assert height>=3500, (width,height)
+    rgb = sp.check_output([tools/'ffmpeg.exe','-v','error','-i',page,'-pix_fmt','rgb24','-f','rawvideo','-'],timeout=20)
+    assert rgb[(width*10+10)*3:][:3]==b'\x00\x00\xff'
+    assert rgb[(width*(height-10)+10)*3:][:3]==b'\xff\x00\x00'
+    print('PASS full page including offscreen footer', width, height)
+    send('SEC 0\nLIBTAB 0','LIBTAB ok')
 
     # Library: rename, manual order that survives a restart of the list, custom thumbnail and playlist cover.
     vdroot = Path(videos) / 'VideoDownloader'
