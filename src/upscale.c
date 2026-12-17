@@ -141,6 +141,15 @@ static void EncArgs(wchar_t *o, int e) {
     else if (e == 2) lstrcpyW(o, L"-pix_fmt yuv420p -c:v hevc_amf -quality quality -rc cqp -qp_i 20 -qp_p 22");
     else lstrcpyW(o, L"-pix_fmt yuv420p -c:v libx264 -preset fast -crf 18");
 }
+// Budget working files against both available RAM and free temporary disk.
+static int BatchFrames(int w,int h,int scale,ULONGLONG ram,ULONGLONG disk) {
+    if (w<=0 || h<=0 || w>32768 || h>32768 || scale<2 || scale>4) return 0;
+    ULONGLONG frame=(ULONGLONG)w*h*4*(1+scale*scale);
+    ULONGLONG count=ram/4/frame, onDisk=disk/2/frame;
+    if (count<1) count=1;
+    if (count>onDisk) count=onDisk;
+    return count>CHUNK ? CHUNK : (int)count;
+}
 static DWORD WINAPI UpsThread(LPVOID a) {
     (void)a;
     U_err[0] = 0;
@@ -190,12 +199,20 @@ static DWORD WINAPI UpsThread(LPVOID a) {
         SaveSettingInt(L"YukseltGpu", gpu);
     }
     wchar_t garg[16] = L""; if (gpu >= 0) wsprintfW(garg, L"-g %d", gpu);
+    BOOL reduced=FALSE;
     while (done < total && !U_stop) {
         while (RecBusy() && !U_stop) Sleep(2000);
 #ifdef VD_TEST
         TestLog("UPS chunk");
 #endif   // oyun/ekran kaydı sırasında ekran kartını bırak
-        int n = total - done < CHUNK ? total - done : CHUNK;
+        if (U_stop) break;
+        MEMORYSTATUSEX mem={.dwLength=sizeof(mem)};
+        ULARGE_INTEGER disk;
+        ULONGLONG ram=GlobalMemoryStatusEx(&mem)?mem.ullAvailPhys:1024ULL<<20;
+        ULONGLONG space=GetDiskFreeSpaceExW(tmp,&disk,NULL,NULL)?disk.QuadPart:2048ULL<<20;
+        int batch=BatchFrames(w,h,sc,ram,space);
+        if (!batch) { lstrcpyW(U_err,TR(L"Geçici klasör yazılamadı.")); break; }
+        int n=min(total-done,batch);
         double ss = done / ofps;
         // 1) kareleri çıkar
         swprintf(cmd, MAX_PATH * 6, L"\"%ls\\ffmpeg.exe\" -hide_banner -v error -y -ss %.4f -i \"%ls\" -an -sn -vf fps=%.5f -frames:v %d -start_number 0 \"%ls\\%%06d.png\"",
@@ -205,10 +222,17 @@ static DWORD WINAPI UpsThread(LPVOID a) {
         if (r == -2) break;
         if (got == 0) { if (done > total * 0.97) break; lstrcpyW(U_err, TR(L"Videodan kare alınamadı.")); break; }
         // 2) yapay zekayla büyüt
-        wsprintfW(cmd, L"\"%s\" -i \"%s\" -o \"%s\" -n %s -s %d -f png -j 1:2:2 %s", exe, tin, tout, model, sc, garg);
-        r = Run(cmd, esrDir, outb, sizeof outb);
-        if (r == -2) break;
-        if (CountPng(tout) < got) {
+        for (;;) {
+            const wchar_t *opts=reduced?L"-t 64 -j 1:1:1":ram<(2ULL<<30)?L"-t 128 -j 1:1:1":L"-j 1:2:2";
+            swprintf(cmd,ARRAYSIZE(cmd),L"\"%ls\" -i \"%ls\" -o \"%ls\" -n %ls -s %d -f png %ls %ls",
+                exe,tin,tout,model,sc,opts,garg);
+            r=Run(cmd,esrDir,outb,sizeof outb);
+            if (r==-2 || U_stop || (r==0 && CountPng(tout)==got) || reduced) break;
+            // Retry this batch once, retaining the model and selected adapter.
+            reduced=TRUE; ClearDir(tout);
+        }
+        if (r==-2 || U_stop) break;
+        if (r!=0 || CountPng(tout)!=got) {
             wchar_t *m = FromUtf8(outb);
             wsprintfW(U_err, TR(L"Yapay zeka büyütmesi çalışmadı (ekran kartı Vulkan desteklemiyor olabilir).\n\n%.200s"), m ? m : L""); free(m); break;
         }

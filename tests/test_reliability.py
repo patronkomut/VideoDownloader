@@ -87,7 +87,7 @@ int main(void) {
     assert(!removed && !starts && job.stop==2);
     job.running=0; DlResume(0); assert(starts==1 && !job.state);
     DlCancel(0); assert(removed==1);
-    job.state=3; job.errKind=3; DlResume(0); assert(catches==1 && starts==2 && !job.state);
+    job.state=3; job.errKind=3; DlResume(0); assert(catches==1 && starts==1 && job.state==3);
 }
 '''
 

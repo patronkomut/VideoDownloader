@@ -4723,5 +4723,210 @@
   "id": "3e5b13c",
   "tr": "Elle (sürükle-bırak)",
   "at": "library.c"
+ },
+ {
+  "id": "765fc0a",
+  "tr": "Ekran görüntüleri",
+  "at": "photos.c"
+ },
+ {
+  "id": "be03657",
+  "tr": "İçe aktarılanlar",
+  "at": "photos.c"
+ },
+ {
+  "id": "38a244e",
+  "tr": "Fotoğrafları buraya sürükle",
+  "at": "photos.c"
+ },
+ {
+  "id": "c0af5d1",
+  "tr": "Bu resim okunamadı.",
+  "at": "photos.c"
+ },
+ {
+  "id": "01bd6aa",
+  "tr": "Bazı görseller eklenemedi. Dosya biçimini ve klasörü kontrol et.",
+  "at": "photos.c"
+ },
+ {
+  "id": "616fbfd",
+  "tr": "Fotoğraf ekle",
+  "at": "photos.c"
+ },
+ {
+  "id": "7c6dcd3",
+  "tr": "Seçilen 1 öğe geri dönüşüm kutusuna taşınsın mı?",
+  "at": "photos.c"
+ },
+ {
+  "id": "9d49492",
+  "tr": "Bu resmi farklı kaydet",
+  "at": "imaging.c"
+ },
+ {
+  "id": "880bf63",
+  "tr": "Albüme kopyala",
+  "at": "photos.c"
+ },
+ {
+  "id": "e81dd19",
+  "tr": "Albümü yeniden adlandır",
+  "at": "photos.c"
+ },
+ {
+  "id": "b7d722f",
+  "tr": "Boş albümü kaldır",
+  "at": "photos.c"
+ },
+ {
+  "id": "255b90e",
+  "tr": "Yenile",
+  "at": "photos.c"
+ },
+ {
+  "id": "62e3647",
+  "tr": "Tüm ekran",
+  "at": "photos.c"
+ },
+ {
+  "id": "061c71c",
+  "tr": "Bölge seç",
+  "at": "photos.c"
+ },
+ {
+  "id": "3f158b0",
+  "tr": "Tam sayfa görüntüsü",
+  "at": "login.c"
+ },
+ {
+  "id": "8f74c1f",
+  "tr": "Albüm adı",
+  "at": "photos.c"
+ },
+ {
+  "id": "8058477",
+  "tr": "Ekran görüntüsü",
+  "at": "guide.c"
+ },
+ {
+  "id": "a6e4f66",
+  "tr": "Yeni albüm",
+  "at": "photos.c"
+ },
+ {
+  "id": "8d502ed",
+  "tr": "Sığdır",
+  "at": "photos.c"
+ },
+ {
+  "id": "13aabc6",
+  "tr": "Genişlet",
+  "at": "photos.c"
+ },
+ {
+  "id": "e02fcab",
+  "tr": "Albümler",
+  "at": "photos.c"
+ },
+ {
+  "id": "c7aef38",
+  "tr": "Görseller",
+  "at": "guide.c"
+ },
+ {
+  "id": "2063725",
+  "tr": "Önizleme",
+  "at": "photos.c"
+ },
+ {
+  "id": "44ce6e6",
+  "tr": "Koyu",
+  "at": "appearance.c"
+ },
+ {
+  "id": "a698b9f",
+  "tr": "Gece mavisi",
+  "at": "appearance.c"
+ },
+ {
+  "id": "973294c",
+  "tr": "Yüksek kontrast",
+  "at": "appearance.c"
+ },
+ {
+  "id": "ddf8cfa",
+  "tr": "Tür",
+  "at": "appearance.c"
+ },
+ {
+  "id": "49968c5",
+  "tr": "Biçim",
+  "at": "appearance.c"
+ },
+ {
+  "id": "ec51201",
+  "tr": "Kalite",
+  "at": "appearance.c"
+ },
+ {
+  "id": "c94918b",
+  "tr": "Altyazı",
+  "at": "appearance.c"
+ },
+ {
+  "id": "7397e47",
+  "tr": "Klasör",
+  "at": "appearance.c"
+ },
+ {
+  "id": "568fdc9",
+  "tr": "Tümünü göster",
+  "at": "appearance.c"
+ },
+ {
+  "id": "6ae1bca",
+  "tr": "Tema",
+  "at": "appearance.c"
+ },
+ {
+  "id": "ccdefc1",
+  "tr": "Araç çubuğu",
+  "at": "appearance.c"
+ },
+ {
+  "id": "4c71241",
+  "tr": "\\uEB9F  Görseller",
+  "at": "main.c"
+ },
+ {
+  "id": "8d581ef",
+  "tr": "Windows Graphics Capture",
+  "at": "recorder.c"
+ },
+ {
+  "id": "c34e5dc",
+  "tr": "%d FPS",
+  "at": "recorder.c"
+ },
+ {
+  "id": "f705d91",
+  "tr": "Tüm sayfayı kaydet",
+  "at": "login.c"
+ },
+ {
+  "id": "85df0aa",
+  "tr": "Sayfa kaydedilemedi. Sayfa yüklendikten sonra tekrar dene.",
+  "at": "login.c"
+ },
+ {
+  "id": "9e8dd0f",
+  "tr": "Adresi gir ve Git'e bas. Sayfa yüklenince tüm sayfayı tek PNG olarak kaydet.",
+  "at": "guide.c"
+ },
+ {
+  "id": "faeff5e",
+  "tr": "Albüm seçip fotoğrafları sürükle. Çift tıkla ve tekerlekle kaydır. Ctrl ile yakınlaştır. Ctrl+S ile kopyasını kaydet.",
+  "at": "guide.c"
  }
 ]

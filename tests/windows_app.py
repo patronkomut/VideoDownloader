@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.request import urlopen
 import subprocess as sp
 import sys
+import struct
 from threading import Thread
 import time
 import xml.etree.ElementTree as ET
@@ -41,7 +42,17 @@ command = downloads / 'vd_test_cmd.txt'
 assert not command.exists() and not log.exists()
 user = ctypes.WinDLL('user32')
 user.FindWindowW.restype = ctypes.c_void_p
+user.FindWindowExW.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p]
+user.FindWindowExW.restype = ctypes.c_void_p
+user.SendMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_void_p]
+user.GetDlgItemTextW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p, ctypes.c_int]
 user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+user.GetDlgItem.argtypes = [ctypes.c_void_p, ctypes.c_int]
+user.GetDlgItem.restype = ctypes.c_void_p
+user.IsWindowEnabled.argtypes = [ctypes.c_void_p]
+user.IsWindowVisible.argtypes = [ctypes.c_void_p]
+
+
 def window(name='VideoDownloaderWnd'):
     return user.FindWindowW(name, None)
 
@@ -113,6 +124,25 @@ try:
     print('PASS',len(snapshot['files']),'component hashes')
     for binary, flag in [('yt-dlp.exe','--version'), ('ffmpeg.exe','-version'), ('ffprobe.exe','-version')]:
         print(binary,sp.check_output([tools/binary,flag],timeout=45).decode(errors='replace').splitlines()[0])
+    queue = profile/'queue.dat'
+    for i,backup in enumerate(['queue.dat.bak','queue.dat.1.bak']):
+        queue.write_bytes(bytes([i])*9)
+        send('QUEUEBAD','QUEUE rejected')
+        assert not queue.exists() and (profile/backup).read_bytes()==bytes([i])*9
+    assert (profile/'queue.dat.bak').read_bytes()==bytes(9)
+    send('QUEUEPAGE','QUEUE page restored twice')
+    assert not queue.exists()
+    send('QUEUE','QUEUE restored')
+    assert b'queue-secret' not in queue.read_bytes() and 'queue-secret'.encode('utf-16le') not in queue.read_bytes()
+    send('CLEARQUEUE','QUEUE cleared')
+    assert not queue.exists()
+    for theme in [2001, 2002, 2000]:
+        send(f'APPEAR {theme}', 'APPEAR ok')
+        assert f'Tema={theme-2000}' in ini.read_text(encoding='utf-16')
+    send('APPEAR 2014', 'APPEAR ok')
+    assert not user.IsWindowVisible(user.GetDlgItem(window(),505))
+    send('APPEAR 2020', 'APPEAR ok')
+    assert user.IsWindowVisible(user.GetDlgItem(window(),505))
     fixture = media/'sample.mp4'
     sp.run([tools/'ffmpeg.exe','-v','error','-f','lavfi','-i','testsrc2=size=640x360:rate=24',
             '-f','lavfi','-i','sine=frequency=440:sample_rate=48000','-t','5','-c:v','libx264',
@@ -121,7 +151,11 @@ try:
     probe(fixture,av,4.9)
     with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(media))) as server:
         Thread(target=server.serve_forever,daemon=True).start()
-        send(f'DL 0 0 3 http://127.0.0.1:{server.server_port}/sample.mp4')
+        fixture.rename(media/'hidden.mp4')
+        send(f'DL 0 0 3 http://127.0.0.1:{server.server_port}/sample.mp4','DOWNLOAD failed',80)
+        assert not list(incoming.glob('*.mp4')) and queue.exists()
+        (media/'hidden.mp4').rename(fixture)
+        send('RETRY','DOWNLOAD retry')
         downloaded = wait_for(lambda: next(incoming.glob('*.mp4'),None),'local video download',80)
         server.shutdown()
     time.sleep(2)
@@ -144,21 +178,94 @@ try:
     close_window('VDPlayerTest')
     print('PASS subtitle tracks reported')
 
+    # Test the real WIC and WebView2 paths in the Windows UI.
+    images = Path(videos)/'VideoDownloader'/'Images'
+    shots = images/'Screenshots'
+    send('SEC 1\nPHOTO SCREEN', 'PHOTO preview')
+    desktop = next(shots.glob('Screenshot*.png'))
+    assert desktop.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
+    send('PHOTO REGION')
+    selector = wait_for(lambda: window('VDSel'), 'region picker')
+    for m,buttons,x,y in [(0x201,1,70,80), (0x200,1,390,280), (0x202,0,390,280)]:
+        assert user.PostMessageW(selector,m,buttons,x | (y << 16))
+    area = wait_for(lambda: next((p for p in shots.glob('Screenshot*.png') if p != desktop), None),'regional PNG')
+    assert struct.unpack('>II',area.read_bytes()[16:24])==(320,200)
+    send('PHOTO ALBUM İstanbul 2026', 'PHOTO ok')
+    album = images/'İstanbul 2026'
+    for i in range(2):
+        send(f'PHOTO ADD {desktop}', 'PHOTO preview')
+    assert len(list(album.glob('*.png')))==2
+    saved = work/'export.png'
+    send(f'PHOTO SAVE {saved}', 'PHOTO ok')
+    assert saved.read_bytes()==desktop.read_bytes()
+    photo = work/'.örnek.jpeg'
+    sp.run([tools/'ffmpeg.exe','-v','error','-i',fixture,'-frames:v','1',photo],check=True,timeout=20)
+    send(f'PHOTO ADD {photo}', 'PHOTO preview')
+    renamed = work/'copy.jpg'
+    send(f'PHOTO SAVE {renamed}', 'PHOTO ok')
+    assert (album/photo.name).read_bytes()==photo.read_bytes()==renamed.read_bytes()
+    send(f'PHOTO SAVE {saved}', 'PHOTO fail')
+    assert saved.read_bytes()==desktop.read_bytes()
+    print('PASS dot-prefixed photo, JPEG export and extension mismatch')
+    invalid = work/'invalid.png'
+    invalid.write_bytes(b'bad')
+    send(f'PHOTO ADD {invalid}', 'PHOTO fail')
+    assert not (album/invalid.name).exists()
+    print('PASS desktop, duplicate names, album, preview, export and corrupt input')
+    (media/'tall.html').write_text('<!doctype html><body style="margin:0">'
+        '<div style="height:3200px;background:#0000ff"></div>'
+        '<div style="height:300px;background:#ff0000"></div>', encoding='utf-8')
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(media))) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        send('PHOTO PAGE','PAGE ready')
+        dialog = window('VDGiris')
+        address = user.GetDlgItem(dialog,900)
+        done = user.GetDlgItem(dialog,902)
+        assert address and done and not user.IsWindowEnabled(done)
+        url = f'http://127.0.0.1:{server.server_port}/tall.html'
+        assert user.SendMessageW(address,0x000C,0,ctypes.create_unicode_buffer(url))
+        assert user.PostMessageW(dialog,0x111,901,0)
+        wait_for(lambda: user.IsWindowEnabled(done),'page loaded')
+        assert user.PostMessageW(dialog,0x111,902,0)
+        wait_for(lambda: not window('VDGiris'),'page saved')
+        server.shutdown()
+    page = next(shots.glob('Page*.png'))
+    width,height = struct.unpack('>II',page.read_bytes()[16:24])
+    assert height>=3500, (width,height)
+    rgb = sp.check_output([tools/'ffmpeg.exe','-v','error','-i',page,'-pix_fmt','rgb24','-f','rawvideo','-'],timeout=20)
+    assert rgb[(width*10+10)*3:][:3]==b'\x00\x00\xff'
+    assert rgb[(width*(height-10)+10)*3:][:3]==b'\xff\x00\x00'
+    print('PASS full page including offscreen footer', width, height)
+    send('SEC 0\nLIBTAB 0','LIBTAB ok')
+
     # Library: rename, manual order that survives a restart of the list, custom thumbnail and playlist cover.
     vdroot = Path(videos) / 'VideoDownloader'
     for name in ('Alpha', 'Beta', 'Gamma'):
         (incoming/f'{name}.mp4').write_bytes(fixture.read_bytes())
     (incoming/'Beta.en.srt').write_bytes(srt.read_bytes())
+    (incoming/'Beta.pt-BR.vtt').write_text('WEBVTT\n', encoding='utf8')
+    (incoming/'Beta.notes.txt').write_text('Keep this file', encoding='utf8')
+    (incoming/'Beta.2.srt').write_bytes(srt.read_bytes())
     send('LIBTAB 1\nLIBSORT 1\nLIBDUMP', 'LIB sort=1 rows:')
     send(f'LIBMOVE 0 {incoming/"Gamma.mp4"}', 'LIBMOVE ok')
     send('LIBDUMP', 'LIB sort=4 rows: [Gamma]')
     send(f'LIBREN {incoming/"Beta.mp4"}|Delta', 'LIBREN ok')
     assert (incoming/'Delta.mp4').exists() and not (incoming/'Beta.mp4').exists()
     assert (incoming/'Delta.en.srt').exists(), 'subtitle file follows the rename'
+    assert (incoming/'Delta.pt-BR.vtt').exists()
+    assert (incoming/'Beta.notes.txt').read_text(encoding='utf8') == 'Keep this file'
+    assert (incoming/'Beta.2.srt').exists()
     order = (vdroot/'.vd'/'sira.tsv').read_text(encoding='utf-8')
     assert 'delta.mp4' in order and 'beta.mp4' not in order, order
     send('LIBTAB 0\nLIBTAB 1\nLIBDUMP', 'LIB sort=4 rows: [Gamma]')
-    send(f'THUMB {incoming/"Alpha.mp4"}|1.5', 'THUMB ok')
+    # Use the real dialog. File-name sanitizing used to replace the colon with "_".
+    send(f'FRAME {incoming/"Alpha.mp4"}')
+    dialog = wait_for(lambda: window('VDInput'), 'thumbnail time dialog')
+    edit = wait_for(lambda: user.FindWindowExW(dialog, None, 'EDIT', None), 'time field')
+    assert user.SendMessageW(edit, 0x00D5, 0, None) == 63  # EM_GETLIMITTEXT
+    assert user.SendMessageW(edit, 0x000C, 0, ctypes.create_unicode_buffer('0:01,5'))  # WM_SETTEXT
+    assert user.PostMessageW(dialog, 0x0111, 9001, 0)  # WM_COMMAND / ID_IN_OK
+    wait_for(lambda: 'FRAME ok' in logs(), 'thumbnail from minute:second input')
     print('PASS rename, manual order and thumbnail')
 
     # Download straight into a chosen playlist.
@@ -172,12 +279,17 @@ try:
         server.shutdown()
     time.sleep(2)
     probe(listed,av,4.9)
-    send('DLDEST')
     send(f'THUMB {listed}|1', 'THUMB ok')
     send(f'COVER {playlist}|{listed}', 'COVER ok')
     send(f'LIBTAB 3\nLIBREN {playlist}|Renamed list', 'LIBREN ok')
     assert (vdroot/'Playlists'/'Renamed list'/listed.name).exists()
     assert (vdroot/'Playlists'/'Renamed list'/'.kapak.bmp').exists()
+    label = ctypes.create_unicode_buffer(300)
+    assert user.GetDlgItemTextW(window(), 505, label, len(label)) and 'Renamed list' in label.value, label.value
+    send('LIBTAB 0\nLIBDUMP', 'LIB sort=4 rows:')
+    send(f'LIBMOVE 0 {incoming/"Gamma.mp4"}', 'LIBMOVE ok')
+    send('LIBDUMP', 'LIB sort=4 rows: [Gamma]')
+    send('DLDEST', 'DLDEST ok')
     print('PASS download into playlist, cover and playlist rename')
     send(f'SEC 2\nEDCLEAR\nEDADD {downloaded}')
     send(f'EDLOSS {work/"copy.mp4"}','dışa aktarma bitti')
@@ -252,8 +364,15 @@ try:
     probe(snap,av,4.8)
     print('PASS full timeline, stream-copy limits and export while switching projects')
 
+    previous_shots = set(shots.glob('Screenshot*.png'))
     send('SEC 1\nAUDIO 0 0\nRECASK 1\nREC')
-    time.sleep(6)
+    panel = wait_for(lambda: window('VDRecPanel'), 'recording controls', 60)
+    time.sleep(3)
+    camera = user.GetDlgItem(panel,682)
+    assert camera and user.IsWindowVisible(camera)
+    assert user.PostMessageW(camera,0x00F5,0,0)  # BM_CLICK
+    wait_for(lambda: set(shots.glob('Screenshot*.png'))-previous_shots,'screenshot during recording')
+    time.sleep(3)
     send('PAUSE',timeout=100)
     time.sleep(1)
     send('PAUSE')

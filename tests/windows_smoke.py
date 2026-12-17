@@ -26,7 +26,7 @@ typedef struct { wchar_t path[MAX_PATH]; wchar_t name[MAX_PATH]; } PItem;
 ''' + section("util.c", "BOOL WriteBytes(", "BOOL FileExists(") + section(
     "util.c", "void PathJoin(", "int Msg(") + section(
     "util.c", "BOOL StartPiped(", "DWORD RunHidden(") + section(
-    "player.c", "static BOOL PlayerTemp(", "void PlayerOpenListFile(") + r'''
+    "player.c", "static BOOL PlayerTemp(wchar_t *dir) {", "void PlayerOpenListFile(") + r'''
 int main(int argc, char **argv) {
     if (argc == 2) {
         if (!strcmp(argv[1],"wait")) { Sleep(30000); return 0; }

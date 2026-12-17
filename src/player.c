@@ -387,7 +387,7 @@ static BOOL SourceUrl(wchar_t *out, int cap) {
     static const char *keys[] = { "metadata/by-key/purl", "metadata/by-key/comment", "metadata/by-key/PURL", "metadata/by-key/COMMENT" };
     for (int i = 0; i < 4 && !out[0]; i++) {
         char *v = MpvStr(keys[i]);
-        if (v) { if (!strncmp(v, "http", 4)) { wchar_t *w = FromUtf8(v); if (w) { lstrcpynW(out, w, cap); free(w); } } p_mpv_free(v); }
+        if (v) { wchar_t *w = FromUtf8(v); if (UrlOk(w)) lstrcpynW(out, w, cap); free(w); p_mpv_free(v); }
     }
     const wchar_t *cur = CurPath();
     if (!out[0] && cur && g_root[0]) {
@@ -405,7 +405,7 @@ static BOOL SourceUrl(wchar_t *out, int cap) {
         }
         free(buf); free(want);
     }
-    return out[0] != 0;
+    return UrlOk(out);
 }
 static BOOL AddSubFile(const wchar_t *file, BOOL select, BOOL quiet) {
     char *u = ToUtf8(file); if (!u || !P.mpv) { free(u); return FALSE; }
@@ -429,54 +429,73 @@ static void LoadSubFile(void) {
     if (AddSubFile(f, TRUE, FALSE)) Osd(TR(L"Altyazı yüklendi"), 1500);
 }
 // kaynaktan altyazı indirme (arka planda yt-dlp)
-typedef struct { wchar_t path[MAX_PATH], url[2048]; char *out; } SubJob;
+typedef struct {
+    wchar_t path[MAX_PATH], url[2048], saved[32][MAX_PATH];
+    char *out;
+    int count;
+    DWORD error;
+} SubJob;
 static volatile LONG P_subBusy = 0;
+static BOOL PlayerTemp(wchar_t *dir);
+// Sadece bu işin ürettiği altyazıları al. Eski dosyaları değiştirme veya yeni indirme sayma.
+static void SaveSubtitles(SubJob *j, const wchar_t *dir) {
+    wchar_t pattern[MAX_PATH], base[MAX_PATH];
+    PathJoin(pattern, dir, L"sub.*");
+    lstrcpynW(base, j->path, MAX_PATH);
+    wchar_t *dot = wcsrchr(base, L'.'), *bs = wcsrchr(base, L'\\');
+    if (dot && (!bs || dot > bs)) *dot = 0;
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileW(pattern, &fd);
+    if (h == INVALID_HANDLE_VALUE) return;
+    do {
+        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY || _wcsnicmp(fd.cFileName, L"sub.", 4)) continue;
+        if (wcslen(dir) + wcslen(fd.cFileName) + 2 > MAX_PATH) { j->error = ERROR_FILENAME_EXCED_RANGE; continue; }
+        wchar_t src[MAX_PATH]; PathJoin(src, dir, fd.cFileName);
+        const wchar_t *ext = wcsrchr(fd.cFileName, L'.'), *suffix = fd.cFileName + 3;
+        if (j->out && (fd.nFileSizeLow || fd.nFileSizeHigh) && j->count < 32 &&
+            (!_wcsicmp(ext, L".srt") || !_wcsicmp(ext, L".ass") || !_wcsicmp(ext, L".vtt"))) {
+            if (wcslen(base) + wcslen(suffix) >= MAX_PATH) j->error = ERROR_FILENAME_EXCED_RANGE;
+            else {
+                wchar_t *dst = j->saved[j->count];
+                wcscpy(dst, base); wcscat(dst, suffix);
+                if (MoveFileExW(src, dst, MOVEFILE_COPY_ALLOWED)) { j->count++; continue; }
+                j->error = GetLastError();
+            }
+        }
+        DeleteFileW(src);
+    } while (FindNextFileW(h, &fd));
+    FindClose(h);
+}
 static DWORD WINAPI SubDlThread(LPVOID a) {
     SubJob *j = (SubJob *)a;
-    wchar_t base[MAX_PATH]; lstrcpynW(base, j->path, MAX_PATH);
-    { wchar_t *d = wcsrchr(base, L'.'); if (d && d > wcsrchr(base, L'\\')) *d = 0; }
+    wchar_t temp[MAX_PATH], dir[MAX_PATH];
     wchar_t js[MAX_PATH + 64] = L"", jp[MAX_PATH];
     if (DenoPath(jp)) _snwprintf(js, MAX_PATH + 63, L"--js-runtimes \"deno:%ls\" ", jp);
     const wchar_t *lc = LangCode(LangCur());
     wchar_t *cmd = (wchar_t *)malloc(sizeof(wchar_t) * 8192);
-    if (cmd) {
-        wchar_t tmpl[MAX_PATH * 2]; int k = 0;
-        for (const wchar_t *c = base; *c && k < MAX_PATH * 2 - 3; c++) { if (*c == L'%') tmpl[k++] = L'%'; tmpl[k++] = *c; }
-        tmpl[k] = 0;
+    if (cmd && PlayerTemp(temp) && GetTempFileNameW(temp, L"vds", 0, dir) && DeleteFileW(dir) && CreateDirectoryW(dir, NULL)) {
         _snwprintf(cmd, 8191, L"\"%ls\\yt-dlp.exe\" --ignore-config --no-colors --encoding utf-8 --skip-download --no-playlist --write-subs --write-auto-subs "
-                   L"--sub-langs \"%ls.*,%ls,en.*,en,-live_chat\" --sleep-subtitles 1 --convert-subs srt --ffmpeg-location \"%ls\" %ls-o \"%ls.%%(ext)s\" -- \"%ls\"",
-                   g_tools, lc, lc, g_tools, js, tmpl, j->url);
+                   L"--sub-langs \"%ls.*,%ls,en.*,en,-live_chat\" --sleep-subtitles 1 --convert-subs srt --ffmpeg-location \"%ls\" %ls-P \"%ls\" -o \"sub.%%(ext)s\" -- \"%ls\"",
+                   g_tools, lc, lc, g_tools, js, dir, j->url);
         cmd[8191] = 0;
-        j->out = RunCapture(cmd, g_tools, 180000);
-        free(cmd);
-    }
+        j->out = RunDiagnostics(cmd, g_tools, 180000);
+        SaveSubtitles(j, dir);
+        RemoveDirectoryW(dir);
+    } else j->error = ERROR_WRITE_FAULT;
+    free(cmd);
     if (!P.wnd || !PostMessageW(P.wnd, WM_APP + 78, 0, (LPARAM)j)) { free(j->out); free(j); InterlockedExchange(&P_subBusy, 0); }
     return 0;
 }
 static void SubDlDone(SubJob *j) {
     InterlockedExchange(&P_subBusy, 0);
-    wchar_t dir[MAX_PATH], base[MAX_PATH]; lstrcpynW(dir, j->path, MAX_PATH);
-    wchar_t *bs = wcsrchr(dir, L'\\'); if (bs) *bs = 0;
-    lstrcpynW(base, bs ? j->path + (bs - dir) + 1 : j->path, MAX_PATH);
-    { wchar_t *d = wcsrchr(base, L'.'); if (d) *d = 0; }
+    if (!CurPath() || lstrcmpiW(CurPath(), j->path)) { free(j->out); free(j); return; }
     int added = 0;
-    wchar_t pat[MAX_PATH];
-    if (wcslen(dir) + wcslen(base) + 10 < MAX_PATH) {
-        _snwprintf(pat, MAX_PATH - 1, L"%ls\\%ls.*", dir, base); pat[MAX_PATH - 1] = 0;
-        BOOL same = CurPath() && !lstrcmpiW(CurPath(), j->path);
-        WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
-        if (h != INVALID_HANDLE_VALUE) {
-            do {
-                const wchar_t *e = wcsrchr(fd.cFileName, L'.');
-                if (!e || (_wcsicmp(e, L".srt") && _wcsicmp(e, L".vtt") && _wcsicmp(e, L".ass"))) continue;
-                wchar_t f[MAX_PATH]; PathJoin(f, dir, fd.cFileName);
-                if (same && AddSubFile(f, added == 0, TRUE)) added++;
-                else if (!same) added++;
-            } while (FindNextFileW(h, &fd));
-            FindClose(h);
-        }
-    }
+    for (int i = 0; i < j->count; i++) if (AddSubFile(j->saved[i], added == 0, TRUE)) added++;
     if (added) { Osd(TR(L"Altyazı indirildi ve açıldı"), 2000); }
+    else if (j->count) Msg(P.wnd, TR(L"Bu altyazı açılamadı. Altyazı izi bozuk olabilir; dosyadan yüklemeyi dene."), MB_ICONWARNING);
+    else if (j->error == ERROR_ALREADY_EXISTS || j->error == ERROR_FILE_EXISTS) Msg(P.wnd, TR(L"Bu klasörde bu adda bir dosya zaten var."), MB_ICONINFORMATION);
+    else if (j->error) Msg(P.wnd, TR(L"Dosya yazılamadı."), MB_ICONWARNING);
+    else if (!j->out) Msg(P.wnd, TR(L"altyazı dosyası indirilemedi"), MB_ICONWARNING);
     else {
         const wchar_t *why = TR(L"Bu video için sitede altyazı bulunamadı.");
         char *o = j->out; wchar_t last[300] = L"";
@@ -502,7 +521,7 @@ static void DownloadSubs(void) {
     if (P_subBusy) { Osd(TR(L"Altyazı indiriliyor, lütfen bekle..."), 1500); return; }
     SubJob *j = (SubJob *)calloc(1, sizeof(SubJob)); if (!j) return;
     lstrcpynW(j->path, cur, MAX_PATH);
-    if (!SourceUrl(j->url, 2048) || wcschr(j->url, L'"')) {
+    if (!SourceUrl(j->url, 2048)) {
         free(j);
         Msg(P.wnd, TR(L"Bu videonun indirildiği adres bilinmiyor (ekran kaydı, editör çıktısı ya da başka programla indirilmiş olabilir), bu yüzden altyazı internetten alınamıyor.\n\n\"Altyazı dosyası yükle\" ile bilgisayarındaki bir .srt dosyasını açabilirsin."), MB_ICONINFORMATION);
         return;

@@ -122,118 +122,24 @@ static void ScanPlaylists(void) {
 }
 static void ScanExtSingles(int filter) { for (int i = 0; i < ExtRootCount(); i++) { int s = nE; ScanDir(ExtRoot(i), filter, TRUE, NULL, NULL, NULL, NULL); for (int k = s; k < nE; k++) E[k].ext = 1; } }
 static void Lower(const wchar_t *in, wchar_t *out, int cap) { lstrcpynW(out, in, cap); CharLowerBuffW(out, (DWORD)wcslen(out)); }
-// ---------- elle sıralama: <kök>\.vd\sira.tsv satırları "görünüm<TAB>sıra<TAB>yol" ----------
-// Her görünümün (Tümü, Video, Oynatma listeleri... ve liste içi) kendi sırası vardır. Sıra verilmemiş yeni
-// öğeler sekmelerde en üstte (yeni indirilen önde), liste içinde en sonda görünür.
-typedef struct { wchar_t *key; int order; } OrdItem;
-static OrdItem *O = NULL; static int nO = 0, capO = 0, *O_idx = NULL, O_cap = 0; static BOOL O_loaded = FALSE;
-static unsigned OrdHash(const wchar_t *k) { unsigned h = 2166136261u; for (; *k; k++) h = (h ^ (unsigned)*k) * 16777619u; return h; }
-static void OrdKey(const wchar_t *view, const wchar_t *path, wchar_t *out) {
-    _snwprintf(out, MAX_PATH + 15, L"%ls\t%ls", view, path); out[MAX_PATH + 15] = 0;
-    CharLowerBuffW(out, (DWORD)wcslen(out));
-}
-static void OrdReindex(void) {
-    int cap = 64; while (cap < nO * 2 + 16) cap *= 2;
-    int *idx = (int *)malloc(sizeof(int) * cap); if (!idx) return;
-    free(O_idx); O_idx = idx; O_cap = cap;
-    for (int i = 0; i < cap; i++) O_idx[i] = -1;
-    for (int i = 0; i < nO; i++) { unsigned k = OrdHash(O[i].key) & (cap - 1); while (O_idx[k] >= 0) k = (k + 1) & (cap - 1); O_idx[k] = i; }
-}
-static int OrdFind(const wchar_t *key) {
-    if (!O_cap) return -1;
-    unsigned k = OrdHash(key) & (O_cap - 1);
-    while (O_idx[k] >= 0) { if (!wcscmp(O[O_idx[k]].key, key)) return O_idx[k]; k = (k + 1) & (O_cap - 1); }
-    return -1;
-}
-static void OrdPut(const wchar_t *key, int order) {
-    int i = OrdFind(key);
-    if (i >= 0) { O[i].order = order; return; }
-    if (nO == capO) { int c = capO ? capO * 2 : 256; OrdItem *n = realloc(O, sizeof(OrdItem) * c); if (!n) return; O = n; capO = c; }
-    wchar_t *k = _wcsdup(key); if (!k) return;
-    O[nO].key = k; O[nO].order = order; nO++;
-    if (nO * 2 + 16 > O_cap) OrdReindex();
-    else { unsigned h = OrdHash(k) & (O_cap - 1); while (O_idx[h] >= 0) h = (h + 1) & (O_cap - 1); O_idx[h] = nO - 1; }
-}
-static void OrdFile(wchar_t *out) { PathJoin(out, g_root, L".vd\\sira.tsv"); }
-static void OrdLoad(void) {
-    if (O_loaded) return;
-    O_loaded = TRUE;
-    wchar_t f[MAX_PATH]; OrdFile(f);
-    char *buf = ReadTextFile(f, 32u << 20);
-    if (!buf) { OrdReindex(); return; }
-    char *line = buf;
-    while (*line) {
-        char *nl = strchr(line, '\n'); if (nl) *nl = 0;
-        size_t L = strlen(line); if (L && line[L - 1] == '\r') line[L - 1] = 0;
-        char *t1 = strchr(line, '\t'), *t2 = t1 ? strchr(t1 + 1, '\t') : NULL;
-        if (t1 && t2) {
-            *t1 = 0; *t2 = 0;
-            int ord = atoi(t1 + 1);
-            wchar_t *view = FromUtf8(line), *path = FromUtf8(t2 + 1);
-            if (view && path && ord > 0 && wcslen(path) < MAX_PATH) { wchar_t key[MAX_PATH + 16]; OrdKey(view, path, key); OrdPut(key, ord); }
-            free(view); free(path);
-        }
-        if (!nl) break;
-        line = nl + 1;
-    }
-    free(buf);
-    OrdReindex();
-}
-static void OrdSave(void) {
-    wchar_t f[MAX_PATH], tmp[MAX_PATH], dir[MAX_PATH]; OrdFile(f);
-    PathJoin(dir, g_root, L".vd"); SHCreateDirectoryExW(NULL, dir, NULL);
-    _snwprintf(tmp, MAX_PATH - 1, L"%s.tmp", f); tmp[MAX_PATH - 1] = 0;
-    HANDLE h = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (h == INVALID_HANDLE_VALUE) return;
-    BOOL ok = TRUE;
-    for (int i = 0; ok && i < nO; i++) {
-        if (O[i].order <= 0) continue;
-        wchar_t *tab = wcschr(O[i].key, L'\t'); if (!tab) continue;
-        *tab = 0; char *v = ToUtf8(O[i].key), *p = ToUtf8(tab + 1); *tab = L'\t';
-        if (v && p) { char ln[32]; int n = snprintf(ln, sizeof ln, "\t%d\t", O[i].order);
-            ok = WriteBytes(h, v, (DWORD)strlen(v)) && WriteBytes(h, ln, (DWORD)n) && WriteBytes(h, p, (DWORD)strlen(p)) && WriteBytes(h, "\n", 1); }
-        free(v); free(p);
-    }
-    CommitFile(h, tmp, f, ok);
-}
-static int OrdGet(const wchar_t *view, const wchar_t *path) {
-    OrdLoad();
-    wchar_t key[MAX_PATH + 16]; OrdKey(view, path, key);
-    int i = OrdFind(key); return i >= 0 ? O[i].order : 0;
-}
-static void OrdSet(const wchar_t *view, const wchar_t *path, int order) { OrdLoad(); wchar_t key[MAX_PATH + 16]; OrdKey(view, path, key); OrdPut(key, order); }
-// yeniden adlandırma/taşıma: bu yol (ve klasörse içindekiler) bütün görünümlerde yeni yola geçer
-static void OrdRename(const wchar_t *from, const wchar_t *to) {
-    OrdLoad();
-    wchar_t lf[MAX_PATH], lt[MAX_PATH]; lstrcpynW(lf, from, MAX_PATH); lstrcpynW(lt, to, MAX_PATH);
-    CharLowerBuffW(lf, (DWORD)wcslen(lf)); CharLowerBuffW(lt, (DWORD)wcslen(lt));
-    size_t L = wcslen(lf); BOOL changed = FALSE;
-    for (int i = 0; i < nO; i++) {
-        wchar_t *p = wcschr(O[i].key, L'\t'); if (!p) continue; p++;
-        if (wcsncmp(p, lf, L) || (p[L] && p[L] != L'\\')) continue;
-        wchar_t nk[MAX_PATH * 2 + 16];
-        _snwprintf(nk, ARRAYSIZE(nk) - 1, L"%.*ls%ls%ls", (int)(p - O[i].key), O[i].key, lt, p + L); nk[ARRAYSIZE(nk) - 1] = 0;
-        if (wcslen(nk) > MAX_PATH + 15) continue;
-        wchar_t *d = _wcsdup(nk); if (!d) continue;
-        free(O[i].key); O[i].key = d; changed = TRUE;
-    }
-    if (changed) { OrdReindex(); OrdSave(); }
-}
 static void CurView(wchar_t *v) { if (L_inPl) lstrcpyW(v, L"P"); else wsprintfW(v, L"T%d", L_tab); }
 static int L_cmpInPl = 0;
 static int CmpEnt(const void *a, const void *b);
 static int CmpName(const void *a, const void *b);
 static int CmpMan(const void *a, const void *b) {
     const Ent *x = (const Ent *)a, *y = (const Ent *)b;
-    if (x->isPl != y->isPl) return y->isPl - x->isPl;
     if (x->man > 0 && y->man > 0 && x->man != y->man) return x->man - y->man;
     if ((x->man > 0) != (y->man > 0)) return (x->man > 0) == (L_cmpInPl != 0) ? -1 : 1;   // liste içinde sırasızlar sona, sekmelerde başa
+    if (x->isPl != y->isPl) return y->isPl - x->isPl;
     if (L_cmpInPl) return CmpName(a, b);
     if (x->added != y->added) return x->added < y->added ? 1 : -1;
     return lstrcmpiW(x->name, y->name);
 }
 static void FreeCovers(void) { for (int i = 0; i < nE; i++) if (E[i].cover) { DeleteObject(E[i].cover); E[i].cover = NULL; } }
-static void CoverPath(const wchar_t *dir, wchar_t *out) { PathJoin(out, dir, L".kapak.bmp"); }
+static void CoverPath(const wchar_t *dir, wchar_t *out) {
+    if (wcslen(dir) + wcslen(L"\\.kapak.bmp") >= MAX_PATH) { out[0] = 0; return; }
+    PathJoin(out, dir, L".kapak.bmp");
+}
 static int CmpEnt(const void *a, const void *b) {
     const Ent *x = (const Ent *)a, *y = (const Ent *)b;
     if (x->isPl != y->isPl) return y->isPl - x->isPl;
@@ -365,6 +271,7 @@ void LibOnDirty(void) { if (L_lb && IsWindowVisible(L_lb)) SetTimer(g_hwnd, 11, 
 static unsigned libraryRevision;
 void LibRefresh(void) {
     if (!L_lb) return;
+    DlCheckDestination();
     ++libraryRevision;
     InterlockedExchange(&L_dirty, 0);
 #ifdef VD_TEST
@@ -503,12 +410,88 @@ static BOOL UniqueTarget(const wchar_t *dir, const wchar_t *fname, wchar_t *out)
     }
     return FALSE;
 }
+// Yalnızca aynı adlı resim ve altyazılar. "Film.2.srt" veya "Film.notlar.txt"
+// gibi başka dosyaları "Film.mp4" ile birlikte değiştirme.
+static BOOL SidecarSuffix(const wchar_t *suffix) {
+    static const wchar_t *const images[] = { L".jpg", L".jpeg", L".png", L".webp", L".bmp" };
+    static const wchar_t *const subs[] = { L".srt", L".vtt", L".ass", L".ssa", L".sub", L".idx", L".sup" };
+    if (*suffix != L'.') return FALSE;
+    for (size_t i = 0; i < ARRAYSIZE(images); i++) if (!_wcsicmp(suffix, images[i])) return TRUE;
+    const wchar_t *ext = wcsrchr(suffix, L'.');
+    BOOL sub = FALSE;
+    for (size_t i = 0; i < ARRAYSIZE(subs); i++) if (!_wcsicmp(ext, subs[i])) sub = TRUE;
+    if (!sub || ext == suffix) return sub;
+    const wchar_t *p = suffix + 1;
+    // Dil etiketi (tr, eng, en-US, zh-Hans, en-orig) ve isteğe bağlı niteleyici.
+    size_t len = wcsspn(p, L"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    if (len == 2 || len == 3) {
+        p += len;
+        while (*p == L'-' || *p == L'_') {
+            len = wcsspn(++p, L"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789");
+            if (!len || len > 8) return FALSE;
+            p += len;
+        }
+        if (p == ext) return TRUE;
+        if (*p++ != L'.') return FALSE;
+    }
+    return (ext - p == 6 && !_wcsnicmp(p, L"forced", 6)) || (ext - p == 3 && !_wcsnicmp(p, L"sdh", 3));
+}
+typedef struct { wchar_t from[MAX_PATH], to[MAX_PATH]; } Sidecar;
+static BOOL MoveMediaFiles(const wchar_t *src, const wchar_t *dst, DWORD flags) {
+    const wchar_t *file = wcsrchr(src, L'\\'), *dot = wcsrchr(src, L'.'), *newDot = wcsrchr(dst, L'.');
+    if (!file || !dot || dot <= file + 1 || !newDot) return FALSE;
+    size_t stem = dot - (file + 1), dirLen = file + 1 - src, newLen = newDot - dst;
+    wchar_t pat[MAX_PATH];
+    wmemcpy(pat, src, dot - src);
+    wcscpy(pat + (dot - src), L".*");
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileW(pat, &fd);
+    if (h == INVALID_HANDLE_VALUE) return FALSE;
+    Sidecar *files = NULL;
+    size_t n = 0;
+    DWORD error = ERROR_SUCCESS;
+    do {
+        if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || _wcsnicmp(fd.cFileName, file + 1, stem)) continue;
+        const wchar_t *suffix = fd.cFileName + stem;
+        if (!SidecarSuffix(suffix)) continue;
+        if (dirLen + wcslen(fd.cFileName) >= MAX_PATH || newLen + wcslen(suffix) >= MAX_PATH) {
+            error = ERROR_FILENAME_EXCED_RANGE; break;
+        }
+        Sidecar *more = realloc(files, (n + 1) * sizeof(*files));
+        if (!more) { error = ERROR_NOT_ENOUGH_MEMORY; break; }
+        files = more;
+        wmemcpy(files[n].from, src, dirLen);
+        wcscpy(files[n].from + dirLen, fd.cFileName);
+        wmemcpy(files[n].to, dst, newLen);
+        wcscpy(files[n].to + newLen, suffix);
+        if (lstrcmpiW(files[n].from, files[n].to) && GetFileAttributesW(files[n].to) != INVALID_FILE_ATTRIBUTES) {
+            error = ERROR_ALREADY_EXISTS; break;
+        }
+        n++;
+    } while (FindNextFileW(h, &fd));
+    if (!error && GetLastError() != ERROR_NO_MORE_FILES) error = GetLastError();
+    FindClose(h);
+    // Önce listeyi tamamla; dizini tararken değiştirme. Hata olursa önceki adlara dön.
+    size_t moved = 0;
+    while (!error && moved < n) {
+        if (!MoveFileExW(files[moved].from, files[moved].to, flags)) { error = GetLastError(); break; }
+        moved++;
+    }
+    if (!error && !MoveFileExW(src, dst, flags)) error = GetLastError();
+    if (error) while (moved) {
+        moved--;
+        MoveFileExW(files[moved].to, files[moved].from, flags);
+    }
+    free(files);
+    if (error) SetLastError(error);
+    return error == ERROR_SUCCESS;
+}
 static BOOL LibMoveFile(const wchar_t *src, const wchar_t *dstDir) {
     const wchar_t *bs = wcsrchr(src, L'\\');
     wchar_t dst[MAX_PATH];
     if (!UniqueTarget(dstDir, bs ? bs + 1 : src, dst)) return FALSE;
     if (PlayerUses(src)) PlayerClose();
-    if (!MoveFileExW(src, dst, MOVEFILE_COPY_ALLOWED)) return FALSE;
+    if (!MoveMediaFiles(src, dst, MOVEFILE_COPY_ALLOWED)) return FALSE;
     MetaMoved(src, dst);
     return TRUE;
 }
@@ -540,13 +523,22 @@ static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
             if (PlayerUses(e->path)) PlayerClose();
             wchar_t pat[MAX_PATH], full[MAX_PATH]; PathJoin(pat, e->path, L"*");
             WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
-            if (h != INVALID_HANDLE_VALUE) {
-                do { if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && IsMediaExt(fd.cFileName) && wcslen(e->path) + wcslen(fd.cFileName) + 2 <= MAX_PATH) { PathJoin(full, e->path, fd.cFileName); if (LibMoveFile(full, target)) moved++; } }
-                while (FindNextFileW(h, &fd));
-                FindClose(h);
+            if (h == INVALID_HANDLE_VALUE) continue;
+            BOOL complete = TRUE;
+            do {
+                if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY || !IsMediaExt(fd.cFileName)) continue;
+                if (wcslen(e->path) + wcslen(fd.cFileName) + 2 > MAX_PATH) { complete = FALSE; continue; }
+                PathJoin(full, e->path, fd.cFileName);
+                if (LibMoveFile(full, target)) moved++; else complete = FALSE;
+            } while (FindNextFileW(h, &fd));
+            if (GetLastError() != ERROR_NO_MORE_FILES) complete = FALSE;
+            FindClose(h);
+            if (!complete) continue;
+            wchar_t cv[MAX_PATH], tc[MAX_PATH]; CoverPath(e->path, cv); CoverPath(target, tc);
+            if (FileExists(cv)) {
+                if (!FileExists(tc)) MoveFileW(cv, tc);
+                else { const wchar_t *paths[] = { cv }; Recycle(paths, 1); }
             }
-            { wchar_t cv[MAX_PATH]; CoverPath(e->path, cv); wchar_t tc[MAX_PATH]; CoverPath(target, tc);
-              if (FileExists(cv)) { if (!FileExists(tc)) MoveFileW(cv, tc); else { SetFileAttributesW(cv, FILE_ATTRIBUTE_NORMAL); DeleteFileW(cv); } } }
             RemoveDirectoryW(e->path);
         } else { if (LibMoveFile(e->path, target)) moved++; }
     }
@@ -643,31 +635,15 @@ static BOOL DoRenameFile(const Ent *op, const wchar_t *name) {
     if (!lstrcmpW(dst, original.path)) return FALSE;
     if (lstrcmpiW(dst, original.path) && GetFileAttributesW(dst) != INVALID_FILE_ATTRIBUTES) { Msg(NULL, TR(L"Bu klasörde bu adda bir dosya zaten var."), MB_ICONINFORMATION); return FALSE; }
     if (PlayerUses(original.path)) PlayerClose();
-    if (!MoveFileW(original.path, dst)) {
+    if (!MoveMediaFiles(original.path, dst, 0)) {
         wchar_t m[600]; DWORD le = GetLastError();
+        if (le == ERROR_ALREADY_EXISTS || le == ERROR_FILE_EXISTS) { Msg(NULL, TR(L"Bu klasörde bu adda bir dosya zaten var."), MB_ICONINFORMATION); return FALSE; }
+        if (le == ERROR_FILENAME_EXCED_RANGE) { Msg(NULL, TR(L"Bu ad çok uzun."), MB_ICONINFORMATION); return FALSE; }
         _snwprintf(m, 599, TR(L"Yeniden adlandırılamadı: %ls"), le == ERROR_SHARING_VIOLATION || le == ERROR_ACCESS_DENIED ? TR(L"dosya başka bir programda açık (ör. editör ya da küçültme). Kapatıp tekrar dene.") : TR(L"Windows bu adı kabul etmedi.")); m[599] = 0;
         Msg(NULL, m, MB_ICONWARNING); return FALSE;
     }
     MetaMoved(original.path, dst);
     OrdRename(original.path, dst);
-    // yan dosyalar: "<eski ad>.*"
-    wchar_t oldBase[MAX_PATH]; lstrcpynW(oldBase, original.path, MAX_PATH);
-    { wchar_t *d = wcsrchr(oldBase, L'.'); if (d && d > wcsrchr(oldBase, L'\\')) *d = 0; }
-    const wchar_t *ob = wcsrchr(oldBase, L'\\') + 1; size_t obl = wcslen(ob);
-    wchar_t pat[MAX_PATH]; if (wcslen(oldBase) + 3 < MAX_PATH) {
-        wsprintfW(pat, L"%s.*", oldBase);
-        WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
-        if (h != INVALID_HANDLE_VALUE) {
-            do {
-                if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY || IsMediaExt(fd.cFileName) || _wcsnicmp(fd.cFileName, ob, obl)) continue;
-                wchar_t a[MAX_PATH], nb[MAX_PATH], b[MAX_PATH];
-                if (wcslen(name) + wcslen(fd.cFileName + obl) + wcslen(dir) + 2 > MAX_PATH) continue;
-                PathJoin(a, dir, fd.cFileName); wsprintfW(nb, L"%s%s", name, fd.cFileName + obl); PathJoin(b, dir, nb);
-                MoveFileW(a, b);
-            } while (FindNextFileW(h, &fd));
-            FindClose(h);
-        }
-    }
     SetStatusText(TR(L"Yeniden adlandırıldı."));
     LibRefresh();
     return TRUE;
@@ -682,14 +658,27 @@ static BOOL PickImage(wchar_t *out) {
     return GetOpenFileNameW(&of);
 }
 static BOOL ParseTime(const wchar_t *t, double *out) {
-    double v = 0, part = 0; int seen = 0; BOOL frac = FALSE; double f = 0.1;
-    for (; *t; t++) {
-        if (*t >= L'0' && *t <= L'9') { if (frac) { part += (*t - L'0') * f; f /= 10; } else part = part * 10 + (*t - L'0'); seen = 1; }
-        else if (*t == L':') { v = (v + part) * 60; part = 0; frac = FALSE; f = 0.1; }
-        else if (*t == L'.' || *t == L',') frac = TRUE;
-        else if (*t != L' ') return FALSE;
+    double seconds = 0;
+    while (*t == L' ') t++;
+    for (int field = 0; ; field++) {
+        if (field > 2 || *t < L'0' || *t > L'9') return FALSE;
+        double part = 0;
+        while (*t >= L'0' && *t <= L'9') part = part * 10 + (*t++ - L'0');
+        if (field && part >= 60) return FALSE;
+        seconds = seconds * 60 + part;
+        if (*t != L':') break;
+        t++;
     }
-    *out = v + part; return seen;
+    if (*t == L'.' || *t == L',') {
+        t++;
+        if (*t < L'0' || *t > L'9') return FALSE;
+        double f = 0.1;
+        while (*t >= L'0' && *t <= L'9') { seconds += (*t++ - L'0') * f; f /= 10; }
+    }
+    while (*t == L' ') t++;
+    if (*t || seconds > 1e8) return FALSE;
+    *out = seconds;
+    return TRUE;
 }
 static void ThumbFromImage(const wchar_t *path) {
     wchar_t img[MAX_PATH];
@@ -700,9 +689,9 @@ static void ThumbFromImage(const wchar_t *path) {
 }
 static void ThumbFromFrame(const wchar_t *path, double dur) {
     wchar_t t[64], def[32]; FmtTime(dur > 0 ? dur * 0.25 : 0, def);
-    if (!AskName(NULL, TR(L"Videonun hangi anı küçük resim olsun? (dakika:saniye, ör. 1:25)"), def, t)) return;
+    if (!AskText(NULL, TR(L"Videonun hangi anı küçük resim olsun? (dakika:saniye, ör. 1:25)"), def, t, ARRAYSIZE(t))) return;
     double at = 0;
-    if (!ParseTime(t, &at) || (dur > 0 && at > dur)) { Msg(NULL, TR(L"Bu zaman videoda yok. Dakika:saniye biçiminde yaz, ör. 1:25."), MB_ICONINFORMATION); return; }
+    if (!ParseTime(t, &at) || (dur > 0 && at >= dur)) { Msg(NULL, TR(L"Bu zaman videoda yok. Dakika:saniye biçiminde yaz, ör. 1:25."), MB_ICONINFORMATION); return; }
     SetCursor(LoadCursor(NULL, IDC_WAIT));
     if (MetaSetThumb(path, NULL, at)) { SetStatusText(TR(L"Küçük resim değiştirildi.")); LibInvalidate(); }
     else Msg(NULL, TR(L"Bu andan kare alınamadı."), MB_ICONWARNING);
@@ -725,7 +714,7 @@ static void CoverFromVideo(const wchar_t *dir, const wchar_t *video) {
 }
 static void CoverReset(const wchar_t *dir) {
     wchar_t cv[MAX_PATH]; CoverPath(dir, cv);
-    SetFileAttributesW(cv, FILE_ATTRIBUTE_NORMAL); DeleteFileW(cv);
+    if (!DeleteFileW(cv)) { Msg(NULL, TR(L"Bazı öğeler silinemedi."), MB_ICONWARNING); return; }
     SetStatusText(TR(L"Liste kapağı varsayılana döndü.")); LibRefresh();
 }
 // ---------- elle sıralama ----------
@@ -748,7 +737,7 @@ static BOOL ReorderTo(int *ents, int n, int insRow) {
     for (int i = 0; i < m; i++) OrdSet(view, E[moved[i]].path, ord++);
     for (int i = pos; i < k; i++) OrdSet(view, E[seq[i]].path, ord++);
     free(seq); free(mark); free(moved);
-    OrdSave();
+    if (!OrdCommit()) return FALSE;
     if (L_sort != SORT_MAN) { L_sort = SORT_MAN; SaveSettingInt(L"KitaplikSirala", L_sort); SetSortLabel(); }
     LibRefresh();
     return TRUE;
@@ -938,7 +927,10 @@ static void ItemMenu(int row, POINT pt) {
     case M_UP: case M_DOWN: case M_TOP: case M_BOTTOM: MoveSel(cmd); return;
     case M_THUMB_IMG: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); ThumbFromImage(pth); return; }
     case M_THUMB_FRAME: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); ThumbFromFrame(pth, x->dur); return; }
-    case M_THUMB_RESET: MetaResetThumb(x->path); LibInvalidate(); SetStatusText(TR(L"Küçük resim varsayılana döndü.")); return;
+    case M_THUMB_RESET:
+        if (MetaResetThumb(x->path)) { LibInvalidate(); SetStatusText(TR(L"Küçük resim varsayılana döndü.")); }
+        else Msg(NULL, TR(L"Bazı öğeler silinemedi."), MB_ICONWARNING);
+        return;
     case M_COVER_IMG: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); CoverFromImage(pth); return; }
     case M_COVER_RESET: CoverReset(x->path); return;
     case M_COVER_FROM: CoverFromVideo(L_plPath, x->path); return;
@@ -1419,6 +1411,10 @@ void LibSelectTab(int t) {
 }
 
 #ifdef VD_TEST
+void LibTestFrame(const wchar_t *path) {
+    ThumbFromFrame(path, 5);
+    TestLog(MetaHasCustomThumb(path) ? "FRAME ok" : "FRAME fail");
+}
 static int EntByPath(const wchar_t *p) { for (int i = 0; i < nE; i++) if (!lstrcmpiW(E[i].path, p)) return i; return -1; }
 void LibTestSort(int v) { if (v >= 0 && v < NSORT) { L_sort = v; SetSortLabel(); LibRefresh(); } TestLog("LIBSORT ok"); }
 void LibTestDump(void) {

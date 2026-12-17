@@ -109,6 +109,7 @@ void MetaSaveNow(void) {
         if (f == INVALID_HANDLE_VALUE) { DeleteFileW(tmp); ok = FALSE; }
         for (int i = 0; ok && i < g_nm; i++) {
             Meta *m = g_m[i];
+            if (!m->path[0]) continue;
             char *p = ToUtf8(m->path), *vc = ToUtf8(m->vcodec), *u = ToUtf8(m->url), *c = ToUtf8(m->channel);
             if (!p || !vc || !u || !c) ok = FALSE;
             else {
@@ -178,7 +179,7 @@ static DWORD WINAPI Worker(LPVOID p) {
             Probe(path, id, &r);
             MetaLock();
             int k = Find(path);
-            if (k >= 0) {
+            if (k >= 0 && g_m[k]->id == id) {
                 Meta *m = g_m[k];
                 m->dur = r.dur; m->w = r.w; m->h = r.h; m->fps = r.fps; m->probed = r.probed;
                 lstrcpynW(m->vcodec, r.vcodec, 24);
@@ -210,6 +211,7 @@ void MetaInit(void) {
 }
 
 // dosyanın kaydını getir; yoksa (create) oluştur. Dosya değiştiyse yeniden incelenmek üzere işaretler.
+static void CustomThumbPath(int id, wchar_t *out);
 Meta *MetaGet(const wchar_t *path, BOOL create) {
     MetaLock();
     int k = Find(path);
@@ -221,6 +223,13 @@ Meta *MetaGet(const wchar_t *path, BOOL create) {
             if (!m) {
                 m = Add(path);
                 if (!m) { MetaUnlock(); return NULL; }
+                // Artık kitaplıkta olmayan bir dosyanın özel resmini yeni videoya verme.
+                wchar_t custom[MAX_PATH];
+                CustomThumbPath(m->id, custom);
+                while (FileExists(custom)) {
+                    m->id = g_nextId++;
+                    CustomThumbPath(m->id, custom);
+                }
                 m->added = FtToU(fa.ftCreationTime);
                 if (mt > m->added) m->added = mt;
                 m->size = size; m->mtime = mt;
@@ -238,7 +247,18 @@ Meta *MetaGet(const wchar_t *path, BOOL create) {
 void MetaMoved(const wchar_t *from, const wchar_t *to) {
     MetaLock();
     int k = Find(from);
-    if (k >= 0) { lstrcpynW(g_m[k]->path, to, MAX_PATH); Reindex(); MetaSaveSoon(); }
+    if (k >= 0) {
+        Meta *m = g_m[k];
+        int old = Find(to);
+        if (old >= 0 && old != k) {
+            // Hedefte daha önce silinen dosyanın küçük resmini ve kaynağını kullanma.
+            g_m[old]->path[0] = 0;
+            g_m[old]->probed = -1;
+        }
+        lstrcpynW(m->path, to, MAX_PATH);
+        if (m->probed == 2) { m->probed = 0; MetaKick(); }
+        Reindex(); MetaSaveSoon();
+    }
     MetaUnlock();
 }
 void MetaReprobe(const wchar_t *path) {   // dosya içeriği değişti (ör. küçültüldü): bilgileri ve küçük resmi yeniden üret
@@ -263,7 +283,11 @@ void MetaSetOrder(const wchar_t *path, int order) {
     MetaLock(); if (m->order != order) { m->order = order; MetaSaveSoon(); } MetaUnlock();
 }
 // kullanıcının seçtiği küçük resim thumbs\c<id>.bmp olarak durur; yeniden incelemede üzerine yazılmaz
-static void CustomThumbPath(int id, wchar_t *out) { wchar_t nm[32]; wsprintfW(nm, L"c%d.bmp", id); PathJoin(out, g_thumbDir, nm); }
+static void CustomThumbPath(int id, wchar_t *out) {
+    wchar_t nm[32]; wsprintfW(nm, L"c%d.bmp", id);
+    if (wcslen(g_thumbDir) + wcslen(nm) + 2 > MAX_PATH) { out[0] = 0; return; }
+    PathJoin(out, g_thumbDir, nm);
+}
 HBITMAP MetaThumb(Meta *m) {
     if (!m) return NULL;
     if (m->hbm) return m->hbm;
@@ -306,18 +330,19 @@ int MetaImportNew(const wchar_t *tsvPath) {
 // Kaynaktan (resim dosyası ya da videonun bir anı) 256x144 BMP üretir. Başarılıysa TRUE.
 BOOL MetaMakeThumb(const wchar_t *src, double at, const wchar_t *out) {
     static wchar_t cmd[MAX_PATH * 3 + 400];
-    wchar_t tmp[MAX_PATH]; _snwprintf(tmp, MAX_PATH - 1, L"%s.yeni.bmp", out); tmp[MAX_PATH - 1] = 0;
+    wchar_t dir[MAX_PATH], tmp[MAX_PATH];
+    lstrcpynW(dir, out, MAX_PATH);
+    wchar_t *bs = wcsrchr(dir, L'\\'); if (!bs) return FALSE;
+    *bs = 0;
+    if (!GetTempFileNameW(dir, L"vdt", 0, tmp)) return FALSE;
     wchar_t ss[48] = L"";
     if (at >= 0) { char t[32]; snprintf(t, sizeof t, "%.2f", at); wchar_t w[32]; MultiByteToWideChar(CP_UTF8, 0, t, -1, w, 32); _snwprintf(ss, 47, L"-ss %s ", w); }
     _snwprintf(cmd, ARRAYSIZE(cmd) - 1, L"\"%s\\ffmpeg.exe\" -v error -y %s-i \"%s\" -frames:v 1 "
-               L"-vf \"scale=256:144:force_original_aspect_ratio=decrease,pad=256:144:(ow-iw)/2:(oh-ih)/2:black\" -pix_fmt bgr24 \"%s\"",
+               L"-vf \"scale=256:144:force_original_aspect_ratio=decrease,pad=256:144:(ow-iw)/2:(oh-ih)/2:black\" -pix_fmt bgr24 -c:v bmp -f image2 -update 1 \"%s\"",
                g_tools, ss, src, tmp);
     cmd[ARRAYSIZE(cmd) - 1] = 0;
-    DeleteFileW(tmp);
-    RunHidden(cmd, g_tools, 30000);
     WIN32_FILE_ATTRIBUTE_DATA fa;
-    if (!GetFileAttributesExW(tmp, GetFileExInfoStandard, &fa) || fa.nFileSizeLow < 1000) { DeleteFileW(tmp); return FALSE; }
-    SetFileAttributesW(out, FILE_ATTRIBUTE_NORMAL);
+    if (RunHidden(cmd, g_tools, 30000) != 0 || !GetFileAttributesExW(tmp, GetFileExInfoStandard, &fa) || fa.nFileSizeLow < 1000) { DeleteFileW(tmp); return FALSE; }
     if (!MoveFileExW(tmp, out, MOVEFILE_REPLACE_EXISTING)) { DeleteFileW(tmp); return FALSE; }
     return TRUE;
 }
@@ -342,12 +367,13 @@ BOOL MetaHasCustomThumb(const wchar_t *path) {
     wchar_t out[MAX_PATH]; CustomThumbPath(m->id, out);
     return FileExists(out);
 }
-void MetaResetThumb(const wchar_t *path) {
+BOOL MetaResetThumb(const wchar_t *path) {
     Meta *m = MetaGet(path, FALSE);
-    if (!m) return;
+    if (!m) return FALSE;
     wchar_t out[MAX_PATH]; CustomThumbPath(m->id, out);
-    DeleteFileW(out);
+    if (!DeleteFileW(out) && GetLastError() != ERROR_FILE_NOT_FOUND) return FALSE;
     DropBitmap(path);
+    return TRUE;
 }
 // şu an gösterilen küçük resmin dosyası (özel ya da otomatik)
 BOOL MetaThumbFile(const wchar_t *path, wchar_t *out) {
