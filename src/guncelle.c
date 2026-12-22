@@ -285,14 +285,14 @@ static void UpdOffer(void);
 
 void UpdCheck(BOOL manual) {
     if (U_waiting && !U_busy) {   // yeni sürüm zaten indi: yeniden indirme, geçmeyi öner
-        if (manual || UpdCanPrompt()) UpdOffer();
+        if (manual || (UpdCanPrompt() && !PlayerInFront())) UpdOffer();
         return;
     }
     KillTimer(g_hwnd, TIMER_UPDATE);
     if (!U_base[0]) { if (manual) Msg(NULL, TR(L"Güncelleme yeri henüz ayarlanmadı."), MB_ICONINFORMATION); return; }
     if (!manual) {
         if (!GetSettingInt(L"OtoGuncelle", 1)) return;
-        if (!UpdCanPrompt()) { SetTimer(g_hwnd, TIMER_UPDATE, 5000, NULL); return; }
+        if (!UpdCanPrompt() || PlayerInFront()) { SetTimer(g_hwnd, TIMER_UPDATE, 5000, NULL); return; }
     }
     if (InterlockedExchange(&U_busy, 1)) { if (manual) SetStatusText(TR(L"Güncelleme zaten denetleniyor...")); return; }
     if (manual) SetStatusText(TR(L"Güncelleme denetleniyor..."));

@@ -182,6 +182,7 @@ BOOL PlayerIsOpen(void);
 void PlayerPlayHere(PItem *items, int n, int start, const wchar_t *title);   // oynatıcıdaki kitaplık sekmesinde seçileni o sekmede oynat
 void PlayerPickHere(void);   // aynı sekmede oynatmak için bilgisayardan dosya seçtir
 BOOL PlayerUses(const wchar_t *path);
+BOOL PlayerInFront(void);                  // kullanıcı şu anda oynatıcıda
 void PlayerClose(void);                    // oynatıcıyı kapatır, kapanmasını kısa süre bekler
 void PlayerRelease(const wchar_t *path);   // dosyayı/klasörü kullanan sekmeleri kapatır
 BOOL PlayerHandleKey(MSG *msg);

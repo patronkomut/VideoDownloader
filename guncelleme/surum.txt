@@ -1,5 +1,5 @@
 surum 6.6.0
-app 3759616 51bc5680c8fef7d50e5f0b3f710985ce702040bdb16843d785448eaa4d00577d
+app 3759616 2e74e74df8fc7dc324100ed4fe4608e22ae832fe76a9c594c09b652e241ad11f
 paket 0
 tam 0 -
 not Güncelleme düzeltildi: tek soru, ilerleme yüzdesi, ardından program kendiliğinden yeni sürümle açılır; aç kapa gerekmez. Yirmiden fazla hata da giderildi: sessizlikten sonra kaymayan kayıt sesi, uzun başlıklı indirmeler, editörde ters klip kırpma ve kare dondurma.

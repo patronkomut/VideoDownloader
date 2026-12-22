@@ -21,7 +21,7 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 - Updates are checked at startup and every three hours while the app is open, instead of once a day. A version you decline is not offered again until the next day. An interrupted download continues at the next start without asking again.
 - If a recording, download or export is running, the switch waits and is offered when it ends.
 - Opening the app while the old copy is still closing now waits for it instead of doing nothing. A forgotten older copy is asked to close first.
-- An open player closes with the update, so videos no longer play in the old version's player. Desktop and taskbar shortcuts follow the new file even when the old one cannot be deleted yet.
+- The question waits while you are watching a video. An open player closes with the update, so videos no longer play in the old version's player. Desktop and taskbar shortcuts follow the new file even when the old one cannot be deleted yet.
 
 **Downloads and library**
 

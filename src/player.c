@@ -1534,6 +1534,7 @@ BOOL PlayerUses(const wchar_t *path) {
     return used;
 }
 // oynatıcıyı kapat ve dosyayı bırakana kadar bekle
+BOOL PlayerInFront(void) { HWND ex = FindWindowW(PLAYER_CLS, NULL); return ex && GetForegroundWindow() == ex; }
 void PlayerClose(void) {
     HWND ex = FindWindowW(PLAYER_CLS, NULL);
     if (!ex) return;
