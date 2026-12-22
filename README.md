@@ -12,6 +12,11 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.5.2
+
+- **The + button now opens your library inside the player**, in a new tab, like a new tab in a browser. Search, filter, open a playlist and double-click a video: it plays in that tab while the other tabs keep playing. The separate window no longer comes to the front, and it also works when the main program is closed. **Ctrl+T** does the same and **Esc** closes the library tab.
+- Fixed two videos opened at the same moment sometimes ending up in a single tab.
+
 ## 6.5.1
 
 - **The + button in the player opens the library.** Double-click a video or a playlist there and it opens in a new tab, while the tabs that are already playing keep playing. **Ctrl+T** does the same. **Choose a file from this computer...** opens a file that is not in the library, and **Cancel** or Esc returns to the player. If the main program is closed, + starts it.

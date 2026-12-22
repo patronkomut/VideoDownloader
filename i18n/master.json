@@ -4965,13 +4965,8 @@
   "at": "library.c"
  },
  {
-  "id": "3b49497",
-  "tr": "Yeni sekmede açmak için bir videoya ya da oynatma listesine çift tıkla. Çalan sekmeler durmaz.",
-  "at": "library.c"
- },
- {
-  "id": "4a1b852",
-  "tr": "+ düğmesi\\tOynatıcının üstündeki + kitaplığı açar. Çift tıkladığın video ya da oynatma listesi yeni sekmede açılır; çalan sekmeler durmaz.",
+  "id": "4913a65",
+  "tr": "+ düğmesi\\tTarayıcıdaki gibi yeni bir sekme açar ve içinde kitaplığını gösterir. Seçtiğin video ya da oynatma listesi o sekmede oynar; çalan sekmeler durmaz.",
   "at": "guide.c"
  }
 ]

@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.5.1"
+#define APP_VERSION L"6.5.2"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -146,6 +146,8 @@ typedef struct {
     HBITMAP hbm;                 // bellek içi küçük resim
 } Meta;
 void MetaInit(void);
+void MetaInitReadOnly(void);   // oynatıcı süreci: bilgileri ana program yazar, burada yalnızca okunur
+BOOL MetaReload(void);          // ana program dosyayı değiştirdiyse yeniden oku
 Meta *MetaGet(const wchar_t *path, BOOL create);   // kilit tutulmadan çağrılabilir; dönen işaretçi kısa süre geçerli
 void MetaLock(void);
 void MetaUnlock(void);
@@ -177,8 +179,8 @@ BOOL MetaThumbFile(const wchar_t *path, wchar_t *out);
 typedef struct { wchar_t path[MAX_PATH]; wchar_t name[MAX_PATH]; } PItem;
 void OpenPlayer(PItem *items, int n, int start, const wchar_t *title, BOOL newTab);   // newTab: açık videoya dokunma, yanına yeni sekme aç
 BOOL PlayerIsOpen(void);
-BOOL PlayerPickFile(HWND owner, const wchar_t *dir, PItem *it);   // bilgisayardan video/ses dosyası seçtir
-void PlayerShow(void);   // açık oynatıcıyı öne getir
+void PlayerPlayHere(PItem *items, int n, int start, const wchar_t *title);   // oynatıcıdaki kitaplık sekmesinde seçileni o sekmede oynat
+void PlayerPickHere(void);   // aynı sekmede oynatmak için bilgisayardan dosya seçtir
 BOOL PlayerUses(const wchar_t *path);
 void PlayerRelease(const wchar_t *path);   // dosyayı/klasörü kullanan sekmeleri kapatır
 BOOL PlayerHandleKey(MSG *msg);
@@ -194,7 +196,9 @@ BOOL LibDrawItem(DRAWITEMSTRUCT *d);
 BOOL LibMeasure(MEASUREITEMSTRUCT *m);
 void LibRefresh(void);
 void LibShow(BOOL show);
-void LibPick(BOOL on);   // açıkken seçilen video ya da liste oynatıcıda yeni sekmede açılır
+HWND LibPageCreate(HWND parent);   // oynatıcı sürecinde: kitaplığı oynatıcının içine kur
+void LibPageOpen(void);            // sekme öne geldi: listeyi yenile ve odağı ver
+void LibPageReset(void);           // yeni sekme: süzgeçsiz, baştan başla
 BOOL LibHandleKey(MSG *msg);
 void LibOnMeta(void);
 void LibInvalidate(void);
@@ -219,6 +223,7 @@ typedef struct Job {
 extern Job *g_jobs[64];
 extern int g_njobs;
 BOOL OrdCommit(void);
+void OrdReload(void);
 int OrdGet(const wchar_t *view, const wchar_t *path);
 void OrdSet(const wchar_t *view, const wchar_t *path, int order);
 void OrdRename(const wchar_t *from, const wchar_t *to);
@@ -304,7 +309,6 @@ enum { UPD_NO, UPD_YES, UPD_DEFER };
 int UpdConsent(BOOL manual);
 void UpdSchedule(void);
 #define WM_APP_UPD (WM_APP + 47)
-#define WM_APP_PICK (WM_APP + 53)   // oynatıcının "+" düğmesi: yeni sekme için kitaplıktan seçtir
 #define WM_APP_HATA (WM_APP + 48)
 // hata.c: çökme/donma/hata raporları
 void HataInit(int surec);              // 0 ana program, 1 oynatıcı, 2 rapor süreci

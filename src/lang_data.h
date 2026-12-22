@@ -1,5 +1,5 @@
 // Bu dosya araclar/dil_uret.py ile üretilir; elle düzenleme.
-#define LD_N 995
+#define LD_N 994
 static const wchar_t *const LD_SRC[LD_N] = {
     L"Otomatik algıla",
     L"İnternete bağlanılamadı.",
@@ -994,8 +994,7 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"Sekmeler\tMüzik dinlerken ders videosu izlemek gibi: Kitaplıkta sağ tık > \"Yeni sekmede oynat\" (ya da orta tuş) açık olanı durdurmadan yanına yeni sekme açar. Her sekmenin sesi ve hızı ayrıdır; öne almadığın sekme de çalmaya devam eder.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat",
     L"Bilgisayardan dosya seç...",
-    L"Yeni sekmede açmak için bir videoya ya da oynatma listesine çift tıkla. Çalan sekmeler durmaz.",
-    L"+ düğmesi\tOynatıcının üstündeki + kitaplığı açar. Çift tıkladığın video ya da oynatma listesi yeni sekmede açılır; çalan sekmeler durmaz.",
+    L"+ düğmesi\tTarayıcıdaki gibi yeni bir sekme açar ve içinde kitaplığını gösterir. Seçtiğin video ya da oynatma listesi o sekmede oynar; çalan sekmeler durmaz.",
 };
 static const wchar_t *const LD_en[LD_N] = {
     L"Detect automatically",
@@ -1991,8 +1990,7 @@ static const wchar_t *const LD_en[LD_N] = {
     L"Tabs\tFor example, listen to music while watching a lesson: in the library, right-click > \"Play in new tab\" (or middle-click) opens a new tab without stopping what is already playing. Each tab has its own volume and speed, and tabs in the background keep playing.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tNext tab  ·  new tab  ·  close tab",
     L"Choose a file from this computer...",
-    L"Double-click a video or playlist to open it in a new tab. Tabs that are playing keep playing.",
-    L"+ button\tThe + at the top of the player opens the library. The video or playlist you double-click opens in a new tab; tabs that are playing keep playing.",
+    L"+ button\tOpens a new tab with your library in it, like a new tab in a browser. The video or playlist you choose plays in that tab; tabs that are playing keep playing.",
 };
 static const wchar_t *const LD_de[LD_N] = {
     L"Automatisch erkennen",
@@ -2988,8 +2986,7 @@ static const wchar_t *const LD_de[LD_N] = {
     L"Tabs\tZum Beispiel Musik hören und dabei ein Lernvideo ansehen: In der Bibliothek öffnet Rechtsklick > \"In neuem Tab abspielen\" (oder die mittlere Maustaste) einen neuen Tab, ohne die laufende Wiedergabe zu stoppen. Jeder Tab hat eigene Lautstärke und Geschwindigkeit, und Tabs im Hintergrund laufen weiter.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tNächster Tab  ·  neuer Tab  ·  Tab schließen",
     L"Datei vom Computer wählen...",
-    L"Doppelklicke auf ein Video oder eine Playlist, um sie in einem neuen Tab zu öffnen. Laufende Tabs spielen weiter.",
-    L"+-Schaltfläche\tDas + oben im Player öffnet die Bibliothek. Das Video oder die Playlist, auf die du doppelklickst, öffnet sich in einem neuen Tab; laufende Tabs spielen weiter.",
+    L"+-Schaltfläche\tÖffnet wie im Browser einen neuen Tab und zeigt darin deine Bibliothek. Das gewählte Video oder die Playlist läuft in diesem Tab; laufende Tabs spielen weiter.",
 };
 static const wchar_t *const LD_fr[LD_N] = {
     L"Détection automatique",
@@ -3985,8 +3982,7 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"Onglets\tPar exemple, écouter de la musique en regardant un cours : dans la bibliothèque, clic droit > \"Lire dans un nouvel onglet\" (ou clic du milieu) ouvre un nouvel onglet sans arrêter la lecture en cours. Chaque onglet a son volume et sa vitesse, et les onglets en arrière-plan continuent de jouer.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tOnglet suivant  ·  nouvel onglet  ·  fermer l'onglet",
     L"Choisir un fichier sur l'ordinateur...",
-    L"Double-clique sur une vidéo ou une playlist pour l'ouvrir dans un nouvel onglet. Les onglets en cours continuent.",
-    L"Bouton +\tLe + en haut du lecteur ouvre la bibliothèque. La vidéo ou la playlist sur laquelle tu double-cliques s'ouvre dans un nouvel onglet ; les onglets en cours continuent.",
+    L"Bouton +\tOuvre un nouvel onglet avec ta bibliothèque, comme dans un navigateur. La vidéo ou la playlist choisie est lue dans cet onglet ; les onglets en cours continuent.",
 };
 static const wchar_t *const LD_es[LD_N] = {
     L"Detectar automáticamente",
@@ -4982,8 +4978,7 @@ static const wchar_t *const LD_es[LD_N] = {
     L"Pestañas\tPor ejemplo, escuchar música mientras ves una clase: en la biblioteca, clic derecho > \"Reproducir en una pestaña nueva\" (o clic central) abre una pestaña nueva sin detener lo que ya suena. Cada pestaña tiene su volumen y su velocidad, y las pestañas en segundo plano siguen sonando.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tPestaña siguiente  ·  pestaña nueva  ·  cerrar pestaña",
     L"Elegir un archivo del equipo...",
-    L"Haz doble clic en un vídeo o una lista para abrirlo en una pestaña nueva. Las pestañas en reproducción no se detienen.",
-    L"Botón +\tEl + de la parte superior del reproductor abre la biblioteca. El vídeo o la lista en que hagas doble clic se abre en una pestaña nueva; las pestañas en reproducción no se detienen.",
+    L"Botón +\tAbre una pestaña nueva con tu biblioteca, como en un navegador. El vídeo o la lista que elijas se reproduce en esa pestaña; las pestañas en reproducción no se detienen.",
 };
 static const wchar_t *const LD_pt[LD_N] = {
     L"Detectar automaticamente",
@@ -5979,8 +5974,7 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"Abas\tPor exemplo, ouvir música enquanto assiste a uma aula: na biblioteca, clique com o botão direito > \"Reproduzir em nova aba\" (ou clique do meio) abre uma nova aba sem parar o que já está tocando. Cada aba tem seu próprio volume e velocidade, e as abas em segundo plano continuam tocando.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tPróxima aba  ·  nova aba  ·  fechar aba",
     L"Escolher um arquivo do computador...",
-    L"Clique duas vezes em um vídeo ou uma playlist para abrir em uma nova aba. As abas em reprodução continuam tocando.",
-    L"Botão +\tO + no topo do player abre a biblioteca. O vídeo ou a playlist em que você clicar duas vezes abre em uma nova aba; as abas em reprodução continuam tocando.",
+    L"Botão +\tAbre uma nova aba com a sua biblioteca, como em um navegador. O vídeo ou a playlist que você escolher toca nessa aba; as abas em reprodução continuam tocando.",
 };
 static const wchar_t *const LD_it[LD_N] = {
     L"Rileva automaticamente",
@@ -6976,8 +6970,7 @@ static const wchar_t *const LD_it[LD_N] = {
     L"Schede\tPer esempio, ascoltare musica mentre guardi una lezione: nella libreria, clic destro > \"Riproduci in una nuova scheda\" (o clic centrale) apre una nuova scheda senza fermare ciò che è in riproduzione. Ogni scheda ha volume e velocità propri, e le schede in secondo piano continuano a suonare.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tScheda successiva  ·  nuova scheda  ·  chiudi scheda",
     L"Scegli un file dal computer...",
-    L"Fai doppio clic su un video o una playlist per aprirlo in una nuova scheda. Le schede in riproduzione continuano.",
-    L"Pulsante +\tIl + in alto nel lettore apre la libreria. Il video o la playlist su cui fai doppio clic si apre in una nuova scheda; le schede in riproduzione continuano.",
+    L"Pulsante +\tApre una nuova scheda con la tua libreria, come in un browser. Il video o la playlist che scegli viene riprodotto in quella scheda; le schede in riproduzione continuano.",
 };
 static const wchar_t *const LD_nl[LD_N] = {
     L"Automatisch herkennen",
@@ -7973,8 +7966,7 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"Tabbladen\tBijvoorbeeld muziek luisteren terwijl je een les bekijkt: in de bibliotheek opent rechtsklikken > \"Afspelen in nieuw tabblad\" (of middelklikken) een nieuw tabblad zonder te stoppen wat al speelt. Elk tabblad heeft een eigen volume en snelheid, en tabbladen op de achtergrond spelen door.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tVolgend tabblad  ·  nieuw tabblad  ·  tabblad sluiten",
     L"Bestand op deze computer kiezen...",
-    L"Dubbelklik op een video of afspeellijst om die in een nieuw tabblad te openen. Tabbladen die spelen, blijven spelen.",
-    L"+-knop\tDe + bovenaan de speler opent de bibliotheek. De video of afspeellijst waarop je dubbelklikt, opent in een nieuw tabblad; tabbladen die spelen, blijven spelen.",
+    L"+-knop\tOpent net als in een browser een nieuw tabblad met daarin je bibliotheek. De video of afspeellijst die je kiest, speelt in dat tabblad; tabbladen die spelen, blijven spelen.",
 };
 static const wchar_t *const LD_ru[LD_N] = {
     L"Определить автоматически",
@@ -8970,8 +8962,7 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"Вкладки\tНапример, можно слушать музыку и смотреть урок: в библиотеке правый клик > \"Воспроизвести в новой вкладке\" (или средняя кнопка мыши) открывает новую вкладку, не останавливая текущее воспроизведение. У каждой вкладки своя громкость и скорость, а фоновые вкладки продолжают играть.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tСледующая вкладка  ·  новая вкладка  ·  закрыть вкладку",
     L"Выбрать файл на компьютере...",
-    L"Дважды щёлкните видео или плейлист, чтобы открыть его в новой вкладке. Играющие вкладки не остановятся.",
-    L"Кнопка +\tКнопка + вверху плеера открывает библиотеку. Видео или плейлист, по которому вы дважды щёлкнете, откроется в новой вкладке; играющие вкладки не остановятся.",
+    L"Кнопка +\tОткрывает новую вкладку с вашей библиотекой, как в браузере. Выбранное видео или плейлист воспроизводится в этой вкладке; играющие вкладки не остановятся.",
 };
 static const wchar_t *const LD_ar[LD_N] = {
     L"اكتشاف تلقائي",
@@ -9967,8 +9958,7 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"علامات التبويب\tمثلاً للاستماع إلى الموسيقى أثناء مشاهدة درس: في المكتبة، النقر بالزر الأيمن > \"تشغيل في علامة تبويب جديدة\" (أو النقر بالزر الأوسط) يفتح علامة تبويب جديدة دون إيقاف ما يعمل. لكل علامة تبويب مستوى صوت وسرعة خاصان بها، وتستمر العلامات في الخلفية بالتشغيل.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tعلامة التبويب التالية  ·  علامة تبويب جديدة  ·  إغلاق علامة التبويب",
     L"اختيار ملف من الكمبيوتر...",
-    L"انقر نقرًا مزدوجًا فوق فيديو أو قائمة تشغيل لفتحها في علامة تبويب جديدة. تستمر علامات التبويب التي تعمل.",
-    L"زر +\tيفتح الزر + أعلى المشغّل المكتبة. الفيديو أو قائمة التشغيل التي تنقر فوقها نقرًا مزدوجًا تُفتح في علامة تبويب جديدة؛ وتستمر علامات التبويب التي تعمل.",
+    L"زر +\tيفتح علامة تبويب جديدة تعرض مكتبتك، كما في المتصفح. يعمل الفيديو أو قائمة التشغيل التي تختارها في تلك العلامة، وتستمر علامات التبويب التي تعمل.",
 };
 static const wchar_t *const LD_hi[LD_N] = {
     L"अपने-आप पहचानें",
@@ -10964,8 +10954,7 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"टैब\tजैसे पाठ का वीडियो देखते हुए संगीत सुनना: लाइब्रेरी में राइट-क्लिक > \"नए टैब में चलाएँ\" (या मिडिल-क्लिक) चल रही चीज़ को रोके बिना नया टैब खोलता है। हर टैब की आवाज़ और गति अलग होती है, और पीछे वाले टैब भी चलते रहते हैं।",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tअगला टैब  ·  नया टैब  ·  टैब बंद करें",
     L"कंप्यूटर से फ़ाइल चुनें...",
-    L"नए टैब में खोलने के लिए किसी वीडियो या प्लेलिस्ट पर डबल-क्लिक करें। चल रहे टैब चलते रहेंगे।",
-    L"+ बटन\tप्लेयर के ऊपर का + लाइब्रेरी खोलता है। जिस वीडियो या प्लेलिस्ट पर आप डबल-क्लिक करते हैं वह नए टैब में खुलती है; चल रहे टैब चलते रहते हैं।",
+    L"+ बटन\tब्राउज़र की तरह नया टैब खोलता है और उसमें आपकी लाइब्रेरी दिखाता है। चुना गया वीडियो या प्लेलिस्ट उसी टैब में चलता है; चल रहे टैब चलते रहते हैं।",
 };
 static const wchar_t *const LD_zh[LD_N] = {
     L"自动检测",
@@ -11961,8 +11950,7 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"标签页\t例如一边听音乐一边看课程：在库中右键单击 > \"在新标签页中播放\"（或单击鼠标中键）会打开新标签页，不会停止正在播放的内容。每个标签页有各自的音量和速度，后台标签页会继续播放。",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\t下一个标签页  ·  新标签页  ·  关闭标签页",
     L"从电脑中选择文件...",
-    L"双击视频或播放列表，在新标签页中打开。正在播放的标签页不会停止。",
-    L"+ 按钮\t播放器顶部的 + 会打开库。双击的视频或播放列表会在新标签页中打开；正在播放的标签页不会停止。",
+    L"+ 按钮\t像浏览器一样打开新标签页，并在其中显示您的库。所选的视频或播放列表在该标签页中播放；正在播放的标签页不会停止。",
 };
 static const wchar_t *const LD_ja[LD_N] = {
     L"自動検出",
@@ -12958,8 +12946,7 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"タブ\tたとえば音楽を聴きながら講義動画を見る場合: ライブラリで右クリック > \"新しいタブで再生\"（または中クリック）で、再生中のものを止めずに新しいタブを開きます。音量と速度はタブごとに別々で、背面のタブも再生を続けます。",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\t次のタブ  ·  新しいタブ  ·  タブを閉じる",
     L"コンピューターからファイルを選択...",
-    L"動画またはプレイリストをダブルクリックすると新しいタブで開きます。再生中のタブは止まりません。",
-    L"+ ボタン\tプレーヤー上部の + でライブラリが開きます。ダブルクリックした動画またはプレイリストが新しいタブで開き、再生中のタブは止まりません。",
+    L"+ ボタン\tブラウザーのように新しいタブを開き、その中にライブラリを表示します。選んだ動画またはプレイリストはそのタブで再生され、再生中のタブは止まりません。",
 };
 static const wchar_t *const LD_ko[LD_N] = {
     L"자동 감지",
@@ -13955,7 +13942,6 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"탭\t예를 들어 강의를 보면서 음악 듣기: 라이브러리에서 마우스 오른쪽 클릭 > \"새 탭에서 재생\" (또는 가운데 클릭)을 하면 재생 중인 것을 멈추지 않고 새 탭이 열립니다. 탭마다 음량과 속도가 따로 있으며, 뒤에 있는 탭도 계속 재생됩니다.",
     L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\t다음 탭  ·  새 탭  ·  탭 닫기",
     L"컴퓨터에서 파일 선택...",
-    L"동영상이나 재생목록을 두 번 클릭하면 새 탭에서 열립니다. 재생 중인 탭은 계속 재생됩니다.",
-    L"+ 버튼\t플레이어 위쪽의 + 는 라이브러리를 엽니다. 두 번 클릭한 동영상이나 재생목록이 새 탭에서 열리고, 재생 중인 탭은 계속 재생됩니다.",
+    L"+ 버튼\t브라우저처럼 새 탭을 열고 그 안에 라이브러리를 표시합니다. 선택한 동영상이나 재생목록이 그 탭에서 재생되고, 재생 중인 탭은 계속 재생됩니다.",
 };
 static const wchar_t *const *const LD_TAB[] = { 0, LD_en, LD_de, LD_fr, LD_es, LD_pt, LD_it, LD_nl, LD_ru, LD_ar, LD_hi, LD_zh, LD_ja, LD_ko };

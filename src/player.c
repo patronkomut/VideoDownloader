@@ -55,6 +55,7 @@ typedef struct {
 #ifdef VD_TEST
     int start;                // seçilen dosya
 #endif
+    BOOL lib;                 // kitaplık sekmesi: mpv yok, seçilen video bu sekmenin yerini alır
     int ai;                   // bu sekmenin mpv'sine uygulanmış netleştirme durumu (P.ai ortak ayardır)
     PItem *items; int n;
     wchar_t title[MAX_PATH];
@@ -68,7 +69,9 @@ static struct {
     HWND voledit;
     int compact; int ai;      // yapay zeka ile netleştirme (RTX Video Super Resolution)
     int showList, fs, dragSeek, dragVol;
-    Tab *tabs[MAX_TABS]; int nt, nextId; BOOL closing;
+    HWND lib;                 // oynatıcının içindeki kitaplık (ilk "+" ile kurulur)
+    BOOL opening;             // video açılıyor: bu sırada gelen istek bekletilir
+    Tab *tabs[MAX_TABS + 1]; int nt, nextId; BOOL closing;
     HWND strip; int hot, hotX;   // sekme şeridi; fare altındaki sekme (nt: "+" düğmesi, -1: yok)
     RECT seekR, volR;
     WINDOWPLACEMENT wp; LONG_PTR style;
@@ -79,6 +82,7 @@ static struct {
 } P;
 // ana programdan oynatıcıya WM_COPYDATA istekleri
 enum { CD_OPEN = 0x5644, CD_RELEASE, CD_NEWTAB };
+#define WM_OPEN_LATER (WM_APP + 83)   // w: yeni sekme mi, l: liste dosyası (free edilir)
 #define WM_CLOSE_IDLE (WM_APP + 81)   // hâlâ sekme yoksa pencereyi kapat
 static BOOL g_playerProc = FALSE;   // oynatıcı kendi sürecinde mi çalışıyor
 #define BAR_H S(150)
@@ -109,13 +113,15 @@ static void PlayerLayout(void) {
     RECT cr; GetClientRect(P.wnd, &cr);
     int w = cr.right, h = cr.bottom, lw = PListW();
     int vw = w - lw; if (vw < 10) vw = 10;
-    BOOL showBar = !P.barHidden;
+    BOOL showBar = !P.barHidden && !T->lib;
     // tam ekranda video bütün ekranı kaplar, panel üstüne biner; pencerede panel videonun altındadır
     int top = P.fs ? 0 : TAB_H;
     int vh = ((P.fs || !showBar) ? h : h - BAR_H) - top; if (vh < 10) vh = 10;
     ShowWindow(P.strip, P.fs ? SW_HIDE : SW_SHOWNA);
     if (!P.fs) MoveWindow(P.strip, 0, 0, w, TAB_H, TRUE);
     if (T->video) MoveWindow(T->video, 0, top, vw, vh, TRUE);
+    if (T->lib) MoveWindow(P.lib, 0, top, w, h - top, TRUE);
+    if (P.lib) ShowWindow(P.lib, T->lib ? SW_SHOWNA : SW_HIDE);
     ShowWindow(P.lb, lw ? SW_SHOW : SW_HIDE);
     if (lw) MoveWindow(P.lb, w - lw, top + S(34), lw, h - top - S(34), TRUE);
     if (showBar) { SetWindowPos(P.bar, HWND_TOP, 0, h - BAR_H, vw, BAR_H, SWP_SHOWWINDOW | SWP_NOACTIVATE); }
@@ -661,6 +667,7 @@ static void ApplyVolEdit(BOOL focusBack) {
 static void MpvWakeup(void *d) { (void)d; PostMessageW(P.wnd, WM_MPV, 0, 0); }
 
 static void PlayerTitle(void) {
+    if (T->lib) { wchar_t t[MAX_PATH + 32]; _snwprintf(t, MAX_PATH + 31, L"%ls — %ls", T->title, APP_NAME); t[MAX_PATH + 31] = 0; SetWindowTextW(P.wnd, t); return; }
     if (T->plpos < 0 || T->plpos >= T->n) return;
     wchar_t t[MAX_PATH + 32]; _snwprintf(t, MAX_PATH + 31, TR(L"%s — VideoDownloader"), T->items[T->plpos].name); t[MAX_PATH + 31] = 0;
     SetWindowTextW(P.wnd, t);
@@ -754,6 +761,8 @@ static void TabActivate(int i) {
     TabFillList();
     P.barHidden = 0; P.lastMove = GetTickCount();
     TabRefreshUI();
+    if (T->lib) { LibPageOpen(); return; }
+    if (GetFocus() != P.wnd) SetFocus(P.wnd);   // odak gizlenen kitaplıkta kalmasın
     ShowWindow(T->video, SW_SHOWNA);
     PostMessageW(P.wnd, WM_APP + 77, 0, 0);   // boyut değişikliği yerleştikten sonra netleştirmeyi uygula
 }
@@ -816,7 +825,7 @@ static void TabsRelease(const wchar_t *path) {
     }
     WriteActiveList();
 }
-BOOL PlayerPickFile(HWND owner, const wchar_t *dir, PItem *it) {
+static BOOL PickFile(HWND owner, const wchar_t *dir, PItem *it) {
     wchar_t f[MAX_PATH] = L"", flt[256];
     static const wchar_t ext[] = L"*.mp4;*.mkv;*.webm;*.mov;*.avi;*.m4v;*.ts;*.flv;*.wmv;*.mp3;*.m4a;*.opus;*.ogg;*.wav;*.flac;*.aac";
     memset(flt, 0, sizeof flt);
@@ -832,37 +841,25 @@ BOOL PlayerPickFile(HWND owner, const wchar_t *dir, PItem *it) {
     return TRUE;
 }
 static BOOL TabsFull(void) {
-    if (P.nt < MAX_TABS) return FALSE;
+    if (P.nt < MAX_TABS || T->lib) return FALSE;
     wchar_t m[200]; _snwprintf(m, 199, TR(L"En fazla %d sekme açılabilir. Önce bir sekmeyi kapat."), MAX_TABS); m[199] = 0;
     Osd(m, 3000);
     return TRUE;
 }
-// ana programı kitaplık açık ve seçim bekler halde öne getir; kapalıysa başlat
-static BOOL LibraryPick(void) {
-    HWND lib = FindWindowW(L"VideoDownloaderWnd", NULL);
-    if (lib) {
-        DWORD pid = 0; DWORD_PTR ok = 0;
-        GetWindowThreadProcessId(lib, &pid); AllowSetForegroundWindow(pid);
-        return SendMessageTimeoutW(lib, WM_APP_PICK, 0, 0, SMTO_ABORTIFHUNG, 4000, &ok) && ok;
-    }
-    wchar_t exe[MAX_PATH], cmd[MAX_PATH + 32];
-    GetModuleFileNameW(NULL, exe, MAX_PATH);
-    wsprintfW(cmd, L"\"%s\" --sekme", exe);
-    STARTUPINFOW si = { sizeof(si) }; PROCESS_INFORMATION pi;
-    if (!CreateProcessW(exe, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) return FALSE;
-    AllowSetForegroundWindow(pi.dwProcessId);
-    CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
-    return TRUE;
-}
-// "+" ve Ctrl+T: yeni sekmede açılacak video ya da oynatma listesi kitaplıktan seçilir
+// "+" ve Ctrl+T: tarayıcıdaki yeni sekme gibi, oynatıcının içinde kitaplık açılır; seçilen bu sekmede oynar
 static void TabPick(void) {
+    for (int i = 0; i < P.nt; i++) if (P.tabs[i]->lib) { TabActivate(i); return; }
     if (TabsFull()) return;
     if (P.fs) ToggleFs();
-    if (LibraryPick()) return;
-    // ana program açılamadı (ör. program dosyası taşındı) ya da yanıt vermiyor: dosyayı buradan seçtir
-    wchar_t dir[MAX_PATH] = L""; PItem it;
-    if (CurPath()) { lstrcpynW(dir, CurPath(), MAX_PATH); wchar_t *bs = wcsrchr(dir, L'\\'); if (bs) *bs = 0; }
-    if (PlayerPickFile(P.wnd, dir[0] ? dir : NULL, &it) && P.wnd) OpenPlayerLocal(&it, 1, 0, it.name, TRUE);
+    // oynatıcı ana programın içinde çalışıyorsa (program dosyası taşınmış) kitaplık zaten oradadır: dosya seçtir
+    if (g_playerProc && !P.lib) P.lib = LibPageCreate(P.wnd);
+    Tab *t = P.lib ? (Tab *)calloc(1, sizeof(Tab)) : NULL;
+    if (!t) { PlayerPickHere(); return; }
+    t->id = ++P.nextId; t->plpos = -1; t->vol = 100; t->speed = 1; t->lib = TRUE;
+    lstrcpynW(t->title, TR(L"Kitaplık"), MAX_PATH);
+    P.tabs[P.nt++] = t;
+    LibPageReset();
+    TabActivate(P.nt - 1);
 }
 // şerit ölçüleri: i == P.nt "+" düğmesidir
 static RECT TabRect(int i) {
@@ -889,7 +886,8 @@ static void StripPaint(void) {
         FillRectC(dc, &r, cur ? C_PANEL2 : hot ? C_HOVER : C_PANEL);
         if (cur) { RECT ln = r; ln.bottom = ln.top + S(2); FillRectC(dc, &ln, C_GREEN); }
         RECT ic = { r.left + S(6), r.top, r.left + S(28), r.bottom };
-        DrawGlyph(dc, &ic, t->muted ? 0xE74F : t->paused ? 0xE769 : 0xE767,
+        if (t->lib) DrawGlyph(dc, &ic, 0xE8F1, cur ? C_WHITE : C_GRAY, NULL);
+        else DrawGlyph(dc, &ic, t->muted ? 0xE74F : t->paused ? 0xE769 : 0xE767,
                   hot && OnMute(i, P.hotX) ? C_WHITE : t->muted || t->paused ? C_GRAY : C_GREEN, NULL);
         RECT x = { r.right - S(26), r.top, r.right - S(4), r.bottom };
         DrawGlyph(dc, &x, 0xE8BB, hot && OnClose(i, P.hotX) ? C_WHITE : C_GRAY, NULL);
@@ -922,7 +920,7 @@ static LRESULT CALLBACK StripProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (i < 0) return 0;
         if (i == P.nt) TabPick();
         else if (OnClose(i, x)) TabClose(i);
-        else if (OnMute(i, x)) MpvCmdH(P.tabs[i]->mpv, "cycle", "mute", NULL, NULL, NULL);
+        else if (OnMute(i, x) && !P.tabs[i]->lib) MpvCmdH(P.tabs[i]->mpv, "cycle", "mute", NULL, NULL, NULL);
         else TabActivate(i);
         return 0;
     case WM_MBUTTONUP: TabClose(TabHit(x)); return 0;   // "+" ve boşluk TabClose'ta elenir
@@ -930,11 +928,12 @@ static LRESULT CALLBACK StripProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     return DefWindowProcW(h, m, w, l);
 }
 #ifdef VD_TEST
+void LibTestRow(int row);
 static void TabTestLog(void) {
     char b[700]; int k = snprintf(b, sizeof b, "PLAYER TABS count=%d active=%d", P.nt, TabIndex(T));
     for (int i = 0; i < P.nt && k < 580; i++) {
         const Tab *t = P.tabs[i];
-        k += snprintf(b + k, sizeof b - k, " [%d pos=%.1f paused=%d muted=%d vol=%.0f chosen=%d visible=%d]", t->id, t->pos, t->paused, t->muted, t->vol, t->plpos == t->start, IsWindowVisible(t->video) != 0);
+        k += snprintf(b + k, sizeof b - k, " [%d pos=%.1f paused=%d muted=%d vol=%.0f chosen=%d lib=%d visible=%d]", t->id, t->pos, t->paused, t->muted, t->vol, t->plpos == t->start, t->lib, IsWindowVisible(t->lib ? P.lib : t->video) != 0);
     }
     TestLog(b);
 }
@@ -1112,7 +1111,7 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
             if (cp.x != P.lastPt.x || cp.y != P.lastPt.y) { RECT wr; GetWindowRect(h, &wr); if (PtInRect(&wr, cp) && GetForegroundWindow() == h) { P.lastPt = cp; NoteActivity(); } }
             RECT br; GetWindowRect(P.bar, &br);
             BOOL overBar = !P.barHidden && PtInRect(&br, cp);
-            BOOL keep = T->paused || overBar || P.dragSeek || P.dragVol || GetFocus() == P.edit || GetFocus() == P.voledit;
+            BOOL keep = T->lib || T->paused || overBar || P.dragSeek || P.dragVol || GetFocus() == P.edit || GetFocus() == P.voledit;
             if (!P.barHidden && !keep && GetTickCount() - P.lastMove > 2500) ShowBar(FALSE);
             if (P.barHidden && T->paused) ShowBar(TRUE);
         }
@@ -1157,7 +1156,9 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_APP + 79: SubTestLog(); return 0;
     case WM_APP + 80: TabTestLog(); return 0;
     case WM_APP + 82: TabPick(); return 0;
+    case WM_APP + 84: if (T->lib) LibTestRow((int)w); else TestLog("PLIB yok"); return 0;
 #endif
+    case WM_OPEN_LATER: OpenListFile((wchar_t *)l, (BOOL)w); free((wchar_t *)l); return 0;
     case WM_CLOSE_IDLE: if (!P.nt) DestroyWindow(h); return 0;
     case WM_CLOSE:
         ShowWindow(h, SW_HIDE);   // birkaç sekmenin kapanması sürebilir
@@ -1175,11 +1176,15 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         size_t len = cd->cbData / sizeof(wchar_t);
         if (f[len-1] || wcslen(f) != len-1) return FALSE;
         if (cd->dwData == CD_RELEASE) TabsRelease(f);
-        else OpenListFile(f, cd->dwData == CD_NEWTAB);
+        else {
+            wchar_t *later = P.opening ? _wcsdup(f) : NULL;
+            if (!later) OpenListFile(f, cd->dwData == CD_NEWTAB);
+            else if (!PostMessageW(h, WM_OPEN_LATER, cd->dwData == CD_NEWTAB, (LPARAM)later)) { free(later); return FALSE; }
+        }
         return TRUE;
     }
     case WM_DESTROY:
-        TabsFree(); P.wnd = P.strip = P.bar = NULL; P.fs = 0; P.closing = FALSE;
+        TabsFree(); P.wnd = P.strip = P.bar = P.lib = NULL; P.fs = 0; P.closing = FALSE;
         if (g_playerProc) PostQuitMessage(0);
         return 0;
     }
@@ -1263,7 +1268,7 @@ static BOOL TabCreate(void) {
     p_mpv_set_wakeup_callback(T->mpv, MpvWakeup, NULL);
     return TRUE;
 }
-static void OpenPlayerLocal(PItem *items, int n, int start, const wchar_t *title, BOOL newTab) {
+static void OpenPlayerNow(PItem *items, int n, int start, const wchar_t *title, BOOL newTab) {
     if (n <= 0) return;
     if (!LoadMpv()) { Msg(NULL, TR(L"Oynatıcı motoru (libmpv) yüklenemedi. Antivirüs engellemiş olabilir; programı yeniden aç."), MB_ICONERROR); return; }
     // listeyi kopyala
@@ -1293,7 +1298,9 @@ static void OpenPlayerLocal(PItem *items, int n, int start, const wchar_t *title
         SetForegroundWindow(P.wnd);
     }
     if (newTab && TabsFull()) { free(copy); return; }
-    if ((newTab || !P.nt) && !TabCreate()) { free(copy); if (!P.nt && P.wnd) DestroyWindow(P.wnd); return; }
+    int lib = T->lib ? TabIndex(T) : -1;   // kitaplık sekmesinden seçildi: video o sekmenin yerini alır
+    if ((newTab || !P.nt || lib >= 0) && !TabCreate()) { free(copy); if (!P.nt && P.wnd) DestroyWindow(P.wnd); return; }
+    if (lib >= 0) { Tab *old = P.tabs[lib]; P.tabs[lib] = T; P.nt--; TabDestroy(old); }
     if (fresh) ShowWindow(P.wnd, SW_SHOW);
     free(T->items); T->items = copy; T->n = n;
     lstrcpynW(T->title, title ? title : L"", MAX_PATH);
@@ -1324,6 +1331,14 @@ static void OpenPlayerLocal(PItem *items, int n, int start, const wchar_t *title
     SetFocus(P.wnd);
     WriteActiveList();
 }
+
+static void OpenPlayerLocal(PItem *items, int n, int start, const wchar_t *title, BOOL newTab) {
+    P.opening = TRUE;
+    OpenPlayerNow(items, n, start, title, newTab);
+    P.opening = FALSE;
+}
+void PlayerPlayHere(PItem *items, int n, int start, const wchar_t *title) { OpenPlayerLocal(items, n, start, title, TRUE); }
+void PlayerPickHere(void) { PItem it; if (PickFile(P.wnd, NULL, &it) && P.wnd) OpenPlayerLocal(&it, 1, 0, it.name, TRUE); }
 
 // ---------- bağımsız oynatıcı süreci ----------
 // Ana program listeyi geçici bir dosyaya yazar ve "VideoDownloader.exe --oynat <dosya>" ile ayrı bir süreç başlatır.
@@ -1447,7 +1462,10 @@ void OpenPlayer(PItem *items, int n, int start, const wchar_t *title, BOOL newTa
     if (n <= 0) { Msg(NULL, TR(L"Oynatılacak video yok."), MB_ICONINFORMATION); return; }
     if (!g_ready) { Msg(NULL, TR(L"Program hâlâ hazırlanıyor, birkaç saniye bekle."), MB_ICONINFORMATION); return; }
     wchar_t tmp[MAX_PATH], file[MAX_PATH]; if (!PlayerTemp(tmp)) return;
-    wsprintfW(file, L"%svd_oynat_%lu_%lu.txt", tmp, GetCurrentProcessId(), GetTickCount());
+    static DWORD last; DWORD stamp = GetTickCount();
+    if (stamp == last) stamp++;   // aynı anda açılan iki liste birbirinin dosyasını ezmesin
+    last = stamp;
+    wsprintfW(file, L"%svd_oynat_%lu_%lu.txt", tmp, GetCurrentProcessId(), stamp);
     if (!WriteListFile(file, items, n, start, title)) { Msg(NULL, TR(L"Oynatma listesi hazırlanamadı."), MB_ICONERROR); return; }
     static HANDLE starting = NULL;   // az önce başlatılan oynatıcı süreci
     HWND ex = FindWindowW(PLAYER_CLS, NULL);
@@ -1477,12 +1495,6 @@ void OpenPlayer(PItem *items, int n, int start, const wchar_t *title, BOOL newTa
 
 
 BOOL PlayerIsOpen(void) { return P.wnd != NULL || FindWindowW(PLAYER_CLS, NULL) != NULL; }
-void PlayerShow(void) {
-    HWND ex = FindWindowW(PLAYER_CLS, NULL);
-    if (!ex) return;
-    if (IsIconic(ex)) ShowWindow(ex, SW_RESTORE);
-    SetForegroundWindow(ex);
-}
 BOOL PlayerUses(const wchar_t *path) {
     if (!FindWindowW(PLAYER_CLS, NULL)) return FALSE;
     wchar_t act[MAX_PATH], title[MAX_PATH]; if (!ActiveListPath(act)) return FALSE;
@@ -1524,6 +1536,12 @@ BOOL PlayerHandleKey(MSG *msg) {
         if (msg->wParam == VK_RETURN) { ApplyVolEdit(TRUE); return TRUE; }
         if (msg->wParam == VK_ESCAPE) { SetFocus(P.wnd); UpdateVolEdit(); return TRUE; }
         return FALSE;
+    }
+    if (T->lib) {
+        BOOL ctrl = GetKeyState(VK_CONTROL) < 0;
+        if (ctrl && (msg->wParam == VK_TAB || msg->wParam == 'T' || msg->wParam == 'W' || msg->wParam == VK_F4 || (msg->wParam >= '1' && msg->wParam <= '9'))) { PlayerKey(msg->wParam); return TRUE; }
+        if (msg->wParam == VK_ESCAPE) { TabClose(TabIndex(T)); return TRUE; }
+        return LibHandleKey(msg);
     }
     PlayerKey(msg->wParam);
     return TRUE;

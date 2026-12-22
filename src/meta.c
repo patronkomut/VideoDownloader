@@ -7,7 +7,7 @@ static int g_nm = 0, g_capm = 0, g_nextId = 1;
 static int *g_idx = NULL, g_idxCap = 0;      // açık adresleme tablosu (g_m indeksleri, -1 boş)
 static CRITICAL_SECTION g_cs;
 static HANDLE g_kick;
-static BOOL g_loadFailed;
+static BOOL g_loadFailed, g_readOnly;
 static volatile LONG g_dirty = 0;
 static wchar_t g_vdDir[MAX_PATH], g_thumbDir[MAX_PATH], g_dbPath[MAX_PATH];
 
@@ -100,7 +100,7 @@ static void Load(void) {
     free(buf);
 }
 void MetaSaveNow(void) {
-    if (g_loadFailed || !InterlockedExchange(&g_dirty, 0)) return;
+    if (g_readOnly || g_loadFailed || !InterlockedExchange(&g_dirty, 0)) return;
     MetaLock();
     wchar_t tmp[MAX_PATH];
     BOOL ok = GetTempFileNameW(g_vdDir, L"vdm", 0, tmp) != 0;
@@ -196,11 +196,35 @@ static DWORD WINAPI Worker(LPVOID p) {
 }
 void MetaKick(void) { SetEvent(g_kick); }
 
-void MetaInit(void) {
+static void MetaPaths(void) {
     InitializeCriticalSection(&g_cs);
     PathJoin(g_vdDir, g_root, L".vd");
     PathJoin(g_thumbDir, g_vdDir, L"thumbs");
     PathJoin(g_dbPath, g_vdDir, L"meta.tsv");
+}
+static FILETIME g_readTime;
+static FILETIME DbTime(void) { WIN32_FILE_ATTRIBUTE_DATA fa = { 0 }; GetFileAttributesExW(g_dbPath, GetFileExInfoStandard, &fa); return fa.ftLastWriteTime; }
+void MetaInitReadOnly(void) {
+    MetaPaths();
+    g_readOnly = TRUE;
+    Reindex();
+    g_readTime = DbTime();
+    Load();
+}
+BOOL MetaReload(void) {
+    FILETIME now = DbTime();
+    if (!g_readOnly || !CompareFileTime(&now, &g_readTime)) return FALSE;
+    MetaLock();
+    for (int i = 0; i < g_nm; i++) { if (g_m[i]->hbm) DeleteObject(g_m[i]->hbm); free(g_m[i]); }
+    g_nm = 0; g_nextId = 1;
+    Reindex();
+    g_readTime = now;
+    Load();
+    MetaUnlock();
+    return TRUE;
+}
+void MetaInit(void) {
+    MetaPaths();
     SHCreateDirectoryExW(NULL, g_thumbDir, NULL);
     SetFileAttributesW(g_vdDir, FILE_ATTRIBUTE_HIDDEN);
     Reindex();

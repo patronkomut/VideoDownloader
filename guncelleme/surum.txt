@@ -1,6 +1,6 @@
-surum 6.5.1
-app 3740672 1e74f380febb1e64d14b0a73030e0aeb6757007fdf5222b70c737f52667a5788
+surum 6.5.2
+app 3740672 13e9b3388d6592645ff6a3d436d7f3788a9b59e6eff11772efa17a16b4d66f75
 paket 0
 tam 0 -
-not Oynatıcıdaki + düğmesi artık kitaplığı açıyor: bir videoya ya da oynatma listesine çift tıkla, yeni sekmede açılsın; çalan sekmeler durmaz. Yeni sekmenin bazen seçtiğin yerine listedeki ilk videoyla başlaması da düzeltildi.
-not-en The + button in the player now opens the library: double-click a video or playlist to open it in a new tab while the others keep playing. Also fixes new tabs sometimes starting with the first video in the list instead of the one you chose.
+not Oynatıcıdaki + düğmesi artık kitaplığını oynatıcının içinde yeni bir sekmede açıyor. Bir videoya çift tıkla, o sekmede oynasın; çalan sekmeler durmaz. Ayrı pencere öne gelmez, ana program kapalıyken de çalışır.
+not-en The + button in the player now opens your library inside the player, in a new tab. Double-click a video and it plays in that tab while the others keep playing. No separate window comes up, and it works when the main program is closed.
