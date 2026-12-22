@@ -195,7 +195,7 @@ try:
     wait_for(lambda: not window('VDPlayerTest'), 'last tab closes the player', 20)
     print('PASS simultaneous tabs and per-tab release')
 
-    # "+" brings up the library. The next choice there opens in a new tab and starts with the chosen file.
+    # "+" opens the library inside the player. The choice plays in that tab and the first tab keeps playing.
     # The last file in the list is used, so a tab that falls back to the first one is caught.
     last = downloaded.with_name('Z last.mp4')
     shutil.copyfile(downloaded, last)
@@ -203,21 +203,20 @@ try:
     send(f'LIBOPEN {last}', 'LIBOPEN ok')
     wait_for(lambda: window('VDPlayerTest'), 'player window for the + button')
     time.sleep(3)
-    send('SEC 1\nPPLUS')
-    time.sleep(2)
-    send('PICK', 'PICK on')
-    print('INFO', logs().rsplit('PICK on', 1)[1].splitlines()[0].strip())
-    send(f'LIBOPEN {last}', 'LIBOPEN ok')
+    send('PPLUS')
+    time.sleep(3)
+    send('PTABS', 'PLAYER TABS count=2 active=1')
+    assert logs().rsplit('PLAYER TABS', 1)[1].splitlines()[0].endswith('lib=1 visible=1]')
+    send('PLIB -1', 'PLIB ok')
     time.sleep(3)
     send('PTABS', 'PLAYER TABS count=2 active=1')
     tabs = logs().rsplit('PLAYER TABS', 1)[1].splitlines()[0]
-    assert tabs.count('chosen=1') == 2, tabs
-    send('PICK', 'PICK off')
+    assert tabs.count('chosen=1 lib=0') == 2 and tabs.endswith('visible=1]'), tabs
     send(f'PRELEASE {last}', 'PRELEASE ok')
     wait_for(lambda: not window('VDPlayerTest'), 'player closes after + test', 20)
     last.unlink()
     send('LIBSORT 0\nLIBDUMP', 'LIB sort=0 rows:')
-    print('PASS + button opens the chosen library item in a new tab')
+    print('PASS + button opens the library in a player tab and plays the choice there')
 
     # Test the real WIC and WebView2 paths in the Windows UI.
     images = Path(videos)/'VideoDownloader'/'Images'

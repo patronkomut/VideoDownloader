@@ -411,7 +411,7 @@ void DrawButton(DRAWITEMSTRUCT *d) {
     COLORREF pbg = panel ? C_PANEL : C_BG;
     // zemin rengi: düğmenin altındaki gerçek rengi bul (üst başlık çubuğu ayrı renkte)
     { RECT wr; GetWindowRect(hb, &wr); POINT pt = { wr.left, wr.top }; ScreenToClient(GetParent(hb), &pt);
-      if (GetParent(hb) == g_hwnd && pt.y < S(60)) pbg = C_HEAD; }
+      if (GetParent(hb) == g_hwnd && !(GetWindowLongPtrW(g_hwnd, GWL_STYLE) & WS_CHILD) && pt.y < S(60)) pbg = C_HEAD; }
     COLORREF bg = hov ? C_HOVER : C_PANEL2, fg = C_WHITE, vfg = C_WHITE, ic = C_WHITE;
     HFONT f = g_fNorm;
     UINT align = DT_CENTER;

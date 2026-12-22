@@ -60,6 +60,12 @@ static void OrdLoad(void) {
     free(buf);
     OrdReindex();
 }
+// oynatıcı süreci: ana programın sonradan kaydettiği sırayı yeniden oku
+void OrdReload(void) {
+    for (int i = 0; i < nO; i++) free(O[i].key);
+    nO = 0; O_loaded = O_failed = FALSE;
+    OrdReindex();
+}
 static BOOL OrdSave(void) {
     if (O_failed) return FALSE;
     wchar_t f[MAX_PATH], tmp[MAX_PATH], dir[MAX_PATH]; OrdFile(f);
