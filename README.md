@@ -12,6 +12,11 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.5.1
+
+- **The + button in the player opens the library.** Double-click a video or a playlist there and it opens in a new tab, while the tabs that are already playing keep playing. **Ctrl+T** does the same. **Choose a file from this computer...** opens a file that is not in the library, and **Cancel** or Esc returns to the player. If the main program is closed, + starts it.
+- Fixed a new tab sometimes starting with the first video in the list instead of the one you chose.
+
 ## 6.5.0
 
 - **Tabs in the player.** Play several videos or songs at the same time, such as music next to a lesson. In the library, right-click a video or playlist and choose **Play in new tab** (or middle-click, Ctrl+double-click or Ctrl+Enter). The **+** button in the player opens a file in a new tab. Up to 10 tabs.

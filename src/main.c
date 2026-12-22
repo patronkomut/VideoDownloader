@@ -350,6 +350,13 @@ static void TrayMenu(HWND h) {
     if (choice == 2) PostMessageW(h, WM_CLOSE, 0, 0);
 }
 
+// oynatıcının "+" düğmesi: kitaplığı yeni sekme için seçim yapılacak halde göster
+static void PickStart(HWND h) {
+    TrayOpen(h);
+    if (!IsWindowEnabled(h)) return;   // açık bir iletişim kutusu varken bölüm değiştirme
+    ShowSection(0);
+    LibPick(TRUE);
+}
 static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     if (taskbarCreated && m == taskbarCreated) { TrayAdd(h); return 0; }
     switch (m) {
@@ -458,6 +465,10 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         return 0;
     case WM_UPD_CONSENT: return UpdConsent((BOOL)w);
     case WM_APP_UPD: UpdOnMsg(w, l); return 0;
+    case WM_APP_PICK:   // oynatıcı yanıt bekliyor: önce yanıtla, sonra göster
+        if (!w) { PostMessageW(h, WM_APP_PICK, 1, 0); return TRUE; }
+        PickStart(h);
+        return 0;
     case WM_APP_HATA: if (w == 3) SacGoster(); else if (w == 2) HataOnPending((int)l); else HataOnMsg(w, l); return 0;
     case WM_APP_EXTROOT: ExtOnMessage(w, l); return 0;
     case WM_CLOSE:
@@ -529,7 +540,8 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
     const wchar_t *playList = NULL;
     for (int i = 1; argv && i + 1 < argc; i++) if (!lstrcmpiW(argv[i], L"--oynat")) playList = argv[i + 1];
     for (int i = 1; argv && i + 1 < argc; i++) if (!lstrcmpiW(argv[i], L"--guncellendi")) lstrcpynW(g_updOld, argv[i + 1], MAX_PATH);
-    BOOL restart = FALSE;
+    BOOL restart = FALSE, pick = FALSE;   // pick: oynatıcı, yeni sekme seçtirmek için kapalı programı başlattı
+    for (int i = 1; argv && i < argc; i++) if (!lstrcmpiW(argv[i], L"--sekme")) pick = TRUE;
     for (int i = 1; argv && i < argc; i++) if (!lstrcmpiW(argv[i], L"--yeniden")) restart = TRUE;
     // çöken programın başlattığı rapor süreci: VideoDownloader.exe --hata <rapor>
     for (int i = 1; argv && i + 1 < argc; i++) if (!lstrcmpiW(argv[i], L"--hata")) {
@@ -636,6 +648,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
     ShowWindow(h, show);
     UpdateWindow(h);
     LibRefresh();
+    if (pick) PickStart(h);
     LibWatchStart();
     SetTimer(h, 1, 2000, NULL);
     HataIzle(h);          // ana pencere 12 sn yanıt vermezse donma raporu

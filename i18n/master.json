@@ -4958,5 +4958,20 @@
   "id": "f133e2b",
   "tr": "Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat",
   "at": "guide.c"
+ },
+ {
+  "id": "28c1c16",
+  "tr": "Bilgisayardan dosya seç...",
+  "at": "library.c"
+ },
+ {
+  "id": "3b49497",
+  "tr": "Yeni sekmede açmak için bir videoya ya da oynatma listesine çift tıkla. Çalan sekmeler durmaz.",
+  "at": "library.c"
+ },
+ {
+  "id": "4a1b852",
+  "tr": "+ düğmesi\\tOynatıcının üstündeki + kitaplığı açar. Çift tıkladığın video ya da oynatma listesi yeni sekmede açılır; çalan sekmeler durmaz.",
+  "at": "guide.c"
  }
 ]

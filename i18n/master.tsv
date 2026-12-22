@@ -990,3 +990,6 @@ f63354a	En fazla %d sekme açılabilir. Önce bir sekmeyi kapat.
 dc6810c	Sekmeler aynı anda çalar. Soldaki simge yalnızca o sekmenin sesini kapatır, + yeni sekme açar.
 1467b3a	Sekmeler\tMüzik dinlerken ders videosu izlemek gibi: Kitaplıkta sağ tık > \"Yeni sekmede oynat\" (ya da orta tuş) açık olanı durdurmadan yanına yeni sekme açar. Her sekmenin sesi ve hızı ayrıdır; öne almadığın sekme de çalmaya devam eder.
 f133e2b	Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat
+28c1c16	Bilgisayardan dosya seç...
+3b49497	Yeni sekmede açmak için bir videoya ya da oynatma listesine çift tıkla. Çalan sekmeler durmaz.
+4a1b852	+ düğmesi\tOynatıcının üstündeki + kitaplığı açar. Çift tıkladığın video ya da oynatma listesi yeni sekmede açılır; çalan sekmeler durmaz.

@@ -18,7 +18,7 @@ void EdTestExport(int codec, int shortSide, int audioOnly, const wchar_t *outPat
 void EdTestSubs(int big, int lang); void EdTestTrk(int ty, int j, int r); void EdTestFx(int j, int fx, int amt); void EdTestKfv(int ty, int j, const char *name, double t, double v); void EdTestEngine(int on); void EdTestEngState(void); void EdTestSeek(double t); void EdTestPlay(void); void EdTestSnap(const wchar_t *out); void EdTestText(const wchar_t *t); void EdTestTrans(int i, int tr);
 void LibTestDump(void); void LibTestSort(int v); void LibTestRename(const wchar_t *path, const wchar_t *name); void LibTestMove(const wchar_t *path, int row);
 void LibTestFrame(const wchar_t *path);
-void LibTestEnter(const wchar_t *path); void LibTestCover(const wchar_t *dir, const wchar_t *video); void DlTestDest(const wchar_t *name);
+void LibTestEnter(const wchar_t *path); void LibTestOpen(const wchar_t *path); void LibTestPick(void); void LibTestCover(const wchar_t *dir, const wchar_t *video); void DlTestDest(const wchar_t *name);
 static wchar_t g_dl[MAX_PATH];
 static void TLog(const char *s) {
     if (!g_dl[0]) { wchar_t *d = NULL; if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_Downloads, 0, NULL, &d))) { lstrcpynW(g_dl, d, MAX_PATH); CoTaskMemFree(d); } }
@@ -100,6 +100,9 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         else if (!strncmp(line, "THUMB ", 6) && strchr(line + 6, '|')) { char *bar = strchr(line + 6, '|'); *bar = 0; wchar_t *v = FromUtf8(line + 6); BOOL ok = MetaSetThumb(v, NULL, atof(bar + 1)) && MetaHasCustomThumb(v); free(v); TLog(ok ? "THUMB ok" : "THUMB fail"); }
         else if (!strncmp(line, "DLDEST", 6)) { wchar_t *w = FromUtf8(line[6] == ' ' ? line + 7 : ""); DlTestDest(w); free(w); TLog("DLDEST ok"); }
         else if (!strcmp(line, "PSUBS")) { HWND pw = FindWindowW(L"VDPlayerTest", NULL); if (pw) PostMessageW(pw, WM_APP + 79, 0, 0); else TLog("PLAYER yok"); }
+        else if (sscanf(line, "LIBOPEN %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); LibTestOpen(w); free(w); }
+        else if (!strcmp(line, "PICK")) LibTestPick();
+        else if (!strcmp(line, "PPLUS")) { HWND pw = FindWindowW(L"VDPlayerTest", NULL); if (pw) PostMessageW(pw, WM_APP + 82, 0, 0); else TLog("PLAYER yok"); }
         else if (!strcmp(line, "PTABS")) { HWND pw = FindWindowW(L"VDPlayerTest", NULL); if (pw) PostMessageW(pw, WM_APP + 80, 0, 0); else TLog("PLAYER yok"); }
         else if (sscanf(line, "PRELEASE %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); PlayerRelease(w); TLog(PlayerUses(w) ? "PRELEASE fail" : "PRELEASE ok"); free(w); }
         else if (!strcmp(line, "REC")) SendMessageW(g_hwnd, WM_HOTKEY, 1, 0);

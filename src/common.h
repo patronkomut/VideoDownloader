@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.5.0"
+#define APP_VERSION L"6.5.1"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -177,6 +177,8 @@ BOOL MetaThumbFile(const wchar_t *path, wchar_t *out);
 typedef struct { wchar_t path[MAX_PATH]; wchar_t name[MAX_PATH]; } PItem;
 void OpenPlayer(PItem *items, int n, int start, const wchar_t *title, BOOL newTab);   // newTab: açık videoya dokunma, yanına yeni sekme aç
 BOOL PlayerIsOpen(void);
+BOOL PlayerPickFile(HWND owner, const wchar_t *dir, PItem *it);   // bilgisayardan video/ses dosyası seçtir
+void PlayerShow(void);   // açık oynatıcıyı öne getir
 BOOL PlayerUses(const wchar_t *path);
 void PlayerRelease(const wchar_t *path);   // dosyayı/klasörü kullanan sekmeleri kapatır
 BOOL PlayerHandleKey(MSG *msg);
@@ -192,6 +194,7 @@ BOOL LibDrawItem(DRAWITEMSTRUCT *d);
 BOOL LibMeasure(MEASUREITEMSTRUCT *m);
 void LibRefresh(void);
 void LibShow(BOOL show);
+void LibPick(BOOL on);   // açıkken seçilen video ya da liste oynatıcıda yeni sekmede açılır
 BOOL LibHandleKey(MSG *msg);
 void LibOnMeta(void);
 void LibInvalidate(void);
@@ -301,6 +304,7 @@ enum { UPD_NO, UPD_YES, UPD_DEFER };
 int UpdConsent(BOOL manual);
 void UpdSchedule(void);
 #define WM_APP_UPD (WM_APP + 47)
+#define WM_APP_PICK (WM_APP + 53)   // oynatıcının "+" düğmesi: yeni sekme için kitaplıktan seçtir
 #define WM_APP_HATA (WM_APP + 48)
 // hata.c: çökme/donma/hata raporları
 void HataInit(int surec);              // 0 ana program, 1 oynatıcı, 2 rapor süreci

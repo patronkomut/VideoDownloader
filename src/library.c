@@ -5,7 +5,7 @@
 static void CoverPath(const wchar_t *dir, wchar_t *out);
 
 enum { T_ALL = 0, T_VID, T_AUD, T_PL, T_REC, T_ED, T_COUNT };
-enum { ID_F0 = 400, ID_SEARCH = 410, ID_SORT, ID_NEWPL, ID_RECDIR, ID_OPENDIR, ID_BACK, ID_PLAYALL, ID_LIST };
+enum { ID_F0 = 400, ID_SEARCH = 410, ID_SORT, ID_NEWPL, ID_RECDIR, ID_OPENDIR, ID_BACK, ID_PLAYALL, ID_LIST, ID_PICKFILE, ID_PICKEND };
 enum { M_UPS_FAST = 96, M_UPS_BEST = 95, M_UPS_STOP = 94, M_PRO = 93, M_SHARE = 92, M_SHRINK = 91, M_EDIT = 90, M_PLAYTAB = 89, M_PLAY = 1, M_PLAYSEL, M_DETAILS, M_SHOW, M_OPENDIR2, M_COPYURL, M_OPENURL, M_DELETE, M_RENAME, M_NEWLIST, M_ENTER,
        M_SORT0 = 50, M_UP = 60, M_DOWN, M_TOP, M_BOTTOM, M_RENFILE, M_THUMB_IMG, M_THUMB_FRAME, M_THUMB_RESET,
        M_COVER_IMG, M_COVER_RESET, M_COVER_FROM, M_DL_HERE, M_MOVE_BASE = 1000 };
@@ -25,6 +25,9 @@ static Row *R = NULL; static int nR = 0, capR = 0;
 static int L_tab = T_ALL, L_sort = 0, L_inPl = 0;
 static wchar_t L_plPath[MAX_PATH], L_plName[MAX_PATH], L_search[256];
 static HWND L_f[T_COUNT], L_searchEd, L_sortBtn, L_newPl, L_recDir, L_openDir, L_back, L_playAll, L_lb;
+static HWND L_pickFile, L_pickEnd;
+static BOOL L_pick = FALSE;   // oynatıcının "+" düğmesi: sıradaki seçim yeni sekmede açılır
+static RECT L_pickBox;
 static WNDPROC L_oldProc;
 static RECT L_area;
 static int L_w = 0;
@@ -346,6 +349,10 @@ static int SelEnts(int *out, int cap) {
     for (int i = 0; i < c && k < cap; i++) if (sel[i] < nR && R[sel[i]].type == 1) out[k++] = R[sel[i]].idx;
     return k;
 }
+static void PlayItems(PItem *items, int n, int start, const wchar_t *title, BOOL newTab) {
+    OpenPlayer(items, n, start, title, newTab || L_pick);
+    if (g_ready) LibPick(FALSE);   // hazır değilse oynatılmadı: seçim sürsün
+}
 static void PlayFrom(int entIdx, BOOL onlySel, BOOL newTab) {
     // görünümdeki dosyalardan (listeler hariç) oynatma listesi kur
     PItem *arr = (PItem *)malloc(sizeof(PItem) * (nR + 1));
@@ -362,7 +369,7 @@ static void PlayFrom(int entIdx, BOOL onlySel, BOOL newTab) {
         }
     }
     const wchar_t *title = L_inPl ? L_plName : TR(TABNAMES[L_tab]);
-    if (n) OpenPlayer(arr, n, start, title, newTab); else Msg(NULL, TR(L"Oynatılacak video yok."), MB_ICONINFORMATION);
+    if (n) PlayItems(arr, n, start, title, newTab); else Msg(NULL, TR(L"Oynatılacak video yok."), MB_ICONINFORMATION);
     free(arr);
 }
 static void PlayPlaylistDir(const wchar_t *dir, const wchar_t *name, BOOL newTab) {
@@ -378,7 +385,7 @@ static void PlayPlaylistDir(const wchar_t *dir, const wchar_t *name, BOOL newTab
     int n = nE;
     free(E); E = bakE; nE = bakN; capE = bakCap;
     if (!arr) return;
-    if (n) OpenPlayer(arr, n, 0, name, newTab); else Msg(NULL, TR(L"Bu oynatma listesinde video yok."), MB_ICONINFORMATION);
+    if (n) PlayItems(arr, n, 0, name, newTab); else Msg(NULL, TR(L"Bu oynatma listesinde video yok."), MB_ICONINFORMATION);
     free(arr);
 }
 static void EnterPl(int entIdx) {
@@ -394,7 +401,7 @@ static void Activate(int row, BOOL newTab) {
     if (row < 0 || row >= nR || R[row].type != 1) return;
     int e = R[row].idx;
     if (!E[e].isPl) PlayFrom(e, FALSE, newTab);
-    else if (newTab) PlayPlaylistDir(E[e].path, E[e].name, TRUE);
+    else if (newTab || L_pick) PlayPlaylistDir(E[e].path, E[e].name, TRUE);
     else EnterPl(e);
 }
 
@@ -1051,7 +1058,7 @@ static LRESULT CALLBACK ListProc(HWND h, UINT m, WPARAM w, LPARAM l) {
             if (m == WM_LBUTTONDOWN && R[idx].type == 1 && E[R[idx].idx].isPl && x >= ir.right - S(96) && x <= ir.right - S(46)
                 && !(GetKeyState(VK_CONTROL) < 0) && !(GetKeyState(VK_SHIFT) < 0)) {
                 SendMessageW(h, LB_SETSEL, FALSE, -1); SendMessageW(h, LB_SETSEL, TRUE, idx);
-                Activate(idx, FALSE);
+                EnterPl(R[idx].idx);
                 return 0;
             }
             if (m == WM_RBUTTONDOWN || x > ir.right - S(46)) {
@@ -1278,6 +1285,9 @@ void LibCreate(HWND h) {
         AddTip(L_back, TR(L"Oynatma listelerine geri dön (Backspace)"));
         AddTip(L_playAll, TR(L"Listedeki bütün videoları sırayla oynat"));
     }
+    L_pickFile = Btn(h, TR(L"Bilgisayardan dosya seç..."), ID_PICKFILE, 0, 0, 10, 10);
+    L_pickEnd = Btn(h, TR(L"Vazgeç"), ID_PICKEND, 0, 0, 10, 10);
+    ShowWindow(L_pickFile, SW_HIDE); ShowWindow(L_pickEnd, SW_HIDE);
     L_lb = CreateWindowW(L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_TABSTOP | LBS_NOTIFY | LBS_EXTENDEDSEL |
                          LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOINTEGRALHEIGHT, 0, 0, 10, 10, h, (HMENU)ID_LIST, NULL, NULL);
     L_oldProc = (WNDPROC)SetWindowLongPtrW(L_lb, GWLP_WNDPROC, (LONG_PTR)ListProc);
@@ -1293,6 +1303,7 @@ static void UpdateHeaderCtls(void) {
     ShowWindow(L_newPl, (!L_inPl && (L_tab == T_PL || L_tab == T_ALL)) ? show : SW_HIDE);
     ShowWindow(L_recDir, (!L_inPl && L_tab == T_REC) ? show : SW_HIDE);
     ShowWindow(L_openDir, show);
+    ShowWindow(L_pickFile, L_pick ? show : SW_HIDE); ShowWindow(L_pickEnd, L_pick ? show : SW_HIDE);
     for (int i = 0; i < T_COUNT; i++) EnableWindow(L_f[i], TRUE);
 }
 void LibLayout(int w, int h) {
@@ -1314,6 +1325,13 @@ void LibLayout(int w, int h) {
     { int bw = BtnFitWidth(L_recDir); MoveWindow(L_recDir, L_recX - bw, y2, bw, S(34), TRUE); }
     { int bw = BtnFitWidth(L_back); MoveWindow(L_back, S(24), y2, bw, S(34), TRUE); L_backW = bw; }
     int ly = S(224);
+    if (L_pick) {   // yeni sekme için seçim şeridi
+        SetRect(&L_pickBox, S(24), ly, w - S(24), ly + S(44));
+        int bx = L_pickBox.right - S(6);
+        HWND pb[2] = { L_pickEnd, L_pickFile };
+        for (int i = 0; i < 2; i++) { int bw = BtnFitWidth(pb[i]); bx -= bw; MoveWindow(pb[i], bx, ly + S(6), bw, S(32), TRUE); bx -= S(8); }
+        ly += S(52);
+    }
     MoveWindow(L_lb, S(24), ly, w - S(48), h - ly - S(44), TRUE);
     SetRect(&L_area, 0, S(119), w, S(222));
 }
@@ -1326,6 +1344,16 @@ void LibPaint(HDC dc, int w, int h) {
         DrawGlyph(dc, &ir, 0xE721, C_GRAY, g_fIcon);
     }
     if (!IsWindowVisible(L_lb)) return;
+    if (L_pick) {
+        FillRound(dc, &L_pickBox, C_SELBG, S(6));
+        RECT ic = { L_pickBox.left + S(10), L_pickBox.top, L_pickBox.left + S(34), L_pickBox.bottom };
+        DrawGlyph(dc, &ic, 0xE710, C_GREEN, g_fIcon);
+        RECT br; GetWindowRect(L_pickFile, &br); MapWindowPoints(NULL, g_hwnd, (POINT *)&br, 2);
+        RECT tr = { ic.right + S(8), L_pickBox.top, br.left - S(12), L_pickBox.bottom };
+        SelectObject(dc, g_fNorm); SetTextColor(dc, C_WHITE);
+        DrawTextW(dc, TR(L"Yeni sekmede açmak için bir videoya ya da oynatma listesine çift tıkla. Çalan sekmeler durmaz."), -1, &tr,
+                  DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+    }
     // liste çerçevesi
     RECT lr; GetWindowRect(L_lb, &lr); MapWindowPoints(NULL, g_hwnd, (POINT *)&lr, 2);
     InflateRect(&lr, 1, 1); { HBRUSH b = CreateSolidBrush(C_SEP); FrameRect(dc, &lr, b); DeleteObject(b); }
@@ -1343,8 +1371,21 @@ void LibShow(BOOL show) {
     int sw = show ? SW_SHOW : SW_HIDE;
     for (int i = 0; i < T_COUNT; i++) ShowWindow(L_f[i], sw);
     ShowWindow(L_searchEd, sw); ShowWindow(L_sortBtn, sw); ShowWindow(L_lb, sw);
-    if (!show) { ShowWindow(L_back, SW_HIDE); ShowWindow(L_playAll, SW_HIDE); ShowWindow(L_newPl, SW_HIDE); ShowWindow(L_recDir, SW_HIDE); ShowWindow(L_openDir, SW_HIDE); }
+    if (!show) { ShowWindow(L_back, SW_HIDE); ShowWindow(L_playAll, SW_HIDE); ShowWindow(L_newPl, SW_HIDE); ShowWindow(L_recDir, SW_HIDE); ShowWindow(L_openDir, SW_HIDE); ShowWindow(L_pickFile, SW_HIDE); ShowWindow(L_pickEnd, SW_HIDE); }
     else UpdateHeaderCtls();
+}
+void LibPick(BOOL on) {
+    if (on) {   // videolar ve listeler bir arada, süzgeçsiz
+        if (L_search[0]) SetWindowTextW(L_searchEd, L"");
+        LibSelectTab(T_ALL);
+        SetFocus(L_lb);
+    }
+    if (on == L_pick) return;
+    L_pick = on;
+    RECT cr; GetClientRect(g_hwnd, &cr);
+    LibLayout(cr.right, cr.bottom);
+    UpdateHeaderCtls();
+    InvalidateRect(g_hwnd, NULL, FALSE);
 }
 static LRESULT CALLBACK SearchProc(HWND h, UINT m, WPARAM w, LPARAM l) { return CallWindowProcW(L_oldSearch, h, m, w, l); }
 
@@ -1385,6 +1426,8 @@ BOOL LibCommand(int id, int code, HWND ctl) {
         ShellExecuteW(g_hwnd, L"open", d, NULL, NULL, SW_SHOWNORMAL);
         return TRUE;
     }
+    case ID_PICKFILE: { PItem it; if (PlayerPickFile(g_hwnd, NULL, &it)) PlayItems(&it, 1, 0, it.name, TRUE); return TRUE; }
+    case ID_PICKEND: LibPick(FALSE); PlayerShow(); return TRUE;
     case ID_LIST: return TRUE;
     }
     return FALSE;
@@ -1403,6 +1446,7 @@ BOOL LibHandleKey(MSG *msg) {
     }
     case VK_RETURN: Activate(caret, GetKeyState(VK_CONTROL) < 0); return TRUE;
     case VK_BACK: LeavePl(); return TRUE;
+    case VK_ESCAPE: if (L_pick) { LibPick(FALSE); PlayerShow(); return TRUE; } break;
     case VK_DELETE: { int e[4096]; int n = SelEnts(e, 4096); DeleteEnts(e, n); return TRUE; }
     case VK_APPS: { RECT ir = {0}; if (SendMessageW(L_lb, LB_GETITEMRECT, caret, (LPARAM)&ir) == LB_ERR) return TRUE; POINT pt = { ir.left + S(200), ir.top + S(20) }; ClientToScreen(L_lb, &pt); ItemMenu(caret, pt); return TRUE; }
     case 'A': if (GetKeyState(VK_CONTROL) < 0) { SendMessageW(L_lb, LB_SETSEL, TRUE, -1); return TRUE; } break;
@@ -1444,5 +1488,11 @@ void LibTestMove(const wchar_t *path, int row) {
     TestLog(ReorderTo(ents, 1, row) ? "LIBMOVE ok" : "LIBMOVE fail");
 }
 void LibTestEnter(const wchar_t *path) { int e = EntByPath(path); if (e >= 0 && E[e].isPl) EnterPl(e); TestLog(e >= 0 ? "LIBENTER ok" : "LIBENTER yok"); }
+void LibTestOpen(const wchar_t *path) {   // satıra çift tıklamak gibi
+    int e = EntByPath(path), row = -1;
+    for (int i = 0; e >= 0 && i < nR; i++) if (R[i].type == 1 && R[i].idx == e) row = i;
+    Activate(row, FALSE); TestLog(row >= 0 ? "LIBOPEN ok" : "LIBOPEN yok");
+}
+void LibTestPick(void) { char b[64]; snprintf(b, sizeof b, "PICK %s front=%d", !L_pick ? "off" : IsWindowVisible(L_pickEnd) ? "on" : "hidden", GetForegroundWindow() == g_hwnd); TestLog(b); }
 void LibTestCover(const wchar_t *dir, const wchar_t *video) { CoverFromVideo(dir, video); wchar_t cv[MAX_PATH]; CoverPath(dir, cv); TestLog(FileExists(cv) ? "COVER ok" : "COVER fail"); }
 #endif
