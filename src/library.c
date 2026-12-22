@@ -523,9 +523,14 @@ static void ShowInFolder(const wchar_t *path) {
 }
 static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
     SHCreateDirectoryExW(NULL, target, NULL);
+    // Taşıma sırasında iletiler işlenebilir ve kitaplık yenilenip E değişebilir: yollar baştan kopyalanır.
+    typedef struct { wchar_t path[MAX_PATH]; BOOL isPl; } Item;
+    Item *items = calloc(n > 0 ? n : 1, sizeof(*items));
+    if (!items) return;
+    for (int i = 0; i < n; i++) { lstrcpynW(items[i].path, E[ents[i]].path, MAX_PATH); items[i].isPl = E[ents[i]].isPl; }
     int moved = 0;
     for (int i = 0; i < n; i++) {
-        Ent *e = &E[ents[i]];
+        const Item *e = &items[i];
         if (e->isPl) {
             if (!lstrcmpiW(e->path, target)) continue;
             PlayerRelease(e->path);
@@ -550,6 +555,7 @@ static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
             RemoveDirectoryW(e->path);
         } else { if (LibMoveFile(e->path, target)) moved++; }
     }
+    free(items);
     wchar_t st[400]; const wchar_t *bs = wcsrchr(target, L'\\');
     wsprintfW(st, TR(L"%d video \"%.150s\" listesine taşındı."), moved, bs ? bs + 1 : target);
     SetStatusText(st);

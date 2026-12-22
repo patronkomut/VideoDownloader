@@ -1,7 +1,6 @@
 ca02312 Windows heeft een onderdeel geblokkeerd. Laat de beveiliging ingeschakeld. Controleer de bestandsnaam en foutcode in Windows-beveiliging.
 890cce1 Slim app-beheer van Windows heeft de downloader geblokkeerd.
 f4faf67 De downloader is onverwacht gesloten (code 0x%08X).
-a713c24	VideoDownloader %ls van GitHub downloaden en de installatie voorbereiden?
 eab0712	Updates voor yt-dlp zoeken en installeren
 eab0713	yt-dlp is bijgewerkt.
 17b38c5	Het project kon niet volledig worden geladen. Het origineel is beschermd. Sla op onder een andere naam. Herstel de ontbrekende bestanden en open het project opnieuw. Wijzigingen worden apart opgeslagen in een bestand Recovery-*.vdproje in deze map.\n%ls

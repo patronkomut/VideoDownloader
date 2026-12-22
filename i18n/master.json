@@ -300,11 +300,6 @@
   "at": "download.c:141"
  },
  {
-  "id": "9577d3a",
-  "tr": "Güncellemeleri şimdi denetle  (sürüm %s)",
-  "at": "download.c:142"
- },
- {
   "id": "1a69769",
   "tr": "Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.",
   "at": "download.c:156"
@@ -4275,11 +4270,6 @@
   "at": "download.c"
  },
  {
-  "id": "a713c24",
-  "tr": "VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın mı?",
-  "at": "guncelle.c"
- },
- {
   "id": "eab0712",
   "tr": "yt-dlp güncellemelerini denetle ve yükle",
   "at": "download.c"
@@ -4968,5 +4958,35 @@
   "id": "4913a65",
   "tr": "+ düğmesi\\tTarayıcıdaki gibi yeni bir sekme açar ve içinde kitaplığını gösterir. Seçtiğin video ya da oynatma listesi o sekmede oynar; çalan sekmeler durmaz.",
   "at": "guide.c"
+ },
+ {
+  "id": "6600a01",
+  "tr": "VideoDownloader %s indiriliyor... %%%d",
+  "at": "guncelle.c"
+ },
+ {
+  "id": "6600a02",
+  "tr": "VideoDownloader %ls çıktı. Sende kurulu olan: %ls.\\n\\n%ls%lsŞimdi indirilip yeni sürüme geçilsin mi?\\n(Program kendiliğinden kapanıp yeni sürümle açılır. Açık oynatıcı da kapanır.)",
+  "at": "guncelle.c"
+ },
+ {
+  "id": "6600a03",
+  "tr": "VideoDownloader %ls indirildi. İşin bitince geçmek için sorulacak.",
+  "at": "guncelle.c"
+ },
+ {
+  "id": "6600a04",
+  "tr": "Güncellemeleri şimdi denetle  (kurulu sürüm: %s)",
+  "at": "download.c"
+ },
+ {
+  "id": "6600a05",
+  "tr": "Bu dosya açılamadı. Silinmiş, taşınmış ya da bozulmuş olabilir.",
+  "at": "player.c"
+ },
+ {
+  "id": "6600a06",
+  "tr": "Projede klip sınırına ulaşıldı.",
+  "at": "editor.c"
  }
 ]

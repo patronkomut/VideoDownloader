@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.5.2"
+#define APP_VERSION L"6.6.0"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -182,6 +182,7 @@ BOOL PlayerIsOpen(void);
 void PlayerPlayHere(PItem *items, int n, int start, const wchar_t *title);   // oynatıcıdaki kitaplık sekmesinde seçileni o sekmede oynat
 void PlayerPickHere(void);   // aynı sekmede oynatmak için bilgisayardan dosya seçtir
 BOOL PlayerUses(const wchar_t *path);
+void PlayerClose(void);                    // oynatıcıyı kapatır, kapanmasını kısa süre bekler
 void PlayerRelease(const wchar_t *path);   // dosyayı/klasörü kullanan sekmeleri kapatır
 BOOL PlayerHandleKey(MSG *msg);
 int PlayerProcessMain(const wchar_t *listFile);
@@ -337,6 +338,7 @@ BOOL Sha256File(const wchar_t *p, char out[65]);
 BOOL UpdAvailable(void);
 void UpdCheck(BOOL manual);
 void UpdOnMsg(WPARAM w, LPARAM l);
+int UpdVersion(void);                  // bu programın sürümü (60502 gibi)
 void UpdWaitOld(const wchar_t *mutexName);
 BOOL UpdSwitchPending(void);
 void UpdAfterStart(const wchar_t *oldExe);

@@ -50,7 +50,7 @@ void ShrinkAdd(const wchar_t *path, int mode) {
     if (Qn + !!Q_cur[0] < SQ_MAX && !InQueue(path)) {
         if (mode == 3) { memmove(&Q[1], &Q[0], sizeof(SqItem) * Qn); lstrcpynW(Q[0].path, path, MAX_PATH); Q[0].mode = 3; Qn++; }   // paylaşım: kullanıcı bekliyor, öne al
         else { lstrcpynW(Q[Qn].path, path, MAX_PATH); Q[Qn].mode = mode; Qn++; }
-        if (!Q_busy) { Q_saved = 0; Q_done = Q_fail = 0; Q_total = 0; Q_idx = 0; Q_nshare = 0; Q_share[0] = 0; }
+        if (!Q_busy && Qn == 1) { Q_saved = 0; Q_done = Q_fail = 0; Q_total = 0; Q_idx = 0; Q_nshare = 0; Q_share[0] = 0; }
         Q_total++;
         SaveQueue();
     }
@@ -233,7 +233,7 @@ static void DoOne(const wchar_t *src, int mode, int idx) {
     if (r == 1) r = Encode(src, tmp, &in, mkv, FALSE, idx);   // altyazı biçimi uymadıysa altyazısız dene
     if (r == 2) {   // yarıda kesildi: sıranın başına geri koy
         DeleteFileW(tmp);
-        if (!Q_exit) { EnterCriticalSection(&Qcs); if (Qn < SQ_MAX) { memmove(&Q[1], &Q[0], sizeof(SqItem) * Qn); lstrcpynW(Q[0].path, src, MAX_PATH); Q[0].mode = mode; Qn++; Q_cur[0] = 0; SaveQueue(); } LeaveCriticalSection(&Qcs); }
+        if (!Q_exit) { EnterCriticalSection(&Qcs); if (Qn < SQ_MAX) { memmove(&Q[1], &Q[0], sizeof(SqItem) * Qn); lstrcpynW(Q[0].path, src, MAX_PATH); Q[0].mode = mode; Qn++; Q_idx--; Q_cur[0] = 0; SaveQueue(); } LeaveCriticalSection(&Qcs); }
         return;
     }
     ULONGLONG a = FSize(src), b = FSize(tmp);
@@ -251,7 +251,7 @@ static void DoOne(const wchar_t *src, int mode, int idx) {
         MetaReprobe(src);
     } else {
         if (!same && FileExists(dst)) { DeleteFileW(tmp); Q_fail++; return; }
-        if (!ReplaceMedia(src, tmp, dst)) { Q_fail++; return; }
+        if (!ReplaceMedia(src, tmp, dst)) { if (FileExists(src)) DeleteFileW(tmp); Q_fail++; return; }
         if (!same) MetaMoved(src, dst);
         MetaReprobe(dst);
     }
@@ -400,7 +400,7 @@ static DWORD WINAPI ColorFixThread(LPVOID a) {
         if (!b1 || b1 < a1 / 2) { DeleteFileW(tmp); continue; }
         FILETIME ct, at, wt; HANDLE sf = CreateFileW(src, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
         BOOL tOk = sf != INVALID_HANDLE_VALUE && GetFileTime(sf, &ct, &at, &wt); if (sf != INVALID_HANDLE_VALUE) CloseHandle(sf);
-        if (!ReplaceMedia(src, tmp, src)) continue;
+        if (!ReplaceMedia(src, tmp, src)) { if (FileExists(src)) DeleteFileW(tmp); continue; }
         if (tOk) { HANDLE df = CreateFileW(src, FILE_WRITE_ATTRIBUTES, 0, NULL, OPEN_EXISTING, 0, NULL); if (df != INVALID_HANDLE_VALUE) { SetFileTime(df, &ct, &at, &wt); CloseHandle(df); } }
         MetaReprobe(src); fixedN++;
 #ifdef VD_TEST

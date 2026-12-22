@@ -12,6 +12,43 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.6.0
+
+**Updating**
+
+- **One question, then everything happens by itself.** The app asks once, shows the download percentage, closes and reopens in the new version. Before, it downloaded silently, asked a second time, and often had to be closed and opened two or three times.
+- A new version is found within minutes of its release. The version information and the program file are now read from the same fixed address, so a half-refreshed copy can no longer be reported as "up to date" or "damaged".
+- Updates are checked at startup and every three hours while the app is open, instead of once a day. A version you decline is not offered again until the next day. An interrupted download continues at the next start without asking again.
+- If a recording, download or export is running, the switch waits and is offered when it ends.
+- Opening the app while the old copy is still closing now waits for it instead of doing nothing. A forgotten older copy is asked to close first.
+- An open player closes with the update, so videos no longer play in the old version's player. Desktop and taskbar shortcuts follow the new file even when the old one cannot be deleted yet.
+
+**Downloads and library**
+
+- Videos with very long titles no longer fail because of the 260 character path limit, and a `|` in a title no longer breaks the speed and time display.
+- One damaged entry no longer discards the whole saved download queue.
+- Files on a disconnected drive keep their source, order and thumbnail. Files that change while being read are read again.
+- The download engine gets enough time to update on a slow connection.
+- Folder names outside the system's own alphabet are saved correctly in the settings.
+
+**Recording**
+
+- Sound stays in sync after silence. Windows sends no sound data while nothing plays, and the next sound used to start slightly early.
+- Plugging in or removing headphones during a recording no longer ends the sound: recording continues on the new device.
+- The window no longer freezes while the best recording method is being tested, and temporary folders are removed after saving.
+
+**Player**
+
+- A file that cannot be opened now shows a message instead of a black picture. On-screen messages follow the app language.
+- Leaving the volume box no longer turns the sound back on.
+
+**Editor**
+
+- Trimming a reversed clip now cuts the edge you drag. Freezing a frame keeps the movement and keyframes of the clip around it.
+- Sliders no longer jump to 1 when you want 0 or a short photo duration. Clicking into a number box and out again no longer changes the value.
+- Deleting a clip or undoing while dragging it is safe. Failed exports no longer leave a partial file in the library.
+- The professional engine is recognised right after it is installed, without a restart.
+
 ## 6.5.2
 
 - **The + button now opens your library inside the player**, in a new tab, like a new tab in a browser. Search, filter, open a playlist and double-click a video: it plays in that tab while the other tabs keep playing. The separate window no longer comes to the front, and it also works when the main program is closed. **Ctrl+T** does the same and **Esc** closes the library tab.
@@ -281,7 +318,7 @@ On Turkish systems the folder names are Turkish (Videolar, Ses, Kayıtlar, Oynat
 
 ## Updates
 
-Starting with 6.2.4, automatic checks read version information once a day. VideoDownloader asks before downloading a new executable. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Options → Check for updates now** for a manual check.
+Automatic checks read version information shortly after the program starts and every three hours while it is open. VideoDownloader asks once before downloading a new executable, then restarts in the new version by itself. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Options → Check for updates now** for a manual check. The latest version number comes from the GitHub API, and both update files are read from that exact revision.
 
 The download engine (yt-dlp) needs frequent updates because sites such as YouTube change often. While **Options → Check for updates automatically** is on, it is updated once a day, shortly after the program starts and only when no download is running. You can also run **Options → Check for and install yt-dlp updates** at any time.
 

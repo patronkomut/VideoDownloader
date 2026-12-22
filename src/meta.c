@@ -67,6 +67,13 @@ static char *Field(char **p) {
     if (t) { *t = 0; *p = t + 1; } else *p = s + strlen(s);
     return s;
 }
+// Çıkarılabilir ya da ağ sürücüsü takılı değilse dosya silinmiş sayılmaz: kaydı (kaynak, sıra, kapak) korunur.
+static BOOL DriveGone(const wchar_t *path) {
+    static wchar_t last; static BOOL gone;
+    if (!path[0] || path[1] != L':') return FALSE;
+    if (path[0] != last) { wchar_t root[4] = { path[0], L':', L'\\', 0 }; last = path[0]; gone = GetFileAttributesW(root) == INVALID_FILE_ATTRIBUTES; }
+    return gone;
+}
 static void Load(void) {
     char *buf = ReadTextFile(g_dbPath, 256u << 20);
     if (!buf) { g_loadFailed = FileExists(g_dbPath); return; }
@@ -80,7 +87,7 @@ static void Load(void) {
              *url = Field(&p), *ch = Field(&p), *ord = Field(&p);
         if (*path) {
             wchar_t *wp = FromUtf8(path);
-            if (FileExists(wp) && Find(wp) < 0) {
+            if ((FileExists(wp) || DriveGone(wp)) && Find(wp) < 0) {
                 Meta *m = Add(wp);
                 if (!m) { free(wp); free(buf); g_loadFailed = TRUE; return; }
                 m->id = atoi(id); if (m->id >= g_nextId) g_nextId = m->id + 1;
@@ -179,10 +186,11 @@ static DWORD WINAPI Worker(LPVOID p) {
             Probe(path, id, &r);
             MetaLock();
             int k = Find(path);
-            if (k >= 0 && g_m[k]->id == id) {
+            if (k >= 0 && g_m[k]->id == id && g_m[k]->probed == 2) {   // 2 değilse inceleme sırasında dosya değişti: yeniden incelenecek
                 Meta *m = g_m[k];
                 m->dur = r.dur; m->w = r.w; m->h = r.h; m->fps = r.fps; m->probed = r.probed;
                 lstrcpynW(m->vcodec, r.vcodec, 24);
+                if (r.probed < 0 && !FileExists(path)) m->size = 0;   // sürücü geri takılınca yeniden incelensin
                 if (m->hbm) { DeleteObject(m->hbm); m->hbm = NULL; }
             }
             MetaUnlock();
@@ -260,7 +268,7 @@ Meta *MetaGet(const wchar_t *path, BOOL create) {
                 MetaSaveSoon(); SetEvent(g_kick);
             } else if (m->size != size || m->mtime != mt) {
                 m->size = size; m->mtime = mt;
-                if (m->probed != 2) m->probed = 0;
+                m->probed = 0;
                 MetaSaveSoon(); SetEvent(g_kick);
             }
         }

@@ -9,7 +9,7 @@
 static volatile LONG P_busy = 0;
 static wchar_t P_pending[MAX_PATH * 2];
 static wchar_t P_err[300];
-static int P_mode = 0;   // 0: bitince Shotcut'ı aç, 1: yalnızca motoru hazırla (editör önizlemesi)
+static BOOL P_open, P_engine;   // indirme bitince: Shotcut'ı aç / motoru editör önizlemesine bağla
 void EdEngineReady(void);
 
 static void ProDir(wchar_t *out) {
@@ -147,9 +147,12 @@ void ProOnMsg(WPARAM w, LPARAM l) {
     }
     if (w == 2) { SetStatusText(TR(L"Profesyonel editör kuruluyor (dosyalar açılıyor)...")); return; }
     InterlockedExchange(&P_busy, 0);
+    BOOL engine = P_engine, open = P_open;
+    P_engine = P_open = FALSE;
     wchar_t exe[MAX_PATH];
     if (P_err[0] || !ProInstalled(exe)) { SetStatusText(TR(L"Profesyonel editör hazırlanamadı.")); Msg(NULL, P_err[0] ? P_err : TR(L"Profesyonel editör hazırlanamadı."), MB_ICONWARNING); return; }
-    if (P_mode == 1) { P_mode = 0; SetStatusText(TR(L"Profesyonel video motoru hazır.")); EdEngineReady(); return; }
+    if (engine) { SetStatusText(TR(L"Profesyonel video motoru hazır.")); EdEngineReady(); }
+    if (!open) return;
     SetStatusText(TR(L"Profesyonel editör hazır. Açılıyor..."));
     Launch(exe, P_pending);
 }
@@ -159,11 +162,12 @@ void ProOpen(const wchar_t *file) {
     wchar_t exe[MAX_PATH];
     lstrcpynW(P_pending, file ? file : L"", MAX_PATH * 2);
     if (ProInstalled(exe)) { Launch(exe, P_pending); SetStatusText(TR(L"Profesyonel editör (Shotcut) açılıyor...")); return; }
-    if (P_busy) { SetStatusText(TR(L"Profesyonel editör hâlâ indiriliyor, bitince kendiliğinden açılacak.")); return; }
+    if (P_busy) { P_open = TRUE; SetStatusText(TR(L"Profesyonel editör hâlâ indiriliyor, bitince kendiliğinden açılacak.")); return; }
     if (Msg(NULL, TR(L"Profesyonel editör için ücretsiz ve açık kaynaklı Shotcut kullanılır.\n\n"
                   L"Çoklu iz, anahtar kare, yeşil ekran, otomatik altyazı ve yüzlerce efekt içerir.\n"
                   L"İlk kullanımda bir kez indirilir (yaklaşık 190 MB) ve bu bilgisayarda saklanır.\n\n"
                   L"Şimdi indirilsin mi?"), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
+    P_open = TRUE; P_engine = FALSE;
     InterlockedExchange(&P_busy, 1);
     HANDLE h = CreateThread(NULL, 0, ProThread, NULL, 0, NULL);
     if (h) CloseHandle(h); else { InterlockedExchange(&P_busy, 0); SetStatusText(TR(L"Profesyonel editör hazırlanamadı.")); return; }
@@ -173,12 +177,12 @@ void ProOpen(const wchar_t *file) {
 // editör: profesyonel motoru (çoklu iz, yüzlerce efekt, Shotcut ile aynı görüntü) indir
 void ProInstallEngine(void) {
     if (ProInstalled(NULL)) { EdEngineReady(); return; }
-    if (P_busy) { SetStatusText(TR(L"Profesyonel motor hâlâ indiriliyor...")); return; }
+    if (P_busy) { P_engine = TRUE; SetStatusText(TR(L"Profesyonel motor hâlâ indiriliyor...")); return; }
     if (Msg(NULL, TR(L"Editör, Shotcut'ın profesyonel video motoruyla (MLT) çalışabilir:\n"
                   L"önizleme dışa aktarılan videoyla birebir aynı olur, yeşil ekran önizlemede de saydam görünür,\n"
                   L"çoklu iz ve gelişmiş efektler kullanılabilir.\n\n"
                   L"Motor ilk kullanımda bir kez indirilir (yaklaşık 190 MB). Şimdi indirilsin mi?"), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
-    P_mode = 1; P_pending[0] = 0;
+    P_engine = TRUE; P_open = FALSE; P_pending[0] = 0;
     InterlockedExchange(&P_busy, 1);
     HANDLE h = CreateThread(NULL, 0, ProThread, NULL, 0, NULL);
     if (h) CloseHandle(h); else { InterlockedExchange(&P_busy, 0); SetStatusText(TR(L"Profesyonel editör hazırlanamadı.")); return; }

@@ -58,7 +58,6 @@ f9c2598 Use saved sign-ins for sites that require login (in-app sign-in, Firefox
 f7f0010 1 download at a time (one after another)
 a58c879 %d downloads at a time
 c4116ad Check for updates automatically
-9577d3a Check for updates now  (version %s)
 1a69769 Sign-in saved. Videos that require login will now be downloaded with this session.
 10d9d9f Cookie file (*.txt)\0*.txt\0All files\0*.*\0
 ad45062 Cookie file loaded.

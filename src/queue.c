@@ -50,17 +50,21 @@ BOOL QueueSave(void) {
     SecureZeroMemory(s,sizeof(*s)); free(s);
     return ok;
 }
+static BOOL TicketOk(const Ticket *t) {
+    return !t->url[2047] && !t->dest[MAX_PATH-1] && UrlOk(t->url) &&
+        t->audio<=1 && t->playlist<=1 && t->quality<=8 && t->subs<=3 && t->sb<=1 && t->page<=1;
+}
 static BOOL Restore(DATA_BLOB plain,int *next) {
     const Snapshot *s=(const Snapshot *)plain.pbData;
     if (plain.cbData<Length(0) || s->magic!=QUEUE_MAGIC || s->count>64 ||
         plain.cbData!=Length(s->count)) return FALSE;
+    // Bozuk bir satır yüzünden bütün sıra kaybolmasın: yalnız o satır atlanır.
+    DWORD good=0;
+    for (DWORD i=0;i<s->count;i++) good+=TicketOk(&s->ticket[i]);
+    if (s->count && !good) return FALSE;
     for (DWORD i=0;i<s->count;i++) {
         const Ticket *t=&s->ticket[i];
-        if (t->url[2047] || t->dest[MAX_PATH-1] || !UrlOk(t->url) ||
-            t->audio>1 || t->playlist>1 || t->quality>8 || t->subs>3 || t->sb>1 || t->page>1) return FALSE;
-    }
-    for (DWORD i=0;i<s->count;i++) {
-        const Ticket *t=&s->ticket[i];
+        if (!TicketOk(t)) continue;
         Job *j=calloc(1,sizeof(*j));
         if (!j) { while (g_njobs) free(g_jobs[--g_njobs]); blocked=TRUE; return FALSE; }
         j->id=(*next)++; j->state=t->page ? 3 : 2; j->errKind=t->page ? 3 : 0;

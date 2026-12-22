@@ -222,7 +222,7 @@ BOOL DlCommand(int id) {
         for (int i = 1; i <= 4; i++) { wchar_t t[200]; wsprintfW(t, i == 1 ? TR(L"Aynı anda 1 indirme (sırayla)") : TR(L"Aynı anda %d indirme"), i); AppendMenuW(m, MF_STRING | (D_par == i ? MF_CHECKED : 0), 10 + i, t); }
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
         AppendMenuW(m, MF_STRING | (GetSettingInt(L"OtoGuncelle", 1) ? MF_CHECKED : 0) | (UpdAvailable() ? 0 : MF_GRAYED), 30, TR(L"Güncellemeleri otomatik denetle"));
-        { wchar_t t[256]; wsprintfW(t, TR(L"Güncellemeleri şimdi denetle  (sürüm %s)"), APP_VERSION); AppendMenuW(m, MF_STRING | (UpdAvailable() ? 0 : MF_GRAYED), 31, t); }
+        { wchar_t t[256]; wsprintfW(t, TR(L"Güncellemeleri şimdi denetle  (kurulu sürüm: %s)"), APP_VERSION); AppendMenuW(m, MF_STRING | (UpdAvailable() ? 0 : MF_GRAYED), 31, t); }
         AppendMenuW(m, MF_STRING | (g_ready && !g_updating && !DlActiveCount() ? MF_ENABLED : MF_GRAYED),
                     32, TR(L"yt-dlp güncellemelerini denetle ve yükle"));
         HataMenu(m, 40);
@@ -350,9 +350,9 @@ static BOOL BuildCmd(Job *j, wchar_t *cmd, size_t cap, const wchar_t *cf) {
         TemplateLiteral(out, j->name, 150);
         wcscat(out, L".%(ext)s");
     }
-    else if (j->playlist && j->dest[0]) wcscpy(out, L"%(playlist_index)03d - %(title)s.%(ext)s");
-    else if (j->playlist) wcscpy(out, L"%(playlist_title|Oynatma listesi)s\\%(playlist_index)03d - %(title)s.%(ext)s");
-    else wcscpy(out, L"%(title)s.%(ext)s");
+    else if (j->playlist && j->dest[0]) wcscpy(out, L"%(playlist_index)03d - %(title).100s.%(ext)s");
+    else if (j->playlist) wcscpy(out, L"%(playlist_title|Oynatma listesi).60s\\%(playlist_index)03d - %(title).100s.%(ext)s");
+    else wcscpy(out, L"%(title).120s.%(ext)s");   // uzun başlıklar Windows'un 260 karakterlik yol sınırını aşıp indirmeyi bozmasın
     // En küçük dosya: aynı çözünürlükte en verimli kodek (AV1 > VP9 > H.264) ve Opus ses seçilir.
     // Ses: MP3 VBR ~130 kbit/sn (kulakla farkı yok, 0 ayarına göre ~%45 daha küçük)
     if (j->audio) { lstrcpyW(fmt, L"ba/b"); lstrcpyW(extra, L"-x --audio-format mp3 --audio-quality 2 --embed-metadata --embed-thumbnail "); }
@@ -400,7 +400,7 @@ static BOOL BuildCmd(Job *j, wchar_t *cmd, size_t cap, const wchar_t *cf) {
     wchar_t pg[4096] = L"%(webpage_url)s", tsv[MAX_PATH * 2];
     if (j->caught && UrlOk(j->page)) TemplateLiteral(pg, j->page, ARRAYSIZE(j->page) - 1);
     TemplateLiteral(tsv, newtsv, MAX_PATH - 1);
-    const wchar_t *progress = L"download:YUZDE|%(progress._percent_str)s|%(info.playlist_index)s|%(info.n_entries)s|%(info.title)s|%(progress._speed_str)s|%(progress._eta_str)s";
+    const wchar_t *progress = L"download:YUZDE|%(progress._percent_str)s|%(info.playlist_index)s|%(info.n_entries)s|%(progress._speed_str)s|%(progress._eta_str)s|%(info.title)s";   // başlık sonda: içinde | olabilir
     // -P bir klasör yoludur; listedeki % karakterleri çıktı şablonunun parçası olmaz.
     size_t len = wcslen(outDir);
     const wchar_t *tail = len && outDir[len - 1] == L'\\' ? L"\\" : L"";
@@ -425,10 +425,10 @@ static void HandleLine(Job *j, char *line) {
         while (*c && k < 6) { if (*c == L'|') { *c = 0; p[k++] = c + 1; } c++; }
         double pct = 0; { wchar_t *q = p[0]; while (*q && !(*q >= L'0' && *q <= L'9')) q++; pct = wcstod(q, NULL); }
         j->pct = (int)pct;
-        if (k >= 4 && p[3][0] && wcscmp(p[3], L"NA")) lstrcpynW(j->title, p[3], MAX_PATH);
+        if (k >= 6 && p[5][0] && wcscmp(p[5], L"NA")) lstrcpynW(j->title, p[5], MAX_PATH);
         wchar_t pos[32] = L"";
         if (k >= 3 && wcscmp(p[1], L"NA") && wcscmp(p[2], L"NA")) wsprintfW(pos, L"[%.6s/%.6s]  ·  ", p[1], p[2]);
-        wchar_t *sp = k >= 5 ? p[4] : L"", *eta = k >= 6 ? p[5] : L"";
+        wchar_t *sp = k >= 4 ? p[3] : L"", *eta = k >= 5 ? p[4] : L"";
         while (*sp == L' ') sp++; while (*eta == L' ') eta++;
         wsprintfW(j->info, TR(L"%s%%%d  ·  %.24s  ·  kalan %.24s"), pos, j->pct, wcscmp(sp, L"NA") ? sp : L"-", wcscmp(eta, L"NA") ? eta : L"-");
         Repaint();

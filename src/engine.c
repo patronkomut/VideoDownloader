@@ -76,7 +76,7 @@ BOOL EngInit(void) {
     G_state = -1;
     if (!G_csInit) { InitializeCriticalSection(&G_cs); G_csInit = TRUE; }
     wchar_t exe[MAX_PATH];
-    if (!ProInstalled(exe)) { lstrcpyW(G_err, TR(L"Motor kurulu değil.")); return FALSE; }
+    if (!ProInstalled(exe)) { G_state = 0; lstrcpyW(G_err, TR(L"Motor kurulu değil.")); return FALSE; }
     lstrcpyW(G_root, exe); wchar_t *s = wcsrchr(G_root, L'\\'); if (s) *s = 0;
     wchar_t p[MAX_PATH * 2], path[32768];
     // bağımlı DLL'ler motor klasöründe
