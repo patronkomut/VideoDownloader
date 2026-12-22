@@ -249,7 +249,7 @@ static DWORD WINAPI UpsThread(LPVOID a) {
         if (r == -2) break;
         if (r != 0) { lstrcpyW(U_err, TR(L"4K video kodlanamadı.")); break; }
         SaveSettingInt(L"YukseltKodlayici", U_enc);
-        char line[MAX_PATH * 3]; char *u8 = ToUtf8(seg); int L = snprintf(line, sizeof line, "file '%s'\n", u8); free(u8);
+        char line[64]; int L = snprintf(line, sizeof line, "file 'parca/%05d.mkv'\n", nseg);   // listeye göreli: klasör adındaki ' işareti listeyi bozmasın
         DWORD wr; WriteFile(lf, line, L, &wr, NULL);
         nseg++; done += got;
         ClearDir(tin); ClearDir(tout);

@@ -1,7 +1,6 @@
 ca02312 Windows blocked a component. Keep protection enabled. Check Windows Security for the file name and error code.
 890cce1 Windows Smart App Control blocked the downloader.
 f4faf67 The downloader closed unexpectedly (code 0x%08X).
-a713c24	Download VideoDownloader %ls from GitHub and prepare it for installation?
 eab0712	Check for and install yt-dlp updates
 eab0713	yt-dlp is up to date.
 17b38c5	The project could not be fully loaded. The original is protected. Save under a new name. Restore the missing files and reopen the project to recover the clips. Edits are saved in a separate Recovery-*.vdproje file in the following folder.\n%ls

@@ -20,6 +20,8 @@ typedef struct {
     int rlen;               // ringdeki kare sayısı
     double rpos;            // yeniden örnekleme konumu
     float lastL, lastR;
+    wchar_t id[256];        // açılan aygıt
+    BOOL dead;              // aygıt çıkarıldı ya da biçimi değişti
 } Src;
 
 typedef struct {
@@ -81,6 +83,7 @@ static BOOL OpenSrc(Src *s, BOOL loopback, const wchar_t *id) {
     else hr = en->lpVtbl->GetDefaultAudioEndpoint(en, eCapture, eConsole, &dev);
     en->lpVtbl->Release(en);
     if (FAILED(hr) || !dev) return FALSE;
+    { LPWSTR did = NULL; if (SUCCEEDED(dev->lpVtbl->GetId(dev, &did)) && did) { lstrcpynW(s->id, did, 256); CoTaskMemFree(did); } }
     hr = dev->lpVtbl->Activate(dev, &IID_IAudioClient, CLSCTX_ALL, NULL, (void **)&s->ac);
     dev->lpVtbl->Release(dev);
     if (FAILED(hr)) return FALSE;
@@ -107,6 +110,31 @@ static void CloseSrc(Src *s) {
     if (s->ac) s->ac->lpVtbl->Release(s->ac);
     free(s->ring);
     memset(s, 0, sizeof(*s));
+}
+// Kayıt sırasında kulaklık takılıp çıkarılınca Windows sesi başka aygıta geçirir: yeni aygıta bağlan.
+static BOOL DefaultMoved(const Src *s) {
+    IMMDeviceEnumerator *en = NULL; IMMDevice *dev = NULL; LPWSTR id = NULL; BOOL moved = FALSE;
+    if (FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&en))) return FALSE;
+    if (SUCCEEDED(en->lpVtbl->GetDefaultAudioEndpoint(en, eRender, eConsole, &dev)) && dev) {
+        if (SUCCEEDED(dev->lpVtbl->GetId(dev, &id)) && id) { moved = lstrcmpW(id, s->id) != 0; CoTaskMemFree(id); }
+        dev->lpVtbl->Release(dev);
+    }
+    en->lpVtbl->Release(en);
+    return moved;
+}
+static void Reopen(Src *s, BOOL loopback, const wchar_t *id) {
+    Src n;
+    if (!OpenSrc(&n, loopback, id)) {
+        CloseSrc(&n);
+        if (loopback || !id || !id[0] || !OpenSrc(&n, FALSE, NULL)) {   // seçili mikrofon yoksa varsayılan mikrofon
+            if (!loopback && id && id[0]) CloseSrc(&n);
+            if (s->dead) CloseSrc(s);   // sonraki denemede yeniden açılır
+            return;
+        }
+    }
+    if (s->ring) { memcpy(n.ring, s->ring, (size_t)s->rlen * 2 * sizeof(float)); n.rlen = s->rlen; }
+    CloseSrc(s);
+    *s = n;
 }
 static float Sample(Src *s, const BYTE *data, UINT32 frame, int c) {
     if (c >= s->ch) c = s->ch - 1;
@@ -150,12 +178,24 @@ static void Push(Src *s, const BYTE *data, UINT32 n, BOOL silent) {
 static void Drain(Src *s) {
     if (!s->cc || !s->ring) return;
     UINT32 pk = 0;
-    while (SUCCEEDED(s->cc->lpVtbl->GetNextPacketSize(s->cc, &pk)) && pk > 0) {
+    for (;;) {
         BYTE *data; UINT32 n; DWORD flags;
-        if (FAILED(s->cc->lpVtbl->GetBuffer(s->cc, &data, &n, &flags, NULL, NULL))) break;
+        if (FAILED(s->cc->lpVtbl->GetNextPacketSize(s->cc, &pk))) { s->dead = TRUE; break; }
+        if (!pk) break;
+        if (FAILED(s->cc->lpVtbl->GetBuffer(s->cc, &data, &n, &flags, NULL, NULL))) { s->dead = TRUE; break; }
         Push(s, data, n, (flags & AUDCLNT_BUFFERFLAGS_SILENT) != 0);
         s->cc->lpVtbl->ReleaseBuffer(s->cc, n);
     }
+}
+// Bilgisayarda hiçbir şey çalmazken Windows ses paketi göndermez. Sessizlikten sonra gelen ilk ses kaydın o anına
+// denk gelsin diye araya sessizlik konur. span: kaydın yazılmış yerinden şu ana kadar geçen kare sayısı.
+static void AlignGap(Src *s, long long span) {
+    long long gap = span - s->rlen;
+    if (gap > RING_FRAMES - s->rlen) gap = RING_FRAMES - s->rlen;
+    if (gap < OUT_RATE / 100) return;
+    memmove(s->ring + gap * 2, s->ring, (size_t)s->rlen * 2 * sizeof(float));
+    memset(s->ring, 0, (size_t)gap * 2 * sizeof(float));
+    s->rlen += (int)gap;
 }
 static void Take(Src *s, float *dst, int frames, float gain) {
     int have = s->rlen < frames ? s->rlen : frames;
@@ -224,8 +264,8 @@ static DWORD WINAPI AudThread(LPVOID p) {
     CoInitializeEx(NULL, COINIT_MULTITHREADED);
     Src sys, mic;
     memset(&sys, 0, sizeof(sys)); memset(&mic, 0, sizeof(mic));
-    if (A.sys) OpenSrc(&sys, TRUE, NULL);
-    if (A.mic) OpenSrc(&mic, FALSE, A.micId);
+    if (A.sys) Reopen(&sys, TRUE, NULL);
+    if (A.mic) Reopen(&mic, FALSE, A.micId);
     if (!sys.ring && !mic.ring) {
         CloseSrc(&sys); CloseSrc(&mic); CoUninitialize();
         A.stop = TRUE; SetEvent(A.started); return 1;
@@ -234,6 +274,7 @@ static DWORD WINAPI AudThread(LPVOID p) {
     F_len = 0; F_go = FALSE;
     LARGE_INTEGER fq, t0, t; QueryPerformanceFrequency(&fq);
     long long written = 0;
+    ULONGLONG nextCheck = GetTickCount64() + 1000;
     const int LAT = OUT_RATE / 8;      // 125 ms gecikme tamponu: paketler düzensiz gelse de kesinti olmaz
     float *buf = (float *)malloc(sizeof(float) * OUT_RATE * 2);
     if (!buf) {
@@ -254,13 +295,21 @@ static DWORD WINAPI AudThread(LPVOID p) {
     SetEvent(A.started);
     while (!A.stop) {
         Sleep(10);
+        if (GetTickCount64() >= nextCheck) {
+            if (A.sys && (!sys.ring || sys.dead || DefaultMoved(&sys))) Reopen(&sys, TRUE, NULL);
+            if (A.mic && (!mic.ring || mic.dead)) Reopen(&mic, FALSE, A.micId);
+            nextCheck = GetTickCount64() + 1000;
+        }
+        Src *ss[2] = { &sys, &mic };
+        int had[2] = { sys.rlen, mic.rlen };
         Drain(&sys); Drain(&mic);
         QueryPerformanceCounter(&t);
-        long long due = (long long)((double)(t.QuadPart - t0.QuadPart) / fq.QuadPart * OUT_RATE) - LAT - written;
+        long long span = (long long)((double)(t.QuadPart - t0.QuadPart) / fq.QuadPart * OUT_RATE) - written;
+        for (int k = 0; k < 2; k++) if (!had[k] && ss[k]->rlen) AlignGap(ss[k], span);
+        long long due = span - LAT;
         if (due <= 0) continue;
         if (due > OUT_RATE) due = OUT_RATE;
         // aşırı birikme (saat kayması): 400 ms'yi geçerse eskiyi at
-        Src *ss[2] = { &sys, &mic };
         for (int k = 0; k < 2; k++) if (ss[k]->ring && ss[k]->rlen > due + OUT_RATE * 2 / 5) {
             int drop = ss[k]->rlen - (int)due - LAT;
             memmove(ss[k]->ring, ss[k]->ring + drop * 2, (ss[k]->rlen - drop) * 2 * sizeof(float));

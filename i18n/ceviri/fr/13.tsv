@@ -1,0 +1,6 @@
+6600a01	Téléchargement de VideoDownloader %s... %%%d
+6600a02	VideoDownloader %ls est disponible. Version installée : %ls.\n\n%ls%lsLa télécharger maintenant et passer à la nouvelle version ?\n(Le programme se ferme tout seul et se rouvre dans la nouvelle version. Un lecteur ouvert se ferme aussi.)
+6600a03	VideoDownloader %ls est téléchargé. Le passage te sera proposé une fois la tâche en cours terminée.
+6600a04	Rechercher les mises à jour  (version installée : %s)
+6600a05	Impossible d’ouvrir ce fichier. Il a peut-être été supprimé, déplacé ou endommagé.
+6600a06	Le projet a atteint le nombre maximal de clips.

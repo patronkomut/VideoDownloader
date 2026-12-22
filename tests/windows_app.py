@@ -547,3 +547,59 @@ close_window('VideoDownloaderWnd')
 for link in shortcuts:
     link.unlink()
 print('PASS update started by 6.2.3 removes the old executable and keeps its desktop shortcut working')
+
+# The whole update as a person sees it: this program with a lower version number finds the release,
+# asks once, downloads it, closes and reopens by itself. Nothing is prepared in the settings.
+older_dir = work / 'older'
+older_dir.mkdir()
+older = older_dir / 'VideoDownloader.exe'
+shutil.copyfile(Path(os.environ['RUNNER_TEMP']) / 'older' / 'app.exe', older)
+updated = older_dir / candidate.name
+def image_of(handle):
+    owner = ctypes.c_ulong()
+    user.GetWindowThreadProcessId(ctypes.c_void_p(handle), ctypes.byref(owner))
+    return shell(f'(Get-Process -Id {owner.value} -ErrorAction SilentlyContinue).Path')
+ini.write_text(settings.replace('OtoGuncelle=0', 'OtoGuncelle=1') + f'YtdlpGuncellemeGunu={int(time.time() // 86400) + 134774}\n',
+               encoding='utf-16')
+started = time.monotonic()
+running = sp.Popen([older], cwd=older_dir)
+question = wait_for(lambda: user.FindWindowW('#32770', 'VideoDownloader'), 'update question appears by itself', 90)
+print('Question after', round(time.monotonic() - started), 's')
+body = ctypes.create_unicode_buffer(2000)
+user.GetDlgItemTextW(question, 0xFFFF, body, len(body))
+assert version in body.value and '1.0.0' in body.value, body.value
+assert user.PostMessageW(question, 0x0111, 6, 0)  # IDYES
+assert running.wait(timeout=150) == 0
+wait_for(window, 'new version opened without a second question', 60)
+assert Path(image_of(window())) == updated and hashlib.sha256(updated.read_bytes()).hexdigest() == digest
+assert not user.FindWindowW('#32770', 'VideoDownloader')
+wait_for(lambda: not older.exists(), 'old executable removed after the update', 45)
+def leftovers():
+    return [k for k in ('GuncellemeHazir', 'GuncellemeOnay', 'GuncellemeSil') if k + '=' in ini.read_text(encoding='utf-16')]
+wait_for(lambda: not leftovers(), 'update state cleared', 20)
+assert [p.name for p in older_dir.iterdir()] == [updated.name]
+print('PASS complete update from one answer in', round(time.monotonic() - started), 's')
+close_window('VideoDownloaderWnd')
+
+# Opening the new file while an older copy is still running closes the older copy and opens the new one.
+ini.write_text(settings, encoding='utf-16')
+time.sleep(3)
+stale = older_dir / 'VideoDownloader.exe'
+stale.write_bytes(sp.check_output(['git', 'show', f'v{previous}:VideoDownloader.exe']))
+first = sp.Popen([stale], cwd=older_dir)
+wait_for(window, f'{previous} window')
+time.sleep(4)
+second = sp.Popen([updated], cwd=older_dir)
+assert first.wait(timeout=45) == 0
+wait_for(lambda: window() and Path(image_of(window())) == updated, f'{version} replaced the running {previous}', 45)
+# Opening it again shortly after closing waits for the old process instead of doing nothing.
+assert user.PostMessageW(window(), 16, 0, 0)
+third = sp.Popen([updated], cwd=older_dir)
+second.wait(timeout=45)
+wait_for(window, 'reopened while the previous window was closing', 45)
+assert third.poll() is None
+# A further copy only brings the open window forward.
+assert sp.run([updated], cwd=older_dir, timeout=45).returncode == 0 and third.poll() is None
+close_window('VideoDownloaderWnd')
+assert third.wait(timeout=25) == 0
+print('PASS older, closing and repeated copies')

@@ -616,6 +616,12 @@ static DWORD WINAPI FinishThread(LPVOID p) {
     lstrcpynW(R_lastFile, f->out, MAX_PATH);
     if (!partial) {
         for (int i = 0; i < R_nseg; i++) DeleteFileW(R_segs[i]);
+        if (wcsstr(R_tmpDir, L"\\VideoDownloaderKayit")) {   // kayda ait geçici klasör: içi boşalınca kaldır
+            wchar_t extra[MAX_PATH];
+            PathJoin(extra, R_tmpDir, L"liste.txt"); DeleteFileW(extra);
+            PathJoin(extra, R_tmpDir, L"ffmpeg_gunluk.txt"); DeleteFileW(extra);
+            RemoveDirectoryW(R_tmpDir);
+        }
     }
     goto complete;
 recover:
@@ -732,15 +738,27 @@ static void PanelUpdate(void) {
 }
 
 // ---------- anlık tekrar ----------
+// Yöntem denenirken pencere donmuş görünmesin: yalnız çizim ve başka süreçlerin iletileri işlenir (düğmeler çalışmaz).
+static void WaitDrawing(HANDLE t, DWORD ms) {
+    if (!t) return;
+    ULONGLONG end = GetTickCount64() + ms;
+    for (;;) {
+        ULONGLONG now = GetTickCount64();
+        if (now >= end || MsgWaitForMultipleObjects(1, &t, FALSE, (DWORD)(end - now), QS_SENDMESSAGE | QS_PAINT) != WAIT_OBJECT_0 + 1) break;
+        MSG m;
+        while (WaitForSingleObject(t, 0) != WAIT_OBJECT_0 && PeekMessageW(&m, NULL, 0, 0, PM_REMOVE | PM_QS_SENDMESSAGE | PM_QS_PAINT)) DispatchMessageW(&m);
+    }
+    CloseHandle(t);
+}
 static void EnsureMethod(void) {
     if (R_method < 0 && GetSettingInt(L"KayitYontemSurum", 0) == 6) { R_method = GetSettingInt(L"KayitYontem", -1); R_cap = GetSettingInt(L"KayitYakalama", 0); R_codec = GetSettingInt(L"KayitKodek", 0); }
     if (R_method < 0 || R_method > 4) {
         SetStatusText(TR(L"Bu bilgisayar için en akıcı kayıt yöntemi seçiliyor (yalnızca ilk kayıtta, birkaç saniye)..."));
-        HANDLE t = CreateThread(NULL, 0, MethodTest, NULL, 0, NULL); WaitForSingleObject(t, 60000); CloseHandle(t);
+        WaitDrawing(CreateThread(NULL, 0, MethodTest, NULL, 0, NULL), 60000);
         if (R_method < 0) R_method = 4;
         if (R_cap < 0) R_cap = 0;
     }
-    if (R_nvenc < 0 && R_method >= 3) { HANDLE t = CreateThread(NULL, 0, NvencTest, NULL, 0, NULL); WaitForSingleObject(t, 15000); CloseHandle(t); }
+    if (R_nvenc < 0 && R_method >= 3) WaitDrawing(CreateThread(NULL, 0, NvencTest, NULL, 0, NULL), 15000);
 }
 static void BufStart(void) {
     if (!R_bufOn || R_bufActive || R_state != 0 || !g_ready) return;

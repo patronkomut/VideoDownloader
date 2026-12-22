@@ -141,11 +141,11 @@ static void Measure(HDC dc, int w) {
         SelectObject(dc, BlockFont(k));
         if (k == G_KEY) {
             const wchar_t *tab = wcschr(GT(i), L'\t');
-            RECT r = { 0, 0, cw - S(190), 0 };
+            RECT r = { 0, 0, cw - S(198), 0 };
             DrawTextW(dc, tab ? tab + 1 : GT(i), -1, &r, DT_CALCRECT | DT_WORDBREAK | DT_NOPREFIX);
             hgt = r.bottom + S(12);
         } else {
-            RECT r = { 0, 0, k == G_LI ? cw - S(26) : cw, 0 };
+            RECT r = { 0, 0, k == G_LI ? cw - S(32) : cw, 0 };
             DrawTextW(dc, GT(i), -1, &r, DT_CALCRECT | DT_WORDBREAK | DT_NOPREFIX);
             hgt = r.bottom + (k == G_H1 ? S(14) : k == G_H2 ? S(8) : S(10));
         }

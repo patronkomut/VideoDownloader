@@ -932,6 +932,22 @@ static void OpenFiles(int kind) {   // 0 video/foto, 1 müzik, 2 katman
     if (!*p) fn(dir);
     else for (; *p; p += wcslen(p) + 1) { wchar_t full[MAX_PATH]; PathJoin(full, dir, p); fn(full); }
 }
+// i. klibi başından loc saniye sonra böler: T.v[i] ilk parça, b ikinci parça olur. Kareler ve hareket kesimde kesintisiz sürer.
+static void CutClip(int i, double loc, VClip *b) {
+    VClip *a = &T.v[i];
+    double d = VEff(i);
+    *b = *a;
+    if (a->kb == 3) {   // anahtar kare: bölünen noktadaki ara değer, ilk parçanın sonu ve ikinci parçanın başı olur
+        double f = d > 0 ? loc / d : 0.5; if (a->ease) f = f * f * (3 - 2 * f);
+        int mz = a->zoom + (int)floor((a->zoom2 - a->zoom) * f + 0.5), mx = a->panx + (int)floor((a->panx2 - a->panx) * f + 0.5), my = a->pany + (int)floor((a->pany2 - a->pany) * f + 0.5);
+        a->zoom2 = mz; a->panx2 = mx; a->pany2 = my; b->zoom = mz; b->panx = mx; b->pany = my;
+    }
+    if (M[a->m].isImage) { b->in = a->in + loc; a->out = a->in + loc; }
+    else if (a->rev) { double cut = a->out - loc * a->speed; b->out = cut; a->in = cut; }   // ters klipte ilk parça kaynağın sonudur
+    else { double cut = a->in + loc * a->speed; b->in = cut; a->out = cut; }
+    a->fout = 0; a->trans = 0; b->fin = 0;
+    KfSplit(a->kf, &a->nkf, b->kf, &b->nkf, loc);
+}
 static void Split(void) {
     if ((selType == 2 || selType == 4) && selIdx >= 0) {
         int n = selType == 2 ? T.na : T.no, mx = selType == 2 ? MAXA : MAXO;
@@ -954,19 +970,7 @@ static void Split(void) {
     double loc; int i = ClipAt(playhead, &loc);
     if (i < 0 || loc < 0.1 || loc > VEff(i) - 0.1 || T.nv >= MAXV) { SetStatusText(TR(L"Bölmek için kırmızı çizgiyi bir klibin ortasına getir.")); return; }
     PushUndo();
-    VClip b = T.v[i];
-    VClip *a = &T.v[i];
-    if (a->kb == 3) {   // anahtar kare: bölünen noktadaki ara değer, ilk parçanın sonu ve ikinci parçanın başı olur
-        double d = VEff(i), f = d > 0 ? loc / d : 0.5; if (a->ease) f = f * f * (3 - 2 * f);
-        int mz = a->zoom + (int)floor((a->zoom2 - a->zoom) * f + 0.5), mx = a->panx + (int)floor((a->panx2 - a->panx) * f + 0.5), my = a->pany + (int)floor((a->pany2 - a->pany) * f + 0.5);
-        a->zoom2 = mz; a->panx2 = mx; a->pany2 = my; b.zoom = mz; b.panx = mx; b.pany = my;
-    }
-    if (M[a->m].isImage) { b.in = a->in + loc; a->out = a->in + loc; }
-    else if (a->rev) { double cut = a->out - loc * a->speed; b.out = cut; a->in = cut; }   // ters klipte ilk parça kaynağın sonudur
-    else { double cut = a->in + loc * a->speed; b.in = cut; a->out = cut; }
-    a->fout = 0; a->trans = 0; b.fin = 0;
-    if (a->kb) b.kb = a->kb;
-    KfSplit(a->kf, &a->nkf, b.kf, &b.nkf, loc);
+    VClip b; CutClip(i, loc, &b);
     memmove(&T.v[i + 2], &T.v[i + 1], sizeof(VClip) * (T.nv - i - 1));
     T.v[i + 1] = b; T.nv++;
     selType = 1; selIdx = i + 1;
@@ -1060,17 +1064,21 @@ static void FreezeFrame(void) {
     char *o = RunCapture(cmd, g_tools, 30000); free(o);
     if (!FileExists(png)) { Msg(NULL, TR(L"Kare alınamadı."), MB_ICONWARNING); return; }
     int mi = Probe(png); if (mi < 0) return;
-    if (T.nv + 2 > MAXV) return;
+    if (T.nv + 2 > MAXV) { SetStatusText(TR(L"Projede klip sınırına ulaşıldı.")); return; }
     PushUndo();
     c = &T.v[i];
-    VClip f = *c; f.m = mi; f.in = 0; f.out = 2; f.speed = 1; f.rev = 0; f.kb = 0; f.fin = f.fout = 0; f.trans = 0; f.mute = 1; f.zoom = c->zoom;
+    VClip rest, now = *c;
+    CutClip(i, loc, &rest);   // rest'in başı = dondurulan andaki değerler
+    T.v[i] = now;
+    VClip f = *c; f.m = mi; f.in = 0; f.out = 2; f.speed = 1; f.rev = 0; f.kb = 0; f.fin = f.fout = 0; f.trans = 0; f.mute = 1;
+    if (c->kb == 3) { f.zoom = rest.zoom; f.panx = rest.panx; f.pany = rest.pany; }
+    f.nkf = 0;   // donan karede ayarlar değişmez: her anahtar karenin o andaki değeri kalır
+    for (int k = 0; k < rest.nkf; k++) if (rest.kf[k].t < 0.001f) f.kf[f.nkf++] = rest.kf[k];
     int at;
     if (loc < 0.05) at = i;
     else if (loc > VEff(i) - 0.05) at = i + 1;
     else {   // klibi böl
-        VClip b = *c;
-        if (c->rev) { double cut = c->out - loc * c->speed; b.out = cut; c->in = cut; } else { double cut = c->in + loc * c->speed; b.in = cut; c->out = cut; }
-        c->fout = 0; c->trans = 0; b.fin = 0;
+        VClip b; CutClip(i, loc, &b);
         memmove(&T.v[i + 2], &T.v[i + 1], sizeof(VClip) * (T.nv - i - 1)); T.v[i + 1] = b; T.nv++;
         at = i + 1;
     }
@@ -1362,6 +1370,11 @@ static int HitSpan(int x, int y, int ty, int *edge) {
 }
 static double SpMediaMax(int ty, int j) { int m = ty == 2 ? T.a[j].m : T.o[j].m; return M[m].isImage ? 3600 : M[m].dur; }
 static void SpSetStart(int ty, int j, double v) { if (ty == 2) T.a[j].start = v; else if (ty == 3) T.t[j].start = v; else T.o[j].start = v; }
+// Sürüklerken Delete ya da geri al ile parça yok olabilir.
+static BOOL DragValid(void) {
+    int n = dMode == D_SMOVE || dMode == D_STRIML || dMode == D_STRIMR ? (dType == 2 ? T.na : dType == 3 ? T.nt : T.no) : T.nv;
+    return dMode == D_NONE || dMode == D_SCRUB || (dIdx >= 0 && dIdx < n);
+}
 static LRESULT CALLBACK TLProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     switch (m) {
     case WM_ERASEBKGND: return 1;
@@ -1441,12 +1454,19 @@ static LRESULT CALLBACK TLProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         int x = GET_X_LPARAM(l);
         double dt = (x - dStartX) / pxps;
         if (dMode == D_SCRUB) { SeekTo(Snap(XT(x), 0, -1)); return 0; }
+        if (!DragValid()) { dMode = D_NONE; ReleaseCapture(); return 0; }
         if (!dPushed && abs(x - dStartX) > 2 && dMode != D_VMOVE) { PushUndo(); dPushed = TRUE; }
         if (!dPushed && dMode != D_VMOVE && !(dMode == D_SMOVE && abs(GET_Y_LPARAM(l) - dStartY) > S(6))) return 0;
         VClip *vc = (dIdx >= 0 && dIdx < T.nv) ? &T.v[dIdx] : NULL;
         switch (dMode) {
-        case D_VTRIML: if (vc) { double f = M[vc->m].isImage ? 1 : vc->speed; double v = dOrig + dt * f; if (v < 0) v = 0; if (v > vc->out - 0.2) v = vc->out - 0.2; vc->in = v; } break;
-        case D_VTRIMR: if (vc) { double f = M[vc->m].isImage ? 1 : vc->speed; double v = dOrig2 + dt * f; double mx = M[vc->m].dur; if (v > mx) v = mx; if (v < vc->in + 0.2) v = vc->in + 0.2; vc->out = v; } break;
+        case D_VTRIML: case D_VTRIMR: if (vc && vc->rev && !M[vc->m].isImage) {   // ters klipte sol kenar kaynağın sonu, sağ kenar başıdır
+            if (dMode == D_VTRIML) { double v = dOrig2 - dt * vc->speed, mx = M[vc->m].dur; if (v > mx) v = mx; if (v < vc->in + 0.2) v = vc->in + 0.2; vc->out = v; }
+            else { double v = dOrig - dt * vc->speed; if (v < 0) v = 0; if (v > vc->out - 0.2) v = vc->out - 0.2; vc->in = v; }
+            break;
+        }
+        if (dMode == D_VTRIML) { if (vc) { double f = M[vc->m].isImage ? 1 : vc->speed; double v = dOrig + dt * f; if (v < 0) v = 0; if (v > vc->out - 0.2) v = vc->out - 0.2; vc->in = v; } }
+        else if (vc) { double f = M[vc->m].isImage ? 1 : vc->speed; double v = dOrig2 + dt * f; double mx = M[vc->m].dur; if (v > mx) v = mx; if (v < vc->in + 0.2) v = vc->in + 0.2; vc->out = v; }
+        break;
         case D_VMOVE: {
             if (abs(x - dStartX) < S(6)) { dInsert = -1; return 0; }
             double t = XT(x); int ins = T.nv;
@@ -1493,7 +1513,12 @@ static LRESULT CALLBACK TLProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         InvalidateRect(h, NULL, FALSE);
         return 0;
     }
+    case WM_CAPTURECHANGED:   // başka bir pencere öne geçti: yapılan kısım korunur, sürükleme biter
+        if (dMode != D_NONE && (HWND)l != h) { if (dPushed) Changed(); dMode = D_NONE; dInsert = -1; dRowHot = -1; UpdateProps(); InvalidateRect(h, NULL, FALSE); }
+        return 0;
     case WM_LBUTTONUP:
+        if (!DragValid()) dMode = D_NONE;
+        if (dInsert > T.nv) dInsert = T.nv;
         if (dMode == D_VMOVE && dInsert >= 0 && dInsert != dIdx && dInsert != dIdx + 1) {
             PushUndo();
             VClip c = T.v[dIdx];
@@ -1686,9 +1711,12 @@ static void BuildRows(void) {
         RowToggle(K_OFIN, TR(L"Yavaş belir")); RowToggle(K_OFOUT, TR(L"Yavaş kaybol"));
     }
 }
-static void SetEditNum(HWND e, double v, int dec) {
+static void FmtNum(wchar_t *w, double v, int dec) {
     char b[32]; snprintf(b, sizeof(b), dec == 2 ? "%.2f" : dec ? "%.1f" : "%.0f", v);
-    wchar_t w[32]; MultiByteToWideChar(CP_UTF8, 0, b, -1, w, 32);
+    MultiByteToWideChar(CP_UTF8, 0, b, -1, w, 32);
+}
+static void SetEditNum(HWND e, double v, int dec) {
+    wchar_t w[32]; FmtNum(w, v, dec);
     if (GetFocus() != e) { wchar_t cur[32]; GetWindowTextW(e, cur, 32); if (lstrcmpW(cur, w)) SetWindowTextW(e, w); }
 }
 static double EditNum(HWND e) { wchar_t t[32]; GetWindowTextW(e, t, 32); for (wchar_t *c = t; *c; c++) if (*c == L',') *c = L'.'; return wcstod(t, NULL); }
@@ -1768,7 +1796,10 @@ static void ApplyEdit(HWND e) {
             PushUndo(); lstrcpyW(T.t[selIdx].text, t); PropChanged(FALSE); return;
         }
         double v = EditNum(e); if (v < r->mn) v = r->mn; if (v > r->mx) v = r->mx;
-        if (fabs(v - GetVal(r->key)) < 1e-6) { SetEditNum(e, v, r->dec); return; }
+        double old = GetVal(r->key);
+        wchar_t shown[32], typed[32]; FmtNum(shown, old, r->dec); GetWindowTextW(e, typed, 32);
+        if (!lstrcmpW(shown, typed)) return;   // yalnız kutuya girip çıkmak değeri yuvarlamasın
+        if (fabs(v - old) < 1e-6) { SetEditNum(e, v, r->dec); return; }
         PushUndo(); SetVal(r->key, v);
         PropChanged(r->key == K_ZOOM || r->key == K_ZOOM2 || r->key == K_TRANS);
         return;
@@ -1833,9 +1864,10 @@ static void SliderSet(int i, int x) {
     if (f < 0) f = 0; if (f > 1) f = 1;
     double v = r->mn + f * (r->mx - r->mn);
     if (r->dec == 0) v = floor(v + 0.5); else if (r->dec == 1) v = floor(v * 10 + 0.5) / 10; else v = floor(v * 20 + 0.5) / 20;
-    // sık kullanılan değerlere yapış (0, 100, 1x)
-    double snapv[3] = { 0, 100, 1 }; double tol = (r->mx - r->mn) * 0.02;
-    for (int q = 0; q < 3; q++) if (snapv[q] >= r->mn && snapv[q] <= r->mx && fabs(v - snapv[q]) < tol) v = snapv[q];
+    // sık kullanılan değerlere yapış: hızda 1x, yüzdelerde 0 ve 100
+    double tol = (r->mx - r->mn) * 0.02;
+    if (r->key == K_SPEED) { if (fabs(v - 1) < tol) v = 1; }
+    else if (r->dec == 0) { if (r->mn <= 0 && fabs(v) < tol) v = 0; else if (r->mx >= 100 && fabs(v - 100) < tol) v = 100; }
     SetVal(r->key, v);
     SetEditNum(r->ctl, v, r->dec);
     E_previewDirty = TRUE;
@@ -1962,7 +1994,8 @@ static LRESULT CALLBACK PropsProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (i >= 0) { SetFocus(E_tl); PushUndo(); P_drag = i; SetCapture(h); SliderSet(i, x); }
         return 0;
     }
-    case WM_MOUSEMOVE: if (P_drag >= 0) SliderSet(P_drag, GET_X_LPARAM(l)); return 0;
+    case WM_MOUSEMOVE: if (P_drag >= 0 && P_drag < nPR && PR[P_drag].kind == RK_NUM) SliderSet(P_drag, GET_X_LPARAM(l)); return 0;
+    case WM_CAPTURECHANGED: if (P_drag >= 0 && (HWND)l != h) { P_drag = -1; PropChanged(TRUE); } return 0;
     case WM_LBUTTONUP:
         if (P_drag >= 0) { int k = PR[P_drag].key; P_drag = -1; ReleaseCapture(); PropChanged(k == K_ZOOM || k == K_ZOOM2); }
         return 0;
@@ -2248,7 +2281,8 @@ static DWORD WINAPI ExportThread(LPVOID p) {
     if (hw) E_hwFail = 1;   // bu kodlayıcı bu oturumda başarısız: bu oturumda doğrudan işlemci (eskiden kalıcı kapatılıyordu, dışa aktarma hep yavaş kalıyordu)
     }
     free(cmd); free(c);
-    if (E_expCancel) { DeleteFileW(E_expOut); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); }
+    if (code != 0 || E_expCancel) DeleteFileW(E_expOut);   // yarım kalan video kitaplıkta görünmesin
+    if (E_expCancel) PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2);
     else PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
     return 0;
 exportError:
@@ -2327,7 +2361,8 @@ static DWORD WINAPI MeltExportThread(LPVOID p) {
         if (E_expCancel) break;
     }
     free(c);
-    if (E_expCancel) { DeleteFileW(E_expOut); PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); }
+    if (code != 0 || E_expCancel) DeleteFileW(E_expOut);
+    if (E_expCancel) PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2);
     else PostMessageW(g_hwnd, WM_ED_EXPORT, (code == 0 && FileExists(E_expOut)) ? 1 : 2, 0);
     return 0;
 }
@@ -2379,7 +2414,7 @@ static DWORD WINAPI LosslessThread(LPVOID p) {
         if (WaitForSingleObject(pi.hProcess, 600000) == WAIT_OBJECT_0) GetExitCodeProcess(pi.hProcess, &code);
         else { TerminateProcess(pi.hProcess, 1); WaitForSingleObject(pi.hProcess, 5000); }
         ReleaseTask(&E_expProc); CloseHandle(pi.hProcess);
-        if (E_expCancel) DeleteFileW(E_expOut);
+        if (code != 0 || E_expCancel) DeleteFileW(E_expOut);
     } else if (!E_expCancel) SacKontrol(GetLastError(), 0);
     DeleteFileW(list);
     if (E_expCancel) { PostMessageW(g_hwnd, WM_ED_EXPORT, 2, 2); return 0; }

@@ -150,13 +150,14 @@ static void SubParseSrt(const wchar_t *file) {
 static DWORD WINAPI SubThread(LPVOID a) {
     (void)a;
     S_err[0] = 0; S_n = 0;
+    wchar_t wav[MAX_PATH] = L"", srt[MAX_PATH] = L"";
     wchar_t model[MAX_PATH], dir[MAX_PATH]; SubDir(dir); SHCreateDirectoryExW(NULL, dir, NULL);
     if (!SubModel(S_big, model) && !SubDownload(S_big, model)) goto done;
     if (S_stop) goto done;
     PostMessageW(g_hwnd, WM_APP_SUB, 2, 0);
-    wchar_t tmp[MAX_PATH], wav[MAX_PATH], base[MAX_PATH], srt[MAX_PATH]; GetTempPathW(MAX_PATH, tmp);
+    wchar_t tmp[MAX_PATH], base[MAX_PATH]; GetTempPathW(MAX_PATH, tmp);
     PathJoin(wav, tmp, L"VideoDownloader_altyazi.wav"); PathJoin(base, tmp, L"VideoDownloader_altyazi"); wsprintfW(srt, L"%s.srt", base);
-    DeleteFileW(srt);
+    DeleteFileW(srt); DeleteFileW(wav);   // önceki denemeden kalan ses kullanılmasın
     const wchar_t *root = EngRoot();
     static wchar_t cmd[MAX_PATH * 6];
     // 1) zaman çizelgesinin sesi (müzik dahil; whisper konuşmayı ayırır)
@@ -178,6 +179,9 @@ static DWORD WINAPI SubThread(LPVOID a) {
     SubParseSrt(srt);
     if (!S_n) lstrcpyW(S_err, TR(L"Videoda anlaşılır bir konuşma bulunamadı."));
 done:
+    if (wav[0]) DeleteFileW(wav);   // uzun videoda yüzlerce MB olabilir
+    if (srt[0]) DeleteFileW(srt);
+    DeleteFileW(S_mlt);
     PostMessageW(g_hwnd, WM_APP_SUB, 0, 0);
     return 0;
 }

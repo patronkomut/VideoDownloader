@@ -2,6 +2,7 @@
 
 Builds up to 6.2.3 never wrote GuncellemeOnceki, so an update they started must still
 clean up their own file. A recorded path that does not match keeps the file.
+A file that could not be removed is remembered and tried again at the next start.
 """
 from pathlib import Path
 import subprocess
@@ -29,7 +30,7 @@ enum { MAX_PATH = 260 };
 #define TR(s) s
 #define APP_VERSION L"6.2.9"
 static const wchar_t *g_ini = L"ayarlar.ini";
-static wchar_t selfPath[MAX_PATH], hazir[MAX_PATH], onceki[MAX_PATH], status[300], started[MAX_PATH];
+static wchar_t selfPath[MAX_PATH], hazir[MAX_PATH], onceki[MAX_PATH], sil[MAX_PATH], status[300], started[MAX_PATH];
 static int threads, attempts;
 static int fold(const wchar_t *a, const wchar_t *b, size_t n) {
     for (size_t i = 0; i < n; ++i) {
@@ -44,10 +45,11 @@ static wchar_t *_wcsdup(const wchar_t *s) { wchar_t *d = malloc((wcslen(s) + 1) 
 static DWORD GetModuleFileNameW(void *m, wchar_t *out, DWORD n) { (void)m; wcsncpy(out, selfPath, n); return (DWORD)wcslen(out); }
 static DWORD GetPrivateProfileStringW(const wchar_t *s, const wchar_t *k, const wchar_t *d, wchar_t *out, DWORD n, const wchar_t *f) {
     (void)s; (void)d; (void)f;
-    wcsncpy(out, !wcscmp(k, L"GuncellemeHazir") ? hazir : !wcscmp(k, L"GuncellemeOnceki") ? onceki : L"", n);
+    wcsncpy(out, !wcscmp(k, L"GuncellemeHazir") ? hazir : !wcscmp(k, L"GuncellemeOnceki") ? onceki : !wcscmp(k, L"GuncellemeSil") ? sil : L"", n);
     return (DWORD)wcslen(out);
 }
 static void SaveSetting(const wchar_t *k, const wchar_t *v) {
+    if (!wcscmp(k, L"GuncellemeSil")) { assert(v); wcscpy(sil, v); return; }
     assert(!v);
     if (!wcscmp(k, L"GuncellemeHazir")) hazir[0] = 0;
     if (!wcscmp(k, L"GuncellemeOnceki")) onceki[0] = 0;
@@ -61,7 +63,7 @@ static HANDLE CreateThread(void *a, int b, DWORD (*run)(void *), void *p, int c,
     ++threads; wcsncpy(started, p, MAX_PATH - 1); free(p); return (HANDLE)1;
 }
 static void CloseHandle(HANDLE h) { (void)h; }
-''' + function('void UpdAfterStart(') + r'''
+''' + function('static void UpdCleanup(const') + function('void UpdAfterStart(') + r'''
 #define DIR L"C:\\Users\\E\\Downloads"
 static void run(const wchar_t *self, const wchar_t *pending, const wchar_t *recorded, const wchar_t *old) {
     wcscpy(selfPath, self); wcscpy(hazir, pending); wcscpy(onceki, recorded);
@@ -72,7 +74,7 @@ int main(void) {
     const wchar_t *self = DIR L"\\VideoDownloader 6.2.9.exe", *old = DIR L"\\VideoDownloader.exe";
     // 6.2.3 and older: nothing recorded, the exe that started us is cleaned up.
     run(self, self, L"", old);
-    assert(threads == 1 && !wcscmp(started, old) && !hazir[0] && status[0]);
+    assert(threads == 1 && !wcscmp(started, old) && !hazir[0] && status[0] && !wcscmp(sil, old));
     // Folder names differ only in case.
     run(self, self, L"", L"c:\\users\\e\\downloads\\VideoDownloader.exe");
     assert(threads == 1);
@@ -95,7 +97,11 @@ int main(void) {
     assert(threads == 0 && hazir[0] && !status[0]);
     run(self, L"", L"", old);
     assert(threads == 0 && !status[0]);
-    assert(attempts == 9);
+    // The old exe was in use last time: the next ordinary start tries again.
+    wcscpy(sil, old);
+    run(self, L"", L"", L"");
+    assert(threads == 1 && !wcscmp(started, old));
+    assert(attempts == 10);
 }
 '''
 with tempfile.TemporaryDirectory() as d:

@@ -24,6 +24,13 @@ jobs:
           python -m pip install ziglang==0.17.1
           sed 's/python3 -m ziglang/python -m ziglang/g' src/derle.sh > src/ci-build.sh
           bash src/ci-build.sh test
+          # The same program with a lower version number, updating from this commit instead of main.
+          cp -r src "$RUNNER_TEMP/older"
+          cd "$RUNNER_TEMP/older"
+          sed -i 's/#define APP_VERSION L"[0-9.]*"/#define APP_VERSION L"1.0.0"/' common.h
+          sed -i "s#/main/guncelleme/#/$GITHUB_SHA/guncelleme/#; s#/commits/main#/commits/$GITHUB_SHA#" guncelle.c
+          grep -q '1.0.0' common.h && test "$(grep -c "$GITHUB_SHA" guncelle.c)" = 2
+          bash ci-build.sh
       - name: Check Windows application, media operations and release upgrade
         run: python -u tests/windows_app.py
   integrity:
@@ -36,7 +43,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Test media helpers with address, leak and undefined behavior checks
-        run: VD_SANITIZE=1 ASAN_OPTIONS=detect_leaks=1 python3 tests/test_media.py
+        run: |
+          export VD_SANITIZE=1 ASAN_OPTIONS=detect_leaks=1
+          python3 tests/test_media.py
+          python3 tests/test_regressions.py
       - name: Check release files, packaging, recovery, updater and translations
         run: |
           set -euo pipefail

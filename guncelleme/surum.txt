@@ -1,6 +1,6 @@
-surum 6.5.2
-app 3740672 13e9b3388d6592645ff6a3d436d7f3788a9b59e6eff11772efa17a16b4d66f75
+surum 6.6.0
+app 3759616 2e74e74df8fc7dc324100ed4fe4608e22ae832fe76a9c594c09b652e241ad11f
 paket 0
 tam 0 -
-not Oynatıcıdaki + düğmesi artık kitaplığını oynatıcının içinde yeni bir sekmede açıyor. Bir videoya çift tıkla, o sekmede oynasın; çalan sekmeler durmaz. Ayrı pencere öne gelmez, ana program kapalıyken de çalışır.
-not-en The + button in the player now opens your library inside the player, in a new tab. Double-click a video and it plays in that tab while the others keep playing. No separate window comes up, and it works when the main program is closed.
+not Güncelleme düzeltildi: tek soru, ilerleme yüzdesi, ardından program kendiliğinden yeni sürümle açılır; aç kapa gerekmez. Yirmiden fazla hata da giderildi: sessizlikten sonra kaymayan kayıt sesi, uzun başlıklı indirmeler, editörde ters klip kırpma ve kare dondurma.
+not-en Updating is fixed: one question, a progress percentage, then the app reopens in the new version by itself. More than twenty other bugs are fixed too: recorded sound stays in sync after silence, downloads with long titles, trimming reversed clips and freezing frames in the editor.

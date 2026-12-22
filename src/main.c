@@ -23,6 +23,28 @@ static wchar_t g_updOld[MAX_PATH];   // "--guncellendi <eski exe>" ile açıldı
 int GetSettingInt(const wchar_t *key, int def) { return (int)GetPrivateProfileIntW(L"Ayarlar", key, def, g_ini); }
 void SaveSetting(const wchar_t *key, const wchar_t *v) { WritePrivateProfileStringW(L"Ayarlar", key, v, g_ini); }
 void SaveSettingInt(const wchar_t *key, int v) { wchar_t t[16]; wsprintfW(t, L"%d", v); SaveSetting(key, t); }
+// Eski ayar dosyası Windows'un yerel kod sayfasındaydı: o sayfada olmayan harfler (ör. Türkçe Windows'ta Rusça klasör adı) "?" oluyor,
+// kaydedilen klasör ya da güncelleme yolu bulunamıyordu. Dosya bir kez UTF-16'ya çevrilir; Windows bundan sonra öyle yazar.
+static void IniToUnicode(void) {
+    HANDLE f = CreateFileW(g_ini, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+    DWORD n = 0; char *old = NULL; wchar_t *wide = NULL; int len = 0;
+    if (f == INVALID_HANDLE_VALUE) { if (GetLastError() != ERROR_FILE_NOT_FOUND) return; }
+    else {
+        DWORD size = GetFileSize(f, NULL);
+        BOOL ok = size <= 1 << 20 && (old = malloc((size_t)size + 1)) && ReadFile(f, old, size, &n, NULL) && n == size;
+        CloseHandle(f);
+        if (!ok || (n >= 2 && (BYTE)old[0] == 0xFF && (BYTE)old[1] == 0xFE) || memchr(old, 0, n)) { free(old); return; }
+        len = n ? MultiByteToWideChar(CP_ACP, 0, old, (int)n, NULL, 0) : 0;
+        if (n && (!len || !(wide = malloc(len * sizeof(wchar_t))) || MultiByteToWideChar(CP_ACP, 0, old, (int)n, wide, len) != len)) { free(old); free(wide); return; }
+    }
+    wchar_t tmp[MAX_PATH + 8]; _snwprintf(tmp, MAX_PATH + 7, L"%ls.yeni", g_ini); tmp[MAX_PATH + 7] = 0;
+    HANDLE o = CreateFileW(tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
+    if (o != INVALID_HANDLE_VALUE) {
+        WORD bom = 0xFEFF;
+        CommitFile(o, tmp, g_ini, WriteBytes(o, &bom, 2) && (!len || WriteBytes(o, wide, (DWORD)len * sizeof(wchar_t))));
+    }
+    free(old); free(wide);
+}
 // Kitaplık klasör adları: eski (Türkçe) kurulumlarda ve Türkçe arayüzde Türkçe, diğerlerinde İngilizce. İlk açılışta bir kez seçilir.
 static BOOL g_trDirs = TRUE;
 static void ChooseDirNames(void) {
@@ -153,7 +175,7 @@ static DWORD WINAPI YtUpdateThread(LPVOID arg) {
     wchar_t exe[MAX_PATH], cmd[MAX_PATH + 16];
     PathJoin(exe, g_tools, L"yt-dlp.exe");
     wsprintfW(cmd, L"\"%s\" -U", exe);
-    DWORD result = RunHidden(cmd, g_tools, 60000);
+    DWORD result = RunHidden(cmd, g_tools, 10 * 60000);   // ~20 MB: yavaş internette bir dakika yetmiyor, güncelleme hiç bitmiyordu
     g_updating = FALSE;
     PostMessageW(g_hwnd, WM_YT_RESULT, result, (LPARAM)arg);
     return 0;
@@ -350,6 +372,9 @@ static void TrayMenu(HWND h) {
     if (choice == 2) PostMessageW(h, WM_CLOSE, 0, 0);
 }
 
+// Pencere işaretleri: ikinci kez açılan program bunlara bakar
+#define WND_CLOSING L"VDKapaniyor"
+#define WND_VERSION L"VDSurum"
 static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     if (taskbarCreated && m == taskbarCreated) { TrayAdd(h); return 0; }
     switch (m) {
@@ -359,6 +384,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         return 0;
     case WM_CREATE:
         g_hwnd = h;
+        SetPropW(h, WND_VERSION, (HANDLE)(INT_PTR)UpdVersion());
         g_sec[0] = Btn(h, TR(L"\uE8F1  Kitaplık"), ID_SEC0, 0, 0, 10, 10);
         g_sec[1] = Btn(h, TR(L"\uE7C8  Ekran kaydı"), ID_SEC1, 0, 0, 10, 10);
         g_sec[2] = Btn(h, TR(L"\uE70F  Editör"), ID_SEC2, 0, 0, 10, 10);
@@ -466,6 +492,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (DlActiveCount() > 0 && Msg(NULL, TR(L"Devam eden indirmeler var. Yine de çıkılsın mı?\n\n(Sonra programı açıp \"DEVAM\" ile kaldığı yerden sürdürebilirsin.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
         if (EdBusy() && Msg(NULL, TR(L"Editörde dışa aktarma sürüyor. Yine de çıkılsın mı?"), MB_YESNO | MB_ICONQUESTION) != IDYES) return 0;
         if (!RecStopForExit()) return 0;
+        SetPropW(h, WND_CLOSING, (HANDLE)1);
         ShowWindow(h, SW_HIDE);   // pencere hemen kaybolsun; kapanış işleri arkada sürer (kapanırken donma hissi olmasın)
         DestroyWindow(h);
         return 0;
@@ -482,6 +509,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         }
         return 0;
     case WM_DESTROY:
+        SetPropW(h, WND_CLOSING, (HANDLE)1);
         PhotosDestroy();
         if (trayReady) Shell_NotifyIconW(NIM_DELETE, &tray);
         trayReady = FALSE;
@@ -551,10 +579,20 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
 #endif
     if ((g_updOld[0] || restart) && !playList) UpdWaitOld(mxName);   // güncelleme/dil değişikliği: eski pencere kapanana kadar bekle   // güncellemeden sonra: eski sürüm kapanana kadar bekle
     HANDLE mx = playList ? NULL : CreateMutexW(NULL, TRUE, mxName);
-    if (mx && GetLastError() == ERROR_ALREADY_EXISTS) {
+    BOOL asked = g_updOld[0] || restart;   // eskisi zaten kapanıyor
+    for (int i = 0; mx && GetLastError() == ERROR_ALREADY_EXISTS; i++) {
+        // Açık pencere varsa onu göster. Pencere yoksa ya da kapanıyorsa bekle: eskiden program sessizce hiç açılmıyordu.
         HWND ex = FindWindowW(L"VideoDownloaderWnd", NULL);
-        if (ex) { ShowWindow(ex, SW_RESTORE); SetForegroundWindow(ex); }
-        return 0;
+        if (ex && !GetPropW(ex, WND_CLOSING)) {
+            BOOL old = FALSE;
+#ifndef VD_TEST
+            old = (int)(INT_PTR)GetPropW(ex, WND_VERSION) < UpdVersion();   // işareti olmayan pencere 6.5.2 ya da daha eski
+#endif
+            if (!old || i >= 200) { TrayOpen(ex); return 0; }
+            if (!asked) { asked = TRUE; TrayOpen(ex); PostMessageW(ex, WM_CLOSE, 0, 0); }   // eski sürüm açık kalmış: kapanınca yenisi açılsın
+        } else if (i >= 200) return 0;
+        CloseHandle(mx); Sleep(200);
+        mx = CreateMutexW(NULL, TRUE, mxName);
     }
     CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
     SetProcessDPIAware();
@@ -574,6 +612,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
         CoTaskMemFree(p);
     }
     if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_Videos, 0, NULL, &p))) { wsprintfW(g_root, L"%s\\VideoDownloader", p); CoTaskMemFree(p); }
+    if (!playList) IniToUnicode();
     LangInit();
     ThemeInit();
     lstrcpynW(g_status, TR(L"Hazırlanıyor, lütfen bekleyin..."), 512);

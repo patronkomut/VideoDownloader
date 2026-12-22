@@ -58,7 +58,6 @@ f9c2598	Giriş isteyen sitelerde kayıtlı oturumu kullan (program içi giriş, 
 f7f0010	Aynı anda 1 indirme (sırayla)
 a58c879	Aynı anda %d indirme
 c4116ad	Güncellemeleri otomatik denetle
-9577d3a	Güncellemeleri şimdi denetle  (sürüm %s)
 1a69769	Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.
 10d9d9f	Çerez dosyası (*.txt)\0*.txt\0Tüm dosyalar\0*.*\0
 ad45062	Oturum dosyası yüklendi.
@@ -853,7 +852,6 @@ d2e183b	Netleştirme açık (ekran kartı)
 ca02312	Windows bir bileşeni engelledi. Korumayı açık tut. Windows Güvenliği’nde bildirilen dosyayı ve hata kodunu kontrol et.
 890cce1	Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.
 f4faf67	İndirici beklenmedik şekilde kapandı (kod 0x%08X).
-a713c24	VideoDownloader %ls GitHub’dan indirilip kurulmak üzere hazırlansın mı?
 eab0712	yt-dlp güncellemelerini denetle ve yükle
 eab0713	yt-dlp güncel.
 17b38c5	Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls
@@ -992,3 +990,9 @@ dc6810c	Sekmeler aynı anda çalar. Soldaki simge yalnızca o sekmenin sesini ka
 f133e2b	Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat
 28c1c16	Bilgisayardan dosya seç...
 4913a65	+ düğmesi\tTarayıcıdaki gibi yeni bir sekme açar ve içinde kitaplığını gösterir. Seçtiğin video ya da oynatma listesi o sekmede oynar; çalan sekmeler durmaz.
+6600a01	VideoDownloader %s indiriliyor... %%%d
+6600a02	VideoDownloader %ls çıktı. Sende kurulu olan: %ls.\n\n%ls%lsŞimdi indirilip yeni sürüme geçilsin mi?\n(Program kendiliğinden kapanıp yeni sürümle açılır. Açık oynatıcı da kapanır.)
+6600a03	VideoDownloader %ls indirildi. İşin bitince geçmek için sorulacak.
+6600a04	Güncellemeleri şimdi denetle  (kurulu sürüm: %s)
+6600a05	Bu dosya açılamadı. Silinmiş, taşınmış ya da bozulmuş olabilir.
+6600a06	Projede klip sınırına ulaşıldı.
