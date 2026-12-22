@@ -37,6 +37,7 @@ static const GBlock G[] = {
 
     { G_H1, L"Oynatıcı" },
     { G_P,  L"Oynatıcı kendi penceresinde, programdan bağımsız çalışır: ana programı kapatsan da video oynamaya devam eder. Kitaplıktan yeni bir video açtığında aynı oynatıcı penceresi kullanılır." },
+    { G_KEY, L"Sekmeler\tMüzik dinlerken ders videosu izlemek gibi: Kitaplıkta sağ tık > \"Yeni sekmede oynat\" (ya da orta tuş) açık olanı durdurmadan yanına yeni sekme açar. Her sekmenin sesi ve hızı ayrıdır; öne almadığın sekme de çalmaya devam eder." },
     { G_KEY, L"Videoya tıkla\tDuraklat / devam et." },
     { G_KEY, L"Videoya çift tıkla\tTam ekran ile pencere arasında geç." },
     { G_KEY, L"Kontrol paneli\tVideo oynarken fare 2,5 saniye hareket etmezse alttaki panel ve imleç gizlenir; fareyi oynatınca geri gelir. Video duraklatıldığında panel açık kalır." },
@@ -52,6 +53,7 @@ static const GBlock G[] = {
     { G_KEY, L"F  ·  Esc\tTam ekran  ·  tam ekrandan çık" },
     { G_KEY, L"N  ·  P\tSonraki  ·  önceki video" },
     { G_KEY, L"M  ·  R  ·  L  ·  V\tSessiz  ·  döngü  ·  listeyi göster/gizle  ·  altyazı" },
+    { G_KEY, L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat" },
 
     { G_H1, L"Ekran kaydı" },
     { G_P,  L"Bandicam benzeri ekran kaydedici. Kayıtlar ekran kartının donanım kodlayıcısıyla alınır: 60 fps akıcı görüntü, küçük dosya. Program bilgisayarına en uygun yöntemi ilk kayıtta kendisi seçer." },

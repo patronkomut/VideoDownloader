@@ -1,5 +1,5 @@
 // Bu dosya araclar/dil_uret.py ile üretilir; elle düzenleme.
-#define LD_N 986
+#define LD_N 992
 static const wchar_t *const LD_SRC[LD_N] = {
     L"Otomatik algıla",
     L"İnternete bağlanılamadı.",
@@ -987,6 +987,12 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"Sayfa kaydedilemedi. Sayfa yüklendikten sonra tekrar dene.",
     L"Adresi gir ve Git'e bas. Sayfa yüklenince tüm sayfayı tek PNG olarak kaydet.",
     L"Albüm seçip fotoğrafları sürükle. Çift tıkla ve tekerlekle kaydır. Ctrl ile yakınlaştır. Ctrl+S ile kopyasını kaydet.",
+    L"Yeni sekmede oynat\tCtrl+Enter",
+    L"Video ve ses dosyaları",
+    L"En fazla %d sekme açılabilir. Önce bir sekmeyi kapat.",
+    L"Sekmeler aynı anda çalar. Soldaki simge yalnızca o sekmenin sesini kapatır, + yeni sekme açar.",
+    L"Sekmeler\tMüzik dinlerken ders videosu izlemek gibi: Kitaplıkta sağ tık > \"Yeni sekmede oynat\" (ya da orta tuş) açık olanı durdurmadan yanına yeni sekme açar. Her sekmenin sesi ve hızı ayrıdır; öne almadığın sekme de çalmaya devam eder.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat",
 };
 static const wchar_t *const LD_en[LD_N] = {
     L"Detect automatically",
@@ -1975,6 +1981,12 @@ static const wchar_t *const LD_en[LD_N] = {
     L"Could not save the page. Retry after it loads.",
     L"Enter the address and select Go. Once loaded, save the entire page as one PNG.",
     L"Choose an album and drop photos. Double-click to expand. Scroll with the wheel, zoom with Ctrl and the wheel, and save a copy with Ctrl+S.",
+    L"Play in new tab\tCtrl+Enter",
+    L"Video and audio files",
+    L"You can open up to %d tabs. Close a tab first.",
+    L"Tabs play at the same time. The icon on the left mutes only that tab, + opens a new tab.",
+    L"Tabs\tFor example, listen to music while watching a lesson: in the library, right-click > \"Play in new tab\" (or middle-click) opens a new tab without stopping what is already playing. Each tab has its own volume and speed, and tabs in the background keep playing.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tNext tab  ·  new tab  ·  close tab",
 };
 static const wchar_t *const LD_de[LD_N] = {
     L"Automatisch erkennen",
@@ -2963,6 +2975,12 @@ static const wchar_t *const LD_de[LD_N] = {
     L"Speichern fehlgeschlagen. Nach dem Laden erneut versuchen.",
     L"Adresse eingeben und öffnen. Nach dem Laden die ganze Seite als PNG speichern.",
     L"Album wählen und Fotos ablegen. Doppelklick zum Vergrößern. Mausrad zum Scrollen, Strg+Rad zum Zoomen, Strg+S für eine Kopie.",
+    L"In neuem Tab abspielen\tCtrl+Enter",
+    L"Video- und Audiodateien",
+    L"Es können höchstens %d Tabs geöffnet sein. Schließe zuerst einen Tab.",
+    L"Tabs laufen gleichzeitig. Das Symbol links schaltet nur diesen Tab stumm, + öffnet einen neuen Tab.",
+    L"Tabs\tZum Beispiel Musik hören und dabei ein Lernvideo ansehen: In der Bibliothek öffnet Rechtsklick > \"In neuem Tab abspielen\" (oder die mittlere Maustaste) einen neuen Tab, ohne die laufende Wiedergabe zu stoppen. Jeder Tab hat eigene Lautstärke und Geschwindigkeit, und Tabs im Hintergrund laufen weiter.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tNächster Tab  ·  neuer Tab  ·  Tab schließen",
 };
 static const wchar_t *const LD_fr[LD_N] = {
     L"Détection automatique",
@@ -3951,6 +3969,12 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"Échec de l’enregistrement. Réessayez après le chargement.",
     L"Saisissez l’adresse et ouvrez-la. Après le chargement, enregistrez toute la page en PNG.",
     L"Choisissez un album et déposez vos photos. Double-cliquez pour agrandir. Molette pour défiler, Ctrl+molette pour zoomer, Ctrl+S pour une copie.",
+    L"Lire dans un nouvel onglet\tCtrl+Enter",
+    L"Fichiers vidéo et audio",
+    L"%d onglets maximum. Ferme d'abord un onglet.",
+    L"Les onglets jouent en même temps. L'icône de gauche coupe le son de cet onglet seulement, + ouvre un nouvel onglet.",
+    L"Onglets\tPar exemple, écouter de la musique en regardant un cours : dans la bibliothèque, clic droit > \"Lire dans un nouvel onglet\" (ou clic du milieu) ouvre un nouvel onglet sans arrêter la lecture en cours. Chaque onglet a son volume et sa vitesse, et les onglets en arrière-plan continuent de jouer.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tOnglet suivant  ·  nouvel onglet  ·  fermer l'onglet",
 };
 static const wchar_t *const LD_es[LD_N] = {
     L"Detectar automáticamente",
@@ -4939,6 +4963,12 @@ static const wchar_t *const LD_es[LD_N] = {
     L"No se guardó la página. Reintenta tras la carga.",
     L"Introduce la dirección y pulsa Ir. Al cargar, guarda toda la página en un PNG.",
     L"Elige un álbum y arrastra las fotos. Doble clic para ampliar, rueda para desplazar, Ctrl+rueda para zoom y Ctrl+S para guardar una copia.",
+    L"Reproducir en una pestaña nueva\tCtrl+Enter",
+    L"Archivos de vídeo y audio",
+    L"Puedes abrir %d pestañas como máximo. Cierra una primero.",
+    L"Las pestañas suenan a la vez. El icono de la izquierda silencia solo esa pestaña y + abre una nueva.",
+    L"Pestañas\tPor ejemplo, escuchar música mientras ves una clase: en la biblioteca, clic derecho > \"Reproducir en una pestaña nueva\" (o clic central) abre una pestaña nueva sin detener lo que ya suena. Cada pestaña tiene su volumen y su velocidad, y las pestañas en segundo plano siguen sonando.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tPestaña siguiente  ·  pestaña nueva  ·  cerrar pestaña",
 };
 static const wchar_t *const LD_pt[LD_N] = {
     L"Detectar automaticamente",
@@ -5927,6 +5957,12 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"Não foi possível salvar. Tente após o carregamento.",
     L"Digite o endereço e clique em Ir. Após carregar, salve a página em um PNG.",
     L"Escolha um álbum e solte fotos. Clique duas vezes para ampliar. Role com a roda, use Ctrl+roda para zoom e Ctrl+S para salvar uma cópia.",
+    L"Reproduzir em nova aba\tCtrl+Enter",
+    L"Arquivos de vídeo e áudio",
+    L"Você pode abrir no máximo %d abas. Feche uma aba primeiro.",
+    L"As abas tocam ao mesmo tempo. O ícone à esquerda silencia só aquela aba, + abre uma nova aba.",
+    L"Abas\tPor exemplo, ouvir música enquanto assiste a uma aula: na biblioteca, clique com o botão direito > \"Reproduzir em nova aba\" (ou clique do meio) abre uma nova aba sem parar o que já está tocando. Cada aba tem seu próprio volume e velocidade, e as abas em segundo plano continuam tocando.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tPróxima aba  ·  nova aba  ·  fechar aba",
 };
 static const wchar_t *const LD_it[LD_N] = {
     L"Rileva automaticamente",
@@ -6915,6 +6951,12 @@ static const wchar_t *const LD_it[LD_N] = {
     L"Salvataggio non riuscito. Riprova dopo il caricamento.",
     L"Inserisci l’indirizzo e premi Vai. Al termine salva tutta la pagina in un PNG.",
     L"Scegli un album e trascina le foto. Doppio clic per espandere, rotella per scorrere, Ctrl+rotella per lo zoom, Ctrl+S per una copia.",
+    L"Riproduci in una nuova scheda\tCtrl+Enter",
+    L"File video e audio",
+    L"Puoi aprire al massimo %d schede. Chiudi prima una scheda.",
+    L"Le schede suonano insieme. L'icona a sinistra silenzia solo quella scheda, + apre una nuova scheda.",
+    L"Schede\tPer esempio, ascoltare musica mentre guardi una lezione: nella libreria, clic destro > \"Riproduci in una nuova scheda\" (o clic centrale) apre una nuova scheda senza fermare ciò che è in riproduzione. Ogni scheda ha volume e velocità propri, e le schede in secondo piano continuano a suonare.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tScheda successiva  ·  nuova scheda  ·  chiudi scheda",
 };
 static const wchar_t *const LD_nl[LD_N] = {
     L"Automatisch herkennen",
@@ -7903,6 +7945,12 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"Opslaan mislukt. Probeer opnieuw na het laden.",
     L"Voer het adres in en kies Ga. Sla na het laden de hele pagina op als één PNG.",
     L"Kies een album en sleep foto's. Dubbelklik om te vergroten. Scrol met het wiel, zoom met Ctrl+wiel en bewaar een kopie met Ctrl+S.",
+    L"Afspelen in nieuw tabblad\tCtrl+Enter",
+    L"Video- en audiobestanden",
+    L"Je kunt maximaal %d tabbladen openen. Sluit eerst een tabblad.",
+    L"Tabbladen spelen tegelijk. Het pictogram links dempt alleen dat tabblad, + opent een nieuw tabblad.",
+    L"Tabbladen\tBijvoorbeeld muziek luisteren terwijl je een les bekijkt: in de bibliotheek opent rechtsklikken > \"Afspelen in nieuw tabblad\" (of middelklikken) een nieuw tabblad zonder te stoppen wat al speelt. Elk tabblad heeft een eigen volume en snelheid, en tabbladen op de achtergrond spelen door.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tVolgend tabblad  ·  nieuw tabblad  ·  tabblad sluiten",
 };
 static const wchar_t *const LD_ru[LD_N] = {
     L"Определить автоматически",
@@ -8891,6 +8939,12 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"Не удалось сохранить. Повторите после загрузки.",
     L"Введите адрес и откройте страницу. После загрузки сохраните её одним PNG.",
     L"Выберите альбом и перетащите фото. Двойной щелчок разворачивает, колесо прокручивает, Ctrl+колесо меняет масштаб, Ctrl+S сохраняет копию.",
+    L"Воспроизвести в новой вкладке\tCtrl+Enter",
+    L"Видео- и аудиофайлы",
+    L"Можно открыть не более %d вкладок. Сначала закройте одну из них.",
+    L"Вкладки воспроизводятся одновременно. Значок слева отключает звук только этой вкладки, + открывает новую.",
+    L"Вкладки\tНапример, можно слушать музыку и смотреть урок: в библиотеке правый клик > \"Воспроизвести в новой вкладке\" (или средняя кнопка мыши) открывает новую вкладку, не останавливая текущее воспроизведение. У каждой вкладки своя громкость и скорость, а фоновые вкладки продолжают играть.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tСледующая вкладка  ·  новая вкладка  ·  закрыть вкладку",
 };
 static const wchar_t *const LD_ar[LD_N] = {
     L"اكتشاف تلقائي",
@@ -9879,6 +9933,12 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"تعذر حفظ الصفحة. حاول بعد التحميل.",
     L"أدخل العنوان واضغط انتقال. بعد التحميل احفظ الصفحة كاملة في ملف PNG واحد.",
     L"اختر ألبومًا واسحب الصور إليه. انقر مرتين للتوسيع ومرّر بالعجلة. اضغط Ctrl مع العجلة للتكبير وCtrl+S لحفظ نسخة.",
+    L"تشغيل في علامة تبويب جديدة\tCtrl+Enter",
+    L"ملفات الفيديو والصوت",
+    L"يمكن فتح %d علامات تبويب كحد أقصى. أغلق علامة تبويب أولاً.",
+    L"تعمل علامات التبويب في الوقت نفسه. الرمز على اليسار يكتم صوت تلك العلامة فقط، و + يفتح علامة تبويب جديدة.",
+    L"علامات التبويب\tمثلاً للاستماع إلى الموسيقى أثناء مشاهدة درس: في المكتبة، النقر بالزر الأيمن > \"تشغيل في علامة تبويب جديدة\" (أو النقر بالزر الأوسط) يفتح علامة تبويب جديدة دون إيقاف ما يعمل. لكل علامة تبويب مستوى صوت وسرعة خاصان بها، وتستمر العلامات في الخلفية بالتشغيل.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tعلامة التبويب التالية  ·  علامة تبويب جديدة  ·  إغلاق علامة التبويب",
 };
 static const wchar_t *const LD_hi[LD_N] = {
     L"अपने-आप पहचानें",
@@ -10867,6 +10927,12 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"पेज सहेजा नहीं गया। लोड होने पर फिर प्रयास करें।",
     L"पता भरकर जाएँ दबाएँ। लोड होने पर पूरा पेज एक PNG में सहेजें।",
     L"एल्बम चुनें और फ़ोटो खींचें। डबल क्लिक से फैलाएँ, व्हील से स्क्रॉल करें, Ctrl+व्हील से ज़ूम और Ctrl+S से कॉपी सहेजें।",
+    L"नए टैब में चलाएँ\tCtrl+Enter",
+    L"वीडियो और ऑडियो फ़ाइलें",
+    L"अधिकतम %d टैब खोले जा सकते हैं। पहले कोई टैब बंद करें।",
+    L"टैब एक साथ चलते हैं। बाईं ओर का आइकन केवल उसी टैब की आवाज़ बंद करता है, + नया टैब खोलता है।",
+    L"टैब\tजैसे पाठ का वीडियो देखते हुए संगीत सुनना: लाइब्रेरी में राइट-क्लिक > \"नए टैब में चलाएँ\" (या मिडिल-क्लिक) चल रही चीज़ को रोके बिना नया टैब खोलता है। हर टैब की आवाज़ और गति अलग होती है, और पीछे वाले टैब भी चलते रहते हैं।",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tअगला टैब  ·  नया टैब  ·  टैब बंद करें",
 };
 static const wchar_t *const LD_zh[LD_N] = {
     L"自动检测",
@@ -11855,6 +11921,12 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"无法保存。请在加载完成后重试。",
     L"输入网址并打开，加载后将整页保存为一张 PNG。",
     L"选择相册并拖入照片。双击展开，滚轮滚动，Ctrl+滚轮缩放，Ctrl+S 保存副本。",
+    L"在新标签页中播放\tCtrl+Enter",
+    L"视频和音频文件",
+    L"最多可打开 %d 个标签页。请先关闭一个标签页。",
+    L"各标签页同时播放。左侧图标只将该标签页静音，+ 打开新标签页。",
+    L"标签页\t例如一边听音乐一边看课程：在库中右键单击 > \"在新标签页中播放\"（或单击鼠标中键）会打开新标签页，不会停止正在播放的内容。每个标签页有各自的音量和速度，后台标签页会继续播放。",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\t下一个标签页  ·  新标签页  ·  关闭标签页",
 };
 static const wchar_t *const LD_ja[LD_N] = {
     L"自動検出",
@@ -12843,6 +12915,12 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"保存できません。読み込み後に再試行してください。",
     L"アドレスを入力して移動し、読み込み後にページ全体を1枚のPNGで保存します。",
     L"アルバムに写真をドロップ。ダブルクリックで拡大、ホイールでスクロール、Ctrl＋ホイールでズーム、Ctrl+Sでコピーを保存します。",
+    L"新しいタブで再生\tCtrl+Enter",
+    L"動画と音声のファイル",
+    L"開けるタブは最大 %d 個です。先にタブを閉じてください。",
+    L"タブは同時に再生されます。左のアイコンはそのタブだけを消音し、+ で新しいタブを開きます。",
+    L"タブ\tたとえば音楽を聴きながら講義動画を見る場合: ライブラリで右クリック > \"新しいタブで再生\"（または中クリック）で、再生中のものを止めずに新しいタブを開きます。音量と速度はタブごとに別々で、背面のタブも再生を続けます。",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\t次のタブ  ·  新しいタブ  ·  タブを閉じる",
 };
 static const wchar_t *const LD_ko[LD_N] = {
     L"자동 감지",
@@ -13831,5 +13909,11 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"페이지를 저장하지 못했습니다. 로드 후 다시 시도하세요.",
     L"주소를 입력하고 이동하세요. 로드 후 전체 페이지를 PNG 한 장으로 저장하세요.",
     L"앨범을 선택하고 사진을 놓으세요. 두 번 클릭해 펼치고 휠로 스크롤하세요. Ctrl+휠로 확대하고 Ctrl+S로 사본을 저장하세요.",
+    L"새 탭에서 재생\tCtrl+Enter",
+    L"동영상 및 오디오 파일",
+    L"탭은 최대 %d개까지 열 수 있습니다. 먼저 탭을 하나 닫으세요.",
+    L"탭은 동시에 재생됩니다. 왼쪽 아이콘은 해당 탭만 음소거하고, + 는 새 탭을 엽니다.",
+    L"탭\t예를 들어 강의를 보면서 음악 듣기: 라이브러리에서 마우스 오른쪽 클릭 > \"새 탭에서 재생\" (또는 가운데 클릭)을 하면 재생 중인 것을 멈추지 않고 새 탭이 열립니다. 탭마다 음량과 속도가 따로 있으며, 뒤에 있는 탭도 계속 재생됩니다.",
+    L"Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\t다음 탭  ·  새 탭  ·  탭 닫기",
 };
 static const wchar_t *const *const LD_TAB[] = { 0, LD_en, LD_de, LD_fr, LD_es, LD_pt, LD_it, LD_nl, LD_ru, LD_ar, LD_hi, LD_zh, LD_ja, LD_ko };

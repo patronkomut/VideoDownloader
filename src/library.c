@@ -6,7 +6,7 @@ static void CoverPath(const wchar_t *dir, wchar_t *out);
 
 enum { T_ALL = 0, T_VID, T_AUD, T_PL, T_REC, T_ED, T_COUNT };
 enum { ID_F0 = 400, ID_SEARCH = 410, ID_SORT, ID_NEWPL, ID_RECDIR, ID_OPENDIR, ID_BACK, ID_PLAYALL, ID_LIST };
-enum { M_UPS_FAST = 96, M_UPS_BEST = 95, M_UPS_STOP = 94, M_PRO = 93, M_SHARE = 92, M_SHRINK = 91, M_EDIT = 90, M_PLAY = 1, M_PLAYSEL, M_DETAILS, M_SHOW, M_OPENDIR2, M_COPYURL, M_OPENURL, M_DELETE, M_RENAME, M_NEWLIST, M_ENTER,
+enum { M_UPS_FAST = 96, M_UPS_BEST = 95, M_UPS_STOP = 94, M_PRO = 93, M_SHARE = 92, M_SHRINK = 91, M_EDIT = 90, M_PLAYTAB = 89, M_PLAY = 1, M_PLAYSEL, M_DETAILS, M_SHOW, M_OPENDIR2, M_COPYURL, M_OPENURL, M_DELETE, M_RENAME, M_NEWLIST, M_ENTER,
        M_SORT0 = 50, M_UP = 60, M_DOWN, M_TOP, M_BOTTOM, M_RENFILE, M_THUMB_IMG, M_THUMB_FRAME, M_THUMB_RESET,
        M_COVER_IMG, M_COVER_RESET, M_COVER_FROM, M_DL_HERE, M_MOVE_BASE = 1000 };
 
@@ -346,7 +346,7 @@ static int SelEnts(int *out, int cap) {
     for (int i = 0; i < c && k < cap; i++) if (sel[i] < nR && R[sel[i]].type == 1) out[k++] = R[sel[i]].idx;
     return k;
 }
-static void PlayFrom(int entIdx, BOOL onlySel) {
+static void PlayFrom(int entIdx, BOOL onlySel, BOOL newTab) {
     // görünümdeki dosyalardan (listeler hariç) oynatma listesi kur
     PItem *arr = (PItem *)malloc(sizeof(PItem) * (nR + 1));
     if (!arr) return;
@@ -362,10 +362,10 @@ static void PlayFrom(int entIdx, BOOL onlySel) {
         }
     }
     const wchar_t *title = L_inPl ? L_plName : TR(TABNAMES[L_tab]);
-    if (n) OpenPlayer(arr, n, start, title); else Msg(NULL, TR(L"Oynatılacak video yok."), MB_ICONINFORMATION);
+    if (n) OpenPlayer(arr, n, start, title, newTab); else Msg(NULL, TR(L"Oynatılacak video yok."), MB_ICONINFORMATION);
     free(arr);
 }
-static void PlayPlaylistDir(const wchar_t *dir, const wchar_t *name) {
+static void PlayPlaylistDir(const wchar_t *dir, const wchar_t *name, BOOL newTab) {
     // geçici tarama
     Ent *bakE = E; int bakN = nE, bakCap = capE;
     E = NULL; nE = 0; capE = 0;
@@ -378,7 +378,7 @@ static void PlayPlaylistDir(const wchar_t *dir, const wchar_t *name) {
     int n = nE;
     free(E); E = bakE; nE = bakN; capE = bakCap;
     if (!arr) return;
-    if (n) OpenPlayer(arr, n, 0, name); else Msg(NULL, TR(L"Bu oynatma listesinde video yok."), MB_ICONINFORMATION);
+    if (n) OpenPlayer(arr, n, 0, name, newTab); else Msg(NULL, TR(L"Bu oynatma listesinde video yok."), MB_ICONINFORMATION);
     free(arr);
 }
 static void EnterPl(int entIdx) {
@@ -390,10 +390,12 @@ static void EnterPl(int entIdx) {
     LibRefresh();
 }
 static void LeavePl(void) { if (!L_inPl) return; L_inPl = 0; SendMessageW(L_lb, LB_SETSEL, FALSE, -1); LibRefresh(); }
-static void Activate(int row) {
+static void Activate(int row, BOOL newTab) {
     if (row < 0 || row >= nR || R[row].type != 1) return;
     int e = R[row].idx;
-    if (E[e].isPl) EnterPl(e); else PlayFrom(e, FALSE);
+    if (!E[e].isPl) PlayFrom(e, FALSE, newTab);
+    else if (newTab) PlayPlaylistDir(E[e].path, E[e].name, TRUE);
+    else EnterPl(e);
 }
 
 // ---------- dosya işlemleri ----------
@@ -490,7 +492,7 @@ static BOOL LibMoveFile(const wchar_t *src, const wchar_t *dstDir) {
     const wchar_t *bs = wcsrchr(src, L'\\');
     wchar_t dst[MAX_PATH];
     if (!UniqueTarget(dstDir, bs ? bs + 1 : src, dst)) return FALSE;
-    if (PlayerUses(src)) PlayerClose();
+    PlayerRelease(src);
     if (!MoveMediaFiles(src, dst, MOVEFILE_COPY_ALLOWED)) return FALSE;
     MetaMoved(src, dst);
     return TRUE;
@@ -520,7 +522,7 @@ static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
         Ent *e = &E[ents[i]];
         if (e->isPl) {
             if (!lstrcmpiW(e->path, target)) continue;
-            if (PlayerUses(e->path)) PlayerClose();
+            PlayerRelease(e->path);
             wchar_t pat[MAX_PATH], full[MAX_PATH]; PathJoin(pat, e->path, L"*");
             WIN32_FIND_DATAW fd; HANDLE h = FindFirstFileW(pat, &fd);
             if (h == INVALID_HANDLE_VALUE) continue;
@@ -573,7 +575,7 @@ static void DeleteEnts(int *ents, int n) {
     if (Msg(NULL, q, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) {
         free(snapshot); free(paths); return;
     }
-    for (int i = 0; i < n; i++) if (PlayerUses(paths[i])) PlayerClose();
+    for (int i = 0; i < n; i++) PlayerRelease(paths[i]);
     BOOL ok = Recycle(paths, n);
     free(paths); free(snapshot);
     SetStatusText(ok ? TR(L"Silindi (geri dönüşüm kutusunda).") : TR(L"Bazı öğeler silinemedi."));
@@ -595,7 +597,7 @@ static BOOL DoRenamePl(const Ent *op, const wchar_t *name) {
     PathJoin(dst, parent, name);
     if (!lstrcmpW(dst, original.path)) return FALSE;
     if (lstrcmpiW(dst, original.path) && DirExists(dst)) { Msg(NULL, TR(L"Bu adda bir liste zaten var."), MB_ICONINFORMATION); return FALSE; }
-    if (PlayerUses(original.path)) PlayerClose();
+    PlayerRelease(original.path);
     // listedeki dosyaların kayıtlarını yeni yola taşı
     wchar_t old[MAX_PATH]; lstrcpynW(old, original.path, MAX_PATH);
     if (!MoveFileW(old, dst)) {
@@ -634,7 +636,7 @@ static BOOL DoRenameFile(const Ent *op, const wchar_t *name) {
     wsprintfW(fname, L"%s%s", name, ext); PathJoin(dst, dir, fname);
     if (!lstrcmpW(dst, original.path)) return FALSE;
     if (lstrcmpiW(dst, original.path) && GetFileAttributesW(dst) != INVALID_FILE_ATTRIBUTES) { Msg(NULL, TR(L"Bu klasörde bu adda bir dosya zaten var."), MB_ICONINFORMATION); return FALSE; }
-    if (PlayerUses(original.path)) PlayerClose();
+    PlayerRelease(original.path);
     if (!MoveMediaFiles(original.path, dst, 0)) {
         wchar_t m[600]; DWORD le = GetLastError();
         if (le == ERROR_ALREADY_EXISTS || le == ERROR_FILE_EXISTS) { Msg(NULL, TR(L"Bu klasörde bu adda bir dosya zaten var."), MB_ICONINFORMATION); return FALSE; }
@@ -832,8 +834,10 @@ static void ItemMenu(int row, POINT pt) {
     if (x->isPl) {
         AppendMenuW(m, MF_STRING, M_ENTER, TR(L"Listeyi aç"));
         AppendMenuW(m, MF_STRING, M_PLAY, TR(L"Tümünü oynat"));
+        AppendMenuW(m, MF_STRING, M_PLAYTAB, TR(L"Yeni sekmede oynat\tCtrl+Enter"));
     } else {
         AppendMenuW(m, MF_STRING, M_PLAY, TR(L"Oynat"));
+        AppendMenuW(m, MF_STRING, M_PLAYTAB, TR(L"Yeni sekmede oynat\tCtrl+Enter"));
         if (n > 1) AppendMenuW(m, MF_STRING, M_PLAYSEL, TR(L"Sadece seçilenleri oynat"));
     }
     if (!x->isPl && IsVideoExt(x->path)) AppendMenuW(m, MF_STRING, M_EDIT, n > 1 ? TR(L"Seçilenleri editöre ekle") : TR(L"Editöre ekle"));
@@ -894,8 +898,9 @@ static void ItemMenu(int row, POINT pt) {
     switch (cmd) {
     case 0: return;
     case M_ENTER: EnterPl(e); return;
-    case M_PLAY: if (x->isPl) PlayPlaylistDir(x->path, x->name); else PlayFrom(e, FALSE); return;
-    case M_PLAYSEL: PlayFrom(e, TRUE); return;
+    case M_PLAY: if (x->isPl) PlayPlaylistDir(x->path, x->name, FALSE); else PlayFrom(e, FALSE, FALSE); return;
+    case M_PLAYTAB: Activate(row, TRUE); return;
+    case M_PLAYSEL: PlayFrom(e, TRUE, FALSE); return;
     case M_DETAILS: ShowDetails(e); return;
     case M_EDIT: {
         SetCursor(LoadCursor(NULL, IDC_WAIT));
@@ -1046,7 +1051,7 @@ static LRESULT CALLBACK ListProc(HWND h, UINT m, WPARAM w, LPARAM l) {
             if (m == WM_LBUTTONDOWN && R[idx].type == 1 && E[R[idx].idx].isPl && x >= ir.right - S(96) && x <= ir.right - S(46)
                 && !(GetKeyState(VK_CONTROL) < 0) && !(GetKeyState(VK_SHIFT) < 0)) {
                 SendMessageW(h, LB_SETSEL, FALSE, -1); SendMessageW(h, LB_SETSEL, TRUE, idx);
-                Activate(idx);
+                Activate(idx, FALSE);
                 return 0;
             }
             if (m == WM_RBUTTONDOWN || x > ir.right - S(46)) {
@@ -1081,7 +1086,10 @@ static LRESULT CALLBACK ListProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     } else if (m == WM_LBUTTONDBLCLK) {
         int x = GET_X_LPARAM(l), y = GET_Y_LPARAM(l);
         DWORD r = (DWORD)SendMessageW(h, LB_ITEMFROMPOINT, 0, MAKELPARAM(x, y));
-        if (!HIWORD(r)) { Activate(LOWORD(r)); return 0; }
+        if (!HIWORD(r)) { Activate(LOWORD(r), (w & MK_CONTROL) != 0); return 0; }
+    } else if (m == WM_MBUTTONUP) {   // tarayıcıdaki gibi: orta tuş yeni sekmede açar
+        DWORD r = (DWORD)SendMessageW(h, LB_ITEMFROMPOINT, 0, MAKELPARAM(GET_X_LPARAM(l), GET_Y_LPARAM(l)));
+        if (!HIWORD(r)) { Activate(LOWORD(r), TRUE); return 0; }
     }
     return CallWindowProcW(L_oldProc, h, m, w, l);
 }
@@ -1355,8 +1363,8 @@ BOOL LibCommand(int id, int code, HWND ctl) {
     case ID_SORT: SortMenu(); return TRUE;
     case ID_BACK: LeavePl(); return TRUE;
     case ID_PLAYALL:
-        if (L_inPl) PlayPlaylistDir(L_plPath, L_plName);
-        else { int first = -1; for (int i = 0; i < nR; i++) if (R[i].type == 1 && !E[R[i].idx].isPl) { first = R[i].idx; break; } if (first >= 0) PlayFrom(first, FALSE); else Msg(NULL, TR(L"Bu bölümde oynatılacak video yok."), MB_ICONINFORMATION); }
+        if (L_inPl) PlayPlaylistDir(L_plPath, L_plName, FALSE);
+        else { int first = -1; for (int i = 0; i < nR; i++) if (R[i].type == 1 && !E[R[i].idx].isPl) { first = R[i].idx; break; } if (first >= 0) PlayFrom(first, FALSE, FALSE); else Msg(NULL, TR(L"Bu bölümde oynatılacak video yok."), MB_ICONINFORMATION); }
         return TRUE;
     case ID_NEWPL: { wchar_t d[MAX_PATH]; if (NewListDir(TR(L"Yeni liste"), d)) { L_tab = T_PL; for (int i = 0; i < T_COUNT; i++) BtnOn(L_f[i], i == L_tab); LibRefresh(); } return TRUE; }
     case ID_RECDIR: {
@@ -1393,7 +1401,7 @@ BOOL LibHandleKey(MSG *msg) {
         else if (n > 1) Msg(NULL, TR(L"Yeniden adlandırmak için tek bir öğe seç."), MB_ICONINFORMATION);
         return TRUE;
     }
-    case VK_RETURN: Activate(caret); return TRUE;
+    case VK_RETURN: Activate(caret, GetKeyState(VK_CONTROL) < 0); return TRUE;
     case VK_BACK: LeavePl(); return TRUE;
     case VK_DELETE: { int e[4096]; int n = SelEnts(e, 4096); DeleteEnts(e, n); return TRUE; }
     case VK_APPS: { RECT ir = {0}; if (SendMessageW(L_lb, LB_GETITEMRECT, caret, (LPARAM)&ir) == LB_ERR) return TRUE; POINT pt = { ir.left + S(200), ir.top + S(20) }; ClientToScreen(L_lb, &pt); ItemMenu(caret, pt); return TRUE; }

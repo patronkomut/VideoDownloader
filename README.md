@@ -12,6 +12,15 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.5.0
+
+- **Tabs in the player.** Play several videos or songs at the same time, such as music next to a lesson. In the library, right-click a video or playlist and choose **Play in new tab** (or middle-click, Ctrl+double-click or Ctrl+Enter). The **+** button in the player opens a file in a new tab. Up to 10 tabs.
+- Each tab keeps its own playlist, position, volume, speed, loop and subtitles. Tabs in the background keep playing. The icon on a tab mutes only that tab.
+- Shortcuts: **Ctrl+Tab** and **Ctrl+Shift+Tab** switch tabs, **Ctrl+1** to **Ctrl+9** go to a tab, **Ctrl+T** opens one and **Ctrl+W** or a middle-click closes it. They also work in full screen.
+- A plain double-click in the library still replaces the video in the current tab.
+- Deleting, moving or renaming a file closes only the tabs that use it instead of the whole player.
+- Opening two videos in quick succession no longer starts two player windows.
+
 ## 6.4.0
 
 - **Screenshots.** Open Screen recording or Images and choose Screenshot. Capture the entire desktop, a selected area or a full web page as a PNG. During recording, the camera on the floating panel saves a desktop screenshot without stopping the video. For a page, paste its URL into the built-in WebView2 window, select Go, then Save full page. Scroll once to load deferred content. One snapshot includes the document beyond the screen. Nested scroll areas and infinite feeds can only show content the page renders. Very large pages scale down to a target of 48 megapixels and 32,000 pixels per edge. Extreme sizes can fail.

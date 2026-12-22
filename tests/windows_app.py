@@ -5,6 +5,7 @@ import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 from urllib.request import urlopen
 import subprocess as sp
@@ -177,6 +178,21 @@ try:
     send('PSUBS', 'PLAYER SUBS count=1')
     close_window('VDPlayerTest')
     print('PASS subtitle tracks reported')
+
+    # Two tabs play at once. Releasing one file closes only its own tab.
+    send(f'OPENP {downloaded}\nOPENT {subbed}')
+    wait_for(lambda: window('VDPlayerTest'), 'player window with tabs')
+    time.sleep(3)
+    send('PTABS', 'PLAYER TABS count=2 active=1')
+    tabs = logs().rsplit('PLAYER TABS', 1)[1].splitlines()[0]
+    positions = [float(p) for p in re.findall(r'pos=([\d.]+)', tabs)]
+    assert len(positions) == 2 and min(positions) > 0, tabs
+    assert 'visible=0] [' in tabs and tabs.endswith('visible=1]'), tabs
+    send(f'PRELEASE {downloaded}', 'PRELEASE ok')
+    send('PTABS', 'PLAYER TABS count=1 active=0')
+    send(f'PRELEASE {subbed}', 'PRELEASE ok')
+    wait_for(lambda: not window('VDPlayerTest'), 'last tab closes the player', 20)
+    print('PASS simultaneous tabs and per-tab release')
 
     # Test the real WIC and WebView2 paths in the Windows UI.
     images = Path(videos)/'VideoDownloader'/'Images'

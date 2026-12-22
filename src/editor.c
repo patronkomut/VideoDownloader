@@ -2539,7 +2539,7 @@ void EdOnExport(WPARAM w, LPARAM l) {
                 PItem it; lstrcpynW(it.path, E_expOut, MAX_PATH);
                 const wchar_t *bs = wcsrchr(E_expOut, L'\\'); lstrcpynW(it.name, bs ? bs + 1 : E_expOut, MAX_PATH);
                 wchar_t *dot = wcsrchr(it.name, L'.'); if (dot) *dot = 0;
-                OpenPlayer(&it, 1, 0, it.name);
+                OpenPlayer(&it, 1, 0, it.name, FALSE);
             }
         }
     } else {
