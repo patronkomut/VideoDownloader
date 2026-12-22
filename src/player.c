@@ -51,6 +51,10 @@ typedef struct {
     mpv_handle *mpv;
     double pos, dur, vol, speed, aiScale;
     int paused, muted, plpos, loop, subOn, vw, vh;
+    int want;                 // açılışta başlaması gereken dosya; mpv başladığında bir kez denetlenir (-1: denetlendi)
+#ifdef VD_TEST
+    int start;                // seçilen dosya
+#endif
     int ai;                   // bu sekmenin mpv'sine uygulanmış netleştirme durumu (P.ai ortak ayardır)
     PItem *items; int n;
     wchar_t title[MAX_PATH];
@@ -611,12 +615,12 @@ static void SubTestLog(void) {
 static int TabIndex(const Tab *t) { for (int i = 0; i < P.nt; i++) if (P.tabs[i] == t) return i; return -1; }
 static void TabActivate(int i);
 static void TabClose(int i);
-static void TabOpenDialog(void);
+static void TabPick(void);
 static void PlayerKey(WPARAM k) {
     BOOL shift = GetKeyState(VK_SHIFT) < 0;
     if (GetKeyState(VK_CONTROL) < 0) switch (k) {
     case VK_TAB: if (P.nt > 1) TabActivate((TabIndex(T) + (shift ? P.nt - 1 : 1)) % P.nt); return;
-    case 'T': TabOpenDialog(); return;
+    case 'T': TabPick(); return;
     case 'W': case VK_F4: TabClose(TabIndex(T)); return;
     default: if (k >= '1' && k <= '9') { TabActivate((int)(k - '1')); return; }
     }
@@ -670,6 +674,10 @@ static void HandleTabEvents(Tab *t) {
         BOOL cur = t == T;    // arka plandaki sekme yalnızca kendi durumunu günceller
         if (e->event_id == MPV_EVENT_NONE) break;
         if (e->event_id == MPV_EVENT_SHUTDOWN) break;
+        if (e->event_id == MPV_EVENT_START_FILE && t->want >= 0) {   // yeni mpv açılırken seçileni değil ilk dosyayı başlatmış olabilir
+            int64_t at; int want = t->want; t->want = -1;
+            if (MpvGetIntH(t->mpv, "playlist-pos", &at) && at != want) { char b[16]; snprintf(b, sizeof b, "%d", want); p_mpv_set_property_string(t->mpv, "playlist-pos", b); }
+        }
         if (e->event_id == MPV_EVENT_PROPERTY_CHANGE) {
             mpv_event_property *pr = (mpv_event_property *)e->data;
             if (!pr->data) continue;
@@ -808,21 +816,53 @@ static void TabsRelease(const wchar_t *path) {
     }
     WriteActiveList();
 }
-static void TabOpenDialog(void) {
-    wchar_t f[MAX_PATH] = L"", dir[MAX_PATH] = L"", flt[256];
+BOOL PlayerPickFile(HWND owner, const wchar_t *dir, PItem *it) {
+    wchar_t f[MAX_PATH] = L"", flt[256];
     static const wchar_t ext[] = L"*.mp4;*.mkv;*.webm;*.mov;*.avi;*.m4v;*.ts;*.flv;*.wmv;*.mp3;*.m4a;*.opus;*.ogg;*.wav;*.flac;*.aac";
     memset(flt, 0, sizeof flt);
     lstrcpynW(flt, TR(L"Video ve ses dosyaları"), 100);
     lstrcpynW(flt + wcslen(flt) + 1, ext, 150);
-    if (CurPath()) { lstrcpynW(dir, CurPath(), MAX_PATH); wchar_t *bs = wcsrchr(dir, L'\\'); if (bs) *bs = 0; }
-    OPENFILENAMEW of = { sizeof(of) }; of.hwndOwner = P.wnd; of.lpstrFile = f; of.nMaxFile = MAX_PATH;
-    of.lpstrFilter = flt; of.lpstrInitialDir = dir[0] ? dir : NULL;
+    OPENFILENAMEW of = { sizeof(of) }; of.hwndOwner = owner; of.lpstrFile = f; of.nMaxFile = MAX_PATH;
+    of.lpstrFilter = flt; of.lpstrInitialDir = dir;
     of.Flags = OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR | OFN_HIDEREADONLY;
-    if (!GetOpenFileNameW(&of) || !P.wnd) return;
-    PItem it; lstrcpynW(it.path, f, MAX_PATH);
-    const wchar_t *bs = wcsrchr(f, L'\\'); lstrcpynW(it.name, bs ? bs + 1 : f, MAX_PATH);
-    wchar_t *dot = wcsrchr(it.name, L'.'); if (dot && dot > it.name) *dot = 0;
-    OpenPlayerLocal(&it, 1, 0, it.name, TRUE);
+    if (!GetOpenFileNameW(&of)) return FALSE;
+    lstrcpynW(it->path, f, MAX_PATH);
+    const wchar_t *bs = wcsrchr(f, L'\\'); lstrcpynW(it->name, bs ? bs + 1 : f, MAX_PATH);
+    wchar_t *dot = wcsrchr(it->name, L'.'); if (dot && dot > it->name) *dot = 0;
+    return TRUE;
+}
+static BOOL TabsFull(void) {
+    if (P.nt < MAX_TABS) return FALSE;
+    wchar_t m[200]; _snwprintf(m, 199, TR(L"En fazla %d sekme açılabilir. Önce bir sekmeyi kapat."), MAX_TABS); m[199] = 0;
+    Osd(m, 3000);
+    return TRUE;
+}
+// ana programı kitaplık açık ve seçim bekler halde öne getir; kapalıysa başlat
+static BOOL LibraryPick(void) {
+    HWND lib = FindWindowW(L"VideoDownloaderWnd", NULL);
+    if (lib) {
+        DWORD pid = 0; DWORD_PTR ok = 0;
+        GetWindowThreadProcessId(lib, &pid); AllowSetForegroundWindow(pid);
+        return SendMessageTimeoutW(lib, WM_APP_PICK, 0, 0, SMTO_ABORTIFHUNG, 4000, &ok) && ok;
+    }
+    wchar_t exe[MAX_PATH], cmd[MAX_PATH + 32];
+    GetModuleFileNameW(NULL, exe, MAX_PATH);
+    wsprintfW(cmd, L"\"%s\" --sekme", exe);
+    STARTUPINFOW si = { sizeof(si) }; PROCESS_INFORMATION pi;
+    if (!CreateProcessW(exe, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) return FALSE;
+    AllowSetForegroundWindow(pi.dwProcessId);
+    CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
+    return TRUE;
+}
+// "+" ve Ctrl+T: yeni sekmede açılacak video ya da oynatma listesi kitaplıktan seçilir
+static void TabPick(void) {
+    if (TabsFull()) return;
+    if (P.fs) ToggleFs();
+    if (LibraryPick()) return;
+    // ana program açılamadı (ör. program dosyası taşındı) ya da yanıt vermiyor: dosyayı buradan seçtir
+    wchar_t dir[MAX_PATH] = L""; PItem it;
+    if (CurPath()) { lstrcpynW(dir, CurPath(), MAX_PATH); wchar_t *bs = wcsrchr(dir, L'\\'); if (bs) *bs = 0; }
+    if (PlayerPickFile(P.wnd, dir[0] ? dir : NULL, &it) && P.wnd) OpenPlayerLocal(&it, 1, 0, it.name, TRUE);
 }
 // şerit ölçüleri: i == P.nt "+" düğmesidir
 static RECT TabRect(int i) {
@@ -880,7 +920,7 @@ static LRESULT CALLBACK StripProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_LBUTTONDOWN:
         i = TabHit(x);
         if (i < 0) return 0;
-        if (i == P.nt) TabOpenDialog();
+        if (i == P.nt) TabPick();
         else if (OnClose(i, x)) TabClose(i);
         else if (OnMute(i, x)) MpvCmdH(P.tabs[i]->mpv, "cycle", "mute", NULL, NULL, NULL);
         else TabActivate(i);
@@ -892,9 +932,9 @@ static LRESULT CALLBACK StripProc(HWND h, UINT m, WPARAM w, LPARAM l) {
 #ifdef VD_TEST
 static void TabTestLog(void) {
     char b[700]; int k = snprintf(b, sizeof b, "PLAYER TABS count=%d active=%d", P.nt, TabIndex(T));
-    for (int i = 0; i < P.nt && k < 600; i++) {
+    for (int i = 0; i < P.nt && k < 580; i++) {
         const Tab *t = P.tabs[i];
-        k += snprintf(b + k, sizeof b - k, " [%d pos=%.1f paused=%d muted=%d vol=%.0f visible=%d]", t->id, t->pos, t->paused, t->muted, t->vol, IsWindowVisible(t->video) != 0);
+        k += snprintf(b + k, sizeof b - k, " [%d pos=%.1f paused=%d muted=%d vol=%.0f chosen=%d visible=%d]", t->id, t->pos, t->paused, t->muted, t->vol, t->plpos == t->start, IsWindowVisible(t->video) != 0);
     }
     TestLog(b);
 }
@@ -1116,6 +1156,7 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
 #ifdef VD_TEST
     case WM_APP + 79: SubTestLog(); return 0;
     case WM_APP + 80: TabTestLog(); return 0;
+    case WM_APP + 82: TabPick(); return 0;
 #endif
     case WM_CLOSE_IDLE: if (!P.nt) DestroyWindow(h); return 0;
     case WM_CLOSE:
@@ -1251,20 +1292,25 @@ static void OpenPlayerLocal(PItem *items, int n, int start, const wchar_t *title
         if (IsIconic(P.wnd)) ShowWindow(P.wnd, SW_RESTORE);
         SetForegroundWindow(P.wnd);
     }
-    if (newTab && P.nt >= MAX_TABS) {
-        wchar_t m[200]; _snwprintf(m, 199, TR(L"En fazla %d sekme açılabilir. Önce bir sekmeyi kapat."), MAX_TABS); m[199] = 0;
-        free(copy); Osd(m, 3000); return;
-    }
+    if (newTab && TabsFull()) { free(copy); return; }
     if ((newTab || !P.nt) && !TabCreate()) { free(copy); if (!P.nt && P.wnd) DestroyWindow(P.wnd); return; }
     if (fresh) ShowWindow(P.wnd, SW_SHOW);
     free(T->items); T->items = copy; T->n = n;
     lstrcpynW(T->title, title ? title : L"", MAX_PATH);
     // listeyi listbox'a ve mpv'ye yükle
     TabFillList();
-    MpvCmd("playlist-clear", NULL, NULL, NULL);
+    // önce listeyi oynatmadan doldur, sonra seçileni başlat. mpv ilk açılışta listeyi kendisi de başlatır ve başlama
+    // sırasını playlist-start'tan alır; liste o sırada yarım doluysa ilk dosyayla başlar, onu START_FILE olayı düzeltir (want).
+    if (start < 0 || start >= n) start = 0;
+    char first[16]; snprintf(first, sizeof first, "%d", start);
+    MpvSet("playlist-start", first); T->want = start;
+#ifdef VD_TEST
+    T->start = start;
+#endif
+    MpvCmd("stop", NULL, NULL, NULL);
     for (int i = 0; i < n; i++) {
         char *u = ToUtf8(items[i].path);
-        MpvCmd("loadfile", u, i == 0 ? "replace" : "append", NULL);
+        MpvCmd("loadfile", u, "append", NULL);
         free(u);
     }
     MpvSet("speed", "1");        // her açılışta 1x
@@ -1272,7 +1318,7 @@ static void OpenPlayerLocal(PItem *items, int n, int start, const wchar_t *title
     MpvSet("mute", "no");
     MpvSet("pause", "no");
     SetLoop(T->loop);
-    if (start > 0) GoTo(start);
+    MpvCmd("playlist-play-index", first, NULL, NULL);
     P.barHidden = 0; P.lastMove = GetTickCount();
     TabRefreshUI();
     SetFocus(P.wnd);
@@ -1431,6 +1477,12 @@ void OpenPlayer(PItem *items, int n, int start, const wchar_t *title, BOOL newTa
 
 
 BOOL PlayerIsOpen(void) { return P.wnd != NULL || FindWindowW(PLAYER_CLS, NULL) != NULL; }
+void PlayerShow(void) {
+    HWND ex = FindWindowW(PLAYER_CLS, NULL);
+    if (!ex) return;
+    if (IsIconic(ex)) ShowWindow(ex, SW_RESTORE);
+    SetForegroundWindow(ex);
+}
 BOOL PlayerUses(const wchar_t *path) {
     if (!FindWindowW(PLAYER_CLS, NULL)) return FALSE;
     wchar_t act[MAX_PATH], title[MAX_PATH]; if (!ActiveListPath(act)) return FALSE;

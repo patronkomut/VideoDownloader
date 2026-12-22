@@ -1,6 +1,6 @@
-surum 6.5.0
-app 3729408 aca7a23a3e99b57136296066e206e49eedab554c6f1ad34eb66c0d45107a7c6b
+surum 6.5.1
+app 3740672 1e74f380febb1e64d14b0a73030e0aeb6757007fdf5222b70c737f52667a5788
 paket 0
 tam 0 -
-not Aynı anda birden fazla video: oynatıcıda artık sekmeler var. Kitaplıkta bir videoya sağ tıkla, "Yeni sekmede oynat"ı seç; müzik çalarken ders videosunu aç. Her sekmenin sesi ve hızı ayrı. Tek bir sekmeyi susturabilir, Ctrl+Tab ile geçiş yapabilirsin.
-not-en Play several videos at once: the player now has tabs. Right-click a video in the library and choose "Play in new tab" to keep music playing while you watch a lesson. Each tab has its own volume and speed. Mute a single tab or switch with Ctrl+Tab.
+not Oynatıcıdaki + düğmesi artık kitaplığı açıyor: bir videoya ya da oynatma listesine çift tıkla, yeni sekmede açılsın; çalan sekmeler durmaz. Yeni sekmenin bazen seçtiğin yerine listedeki ilk videoyla başlaması da düzeltildi.
+not-en The + button in the player now opens the library: double-click a video or playlist to open it in a new tab while the others keep playing. Also fixes new tabs sometimes starting with the first video in the list instead of the one you chose.
