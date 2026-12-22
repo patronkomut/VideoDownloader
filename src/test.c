@@ -100,6 +100,8 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         else if (!strncmp(line, "THUMB ", 6) && strchr(line + 6, '|')) { char *bar = strchr(line + 6, '|'); *bar = 0; wchar_t *v = FromUtf8(line + 6); BOOL ok = MetaSetThumb(v, NULL, atof(bar + 1)) && MetaHasCustomThumb(v); free(v); TLog(ok ? "THUMB ok" : "THUMB fail"); }
         else if (!strncmp(line, "DLDEST", 6)) { wchar_t *w = FromUtf8(line[6] == ' ' ? line + 7 : ""); DlTestDest(w); free(w); TLog("DLDEST ok"); }
         else if (!strcmp(line, "PSUBS")) { HWND pw = FindWindowW(L"VDPlayerTest", NULL); if (pw) PostMessageW(pw, WM_APP + 79, 0, 0); else TLog("PLAYER yok"); }
+        else if (!strcmp(line, "PTABS")) { HWND pw = FindWindowW(L"VDPlayerTest", NULL); if (pw) PostMessageW(pw, WM_APP + 80, 0, 0); else TLog("PLAYER yok"); }
+        else if (sscanf(line, "PRELEASE %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); PlayerRelease(w); TLog(PlayerUses(w) ? "PRELEASE fail" : "PRELEASE ok"); free(w); }
         else if (!strcmp(line, "REC")) SendMessageW(g_hwnd, WM_HOTKEY, 1, 0);
         else if (sscanf(line, "RECASK %d", &a) == 1) RecTestAsk(a);
         else if (sscanf(line, "AUDIO %d %d", &a, &b) == 2) RecTestAudio(a, b);
@@ -120,7 +122,7 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
         else if (!strncmp(line, "EDKFV ", 6)) { char nm[32] = ""; double t = 0, v = 0; if (sscanf(line + 6, "%d %d %31s %lf %lf", &a, &b, nm, &t, &v) == 5) EdTestKfv(a, b, nm, t, v); }
         else if (sscanf(line, "UPS %d %1023[^\n]", &a, arg) == 2) { wchar_t *w = FromUtf8(arg); UpsTest(w, a); free(w); }
         else if (!strcmp(line, "UPSSTOP")) UpsCancel();
-        else if (sscanf(line, "OPENP %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); static PItem it; lstrcpynW(it.path, w, MAX_PATH); { const wchar_t *bs = wcsrchr(w, L'\\'); lstrcpynW(it.name, bs ? bs + 1 : w, MAX_PATH); }; OpenPlayer(&it, 1, 0, it.name); free(w); }
+        else if (sscanf(line, "OPENP %1023[^\n]", arg) == 1 || sscanf(line, "OPENT %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); static PItem it; lstrcpynW(it.path, w, MAX_PATH); { const wchar_t *bs = wcsrchr(w, L'\\'); lstrcpynW(it.name, bs ? bs + 1 : w, MAX_PATH); }; OpenPlayer(&it, 1, 0, it.name, line[4] == 'T'); free(w); }
         else if (sscanf(line, "SEEK %lf", &d1) == 1) EdTestSeek(d1);
         else if (!strncmp(line, "PLAY", 4)) EdTestPlay();
         else if (sscanf(line, "SNAP %1023[^\n]", arg) == 1) { wchar_t *w = FromUtf8(arg); EdTestSnap(w); free(w); }

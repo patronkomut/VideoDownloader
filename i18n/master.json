@@ -4928,5 +4928,35 @@
   "id": "faeff5e",
   "tr": "Albüm seçip fotoğrafları sürükle. Çift tıkla ve tekerlekle kaydır. Ctrl ile yakınlaştır. Ctrl+S ile kopyasını kaydet.",
   "at": "guide.c"
+ },
+ {
+  "id": "470fb37",
+  "tr": "Yeni sekmede oynat\\tCtrl+Enter",
+  "at": "library.c"
+ },
+ {
+  "id": "e634252",
+  "tr": "Video ve ses dosyaları",
+  "at": "player.c"
+ },
+ {
+  "id": "f63354a",
+  "tr": "En fazla %d sekme açılabilir. Önce bir sekmeyi kapat.",
+  "at": "player.c"
+ },
+ {
+  "id": "dc6810c",
+  "tr": "Sekmeler aynı anda çalar. Soldaki simge yalnızca o sekmenin sesini kapatır, + yeni sekme açar.",
+  "at": "player.c"
+ },
+ {
+  "id": "1467b3a",
+  "tr": "Sekmeler\\tMüzik dinlerken ders videosu izlemek gibi: Kitaplıkta sağ tık > \\\"Yeni sekmede oynat\\\" (ya da orta tuş) açık olanı durdurmadan yanına yeni sekme açar. Her sekmenin sesi ve hızı ayrıdır; öne almadığın sekme de çalmaya devam eder.",
+  "at": "guide.c"
+ },
+ {
+  "id": "f133e2b",
+  "tr": "Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat",
+  "at": "guide.c"
  }
 ]

@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.4.0"
+#define APP_VERSION L"6.5.0"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -175,10 +175,10 @@ BOOL MetaThumbFile(const wchar_t *path, wchar_t *out);
 
 // ---------- oynatıcı (player.c) ----------
 typedef struct { wchar_t path[MAX_PATH]; wchar_t name[MAX_PATH]; } PItem;
-void OpenPlayer(PItem *items, int n, int start, const wchar_t *title);
+void OpenPlayer(PItem *items, int n, int start, const wchar_t *title, BOOL newTab);   // newTab: açık videoya dokunma, yanına yeni sekme aç
 BOOL PlayerIsOpen(void);
 BOOL PlayerUses(const wchar_t *path);
-void PlayerClose(void);
+void PlayerRelease(const wchar_t *path);   // dosyayı/klasörü kullanan sekmeleri kapatır
 BOOL PlayerHandleKey(MSG *msg);
 int PlayerProcessMain(const wchar_t *listFile);
 void PlayerOpenListFile(const wchar_t *file);

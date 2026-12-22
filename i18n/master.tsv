@@ -984,3 +984,9 @@ f705d91	Tüm sayfayı kaydet
 85df0aa	Sayfa kaydedilemedi. Sayfa yüklendikten sonra tekrar dene.
 9e8dd0f	Adresi gir ve Git'e bas. Sayfa yüklenince tüm sayfayı tek PNG olarak kaydet.
 faeff5e	Albüm seçip fotoğrafları sürükle. Çift tıkla ve tekerlekle kaydır. Ctrl ile yakınlaştır. Ctrl+S ile kopyasını kaydet.
+470fb37	Yeni sekmede oynat\tCtrl+Enter
+e634252	Video ve ses dosyaları
+f63354a	En fazla %d sekme açılabilir. Önce bir sekmeyi kapat.
+dc6810c	Sekmeler aynı anda çalar. Soldaki simge yalnızca o sekmenin sesini kapatır, + yeni sekme açar.
+1467b3a	Sekmeler\tMüzik dinlerken ders videosu izlemek gibi: Kitaplıkta sağ tık > \"Yeni sekmede oynat\" (ya da orta tuş) açık olanı durdurmadan yanına yeni sekme açar. Her sekmenin sesi ve hızı ayrıdır; öne almadığın sekme de çalmaya devam eder.
+f133e2b	Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tSonraki sekme  ·  yeni sekme  ·  sekmeyi kapat
