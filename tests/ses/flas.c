@@ -41,6 +41,21 @@ static void Loud(IMMDevice *dev, const WAVEFORMATEX *wf, Meter **meter) {
     IMMDevice_Activate(dev, &METER, CLSCTX_ALL, NULL, (void **)meter);
     printf("DEVICE %lu Hz %u ch %u bit volume %.2f mute %d\n", wf->nSamplesPerSec, wf->nChannels, wf->wBitsPerSample, was, mute);
 }
+// Records what the computer plays and waits for the tone: when Windows says it played, and when it was handed over.
+static void Hear(IAudioClient *lc, IAudioCaptureClient *cc, const WAVEFORMATEX *wf, double *stamp, double *arrive) {
+    *stamp = *arrive = 0;
+    for (int k = 0; k < 150; k++) {
+        BYTE *p; UINT32 n; DWORD fl; UINT64 q;
+        while (IAudioCaptureClient_GetBuffer(cc, &p, &n, &fl, NULL, &q) == S_OK) {
+            double now = Ticks(); UINT32 i = 0;
+            if (fl & AUDCLNT_BUFFERFLAGS_SILENT) i = n;
+            else while (i < n && fabsf(((float *)p)[i * wf->nChannels]) < 0.05f) i++;
+            IAudioCaptureClient_ReleaseBuffer(cc, n);
+            if (i < n) { double u = Unix() - Ticks(); *stamp = u + q / 1e7 + (double)i / wf->nSamplesPerSec; *arrive = u + now - (double)(n - i) / wf->nSamplesPerSec; return; }
+        }
+        Sleep(1);
+    }
+}
 static void Paint(HWND h, COLORREF c) { color = c; InvalidateRect(h, NULL, FALSE); UpdateWindow(h); GdiFlush(); DwmFlush(); }
 
 int main(int argc, char **argv) {
@@ -50,7 +65,8 @@ int main(int argc, char **argv) {
     HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"VDFlash", L"", WS_POPUP, 0, 0, 320, 240, NULL, NULL, wc.hInstance, NULL);
     ShowWindow(h, SW_SHOWNOACTIVATE); Paint(h, RGB(0, 0, 0)); Pump(1500);
     for (int i = 0; i < count; i++) {
-        IMMDeviceEnumerator *en = NULL; IMMDevice *dev = NULL; IAudioClient *ac = NULL; IAudioRenderClient *rc = NULL; IAudioClock *ck = NULL; Meter *meter = NULL;
+        IMMDeviceEnumerator *en = NULL; IMMDevice *dev = NULL; IAudioClient *ac = NULL; IAudioRenderClient *rc = NULL; IAudioClock *ck = NULL; Meter *meter = NULL; IAudioClient *lc = NULL; IAudioCaptureClient *cc = NULL;
+        double stamp = 0, arrive = 0;
         WAVEFORMATEX *wf = NULL; UINT32 size = 0; double toneAt = 0; HRESULT hr;
         hr = CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&en);
         if (SUCCEEDED(hr)) hr = IMMDeviceEnumerator_GetDefaultAudioEndpoint(en, eRender, eConsole, &dev);
@@ -61,6 +77,9 @@ int main(int argc, char **argv) {
         if (SUCCEEDED(hr)) hr = IAudioClient_GetBufferSize(ac, &size);
         if (SUCCEEDED(hr)) hr = IAudioClient_GetService(ac, &IID_IAudioRenderClient, (void **)&rc);
         if (SUCCEEDED(hr)) hr = IAudioClient_GetService(ac, &IID_IAudioClock, (void **)&ck);
+        if (SUCCEEDED(hr) && SUCCEEDED(IMMDevice_Activate(dev, &IID_IAudioClient, CLSCTX_ALL, NULL, (void **)&lc)) &&
+            SUCCEEDED(IAudioClient_Initialize(lc, AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_LOOPBACK, 5000000, 0, wf, NULL)) &&
+            SUCCEEDED(IAudioClient_GetService(lc, &IID_IAudioCaptureClient, (void **)&cc))) IAudioClient_Start(lc);
         if (SUCCEEDED(hr)) {
             BYTE *p; UINT32 n = wf->nSamplesPerSec / 5; if (n > size) n = size;
             hr = IAudioRenderClient_GetBuffer(rc, n, &p);
@@ -69,19 +88,25 @@ int main(int argc, char **argv) {
                 IAudioRenderClient_ReleaseBuffer(rc, n, 0); hr = IAudioClient_Start(ac);
             }
         }
-        Paint(h, RGB(255, 255, 255));
-        double flash = Unix();
+        color = RGB(255, 255, 255); InvalidateRect(h, NULL, FALSE); UpdateWindow(h); GdiFlush();
+        HDC screen = GetDC(NULL); double flash = 0;             // when the screen itself turns white
+        for (int k = 0; k < 200; k++) { flash = Unix(); if (GetPixel(screen, 100, 100) == RGB(255, 255, 255)) break; Sleep(1); }
+        ReleaseDC(NULL, screen);
+        if (cc) Hear(lc, cc, wf, &stamp, &arrive);
         if (SUCCEEDED(hr)) {
             UINT64 f = 1, pos = 0, q = 0; IAudioClock_GetFrequency(ck, &f);
             for (int k = 0; k < 60 && !pos; k++) { Sleep(2); if (FAILED(IAudioClock_GetPosition(ck, &pos, &q))) break; }
             if (pos) toneAt = Unix() - (Ticks() - (double)q / 1e7) - (double)pos / f;
         }
         printf("FLASH %.4f TONE %.4f\n", flash, toneAt);
+        if (stamp > 0) printf("LOOPBACK after the tone: by its time stamp %.1f ms, by its arrival %.1f ms\n", (stamp - toneAt) * 1000, (arrive - toneAt) * 1000);
         Pump(80);
         float peak = -1; if (meter) { meter->lpVtbl->GetPeakValue(meter, &peak); meter->lpVtbl->Release(meter); }
         printf("PEAK %.3f hr %08lx\n", peak, (unsigned long)hr); fflush(stdout);
         Pump(220); Paint(h, RGB(0, 0, 0)); Pump(300);
         if (ac) IAudioClient_Stop(ac);
+        if (cc) { IAudioClient_Stop(lc); IAudioCaptureClient_Release(cc); }
+        if (lc) IAudioClient_Release(lc);
         if (ck) IAudioClock_Release(ck);
         if (rc) IAudioRenderClient_Release(rc);
         if (ac) IAudioClient_Release(ac);

@@ -125,8 +125,8 @@ def measure(path, truth, label, limit=.045):
     base = {e[0]: v for e, v in zip(truth, light)}
     errors = [(a - base[e[0]] - (e[1] - e[0])) * 1000 for e, a in zip(heard, loud)]
     print(label, 'sound against picture, ms (minus: sound early):', [round(x, 1) for x in errors], 'median', round(statistics.median(errors), 1), flush=True)
-    if not report:
-        assert max(map(abs, errors)) < limit * 1000, errors
+    if max(map(abs, errors)) >= limit * 1000:
+        wrong.append(f'{label} {[round(x, 1) for x in errors]}')
 
 
 def device(on):
@@ -136,6 +136,7 @@ def device(on):
             f'{verb}-PnpDevice -Confirm:$false'], check=True)
 
 
+wrong = []
 process = start()
 try:
     known = begin()
@@ -191,6 +192,9 @@ try:
         user.PostMessageW(ctypes.c_void_p(box), 16, 0, 0)
     send('QUIT')
     process.wait(timeout=30)
+    print('\n'.join(line for line in logs().splitlines() if ' REC ' in line and 'CMD' not in line))
+    if not report:
+        assert not wrong, wrong
 finally:
     if process.poll() is None:
         print(logs()[-2500:])

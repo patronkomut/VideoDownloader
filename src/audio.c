@@ -222,6 +222,11 @@ static void Drain(Src *s, long long t0, long long fq, long long written) {
         double stamp = (double)when / 1e7 - (double)t0 / fq;                        // Windows'un paketin ilk karesine verdiği an
         // Bazı sanal ses aygıtları damga vermez ya da anlamsız verir
         if (!when || (flags & AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR) || stamp < arrive - 1.0 || stamp > arrive + 0.2) stamp = arrive;
+#ifdef VD_TEST
+        if (!s->placed || fabs(stamp * OUT_RATE - written - s->rlen) > OUT_RATE * 0.04) {
+            char m[128]; snprintf(m, sizeof(m), "REC sound placed at %.3f s, move %.1f ms, stamp after arrival %.1f ms", stamp, (stamp - (double)(written + s->rlen) / OUT_RATE) * 1000, (stamp - arrive) * 1000); TestLog(m);
+        }
+#endif
         Push(s, data, n, (flags & AUDCLNT_BUFFERFLAGS_SILENT) != 0, stamp * OUT_RATE - written);
         s->cc->lpVtbl->ReleaseBuffer(s->cc, n);
     }
@@ -273,6 +278,9 @@ static DWORD WINAPI WriterThread(LPVOID p) {
     // (AudStop da işaretler: kayıt hiç başlamazsa burada beklenmez)
     if (A.ready && WaitForSingleObject(A.ready, INFINITE) == WAIT_OBJECT_0 && A.vStart && *A.vStart > 0 && A.aStart > 0) {
         double off = *A.vStart - A.aStart;                 // >0: ses görüntüden önce başlamış
+#ifdef VD_TEST
+        { char m[96]; snprintf(m, sizeof(m), "REC sound starts %.1f ms before the picture", off * 1000); TestLog(m); }
+#endif
         if (off > -2 && off < 60) drop = (long long)(off * OUT_RATE + (off >= 0 ? 0.5 : -0.5));
     }
     F_go = TRUE;
