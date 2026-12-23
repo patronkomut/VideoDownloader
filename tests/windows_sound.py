@@ -132,7 +132,7 @@ def measure(path, truth, label, limit=.045):
 def device(on):
     verb = 'Enable' if on else 'Disable'
     sp.run(['powershell', '-NoProfile', '-Command',
-            "Get-PnpDevice -Class MEDIA -PresentOnly | Where-Object { $_.FriendlyName -match 'CABLE|VB-Audio' } | "
+            "Get-PnpDevice -Class MEDIA -PresentOnly | Where-Object { $_.FriendlyName -match 'Scream' } | "
             f'{verb}-PnpDevice -Confirm:$false'], check=True)
 
 
