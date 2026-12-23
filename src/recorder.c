@@ -11,7 +11,7 @@ void AudStop(void);
 int AudListMics(wchar_t names[][128], wchar_t ids[][256], int max);
 
 enum { ID_R_START = 600, ID_R_PAUSE, ID_R_STOP, ID_R_SRC, ID_R_FPS, ID_R_Q, ID_R_CUR, ID_R_SYS, ID_R_MIC, ID_R_MICDEV,
-       ID_R_DIR, ID_R_ASK, ID_R_MIN, ID_R_SHOW, ID_R_SHOT,
+       ID_R_DIR, ID_R_BUF, ID_R_MIN, ID_R_SHOW, ID_R_SHOT,
        // İş parçacıklarından gelen sonuçlar. Eskiden 713-717 idi; 713 editörün "Dışa aktar"
        // düğmesinin numarası olduğundan o düğme hiç çalışmıyordu (tests/test_commands.py bunu denetler).
        ID_R_SAVED = 650, ID_R_FAILED, ID_R_REPLAY_OK, ID_R_REPLAY_FAIL, ID_R_NOTMOVED, ID_R_RECOVERED };
@@ -21,7 +21,7 @@ enum { ID_R_START = 600, ID_R_PAUSE, ID_R_STOP, ID_R_SRC, ID_R_FPS, ID_R_Q, ID_R
 #define TIMER_BUF 12
 #define TIMER_REC 7
 
-static HWND B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_ask, B_min, B_show, B_shot;
+static HWND B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_buf, B_min, B_show, B_shot;
 static int R_srcType = 0;
 static volatile int R_segDda = 0, R_segNv = 0, R_segMeth = 4;
 static int R_method = -1;   // -1: henüz denenmedi   // ddagrab: Masaüstü Çoğaltma (GPU) ile gerçek 60 FPS            // 0 tam ekran, 1 pencere, 2 bölge
@@ -131,13 +131,13 @@ static void UpdateLabels(void) {
     wsprintfW(t, TR(L"Mikrofon:  %.80s  ▾"), R_micId[0] ? R_micName : TR(L"Varsayılan mikrofon")); SetWindowTextW(B_micdev, t);
     const wchar_t *bs = wcsrchr(g_dirR, L'\\');
     wsprintfW(t, TR(L"Kayıt yeri:  %.80s  ▾"), bs ? bs + 1 : g_dirR); SetWindowTextW(B_dir, t);
-    SetWindowTextW(B_ask, R_ask ? TR(L"Bitince nereye kaydedileceğini SOR") : TR(L"Bitince kayıt yerine otomatik kaydet")); BtnOn(B_ask, R_ask);
+    SetWindowTextW(B_buf, R_bufOn ? TR(L"Anlık tekrar: AÇIK") : TR(L"Anlık tekrar: KAPALI")); BtnOn(B_buf, R_bufOn);
     SetWindowTextW(B_min, R_min ? TR(L"Kayıt başlayınca pencereyi küçült: EVET") : TR(L"Kayıt başlayınca pencereyi küçült: HAYIR")); BtnOn(B_min, R_min);
     BOOL idle = (R_state == 0);
     HWND cfg[] = { B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev };
     for (int i = 0; i < 7; i++) { EnableWindow(cfg[i], idle); InvalidateRect(cfg[i], NULL, FALSE); }
     EnableWindow(B_micdev, idle && R_mic);
-    InvalidateRect(B_dir, NULL, FALSE); InvalidateRect(B_ask, NULL, FALSE); InvalidateRect(B_min, NULL, FALSE);
+    InvalidateRect(B_dir, NULL, FALSE); InvalidateRect(B_buf, NULL, FALSE); InvalidateRect(B_min, NULL, FALSE);
     SetWindowTextW(B_start, R_state == 0 ? TR(L"●  KAYDI BAŞLAT  (F9)") : R_state == 3 ? TR(L"KAYDEDİLİYOR...") : TR(L"■  KAYDI BİTİR  (F9)"));
     BtnOn(B_start, R_state == 3);
     SetWindowTextW(B_pause, R_state == 2 ? TR(L"▶  DEVAM ET  (F10)") : TR(L"❚❚  DURAKLAT  (F10)"));
@@ -910,7 +910,7 @@ static DWORD WINAPI BufSaveThread(LPVOID p) {
 }
 static void BufSave(void) {
     if (!R_bufActive) {
-        if (!R_bufOn) Msg(NULL, TR(L"Anlık tekrar kapalı.\n\nAçmak için Ekran kaydı sekmesinde Kalite menüsünden \"Anlık tekrar\"ı seç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir."), MB_ICONINFORMATION);
+        if (!R_bufOn) Msg(NULL, TR(L"Anlık tekrar kapalı.\n\nAçmak için Ekran kaydı sekmesinde \"Anlık tekrar\"ı aç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir."), MB_ICONINFORMATION);
         return;
     }
     if (R_bufSaving || GetTickCount64() - R_startTick < 3000) return;
@@ -1041,11 +1041,11 @@ void RecCreate(HWND h) {
     B_mic = Btn(h, L"", ID_R_MIC, 0, 0, 10, 10);
     B_micdev = Btn(h, L"", ID_R_MICDEV, 0, 0, 10, 10); BtnStyle(B_micdev, BST_DROP, FALSE);
     B_dir = Btn(h, L"", ID_R_DIR, 0, 0, 10, 10); BtnStyle(B_dir, BST_DROP, FALSE);
-    B_ask = Btn(h, L"", ID_R_ASK, 0, 0, 10, 10);
+    B_buf = Btn(h, L"", ID_R_BUF, 0, 0, 10, 10);
     B_min = Btn(h, L"", ID_R_MIN, 0, 0, 10, 10);
     wchar_t shot[120]; swprintf(shot,120,L"%ls  ▾",TR(L"Ekran görüntüsü"));
     B_shot = Btn(h, shot, ID_R_SHOT, 0, 0, 10, 10); BtnStyle(B_shot,BST_GRAY,TRUE);
-    B_show = Btn(h, TR(L"KAYITLARI GÖSTER"), ID_R_SHOW, 0, 0, 10, 10); BtnStyle(B_show, BST_GREEN, FALSE);
+    B_show = Btn(h, TR(L"KAYITLARI GÖSTER"), ID_R_SHOW, 0, 0, 10, 10); BtnStyle(B_show, BST_GRAY, FALSE);
     AddTip(B_start, TR(L"Kaydı başlat (F9). Kayıt sırasında küçük bir kontrol paneli görünür"));
     AddTip(B_pause, TR(L"Kaydı duraklat / sürdür (F10)"));
     AddTip(B_stop, TR(L"Kaydı bitir ve dosyayı kaydet (F9)"));
@@ -1057,14 +1057,14 @@ void RecCreate(HWND h) {
     AddTip(B_mic, TR(L"Mikrofonu kaydet"));
     AddTip(B_micdev, TR(L"Hangi mikrofonun kullanılacağı"));
     AddTip(B_dir, TR(L"Kayıtların kaydedileceği klasör"));
-    AddTip(B_ask, TR(L"Kayıt bitince dosyanın nereye ve hangi adla kaydedileceği sorulsun mu"));
+    AddTip(B_buf, TR(L"F8'e basınca son 30 saniye kaydedilir. Bunun için arka planda sürekli hazır bekler."));
     AddTip(B_min, TR(L"Kayıt başlayınca program simge durumuna küçülsün mü"));
     AddTip(B_show, TR(L"Kayıtları Kitaplık'ta göster"));
+    R_bufOn = GetSettingInt(L"KayitTekrar", 0);
     UpdateLabels();
     RegisterHotKey(g_hwnd, HK_START, MOD_NOREPEAT, VK_F9);
     RegisterHotKey(g_hwnd, HK_PAUSE, MOD_NOREPEAT, VK_F10);
     RegisterHotKey(g_hwnd, HK_REPLAY, MOD_NOREPEAT, VK_F8);
-    R_bufOn = GetSettingInt(L"KayitTekrar", 0);
     SetTimer(g_hwnd, TIMER_BUF, 3000, NULL);
     RecShow(FALSE);
 }
@@ -1091,8 +1091,8 @@ void RecLayout(int w, int h) {
     MoveWindow(B_micdev, bx, rowY0 + S(100), bw, S(40), TRUE);
     bx = colX[2] + S(16);
     MoveWindow(B_dir, bx, rowY0, bw, S(40), TRUE);
-    MoveWindow(B_ask, bx, rowY0 + S(50), bw, S(40), TRUE);
-    MoveWindow(B_min, bx, rowY0 + S(100), bw, S(40), TRUE);
+    MoveWindow(B_min, bx, rowY0 + S(50), bw, S(40), TRUE);
+    MoveWindow(B_buf, bx, rowY0 + S(100), bw, S(40), TRUE);
     MoveWindow(B_show, bx, rowY0 + S(150), bw, S(40), TRUE);
 }
 void RecPaint(HDC dc, int w, int h) {
@@ -1108,7 +1108,7 @@ void RecPaint(HDC dc, int w, int h) {
     // sütun kartları
     static const wchar_t *T[3] = { L"GÖRÜNTÜ", L"SES", L"KAYIT" };
     for (int i = 0; i < 3; i++) {
-        RECT card = { colX[i], S(134), colX[i] + colW, rowY0 + S(210) };
+        RECT card = { colX[i], S(134), colX[i] + colW, rowY0 + S(206) };
         FillRound(dc, &card, C_PANEL, S(14));
         TextAt(dc, colX[i] + S(16), S(146), TR(T[i]), g_fNorm, C_GRAY);
     }
@@ -1125,24 +1125,51 @@ void RecPaint(HDC dc, int w, int h) {
         wsprintfW(enc, TR(L"Kayıt yöntemi: %s + %s, %s"), R_cap == 1 ? TR(L"Windows Graphics Capture") : TR(L"Masaüstü Çoğaltma"),
                   mm == 3 ? (R_nvenc == 1 ? TR(L"NVIDIA kodlama") : L"x264") : TR(MN[mm]), CN[cd]);
     }
-    TextAt(dc, colX[0] + S(16), rowY0 + S(194), enc, g_fTiny, C_GRAY);
     TextAt(dc, colX[1] + S(16), rowY0 + S(150), TR(L"İkisi birden açıksa sesler karıştırılır."), g_fTiny, C_GRAY);
-    TextAt(dc, colX[1] + S(16), rowY0 + S(170), TR(L"Bilgisayar sesi: oyun, video, müzik vb."), g_fTiny, C_GRAY);
-    // ipuçları
-    RECT tip = { S(24), rowY0 + S(230), w - S(24), h - S(40) };
+    // kısayollar
+    static const wchar_t *KEY[3] = { L"F9", L"F10", L"F8" };
+    const wchar_t *what[3] = { TR(L"Kaydı başlat / bitir"), TR(L"Duraklat / devam et"), TR(L"Son 30 saniyeyi kaydet") };
+    int x = S(24), y = rowY0 + S(226);
+    for (int i = 0; i < 3; i++) {
+        SIZE z; SelectObject(dc, g_fSmall); GetTextExtentPoint32W(dc, what[i], (int)wcslen(what[i]), &z);
+        if (x > S(24) && x + S(48) + z.cx > w - S(24)) { x = S(24); y += S(34); }
+        RECT k = { x, y, x + S(40), y + S(26) }; FillRound(dc, &k, C_PANEL2, S(6));
+        SetTextColor(dc, C_WHITE); DrawTextW(dc, KEY[i], -1, &k, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+        RECT l = { k.right + S(8), y, w - S(24), y + S(26) };
+        SetTextColor(dc, C_GRAY); DrawTextW(dc, what[i], -1, &l, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+        x = l.left + z.cx + S(28);
+    }
+    RECT tip = { S(24), y + S(40), w - S(24), h - S(40) };
     SelectObject(dc, g_fSmall); SetTextColor(dc, C_GRAY);
-    wchar_t tipT[600];
-    wsprintfW(tipT, TR(L"F9: kaydı başlat / bitir      F10: duraklat / devam et      F8: son 30 saniyeyi kaydet (anlık tekrar)\n"
-                    L"Anlık tekrar: %s\n"
-                    L"Kayıtlar varsayılan olarak kitaplıktaki \"Kayıtlar\" bölümünde toplanır. Kısayollar program küçültülmüşken ve oyun içindeyken de çalışır."),
-              R_bufActive ? TR(L"AÇIK – arka planda hazır bekliyor") : R_bufOn ? TR(L"açık, başlatılıyor...") : TR(L"kapalı (Kalite menüsünden açabilirsin)"));
-    DrawTextW(dc, tipT, -1, &tip, DT_LEFT | DT_WORDBREAK);
+    tip.top += DrawTextW(dc, TR(L"Kısayollar oyun içindeyken ve program küçültülmüşken de çalışır."), -1, &tip, DT_LEFT | DT_WORDBREAK) + S(6);
+    DrawTextW(dc, enc, -1, &tip, DT_LEFT | DT_WORDBREAK);   // kayıt yöntemi: kart dar kaldığı için kartların altında
 }
 void RecShow(BOOL show) {
-    HWND all[] = { B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_ask, B_min, B_show, B_shot };
+    HWND all[] = { B_start, B_pause, B_stop, B_src, B_fps, B_q, B_cur, B_sys, B_mic, B_micdev, B_dir, B_buf, B_min, B_show, B_shot };
     for (int i = 0; i < ARRAYSIZE(all); i++) ShowWindow(all[i], show ? SW_SHOW : SW_HIDE);
     if (show) UpdateLabels();
     if (show && R_nvenc < 0 && g_ready) { HANDLE t = CreateThread(NULL, 0, NvencTest, NULL, 0, NULL); if (t) CloseHandle(t); }
+}
+int RecOption(int what) {
+    int v[] = { R_bicim == 1, R_after, R_bufOn, R_ask, R_min };
+    return v[what];
+}
+static void CALLBACK BufApply(HWND h, UINT m, UINT_PTR id, DWORD t) {
+    (void)m; (void)t; KillTimer(h, id); RecBufTick();
+    SetStatusText(R_bufOn ? TR(L"Anlık tekrar açık: oyunda F8'e basınca son 30 saniye Kayıtlar klasörüne kaydedilir.") : TR(L"Anlık tekrar kapatıldı."));
+}
+void RecOptionSet(int what, int v) {
+    switch (what) {
+    case RO_H264: R_bicim = v; SaveSettingInt(L"KayitBicim", v); break;
+    case RO_SHRINK: R_after = v; SaveSettingInt(L"KayitSonraKucult", v); break;
+    case RO_ASK: R_ask = v; SaveSettingInt(L"KayitSor", v); break;
+    case RO_MINIMIZE: R_min = v; SaveSettingInt(L"KayitKucult", v); break;
+    case RO_REPLAY:
+        R_bufOn = v; SaveSettingInt(L"KayitTekrar", v);
+        SetTimer(NULL, 0, 60, BufApply);   // önce anahtar yeni haliyle çizilsin: ilk açılışta kayıt yöntemi birkaç saniye denenir
+        break;
+    }
+    UpdateLabels(); InvalidateRect(g_hwnd, NULL, FALSE);
 }
 BOOL RecCommand(int id) {
     HMENU m; int c; RECT br;
@@ -1164,24 +1191,17 @@ BOOL RecCommand(int id) {
         AppendMenuW(m, MF_STRING | (R_q == 2 ? MF_CHECKED : 0), 3, TR(L"Yüksek – net görüntü (daha büyük dosya)"));
         AppendMenuW(m, MF_STRING | (R_q == 3 ? MF_CHECKED : 0), 4, TR(L"Çok yüksek – orijinale en yakın, hızlı sahnelerde bile bulanıklaşmaz (büyük dosya)"));
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
-        AppendMenuW(m, MF_STRING | (R_bicim == 0 ? MF_CHECKED : 0), 10, TR(L"Dosya biçimi: otomatik – en küçük dosya (HEVC/AV1, önerilen)"));
-        AppendMenuW(m, MF_STRING | (R_bicim == 1 ? MF_CHECKED : 0), 11, TR(L"Dosya biçimi: H.264 – her cihazda açılır (yaklaşık 2 kat büyük)"));
-        AppendMenuW(m, MF_SEPARATOR, 0, NULL);
-        AppendMenuW(m, MF_STRING | (R_bufOn ? MF_CHECKED : 0), 21, TR(L"Anlık tekrar: oyunda F8'e basınca son 30 saniyeyi kaydet (arka planda sürekli hazır bekler)"));
-        AppendMenuW(m, MF_STRING | (R_after ? MF_CHECKED : 0), 20, TR(L"Kayıt bitince daha da küçült (AV1, arka planda; kayıt/oyun sırasında bekler)"));
+        AppendMenuW(m, MF_STRING, 10, TR(L"Kayıt ayarları"));
         GetWindowRect(B_q, &br); c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom + 2, 0, g_hwnd, NULL); DestroyMenu(m);
         if (c >= 1 && c <= 4) { R_q = c - 1; SaveSettingInt(L"KayitKalite", R_q); UpdateLabels(); }
-        else if (c == 21) { R_bufOn = !R_bufOn; SaveSettingInt(L"KayitTekrar", R_bufOn); RecBufTick();
-            SetStatusText(R_bufOn ? TR(L"Anlık tekrar açık: oyunda F8'e basınca son 30 saniye Kayıtlar klasörüne kaydedilir.") : TR(L"Anlık tekrar kapatıldı.")); InvalidateRect(g_hwnd, NULL, FALSE); }
-        else if (c == 20) { R_after = !R_after; SaveSettingInt(L"KayitSonraKucult", R_after); }
-        else if (c == 10 || c == 11) { R_bicim = c - 10; SaveSettingInt(L"KayitBicim", R_bicim); UpdateLabels(); InvalidateRect(g_hwnd, NULL, FALSE); }
+        else if (c == 10) { SettingsOpen(SET_RECORD); ShowSectionExt(SEC_SETTINGS); }
         return TRUE;
     case ID_R_CUR: R_cursor = !R_cursor; SaveSettingInt(L"KayitImlec", R_cursor); UpdateLabels(); return TRUE;
     case ID_R_SYS: R_sys = !R_sys; SaveSettingInt(L"KayitSistemSesi", R_sys); UpdateLabels(); return TRUE;
     case ID_R_MIC: R_mic = !R_mic; SaveSettingInt(L"KayitMikrofon", R_mic); UpdateLabels(); return TRUE;
     case ID_R_MICDEV: MicMenu(); return TRUE;
-    case ID_R_ASK: R_ask = !R_ask; SaveSettingInt(L"KayitSor", R_ask); UpdateLabels(); return TRUE;
-    case ID_R_MIN: R_min = !R_min; SaveSettingInt(L"KayitKucult", R_min); UpdateLabels(); return TRUE;
+    case ID_R_BUF: RecOptionSet(RO_REPLAY, !R_bufOn); return TRUE;
+    case ID_R_MIN: RecOptionSet(RO_MINIMIZE, !R_min); return TRUE;
     case ID_R_DIR: {
         m = CreatePopupMenu();
         wchar_t cur[MAX_PATH + 16]; wsprintfW(cur, TR(L"Şu an: %s"), g_dirR);

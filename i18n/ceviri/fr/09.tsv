@@ -1,7 +1,6 @@
 f8654a6	Dans la playlist :  %.60s  ▾
 8818cb5	Télécharge le lien vidéo copié dans ton navigateur : YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo et plus de 1800 sites ; sur les sites inconnus, la vidéo est capturée avec le navigateur intégré (Ctrl+V)
 5f96891	Dossier des fichiers téléchargés, ou playlist dans laquelle télécharger directement
-0612722	Capturer la vidéo d'une page (navigateur intégré)...
 a6b4a7f	Télécharger dans le dossier de téléchargement (sans playlist)
 3738193	Télécharger directement dans une playlist
 bd85cab	Les téléchargements iront dans le dossier de téléchargement.
@@ -41,7 +40,6 @@ d012c50	Monter\tAlt+↑
 1be7716	Descendre\tAlt+↓
 983b3ac	Mettre en haut
 aa11cd3	Mettre en bas
-5ab0eb0	Changer l'ordre (ou glisser-déposer)
 121592c	Choisir une image sur l'ordinateur...
 468a650	Revenir à la couverture par défaut
 300302e	Changer la couverture de la playlist
@@ -67,7 +65,6 @@ de4279a	Fichiers de sous-titres (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt
 f4392ef	Sous-titres téléchargés et activés
 3048cf4	Aucun sous-titre trouvé sur le site pour cette vidéo.
 6fcc18e	Le site signale trop de requêtes pour l'instant. Réessaie dans quelques minutes.
-7da8575	Le site demande une connexion pour les sous-titres. Connecte-toi via Options > Se connecter à un site (navigateur intégré) dans la fenêtre principale, puis réessaie.
 652b198	Impossible de joindre le site. Vérifie ta connexion Internet.
 e629c6b	Téléchargement des sous-titres, patiente...
 25e336d	L'adresse d'origine de cette vidéo est inconnue (enregistrement d'écran, export de l'éditeur ou téléchargée avec un autre programme), donc les sous-titres ne peuvent pas être récupérés en ligne.\n\nAvec \"Charger un fichier de sous-titres\", tu peux ouvrir un fichier .srt de ton ordinateur.

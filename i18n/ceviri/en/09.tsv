@@ -1,7 +1,6 @@
 f8654a6	Save to playlist:  %.60s  ▾
 8818cb5	Downloads the video link you copied in your browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo and more than 1800 sites; on unrecognized sites the video is captured with the built-in browser (Ctrl+V)
 5f96891	Folder for downloaded files, or a playlist to download straight into
-0612722	Capture the video from a page (built-in browser)...
 a6b4a7f	Download to the downloads folder (no playlist)
 3738193	Download straight into a playlist
 bd85cab	Downloads will go to the downloads folder.
@@ -41,7 +40,6 @@ d012c50	Move up\tAlt+↑
 1be7716	Move down\tAlt+↓
 983b3ac	Move to top
 aa11cd3	Move to bottom
-5ab0eb0	Change order (or drag and drop)
 121592c	Choose an image from your computer...
 468a650	Back to the default cover
 300302e	Change playlist cover
@@ -67,7 +65,6 @@ de4279a	Subtitle files (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass;*.
 f4392ef	Subtitles downloaded and turned on
 3048cf4	No subtitles were found on the site for this video.
 6fcc18e	The site says there are too many requests right now. Try again in a few minutes.
-7da8575	The site wants you to sign in for subtitles. Sign in with Options > Sign in to a site (in-app browser) in the main window and try again.
 652b198	Could not connect to the site. Check your internet connection.
 e629c6b	Downloading subtitles, please wait...
 25e336d	The address this video was downloaded from is unknown (it may be a screen recording, an editor export or downloaded with another program), so subtitles cannot be fetched from the internet.\n\nUse \"Load subtitle file\" to open an .srt file from your computer.

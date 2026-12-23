@@ -16,9 +16,6 @@ ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
 966e141 MP4 – 720p (small file)
 b480deb MP4 – H.265 (half size, newer devices)
 df63b75 Source quality
-f00cfcf MP4 – AV1 (smallest file; good for uploading to YouTube, export takes longer)
-0ee84ec Lossless and instant – no re-encoding (no quality loss; cuts snap to the nearest keyframe)
-4845def Lossless and instant – only for cut/join projects without effects
 a05cfb8 GIF (no sound, for short clips)
 a7310d2 Audio only – MP3
 449a649 High (large file)
@@ -62,8 +59,6 @@ c925e02 Stop auto subtitles
 3bfab76 Spoken language: %s
 f5dce2b Auto subtitles (transcribe speech)
 831387b Save the preview frame as an image (PNG)
-f554446 Professional video engine (Shotcut engine: preview = export, transparent green screen)
-0a7e50a Open in Shotcut (multiple tracks, keyframes, auto subtitles...)
 763459d Start a new project? Unsaved edits and undo history will be lost. Your source videos will be kept.
 83850c8 Open project
 8732979 Project opened.
@@ -110,16 +105,11 @@ cdb4622 Could not start the preview.
 95f0171 VideoDownloader has four sections: Library (download and watch), Screen recorder, Editor and this Guide. Switch between them with the tabs at the top. Hover the mouse over any button for a moment and a short note explains what it does.
 26dcc2d Copy the video's address in your browser. Besides YouTube, Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit and more than 1800 sites are supported. On sites not on the list, the program still tries to find the video on the page.
 ce82ae9 For videos that require sign-in (e.g. a private Instagram post), the program automatically tries your browser's session on this computer. It works best with Firefox: sign in to the site in Firefox, close Firefox and press RETRY.
-bf63b45 When Options > \"Compress after download\" is on, inefficiently compressed videos (most sites' H.264 videos) are converted to AV1 in the background after downloading and usually shrink by half. YouTube videos are already downloaded in the smallest format (AV1/Opus).
 1319b98 On the Library tab, press \"Paste link\" (or Ctrl+V). The download starts right away and its progress appears at the top of the list.
 e045947 When the download finishes, double-click the video: the player opens.
 3c407c4 Downloading videos and playlists
 99ffbc9 The drop-down options next to the link button set up the next download. Your choices are remembered.
-1c32582 Scope\tIf the link is inside a list, choose whether to download only that video or the whole list. Playlist downloads are gathered in their own folders on the Playlists tab.
-7e68ff5 Format\tVideo (MP4) or audio only (MP3).
-1ea1481 Quality\t\"Best\" picks the video's highest resolution and frame rate (60 fps if available) and prefers the codec that gives the same picture at the smallest size. Choose a limit such as 1080p or 720p for a smaller file.
 7f4330c Subtitles\tDownloads subtitles in your language, in English or both, if available. Turn them on and off in the player with the V key.
-d913c54 Folder\tWhere single videos are saved. Default: Videos\\VideoDownloader.
 cf31f7e Use the buttons on the download row to pause, resume or cancel. If the program closes, continue an unfinished download later from where it stopped with \"Resume\".
 e150e0a Library
 3eb321e Everything you download, record and make in the editor is listed here. Videos and playlists downloaded with 4K Video Downloader+ also appear here automatically; no need to download them again.

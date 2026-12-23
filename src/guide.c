@@ -8,21 +8,16 @@ static const GBlock G[] = {
     { G_H1, L"Hızlı başlangıç" },
     { G_LI, L"Tarayıcıda videonun adresini kopyala. YouTube'un yanında Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit ve 1800'den fazla site desteklenir. Listede olmayan sitelerde de sayfadaki video bulunmaya çalışılır." },
     { G_LI, L"Giriş isteyen bir videoda (ör. özel Instagram gönderisi) program, bilgisayarındaki tarayıcının oturumunu otomatik dener. En sorunsuz Firefox ile çalışır: siteye Firefox'ta giriş yap, Firefox'u kapat ve TEKRAR DENE'ye bas." },
-    { G_LI, L"Seçenekler > \"İndirince küçült\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir." },
+    { G_LI, L"Ayarlar > İndirme > \"İndirince küçült\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir." },
     { G_LI, L"Kitaplık sekmesinde \"Bağlantıyı yapıştır\"a bas (ya da Ctrl+V). İndirme hemen başlar ve listenin en üstünde ilerlemesi görünür." },
     { G_LI, L"İndirme bitince videoya çift tıkla: oynatıcı açılır." },
 
-    { G_H1, L"Görseller" },
-    { G_LI, L"Ekran görüntüsü" },
-    { G_P, L"Adresi gir ve Git'e bas. Sayfa yüklenince tüm sayfayı tek PNG olarak kaydet." },
-    { G_P, L"Albüm seçip fotoğrafları sürükle. Çift tıkla ve tekerlekle kaydır. Ctrl ile yakınlaştır. Ctrl+S ile kopyasını kaydet." },
     { G_H1, L"Video ve oynatma listesi indirme" },
     { G_P,  L"Bağlantı düğmesinin yanındaki açılır seçenekler bir sonraki indirmeyi belirler. Seçimlerin hatırlanır." },
-    { G_KEY, L"Kapsam\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır." },
-    { G_KEY, L"Biçim\tVideo (MP4) ya da yalnızca ses (MP3)." },
-    { G_KEY, L"Kalite\t\"En iyi\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur." },
+    { G_KEY, L"Tür\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır." },
+    { G_KEY, L"Kalite\t\"En iyi\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur. Yalnızca ses (MP3) de buradan seçilir." },
     { G_KEY, L"Altyazı\tVarsa Türkçe, İngilizce ya da ikisini birden indirir. Oynatıcıda V tuşuyla açıp kapatırsın." },
-    { G_KEY, L"Klasör\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\VideoDownloader." },
+    { G_KEY, L"Kayıt yeri\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\VideoDownloader." },
     { G_P,  L"İndirme satırındaki düğmelerle duraklatıp devam ettirebilir ya da iptal edebilirsin. Program kapanırsa yarım kalan indirmeyi daha sonra \"Devam\" ile kaldığı yerden sürdürürsün." },
 
     { G_H1, L"Kitaplık" },
@@ -60,10 +55,11 @@ static const GBlock G[] = {
     { G_P,  L"Bandicam benzeri ekran kaydedici. Kayıtlar ekran kartının donanım kodlayıcısıyla alınır: 60 fps akıcı görüntü, küçük dosya. Program bilgisayarına en uygun yöntemi ilk kayıtta kendisi seçer." },
     { G_KEY, L"Kaynak\tTam ekran (birden çok monitör varsa hangisi), tek bir pencere ya da fareyle seçtiğin bir bölge." },
     { G_KEY, L"FPS\t60 akıcı görüntü için, 30 daha küçük dosya için." },
-    { G_KEY, L"Kalite\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net)." },
+    { G_KEY, L"Kalite\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net). Dosya biçimi ve diğer kayıt seçenekleri Ayarlar > Ekran kaydı bölümündedir." },
     { G_KEY, L"Ses\tBilgisayar sesi ve mikrofon ayrı ayrı açılıp kapatılır; mikrofonu listeden seçersin." },
     { G_KEY, L"F9\tKaydı başlat / bitir. Program küçültülmüşken de çalışır." },
     { G_KEY, L"F10\tDuraklat / devam et. Duraklatılan kısımlar videoya girmez." },
+    { G_KEY, L"F8\tAnlık tekrar açıkken son 30 saniyeyi kaydeder." },
     { G_P,  L"Kayıt sırasında ekranın üstünde küçük bir panel süreyi ve dosya boyutunu gösterir. Kayıt bitince dosya Kitaplık > Kayıtlar sekmesine düşer." },
     { G_H2, L"Oyun kaydı" },
     { G_P,  L"Oyunlar Windows Graphics Capture ile yakalanır (OBS'nin kullandığı yöntem). Oyun tam ekrana geçse, çözünürlüğünü ya da HDR ayarını değiştirse bile kayıt kesilmez; görüntü kısa bir an duraksayıp aynı dosyada sürer." },
@@ -93,6 +89,11 @@ static const GBlock G[] = {
     { G_KEY, L",  ·  .\tBir kare geri  ·  ileri" },
     { G_KEY, L"Home  ·  End  ·  Z\tBaşa  ·  sona  ·  tüm projeyi sığdır" },
     { G_KEY, L"Ctrl + tekerlek\tZaman çizelgesini yakınlaştır / uzaklaştır" },
+
+    { G_H1, L"Görseller" },
+    { G_H2, L"Ekran görüntüsü" },
+    { G_P, L"Adresi gir ve Git'e bas. Sayfa yüklenince tüm sayfayı tek PNG olarak kaydet." },
+    { G_P, L"Albüm seçip fotoğrafları sürükle. Çift tıkla ve tekerlekle kaydır. Ctrl ile yakınlaştır. Ctrl+S ile kopyasını kaydet." },
 
     { G_H1, L"Dosyalar nerede?" },
     { G_KEY, L"Videolar\t%V" },
@@ -294,6 +295,7 @@ void GuideCreate(HWND parent) {
     G_fH1 = CreateFontW(-S(24), 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, LangFont() ? LangFont() : L"Segoe UI");
     G_fH2 = CreateFontW(-S(17), 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, LangFont() ? LangFont() : L"Segoe UI");
     G_wnd = CreateWindowW(L"VDGuide", L"", WS_CHILD | WS_VSCROLL, 0, 0, 10, 10, parent, NULL, NULL, NULL);
+    DarkScroll(G_wnd);
 }
 void GuideLayout(int w, int h) { if (G_wnd) MoveWindow(G_wnd, 0, S(60), w, h - S(60) - S(32), TRUE); }
 void GuideShow(BOOL show) { if (G_wnd) { ShowWindow(G_wnd, show ? SW_SHOW : SW_HIDE); if (show) SetFocus(G_wnd); } }

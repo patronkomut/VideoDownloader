@@ -1,7 +1,6 @@
 6600a01	Descargando VideoDownloader %s... %%%d
 6600a02	Ya está disponible VideoDownloader %ls. Tienes instalada: %ls.\n\n%ls%ls¿Descargarla ahora y pasar a la nueva versión?\n(El programa se cierra solo y se abre con la nueva versión. El reproductor abierto también se cierra.)
 6600a03	VideoDownloader %ls está descargado. Se te preguntará si quieres cambiar cuando termine la tarea en curso.
-6600a04	Buscar actualizaciones ahora  (versión instalada: %s)
 6600a05	No se pudo abrir este archivo. Puede que se haya borrado, movido o dañado.
 6600a06	El proyecto ha llegado al límite de clips.
 6610a01	Se recuperó una grabación de pantalla sin terminar: %s

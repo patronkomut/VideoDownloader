@@ -53,7 +53,6 @@ bd0f9b4 Sign in to a site – VideoDownloader
 8f7c3f4 Cut and join videos, add text/music/logos and export
 dddae25   Guide
 5e3ca26 A guide to every feature of the program, plus shortcuts
-9b459ac Program language
 afd7106 Ready. Copy a video link from your browser and press \"Paste link\" (or Ctrl+V).
 d533601 Could not prepare the program files. An antivirus may have blocked them; reopen the program.
 f4da495 A recording is in progress. Stop recording and exit?\n\n(If you choose No, the program stays open.)
@@ -134,7 +133,5 @@ e979e2e Medium
 3d705f3 Microphone: OFF
 36b9866 Microphone:  %.80s  ▾
 ef1871b Save to:  %.80s  ▾
-86a8162 ASK where to save when finished
-a5045e2 Auto-save to the recording folder
 2897fcd Minimize when recording starts: YES
 64ed41f Minimize when recording starts: NO

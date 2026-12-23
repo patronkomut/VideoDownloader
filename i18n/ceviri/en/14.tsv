@@ -1,0 +1,75 @@
+6700000	Instant replay
+6700001	Instant replay: ON
+6700002	Instant replay: OFF
+6700003	Change order
+6700004	Professional video engine
+6700005	Sign in to a site
+6700006	Sign in to a site...
+6700007	Capture the video from a page...
+6700008	Load a cookie file
+6700009	Minimize when recording starts
+670000a	Start / stop recording
+670000b	Pause / resume
+670000c	Compress after download
+670000d	When Settings > Download > \"Compress after download\" is on, inefficiently compressed videos (most sites' H.264 videos) are converted to AV1 in the background after downloading and usually shrink by half. YouTube videos are already downloaded in the smallest format (AV1/Opus).
+670000e	Type\tIf the link is inside a list, choose whether to download only that video or the whole list. Playlist downloads are gathered in their own folders on the Playlists tab.
+670000f	Quality\t\"Best\" picks the video's highest resolution and frame rate (60 fps if available) and prefers the codec that gives the same picture at the smallest size. Choose a limit such as 1080p or 720p for a smaller file. Audio only (MP3) is also chosen here.
+6700010	Quality\tLow (scales to 720p, smallest file), Medium (recommended), High (sharpest). File format and other recording options are under Settings > Screen recorder.
+6700011	More download options
+6700012	Video resolution, or audio only (MP3). A lower resolution means a smaller file
+6700013	Download settings
+6700014	Lossless and instant (no re-encoding)
+6700015	Lossless and instant (only for cuts without effects)
+6700016	MP4 – AV1 (smallest file, takes longer)
+6700017	Other formats
+6700018	Convert and share
+6700019	Source page
+670001a	Settings
+670001b	Language, theme, download, recording and update settings
+670001c	The site asks you to sign in for subtitles. In the main window, sign in under Settings > Sites and sign-in and try again.
+670001d	Instant replay is off.\n\nTurn on \"Instant replay\" in the Screen recorder tab. Then press F8 in a game to save the last 30 seconds.
+670001e	Press F8 to save the last 30 seconds. To do this it stays ready in the background.
+670001f	Save the last 30 seconds
+6700020	Shortcuts also work inside games and while the program is minimized.
+6700021	Recording settings
+6700022	General
+6700023	Download
+6700024	Sites and sign-in
+6700025	Updates and support
+6700026	Automatic
+6700027	Compatible (H.264)
+6700028	Smallest (AV1)
+6700029	Language
+670002a	Show in the download bar
+670002b	Videos to download at once
+670002c	Automatic: the smallest file this computer can play.
+670002d	AV1 support for Windows
+670002e	AV1 videos will also play in Windows' own player. It's free.
+670002f	Add
+6700030	Off while the compatible format is in use.
+6700031	Converts to AV1 in the background and leaves files that are already small alone.
+6700032	Remove sponsor segments
+6700033	Cuts the ad segments out of YouTube videos (SponsorBlock).
+6700034	Use my browser sign-in
+6700035	Uses your Firefox, Edge or Chrome session for videos that need sign-in.
+6700036	Opens the built-in browser. Your sign-in details stay on this computer.
+6700037	Sign in
+6700038	Choose file
+6700039	Forget
+670003a	File format
+670003b	Automatic gives the smallest file. H.264 plays on every device but is about twice as big.
+670003c	Compress after recording
+670003d	Runs in the background and waits while you record or play.
+670003e	Ask for location and name after recording
+670003f	When off, recordings are saved straight to the recording folder.
+6700040	This is the version installed on your computer.
+6700041	Check for new version
+6700042	You are always asked first when a new version comes out.
+6700043	Download tool (yt-dlp)
+6700044	If a site stops downloading, update this first.
+6700045	Update
+6700046	Technical information sent to the developer if the program crashes.
+6700047	1 (one by one)
+6700048	F8\tSaves the last 30 seconds while instant replay is on.
+670004a	Save to\tWhere single videos are saved. Default: Videos\\VideoDownloader.
+670004b	Save to

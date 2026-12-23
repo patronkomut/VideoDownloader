@@ -16,9 +16,6 @@ ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
 966e141 MP4 – 720p (petit fichier)
 b480deb MP4 – H.265 (moitié moins lourd, appareils récents)
 df63b75 Qualité source
-f00cfcf MP4 – AV1 (fichier le plus petit ; idéal pour YouTube, export plus long)
-0ee84ec Sans perte et instantané – sans réencodage (aucune perte ; les coupes tombent sur l'image clé la plus proche)
-4845def Sans perte et instantané – uniquement pour couper/assembler sans effets
 a05cfb8 GIF (muet, pour les clips courts)
 a7310d2 Audio seul – MP3
 449a649 Élevée (gros fichier)
@@ -62,8 +59,6 @@ c925e02 Arrêter les sous-titres automatiques
 3bfab76 Langue parlée : %s
 f5dce2b Sous-titres automatiques (transcrire la parole)
 831387b Enregistrer l'image de l'aperçu (PNG)
-f554446 Moteur vidéo professionnel (moteur Shotcut : aperçu = export, fond vert transparent)
-0a7e50a Ouvrir dans Shotcut (multipiste, images clés, sous-titres automatiques...)
 763459d Créer un projet ? Les modifications non enregistrées et l’historique des annulations seront perdus. Les vidéos sources seront conservées.
 83850c8 Ouvrir un projet
 8732979 Projet ouvert.
@@ -110,16 +105,11 @@ cdb4622 Impossible de démarrer l'aperçu.
 95f0171 VideoDownloader comporte quatre sections : Bibliothèque (télécharger et regarder), Enregistreur d'écran, Éditeur et ce Guide. Passe de l'une à l'autre avec les onglets en haut. Laisse la souris un instant sur un bouton : une courte note explique à quoi il sert.
 26dcc2d Copie l'adresse de la vidéo dans ton navigateur. En plus de YouTube, Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit et plus de 1800 sites sont pris en charge. Sur les autres sites, le programme essaie quand même de trouver la vidéo dans la page.
 ce82ae9 Pour une vidéo qui demande une connexion (ex. publication Instagram privée), le programme essaie automatiquement la session du navigateur de cet ordinateur. Ça marche le mieux avec Firefox : connecte-toi au site dans Firefox, ferme Firefox et appuie sur RÉESSAYER.
-bf63b45 Quand Options > \"Compresser après le téléchargement\" est activé, les vidéos mal compressées (les vidéos H.264 de la plupart des sites) sont converties en AV1 en arrière-plan et perdent souvent la moitié de leur taille. Les vidéos YouTube sont déjà téléchargées au format le plus compact (AV1/Opus).
 1319b98 Dans l'onglet Bibliothèque, appuie sur \"Coller le lien\" (ou Ctrl+V). Le téléchargement démarre aussitôt et sa progression apparaît en haut de la liste.
 e045947 Quand le téléchargement est fini, double-clique sur la vidéo : le lecteur s'ouvre.
 3c407c4 Télécharger des vidéos et des playlists
 99ffbc9 Les menus déroulants à côté du bouton de lien définissent le prochain téléchargement. Tes choix sont mémorisés.
-1c32582 Portée\tSi le lien fait partie d'une liste, choisis de télécharger seulement cette vidéo ou toute la liste. Les playlists sont rangées dans leurs propres dossiers dans l'onglet Playlists.
-7e68ff5 Format\tVidéo (MP4) ou audio seul (MP3).
-1ea1481 Qualité\t\"Meilleure\" choisit la plus haute résolution et la plus haute fréquence d'images (60 i/s si disponible) et préfère le codec qui donne la même image avec la plus petite taille. Une limite comme 1080p ou 720p donne un fichier plus petit.
 7f4330c Sous-titres\tTélécharge, s'ils existent, les sous-titres dans ta langue, en anglais ou les deux. Active-les ou masque-les dans le lecteur avec la touche V.
-d913c54 Dossier\tEmplacement des vidéos uniques. Par défaut : Vidéos\\VideoDownloader.
 cf31f7e Les boutons de la ligne de téléchargement permettent de mettre en pause, reprendre ou annuler. Si le programme se ferme, un téléchargement inachevé reprend plus tard là où il s'était arrêté avec \"Reprendre\".
 e150e0a Bibliothèque
 3eb321e Tout ce que tu télécharges, enregistres et montes dans l'éditeur est listé ici. Les vidéos et playlists téléchargées avec 4K Video Downloader+ apparaissent aussi automatiquement ; inutile de les retélécharger.

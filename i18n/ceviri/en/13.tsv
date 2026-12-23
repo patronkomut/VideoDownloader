@@ -1,7 +1,6 @@
 6600a01	Downloading VideoDownloader %s... %%%d
 6600a02	VideoDownloader %ls is out. You have: %ls.\n\n%ls%lsDownload it now and switch to the new version?\n(The app closes by itself and reopens in the new version. An open player closes too.)
 6600a03	VideoDownloader %ls is downloaded. You will be asked to switch when your current work is done.
-6600a04	Check for updates now  (installed version: %s)
 6600a05	This file could not be opened. It may have been deleted, moved or damaged.
 6600a06	The project has reached its clip limit.
 6610a01	An unfinished screen recording was recovered: %s

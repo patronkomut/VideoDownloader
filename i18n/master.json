@@ -130,18 +130,8 @@
   "at": "download.c:32"
  },
  {
-  "id": "6820af0",
-  "tr": "Biçim:  %s  ▾",
-  "at": "download.c:33"
- },
- {
   "id": "c012823",
   "tr": "Ses (MP3)",
-  "at": "download.c:33"
- },
- {
-  "id": "dfbe2b0",
-  "tr": "Video (MP4)",
   "at": "download.c:33"
  },
  {
@@ -160,11 +150,6 @@
   "at": "download.c:38"
  },
  {
-  "id": "8fbab61",
-  "tr": "Seçenekler  ▾",
-  "at": "download.c:43"
- },
- {
   "id": "54df88e",
   "tr": "\\uE77F  Bağlantıyı yapıştır",
   "at": "download.c:55"
@@ -175,24 +160,9 @@
   "at": "download.c:62"
  },
  {
-  "id": "a67c7e2",
-  "tr": "İndirince küçültme, reklam bölümlerini çıkarma, giriş isteyen siteler, aynı anda kaç indirme",
-  "at": "download.c:63"
- },
- {
   "id": "2be79d4",
   "tr": "Bağlantı bir listedeyse: yalnızca bu video mu, bütün oynatma listesi mi",
   "at": "download.c:64"
- },
- {
-  "id": "4a2a6d9",
-  "tr": "Video (MP4) ya da yalnızca ses (MP3)",
-  "at": "download.c:65"
- },
- {
-  "id": "4e3fbb0",
-  "tr": "En iyi: videonun en yüksek çözünürlüğü ve 60 fps. Düşük seçim daha küçük dosya demek",
-  "at": "download.c:66"
  },
  {
   "id": "0a71131",
@@ -220,16 +190,6 @@
   "at": "download.c:106"
  },
  {
-  "id": "f38bdec",
-  "tr": "İndirince küçült (uyumlu biçimde kapalı: AV1 bu bilgisayarda/başkasında açılmayabilir)",
-  "at": "download.c:124"
- },
- {
-  "id": "2d86f87",
-  "tr": "İndirince küçült – en küçük dosya (AV1, arka planda; zaten verimli olanlara dokunmaz)",
-  "at": "download.c:124"
- },
- {
   "id": "987b1bc",
   "tr": "Otomatik (bu bilgisayar AV1 açabiliyor: en küçük dosya)",
   "at": "download.c:127"
@@ -250,49 +210,14 @@
   "at": "download.c:129"
  },
  {
-  "id": "807ace3",
-  "tr": "Windows'a ücretsiz AV1 desteği ekle (Microsoft Store)...",
-  "at": "download.c:130"
- },
- {
   "id": "5276f20",
   "tr": "Video biçimi",
   "at": "download.c:131"
  },
  {
-  "id": "fd1d65e",
-  "tr": "YouTube: sponsor/reklam bölümlerini videodan çıkar (SponsorBlock)",
-  "at": "download.c:133"
- },
- {
-  "id": "f9c2598",
-  "tr": "Giriş isteyen sitelerde kayıtlı oturumu kullan (program içi giriş, Firefox, Edge, Chrome)",
-  "at": "download.c:134"
- },
- {
-  "id": "253549a",
-  "tr": "Siteye giriş yap (program içi tarayıcı)...",
-  "at": "download.c:135"
- },
- {
-  "id": "5caaaf7",
-  "tr": "Oturum dosyası yükle (cookies.txt)...",
-  "at": "download.c:136"
- },
- {
   "id": "2b36709",
   "tr": "Kayıtlı girişleri unut",
   "at": "download.c:137"
- },
- {
-  "id": "f7f0010",
-  "tr": "Aynı anda 1 indirme (sırayla)",
-  "at": "download.c:139"
- },
- {
-  "id": "a58c879",
-  "tr": "Aynı anda %d indirme",
-  "at": "download.c:139"
  },
  {
   "id": "c4116ad",
@@ -1485,21 +1410,6 @@
   "at": "editor.c:2463"
  },
  {
-  "id": "f00cfcf",
-  "tr": "MP4 – AV1 (en küçük dosya; YouTube'a yüklemeye uygun, dışa aktarma daha uzun sürer)",
-  "at": "editor.c:2466"
- },
- {
-  "id": "0ee84ec",
-  "tr": "Kayıpsız ve anında – yeniden kodlamadan (kalite hiç düşmez; kesimler en yakın anahtar kareye denk gelir)",
-  "at": "editor.c:2469"
- },
- {
-  "id": "4845def",
-  "tr": "Kayıpsız ve anında – yalnızca efektsiz kesme/birleştirme projelerinde",
-  "at": "editor.c:2470"
- },
- {
   "id": "a05cfb8",
   "tr": "GIF (sessiz, kısa klipler için)",
   "at": "editor.c:2472"
@@ -1713,16 +1623,6 @@
   "id": "831387b",
   "tr": "Önizlemedeki kareyi resim olarak kaydet (PNG)",
   "at": "editor.c:2600"
- },
- {
-  "id": "f554446",
-  "tr": "Profesyonel video motoru (Shotcut motoru: önizleme = dışa aktarma, saydam yeşil ekran)",
-  "at": "editor.c:2602"
- },
- {
-  "id": "0a7e50a",
-  "tr": "Shotcut'ta aç (çoklu iz, anahtar kare, otomatik altyazı...)",
-  "at": "editor.c:2603"
  },
  {
   "id": "763459d",
@@ -1955,11 +1855,6 @@
   "at": "guide.c:11"
  },
  {
-  "id": "bf63b45",
-  "tr": "Seçenekler > \\\"İndirince küçült\\\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir.",
-  "at": "guide.c:12"
- },
- {
   "id": "1319b98",
   "tr": "Kitaplık sekmesinde \\\"Bağlantıyı yapıştır\\\"a bas (ya da Ctrl+V). İndirme hemen başlar ve listenin en üstünde ilerlemesi görünür.",
   "at": "guide.c:13"
@@ -1980,29 +1875,9 @@
   "at": "guide.c:17"
  },
  {
-  "id": "1c32582",
-  "tr": "Kapsam\\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır.",
-  "at": "guide.c:18"
- },
- {
-  "id": "7e68ff5",
-  "tr": "Biçim\\tVideo (MP4) ya da yalnızca ses (MP3).",
-  "at": "guide.c:19"
- },
- {
-  "id": "1ea1481",
-  "tr": "Kalite\\t\\\"En iyi\\\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur.",
-  "at": "guide.c:20"
- },
- {
   "id": "7f4330c",
   "tr": "Altyazı\\tVarsa Türkçe, İngilizce ya da ikisini birden indirir. Oynatıcıda V tuşuyla açıp kapatırsın.",
   "at": "guide.c:21"
- },
- {
-  "id": "d913c54",
-  "tr": "Klasör\\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\\\VideoDownloader.",
-  "at": "guide.c:22"
  },
  {
   "id": "cf31f7e",
@@ -2158,11 +2033,6 @@
   "id": "3fdd62d",
   "tr": "FPS\\t60 akıcı görüntü için, 30 daha küçük dosya için.",
   "at": "guide.c:56"
- },
- {
-  "id": "1155f4b",
-  "tr": "Kalite\\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net).",
-  "at": "guide.c:57"
  },
  {
   "id": "9e28c5a",
@@ -3070,11 +2940,6 @@
   "at": "main.c:281"
  },
  {
-  "id": "9b459ac",
-  "tr": "Programın dili",
-  "at": "main.c:283"
- },
- {
   "id": "afd7106",
   "tr": "Hazır. Tarayıcıdan bir video bağlantısı kopyala ve \\\"Bağlantıyı Yapıştır\\\"a bas (ya da Ctrl+V).",
   "at": "main.c:317"
@@ -3475,16 +3340,6 @@
   "at": "recorder.c:125"
  },
  {
-  "id": "86a8162",
-  "tr": "Bitince nereye kaydedileceğini SOR",
-  "at": "recorder.c:126"
- },
- {
-  "id": "a5045e2",
-  "tr": "Bitince kayıt yerine otomatik kaydet",
-  "at": "recorder.c:126"
- },
- {
   "id": "2897fcd",
   "tr": "Kayıt başlayınca pencereyi küçült: EVET",
   "at": "recorder.c:127"
@@ -3635,11 +3490,6 @@
   "at": "recorder.c:664"
  },
  {
-  "id": "f801976",
-  "tr": "Anlık tekrar kapalı.\\n\\nAçmak için Ekran kaydı sekmesinde Kalite menüsünden \\\"Anlık tekrar\\\"ı seç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir.",
-  "at": "recorder.c:724"
- },
- {
   "id": "da3d0e7",
   "tr": "Anlık tekrar %04d-%02d-%02d %02d.%02d.%02d.mp4",
   "at": "recorder.c:730"
@@ -3755,11 +3605,6 @@
   "at": "recorder.c:820"
  },
  {
-  "id": "a420748",
-  "tr": "Kayıt bitince dosyanın nereye ve hangi adla kaydedileceği sorulsun mu",
-  "at": "recorder.c:821"
- },
- {
   "id": "21dcac7",
   "tr": "Kayıt başlayınca program simge durumuna küçülsün mü",
   "at": "recorder.c:822"
@@ -3845,29 +3690,9 @@
   "at": "recorder.c:889"
  },
  {
-  "id": "c76368b",
-  "tr": "Bilgisayar sesi: oyun, video, müzik vb.",
-  "at": "recorder.c:890"
- },
- {
   "id": "fe621f0",
   "tr": "F9: kaydı başlat / bitir      F10: duraklat / devam et      F8: son 30 saniyeyi kaydet (anlık tekrar)\\nAnlık tekrar: %s\\nKayıtlar varsayılan olarak kitaplıktaki \\\"Kayıtlar\\\" bölümünde toplanır. Kısayollar program küçültülmüşken ve oyun içindeyken de çalışır.",
   "at": "recorder.c:895"
- },
- {
-  "id": "d740c15",
-  "tr": "AÇIK – arka planda hazır bekliyor",
-  "at": "recorder.c:898"
- },
- {
-  "id": "606031e",
-  "tr": "açık, başlatılıyor...",
-  "at": "recorder.c:898"
- },
- {
-  "id": "f2190c6",
-  "tr": "kapalı (Kalite menüsünden açabilirsin)",
-  "at": "recorder.c:898"
  },
  {
   "id": "4fed9d9",
@@ -3888,26 +3713,6 @@
   "id": "b0b4e8c",
   "tr": "Çok yüksek – orijinale en yakın, hızlı sahnelerde bile bulanıklaşmaz (büyük dosya)",
   "at": "recorder.c:925"
- },
- {
-  "id": "55b5fb0",
-  "tr": "Dosya biçimi: otomatik – en küçük dosya (HEVC/AV1, önerilen)",
-  "at": "recorder.c:927"
- },
- {
-  "id": "d47819a",
-  "tr": "Dosya biçimi: H.264 – her cihazda açılır (yaklaşık 2 kat büyük)",
-  "at": "recorder.c:928"
- },
- {
-  "id": "9ee4cc2",
-  "tr": "Anlık tekrar: oyunda F8'e basınca son 30 saniyeyi kaydet (arka planda sürekli hazır bekler)",
-  "at": "recorder.c:930"
- },
- {
-  "id": "5a75525",
-  "tr": "Kayıt bitince daha da küçült (AV1, arka planda; kayıt/oyun sırasında bekler)",
-  "at": "recorder.c:931"
  },
  {
   "id": "5f727ad",
@@ -4270,11 +4075,6 @@
   "at": "download.c"
  },
  {
-  "id": "eab0712",
-  "tr": "yt-dlp güncellemelerini denetle ve yükle",
-  "at": "download.c"
- },
- {
   "id": "eab0713",
   "tr": "yt-dlp güncel.",
   "at": "main.c"
@@ -4307,11 +4107,6 @@
  {
   "id": "5f96891",
   "tr": "İndirilen dosyaların kaydedileceği klasör ya da doğrudan indirilecek oynatma listesi",
-  "at": "download.c"
- },
- {
-  "id": "0612722",
-  "tr": "Videoyu sayfadan yakala (program içi tarayıcı)...",
   "at": "download.c"
  },
  {
@@ -4510,11 +4305,6 @@
   "at": "library.c"
  },
  {
-  "id": "5ab0eb0",
-  "tr": "Sırasını değiştir (ya da sürükleyip bırak)",
-  "at": "library.c"
- },
- {
   "id": "121592c",
   "tr": "Bilgisayardan resim seç...",
   "at": "library.c"
@@ -4637,11 +4427,6 @@
  {
   "id": "6fcc18e",
   "tr": "Site şu an çok fazla istek olduğunu söylüyor. Birkaç dakika sonra tekrar dene.",
-  "at": "player.c"
- },
- {
-  "id": "7da8575",
-  "tr": "Site altyazı için giriş istiyor. Ana pencerede Seçenekler > Siteye giriş yap ile giriş yapıp tekrar dene.",
   "at": "player.c"
  },
  {
@@ -4850,11 +4635,6 @@
   "at": "appearance.c"
  },
  {
-  "id": "49968c5",
-  "tr": "Biçim",
-  "at": "appearance.c"
- },
- {
   "id": "ec51201",
   "tr": "Kalite",
   "at": "appearance.c"
@@ -4865,23 +4645,8 @@
   "at": "appearance.c"
  },
  {
-  "id": "7397e47",
-  "tr": "Klasör",
-  "at": "appearance.c"
- },
- {
-  "id": "568fdc9",
-  "tr": "Tümünü göster",
-  "at": "appearance.c"
- },
- {
   "id": "6ae1bca",
   "tr": "Tema",
-  "at": "appearance.c"
- },
- {
-  "id": "ccdefc1",
-  "tr": "Araç çubuğu",
   "at": "appearance.c"
  },
  {
@@ -4975,11 +4740,6 @@
   "at": "guncelle.c"
  },
  {
-  "id": "6600a04",
-  "tr": "Güncellemeleri şimdi denetle  (kurulu sürüm: %s)",
-  "at": "download.c"
- },
- {
   "id": "6600a05",
   "tr": "Bu dosya açılamadı. Silinmiş, taşınmış ya da bozulmuş olabilir.",
   "at": "player.c"
@@ -4988,6 +4748,381 @@
   "id": "6600a06",
   "tr": "Projede klip sınırına ulaşıldı.",
   "at": "editor.c"
+ },
+ {
+  "id": "6700000",
+  "tr": "Anlık tekrar",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700001",
+  "tr": "Anlık tekrar: AÇIK",
+  "at": "recorder.c"
+ },
+ {
+  "id": "6700002",
+  "tr": "Anlık tekrar: KAPALI",
+  "at": "recorder.c"
+ },
+ {
+  "id": "6700003",
+  "tr": "Sırasını değiştir",
+  "at": "library.c"
+ },
+ {
+  "id": "6700004",
+  "tr": "Profesyonel video motoru",
+  "at": "editor.c"
+ },
+ {
+  "id": "6700005",
+  "tr": "Siteye giriş yap",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700006",
+  "tr": "Siteye giriş yap...",
+  "at": "download.c"
+ },
+ {
+  "id": "6700007",
+  "tr": "Videoyu sayfadan yakala...",
+  "at": "download.c"
+ },
+ {
+  "id": "6700008",
+  "tr": "Oturum dosyası yükle",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700009",
+  "tr": "Kayıt başlayınca pencereyi küçült",
+  "at": "settings.c"
+ },
+ {
+  "id": "670000a",
+  "tr": "Kaydı başlat / bitir",
+  "at": "recorder.c"
+ },
+ {
+  "id": "670000b",
+  "tr": "Duraklat / devam et",
+  "at": "recorder.c"
+ },
+ {
+  "id": "670000c",
+  "tr": "İndirince küçült",
+  "at": "settings.c"
+ },
+ {
+  "id": "670000d",
+  "tr": "Ayarlar > İndirme > \\\"İndirince küçült\\\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir.",
+  "at": "guide.c"
+ },
+ {
+  "id": "670000e",
+  "tr": "Tür\\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır.",
+  "at": "guide.c"
+ },
+ {
+  "id": "670000f",
+  "tr": "Kalite\\t\\\"En iyi\\\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur. Yalnızca ses (MP3) de buradan seçilir.",
+  "at": "guide.c"
+ },
+ {
+  "id": "6700010",
+  "tr": "Kalite\\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net). Dosya biçimi ve diğer kayıt seçenekleri Ayarlar > Ekran kaydı bölümündedir.",
+  "at": "guide.c"
+ },
+ {
+  "id": "6700011",
+  "tr": "Diğer indirme seçenekleri",
+  "at": "download.c"
+ },
+ {
+  "id": "6700012",
+  "tr": "Videonun çözünürlüğü ya da yalnızca ses (MP3). Düşük çözünürlük daha küçük dosya demek",
+  "at": "download.c"
+ },
+ {
+  "id": "6700013",
+  "tr": "İndirme ayarları",
+  "at": "download.c"
+ },
+ {
+  "id": "6700014",
+  "tr": "Kayıpsız ve anında (yeniden kodlamadan)",
+  "at": "editor.c"
+ },
+ {
+  "id": "6700015",
+  "tr": "Kayıpsız ve anında (yalnızca efektsiz kesimlerde)",
+  "at": "editor.c"
+ },
+ {
+  "id": "6700016",
+  "tr": "MP4 – AV1 (en küçük dosya, daha uzun sürer)",
+  "at": "editor.c"
+ },
+ {
+  "id": "6700017",
+  "tr": "Diğer biçimler",
+  "at": "editor.c"
+ },
+ {
+  "id": "6700018",
+  "tr": "Dönüştür ve paylaş",
+  "at": "library.c"
+ },
+ {
+  "id": "6700019",
+  "tr": "İndirildiği sayfa",
+  "at": "library.c"
+ },
+ {
+  "id": "670001a",
+  "tr": "Ayarlar",
+  "at": "download.c"
+ },
+ {
+  "id": "670001b",
+  "tr": "Dil, tema, indirme, kayıt ve güncelleme ayarları",
+  "at": "main.c"
+ },
+ {
+  "id": "670001c",
+  "tr": "Site altyazı için giriş istiyor. Ana pencerede Ayarlar > Siteler ve giriş bölümünden giriş yapıp tekrar dene.",
+  "at": "player.c"
+ },
+ {
+  "id": "670001d",
+  "tr": "Anlık tekrar kapalı.\\n\\nAçmak için Ekran kaydı sekmesinde \\\"Anlık tekrar\\\"ı aç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir.",
+  "at": "recorder.c"
+ },
+ {
+  "id": "670001e",
+  "tr": "F8'e basınca son 30 saniye kaydedilir. Bunun için arka planda sürekli hazır bekler.",
+  "at": "recorder.c"
+ },
+ {
+  "id": "670001f",
+  "tr": "Son 30 saniyeyi kaydet",
+  "at": "recorder.c"
+ },
+ {
+  "id": "6700020",
+  "tr": "Kısayollar oyun içindeyken ve program küçültülmüşken de çalışır.",
+  "at": "recorder.c"
+ },
+ {
+  "id": "6700021",
+  "tr": "Kayıt ayarları",
+  "at": "recorder.c"
+ },
+ {
+  "id": "6700022",
+  "tr": "Genel",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700023",
+  "tr": "İndirme",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700024",
+  "tr": "Siteler ve giriş",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700025",
+  "tr": "Güncelleme ve destek",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700026",
+  "tr": "Otomatik",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700027",
+  "tr": "Uyumlu (H.264)",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700028",
+  "tr": "En küçük (AV1)",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700029",
+  "tr": "Dil",
+  "at": "lang.c"
+ },
+ {
+  "id": "670002a",
+  "tr": "İndirme çubuğunda göster",
+  "at": "settings.c"
+ },
+ {
+  "id": "670002b",
+  "tr": "Aynı anda indirilecek video",
+  "at": "settings.c"
+ },
+ {
+  "id": "670002c",
+  "tr": "Otomatik: bu bilgisayarın açabildiği en küçük dosya.",
+  "at": "settings.c"
+ },
+ {
+  "id": "670002d",
+  "tr": "Windows için AV1 desteği",
+  "at": "settings.c"
+ },
+ {
+  "id": "670002e",
+  "tr": "AV1 videolar Windows'un kendi oynatıcısında da açılır. Ücretsizdir.",
+  "at": "settings.c"
+ },
+ {
+  "id": "670002f",
+  "tr": "Ekle",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700030",
+  "tr": "Uyumlu biçim kullanılırken kapalıdır.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700031",
+  "tr": "Arka planda AV1'e çevirir, zaten küçük olanlara dokunmaz.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700032",
+  "tr": "Sponsor bölümlerini çıkar",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700033",
+  "tr": "YouTube videolarındaki reklam bölümleri kesilir (SponsorBlock).",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700034",
+  "tr": "Tarayıcıdaki girişi kullan",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700035",
+  "tr": "Giriş isteyen videolarda Firefox, Edge ya da Chrome'daki oturumun kullanılır.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700036",
+  "tr": "Program içi tarayıcı açılır. Giriş bilgilerin bu bilgisayarda kalır.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700037",
+  "tr": "Giriş yap",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700038",
+  "tr": "Dosya seç",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700039",
+  "tr": "Unut",
+  "at": "settings.c"
+ },
+ {
+  "id": "670003a",
+  "tr": "Dosya biçimi",
+  "at": "settings.c"
+ },
+ {
+  "id": "670003b",
+  "tr": "Otomatik en küçük dosyayı verir. H.264 her cihazda açılır ama yaklaşık 2 kat büyüktür.",
+  "at": "settings.c"
+ },
+ {
+  "id": "670003c",
+  "tr": "Kayıt bitince küçült",
+  "at": "settings.c"
+ },
+ {
+  "id": "670003d",
+  "tr": "Arka planda çalışır, kayıt ve oyun sırasında bekler.",
+  "at": "settings.c"
+ },
+ {
+  "id": "670003e",
+  "tr": "Kayıt bitince yerini ve adını sor",
+  "at": "settings.c"
+ },
+ {
+  "id": "670003f",
+  "tr": "Kapalıyken kayıtlar doğrudan kayıt klasörüne kaydedilir.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700040",
+  "tr": "Bu, bilgisayarında kurulu olan sürüm.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700041",
+  "tr": "Yeni sürüm ara",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700042",
+  "tr": "Yeni sürüm çıkınca önce sana sorulur.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700043",
+  "tr": "İndirme aracı (yt-dlp)",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700044",
+  "tr": "Bir site indirmemeye başlarsa önce bunu güncelle.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700045",
+  "tr": "Güncelle",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700046",
+  "tr": "Program çökerse geliştiriciye gönderilen teknik bilgi.",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700047",
+  "tr": "1 (sırayla)",
+  "at": "settings.c"
+ },
+ {
+  "id": "6700048",
+  "tr": "F8\\tAnlık tekrar açıkken son 30 saniyeyi kaydeder.",
+  "at": "guide.c"
+ },
+ {
+  "id": "670004a",
+  "tr": "Kayıt yeri\\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\\\VideoDownloader.",
+  "at": "guide.c"
+ },
+ {
+  "id": "670004b",
+  "tr": "Kayıt yeri",
+  "at": "settings.c"
  },
  {
   "id": "6610a01",

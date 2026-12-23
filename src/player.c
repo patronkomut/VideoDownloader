@@ -266,8 +266,9 @@ static void PlayerPaint(void) {
     // ipucu
     RECT hint = { vr.right + S(10), y2, w - S(16), y2 + S(36) };
     SetTextColor(dc, C_GRAY); SelectObject(dc, g_fTiny);
-    DrawTextW(dc, TR(L"Boşluk: duraklat · ← →: 10 sn · ↑ ↓: ses · [ ]: hız · F: tam ekran · R: döngü · V: altyazı · Backspace: 1x"),
-              -1, &hint, DT_RIGHT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+    const wchar_t *keys = TR(L"Boşluk: duraklat · ← →: 10 sn · ↑ ↓: ses · [ ]: hız · F: tam ekran · R: döngü · V: altyazı · Backspace: 1x");
+    SIZE ks; GetTextExtentPoint32W(dc, keys, (int)wcslen(keys), &ks);
+    if (ks.cx <= hint.right - hint.left) DrawTextW(dc, keys, -1, &hint, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);   // sığmıyorsa yarım yazma: kısayollar Rehber'de
     BitBlt(dc0, 0, 0, w, h, dc, 0, 0, SRCCOPY);
     SelectObject(dc, obm); DeleteObject(bm); DeleteDC(dc);
     EndPaint(P.bar, &ps);
@@ -553,7 +554,7 @@ static void SubDlDone(SubJob *j) {
             static char low[8192]; size_t ol = strlen(o);
             lstrcpynA(low, o + (ol > 8000 ? ol - 8000 : 0), sizeof low); CharLowerA(low);
             if (strstr(low, "429") || strstr(low, "too many")) why = TR(L"Site şu an çok fazla istek olduğunu söylüyor. Birkaç dakika sonra tekrar dene.");
-            else if (strstr(low, "sign in") || strstr(low, "login") || strstr(low, "cookies")) why = TR(L"Site altyazı için giriş istiyor. Ana pencerede Seçenekler > Siteye giriş yap ile giriş yapıp tekrar dene.");
+            else if (strstr(low, "sign in") || strstr(low, "login") || strstr(low, "cookies")) why = TR(L"Site altyazı için giriş istiyor. Ana pencerede Ayarlar > Siteler ve giriş bölümünden giriş yapıp tekrar dene.");
             else if (strstr(low, "unable to download webpage") || strstr(low, "getaddrinfo") || strstr(low, "timed out")) why = TR(L"Siteye bağlanılamadı. İnternet bağlantını kontrol et.");
             else if (!strstr(low, "no subtitles") && !strstr(low, "there are no")) {
                 char *er = strstr(o, "ERROR:");

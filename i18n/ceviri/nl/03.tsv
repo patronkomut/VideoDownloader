@@ -16,9 +16,6 @@ ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
 966e141 MP4 – 720p (klein bestand)
 b480deb MP4 – H.265 (half zo groot, nieuwere apparaten)
 df63b75 Bronkwaliteit
-f00cfcf MP4 – AV1 (kleinste bestand; geschikt voor YouTube, exporteren duurt langer)
-0ee84ec Verliesvrij en direct – zonder hercoderen (geen kwaliteitsverlies; knippen valt op de dichtstbijzijnde keyframe)
-4845def Verliesvrij en direct – alleen bij knip-/plakprojecten zonder effecten
 a05cfb8 GIF (zonder geluid, voor korte clips)
 a7310d2 Alleen geluid – MP3
 449a649 Hoog (groot bestand)
@@ -62,8 +59,6 @@ c925e02 Automatische ondertiteling stoppen
 3bfab76 Gesproken taal: %s
 f5dce2b Automatische ondertiteling (spraak uitschrijven)
 831387b Huidig voorbeeldbeeld opslaan als afbeelding (PNG)
-f554446 Professionele video-engine (Shotcut-engine: voorbeeld = export, transparant greenscreen)
-0a7e50a Openen in Shotcut (meerdere sporen, keyframes, automatische ondertiteling...)
 763459d Een nieuw project starten? Niet-opgeslagen wijzigingen en de geschiedenis voor het ongedaan maken gaan verloren. De bronvideo’s blijven behouden.
 83850c8 Project openen
 8732979 Project geopend.
@@ -110,16 +105,11 @@ cdb4622 Voorbeeld kon niet worden gestart.
 95f0171 VideoDownloader bestaat uit vier onderdelen: Bibliotheek (downloaden en kijken), Schermopname, Editor en deze Handleiding. Wissel ertussen met de tabbladen bovenaan. Houd de muis even boven een knop: een korte notitie legt uit wat die doet.
 26dcc2d Kopieer het adres van de video in je browser. Naast YouTube worden Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit en meer dan 1800 sites ondersteund. Ook op sites die niet in de lijst staan probeert het programma de video op de pagina te vinden.
 ce82ae9 Bij een video waarvoor je moet inloggen (bijv. een privébericht op Instagram) probeert het programma automatisch de browsersessie op deze computer. Het werkt het best met Firefox: log in Firefox in op de site, sluit Firefox en druk op OPNIEUW.
-bf63b45 Als Opties > \"Verkleinen na download\" aan staat, worden inefficiënt gecomprimeerde video's (de H.264-video's van de meeste sites) na het downloaden op de achtergrond omgezet naar AV1 en meestal half zo groot. YouTube-video's worden al in het kleinste formaat (AV1/Opus) gedownload.
 1319b98 Druk op het tabblad Bibliotheek op \"Link plakken\" (of Ctrl+V). De download begint meteen en de voortgang verschijnt bovenaan de lijst.
 e045947 Als de download klaar is, dubbelklik je op de video: de speler opent.
 3c407c4 Video's en afspeellijsten downloaden
 99ffbc9 De keuzemenu's naast de linkknop bepalen de volgende download. Je keuzes worden onthouden.
-1c32582 Bereik\tAls de link in een lijst staat, kies je of alleen die video of de hele lijst wordt gedownload. Afspeellijsten komen in eigen mappen op het tabblad Afspeellijsten.
-7e68ff5 Formaat\tVideo (MP4) of alleen geluid (MP3).
-1ea1481 Kwaliteit\t\"Beste\" kiest de hoogste resolutie en framerate van de video (60 fps als die er is) en verkiest de codec die hetzelfde beeld in het kleinste bestand geeft. Met een limiet als 1080p of 720p wordt het bestand kleiner.
 7f4330c Ondertitels\tDownloadt, indien beschikbaar, ondertitels in jouw taal, in het Engels of allebei. In de speler zet je ze aan en uit met de V-toets.
-d913c54 Map\tWaar losse video's worden opgeslagen. Standaard: Video's\\VideoDownloader.
 cf31f7e Met de knoppen op de downloadregel kun je pauzeren, hervatten of annuleren. Sluit het programma, dan zet je een onafgemaakte download later voort waar hij gebleven was met \"Hervatten\".
 e150e0a Bibliotheek
 3eb321e Alles wat je downloadt, opneemt en in de editor maakt, staat hier. Video's en afspeellijsten die met 4K Video Downloader+ zijn gedownload, verschijnen hier ook automatisch; opnieuw downloaden is niet nodig.

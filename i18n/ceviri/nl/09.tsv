@@ -1,7 +1,6 @@
 f8654a6	In afspeellijst:  %.60s  ▾
 8818cb5	Downloadt de videolink die je in je browser hebt gekopieerd: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo en meer dan 1800 sites; op onbekende sites wordt de video met de ingebouwde browser vastgelegd (Ctrl+V)
 5f96891	Map voor gedownloade bestanden, of een afspeellijst om direct in te downloaden
-0612722	Video van een pagina vastleggen (ingebouwde browser)...
 a6b4a7f	Downloaden naar de downloadmap (geen afspeellijst)
 3738193	Direct in een afspeellijst downloaden
 bd85cab	Downloads gaan naar de downloadmap.
@@ -41,7 +40,6 @@ d012c50	Omhoog\tAlt+↑
 1be7716	Omlaag\tAlt+↓
 983b3ac	Bovenaan zetten
 aa11cd3	Onderaan zetten
-5ab0eb0	Volgorde wijzigen (of slepen en neerzetten)
 121592c	Afbeelding van de computer kiezen...
 468a650	Terug naar standaardcover
 300302e	Cover van de afspeellijst wijzigen
@@ -67,7 +65,6 @@ de4279a	Ondertitelbestanden (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.a
 f4392ef	Ondertitels gedownload en ingeschakeld
 3048cf4	Er zijn op de site geen ondertitels voor deze video gevonden.
 6fcc18e	De site meldt nu te veel verzoeken. Probeer het over een paar minuten opnieuw.
-7da8575	De site wil dat je inlogt voor ondertitels. Log in via Opties > Inloggen op een site (ingebouwde browser) in het hoofdvenster en probeer opnieuw.
 652b198	Kan geen verbinding maken met de site. Controleer je internetverbinding.
 e629c6b	Ondertitels downloaden, even geduld...
 25e336d	Het adres waarvan deze video is gedownload is onbekend (schermopname, editor-export of gedownload met een ander programma), dus ondertitels kunnen niet van internet worden gehaald.\n\nMet \"Ondertitelbestand laden\" kun je een .srt-bestand van je computer openen.

@@ -24,39 +24,24 @@ cbabb7d Aucun
 9274d5a Type :  %s  ▾
 16cf970 Playlist
 e3aa80f Vidéo unique
-6820af0 Format :  %s  ▾
 c012823 Audio (MP3)
-dfbe2b0 Vidéo (MP4)
 62fa86c Qualité :  %s  ▾
 bc198e7 Sous-titres :  %s  ▾
 201c793 Enregistrer dans :  %.60s  ▾
-8fbab61 Options  ▾
 54df88e   Coller le lien
 93df6ce Télécharge le lien vidéo copié dans ton navigateur : YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo et plus de 1800 sites (Ctrl+V)
-a67c7e2 Compression après téléchargement, suppression des pubs, sites avec connexion, téléchargements simultanés
 2be79d4 Si le lien est dans une playlist : seulement cette vidéo ou toute la playlist
-4a2a6d9 Vidéo (MP4) ou audio seul (MP3)
-4e3fbb0 Meilleure : la plus haute résolution de la vidéo et 60 ips. Un choix plus bas donne un fichier plus petit
 0a71131 Télécharger aussi les sous-titres dans ta langue et/ou en anglais, s'ils existent
 d69d658 Dossier où les fichiers téléchargés sont enregistrés
 b36be45 Vidéo unique  (seulement cette vidéo, même si le lien contient une playlist)
 665c7e9 Playlist  (toute la liste)
 2f3d8ee Audio seul (MP3)
-f38bdec Compresser après téléchargement (désactivé en format compatible : l'AV1 peut ne pas s'ouvrir sur cet ordinateur ou un autre)
-2d86f87 Compresser après téléchargement – fichier le plus petit (AV1, en arrière-plan ; ne touche pas aux fichiers déjà efficaces)
 987b1bc Automatique (cet ordinateur lit l'AV1 : fichier le plus petit)
 640e846 Automatique (cet ordinateur ne lit pas l'AV1 : H.264, s'ouvre partout)
 7535667 S'ouvre sur tous les ordinateurs (H.264 + AAC, si tu l'envoies à d'autres)
 4b605ab Toujours le plus petit (AV1 ; certains ordinateurs demandent une extension)
-807ace3 Ajouter la prise en charge gratuite de l'AV1 à Windows (Microsoft Store)...
 5276f20 Format vidéo
-fd1d65e YouTube : retirer les segments sponsorisés/publicitaires de la vidéo (SponsorBlock)
-f9c2598 Utiliser les connexions enregistrées pour les sites qui l'exigent (connexion intégrée, Firefox, Edge, Chrome)
-253549a Se connecter à un site (navigateur intégré)...
-5caaaf7 Charger un fichier de cookies (cookies.txt)...
 2b36709 Oublier les connexions enregistrées
-f7f0010 1 téléchargement à la fois (l'un après l'autre)
-a58c879 %d téléchargements à la fois
 c4116ad Rechercher automatiquement les mises à jour
 1a69769 Connexion enregistrée. Les vidéos qui exigent une connexion seront désormais téléchargées avec cette session.
 10d9d9f Fichier de cookies (*.txt)\0*.txt\0Tous les fichiers\0*.*\0

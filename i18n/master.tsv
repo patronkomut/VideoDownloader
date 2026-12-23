@@ -24,39 +24,24 @@ cbabb7d	Yok
 9274d5a	Tür:  %s  ▾
 16cf970	Oynatma listesi
 e3aa80f	Tek video
-6820af0	Biçim:  %s  ▾
 c012823	Ses (MP3)
-dfbe2b0	Video (MP4)
 62fa86c	Kalite:  %s  ▾
 bc198e7	Altyazı:  %s  ▾
 201c793	Kayıt yeri:  %.60s  ▾
-8fbab61	Seçenekler  ▾
 54df88e	\uE77F  Bağlantıyı yapıştır
 93df6ce	Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site (Ctrl+V)
-a67c7e2	İndirince küçültme, reklam bölümlerini çıkarma, giriş isteyen siteler, aynı anda kaç indirme
 2be79d4	Bağlantı bir listedeyse: yalnızca bu video mu, bütün oynatma listesi mi
-4a2a6d9	Video (MP4) ya da yalnızca ses (MP3)
-4e3fbb0	En iyi: videonun en yüksek çözünürlüğü ve 60 fps. Düşük seçim daha küçük dosya demek
 0a71131	Varsa Türkçe ve/veya İngilizce altyazıyı da indir
 d69d658	İndirilen dosyaların kaydedileceği klasör
 b36be45	Tek video  (linkte liste olsa bile sadece o video)
 665c7e9	Oynatma listesi  (listenin tamamı)
 2f3d8ee	Sadece ses (MP3)
-f38bdec	İndirince küçült (uyumlu biçimde kapalı: AV1 bu bilgisayarda/başkasında açılmayabilir)
-2d86f87	İndirince küçült – en küçük dosya (AV1, arka planda; zaten verimli olanlara dokunmaz)
 987b1bc	Otomatik (bu bilgisayar AV1 açabiliyor: en küçük dosya)
 640e846	Otomatik (bu bilgisayar AV1 açamıyor: her yerde açılan H.264)
 7535667	Her bilgisayarda açılsın (H.264 + AAC, başkalarına göndereceksen)
 4b605ab	Her zaman en küçük (AV1; bazı bilgisayarlarda eklenti ister)
-807ace3	Windows'a ücretsiz AV1 desteği ekle (Microsoft Store)...
 5276f20	Video biçimi
-fd1d65e	YouTube: sponsor/reklam bölümlerini videodan çıkar (SponsorBlock)
-f9c2598	Giriş isteyen sitelerde kayıtlı oturumu kullan (program içi giriş, Firefox, Edge, Chrome)
-253549a	Siteye giriş yap (program içi tarayıcı)...
-5caaaf7	Oturum dosyası yükle (cookies.txt)...
 2b36709	Kayıtlı girişleri unut
-f7f0010	Aynı anda 1 indirme (sırayla)
-a58c879	Aynı anda %d indirme
 c4116ad	Güncellemeleri otomatik denetle
 1a69769	Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.
 10d9d9f	Çerez dosyası (*.txt)\0*.txt\0Tüm dosyalar\0*.*\0
@@ -295,9 +280,6 @@ ff15720	MP4 – 1080p (YouTube, Instagram, TikTok)
 966e141	MP4 – 720p (küçük dosya)
 b480deb	MP4 – H.265 (yarı boyut, yeni cihazlar)
 df63b75	Kaynak kalitesi
-f00cfcf	MP4 – AV1 (en küçük dosya; YouTube'a yüklemeye uygun, dışa aktarma daha uzun sürer)
-0ee84ec	Kayıpsız ve anında – yeniden kodlamadan (kalite hiç düşmez; kesimler en yakın anahtar kareye denk gelir)
-4845def	Kayıpsız ve anında – yalnızca efektsiz kesme/birleştirme projelerinde
 a05cfb8	GIF (sessiz, kısa klipler için)
 a7310d2	Sadece ses – MP3
 449a649	Yüksek (büyük dosya)
@@ -341,8 +323,6 @@ c925e02	Otomatik altyazıyı durdur
 3bfab76	Konuşma dili: %s
 f5dce2b	Otomatik altyazı (konuşmayı yazıya dök)
 831387b	Önizlemedeki kareyi resim olarak kaydet (PNG)
-f554446	Profesyonel video motoru (Shotcut motoru: önizleme = dışa aktarma, saydam yeşil ekran)
-0a7e50a	Shotcut'ta aç (çoklu iz, anahtar kare, otomatik altyazı...)
 763459d	Yeni proje açılsın mı? Kaydetmediğiniz düzenlemeler ve geri alma geçmişi silinir. Kaynak videolar korunur.
 83850c8	Proje aç
 8732979	Proje açıldı.
@@ -389,16 +369,11 @@ cdb4622	Önizleme başlatılamadı.
 95f0171	VideoDownloader dört bölümden oluşur: Kitaplık (indirme ve izleme), Ekran kaydı, Editör ve bu Rehber. Bölümler arasında üstteki sekmelerle geçersin. Herhangi bir düğmenin üstünde fareyi biraz beklettiğinde ne işe yaradığını anlatan kısa bir not çıkar.
 26dcc2d	Tarayıcıda videonun adresini kopyala. YouTube'un yanında Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit ve 1800'den fazla site desteklenir. Listede olmayan sitelerde de sayfadaki video bulunmaya çalışılır.
 ce82ae9	Giriş isteyen bir videoda (ör. özel Instagram gönderisi) program, bilgisayarındaki tarayıcının oturumunu otomatik dener. En sorunsuz Firefox ile çalışır: siteye Firefox'ta giriş yap, Firefox'u kapat ve TEKRAR DENE'ye bas.
-bf63b45	Seçenekler > \"İndirince küçült\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir.
 1319b98	Kitaplık sekmesinde \"Bağlantıyı yapıştır\"a bas (ya da Ctrl+V). İndirme hemen başlar ve listenin en üstünde ilerlemesi görünür.
 e045947	İndirme bitince videoya çift tıkla: oynatıcı açılır.
 3c407c4	Video ve oynatma listesi indirme
 99ffbc9	Bağlantı düğmesinin yanındaki açılır seçenekler bir sonraki indirmeyi belirler. Seçimlerin hatırlanır.
-1c32582	Kapsam\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır.
-7e68ff5	Biçim\tVideo (MP4) ya da yalnızca ses (MP3).
-1ea1481	Kalite\t\"En iyi\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur.
 7f4330c	Altyazı\tVarsa Türkçe, İngilizce ya da ikisini birden indirir. Oynatıcıda V tuşuyla açıp kapatırsın.
-d913c54	Klasör\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\VideoDownloader.
 cf31f7e	İndirme satırındaki düğmelerle duraklatıp devam ettirebilir ya da iptal edebilirsin. Program kapanırsa yarım kalan indirmeyi daha sonra \"Devam\" ile kaldığı yerden sürdürürsün.
 e150e0a	Kitaplık
 3eb321e	İndirdiğin, kaydettiğin ve editörde hazırladığın her şey burada listelenir. 4K Video Downloader+ ile indirdiğin videolar ve oynatma listeleri de otomatik olarak burada görünür; yeniden indirmen gerekmez.
@@ -430,7 +405,6 @@ b2d6522	M  ·  R  ·  L  ·  V\tSessiz  ·  döngü  ·  listeyi göster/gizle  
 aa6d496	Bandicam benzeri ekran kaydedici. Kayıtlar ekran kartının donanım kodlayıcısıyla alınır: 60 fps akıcı görüntü, küçük dosya. Program bilgisayarına en uygun yöntemi ilk kayıtta kendisi seçer.
 5f110ef	Kaynak\tTam ekran (birden çok monitör varsa hangisi), tek bir pencere ya da fareyle seçtiğin bir bölge.
 3fdd62d	FPS\t60 akıcı görüntü için, 30 daha küçük dosya için.
-1155f4b	Kalite\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net).
 9e28c5a	Ses\tBilgisayar sesi ve mikrofon ayrı ayrı açılıp kapatılır; mikrofonu listeden seçersin.
 c122bf2	F9\tKaydı başlat / bitir. Program küçültülmüşken de çalışır.
 bbf5854	F10\tDuraklat / devam et. Duraklatılan kısımlar videoya girmez.
@@ -612,7 +586,6 @@ bd0f9b4	Siteye giriş yap – VideoDownloader
 8f7c3f4	Videoları kes, birleştir, yazı/müzik/logo ekle ve dışa aktar
 dddae25	\uE897  Rehber
 5e3ca26	Programın her özelliğinin nasıl kullanıldığını anlatan rehber ve kısayollar
-9b459ac	Programın dili
 afd7106	Hazır. Tarayıcıdan bir video bağlantısı kopyala ve \"Bağlantıyı Yapıştır\"a bas (ya da Ctrl+V).
 d533601	Program dosyaları hazırlanamadı. Antivirüs engellemiş olabilir; programı yeniden aç.
 f4da495	Kayıt devam ediyor. Kaydı bitirip çıkmak istiyor musun?\n\n(Hayır dersen program açık kalır.)
@@ -693,8 +666,6 @@ e979e2e	Orta
 3d705f3	Mikrofon: KAPALI
 36b9866	Mikrofon:  %.80s  ▾
 ef1871b	Kayıt yeri:  %.80s  ▾
-86a8162	Bitince nereye kaydedileceğini SOR
-a5045e2	Bitince kayıt yerine otomatik kaydet
 2897fcd	Kayıt başlayınca pencereyi küçült: EVET
 64ed41f	Kayıt başlayınca pencereyi küçült: HAYIR
 dadbdb0	●  KAYDI BAŞLAT  (F9)
@@ -725,7 +696,6 @@ d498bad	❚❚ DURAKLATILDI
 ecddd27	Kaydı bitir (F9)
 f839706	DEVAM ET
 0055601	Bu bilgisayar için en akıcı kayıt yöntemi seçiliyor (yalnızca ilk kayıtta, birkaç saniye)...
-f801976	Anlık tekrar kapalı.\n\nAçmak için Ekran kaydı sekmesinde Kalite menüsünden \"Anlık tekrar\"ı seç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir.
 da3d0e7	Anlık tekrar %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95	Seçtiğin pencere artık açık değil. Kaynağı yeniden seç.
 c98ba25	Kayıt başlatılamadı.
@@ -749,7 +719,6 @@ c9468b4	Bilgisayardan çıkan sesi kaydet
 a9f864e	Mikrofonu kaydet
 18fa4ee	Hangi mikrofonun kullanılacağı
 75005fd	Kayıtların kaydedileceği klasör
-a420748	Kayıt bitince dosyanın nereye ve hangi adla kaydedileceği sorulsun mu
 21dcac7	Kayıt başlayınca program simge durumuna küçülsün mü
 bf57451	Kayıtları Kitaplık'ta göster
 e16809b	GÖRÜNTÜ
@@ -767,19 +736,11 @@ c9d1222	 + NVIDIA kodlama
 7e5509d	Masaüstü Çoğaltma
 6cca0cd	NVIDIA kodlama
 fddeb3c	İkisi birden açıksa sesler karıştırılır.
-c76368b	Bilgisayar sesi: oyun, video, müzik vb.
 fe621f0	F9: kaydı başlat / bitir      F10: duraklat / devam et      F8: son 30 saniyeyi kaydet (anlık tekrar)\nAnlık tekrar: %s\nKayıtlar varsayılan olarak kitaplıktaki \"Kayıtlar\" bölümünde toplanır. Kısayollar program küçültülmüşken ve oyun içindeyken de çalışır.
-d740c15	AÇIK – arka planda hazır bekliyor
-606031e	açık, başlatılıyor...
-f2190c6	kapalı (Kalite menüsünden açabilirsin)
 4fed9d9	Düşük – en küçük dosya (720p'ye küçültür)
 2ac2384	Orta – önerilen (iyi görüntü, küçük dosya)
 c494088	Yüksek – net görüntü (daha büyük dosya)
 b0b4e8c	Çok yüksek – orijinale en yakın, hızlı sahnelerde bile bulanıklaşmaz (büyük dosya)
-55b5fb0	Dosya biçimi: otomatik – en küçük dosya (HEVC/AV1, önerilen)
-d47819a	Dosya biçimi: H.264 – her cihazda açılır (yaklaşık 2 kat büyük)
-9ee4cc2	Anlık tekrar: oyunda F8'e basınca son 30 saniyeyi kaydet (arka planda sürekli hazır bekler)
-5a75525	Kayıt bitince daha da küçült (AV1, arka planda; kayıt/oyun sırasında bekler)
 5f727ad	Anlık tekrar açık: oyunda F8'e basınca son 30 saniye Kayıtlar klasörüne kaydedilir.
 8dbc291	Anlık tekrar kapatıldı.
 1ee47ea	Kayıt oluşturulamadı.\n\nAyrıntı:\n%.1100s
@@ -852,7 +813,6 @@ d2e183b	Netleştirme açık (ekran kartı)
 ca02312	Windows bir bileşeni engelledi. Korumayı açık tut. Windows Güvenliği’nde bildirilen dosyayı ve hata kodunu kontrol et.
 890cce1	Windows'un Akıllı Uygulama Denetimi indiriciyi engelledi.
 f4faf67	İndirici beklenmedik şekilde kapandı (kod 0x%08X).
-eab0712	yt-dlp güncellemelerini denetle ve yükle
 eab0713	yt-dlp güncel.
 17b38c5	Proje tam yüklenemedi. Asıl dosya korunuyor. Kaydetmek için yeni bir ad seçin. Eksik dosyaları geri getirip projeyi yeniden açın. Düzenlemeleriniz bu klasörde ayrı bir Recovery-*.vdproje dosyasına kaydedilir.\n%ls
 c31181c	Kayıt duraklatıldı. Kaydetmek için F9, devam etmek için F10.
@@ -860,7 +820,6 @@ e34f34f	Önceki proje tam olarak açılamadı (kullandığı dosyalardan bazıla
 f8654a6	Listeye indir:  %.60s  ▾
 8818cb5	Tarayıcıda kopyaladığın video bağlantısını indirir: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo ve 1800'den fazla site; tanınmayan sitelerde video program içi tarayıcıyla yakalanır (Ctrl+V)
 5f96891	İndirilen dosyaların kaydedileceği klasör ya da doğrudan indirilecek oynatma listesi
-0612722	Videoyu sayfadan yakala (program içi tarayıcı)...
 a6b4a7f	İndirilenler klasörüne indir (listeye ekleme)
 3738193	Doğrudan oynatma listesine indir
 bd85cab	İndirmeler İndirilenler klasörüne gidecek.
@@ -900,7 +859,6 @@ d012c50	Yukarı taşı\tAlt+↑
 1be7716	Aşağı taşı\tAlt+↓
 983b3ac	En üste taşı
 aa11cd3	En alta taşı
-5ab0eb0	Sırasını değiştir (ya da sürükleyip bırak)
 121592c	Bilgisayardan resim seç...
 468a650	Varsayılan kapağa dön
 300302e	Liste kapağını değiştir
@@ -926,7 +884,6 @@ de4279a	Altyazı dosyaları (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.a
 f4392ef	Altyazı indirildi ve açıldı
 3048cf4	Bu video için sitede altyazı bulunamadı.
 6fcc18e	Site şu an çok fazla istek olduğunu söylüyor. Birkaç dakika sonra tekrar dene.
-7da8575	Site altyazı için giriş istiyor. Ana pencerede Seçenekler > Siteye giriş yap ile giriş yapıp tekrar dene.
 652b198	Siteye bağlanılamadı. İnternet bağlantını kontrol et.
 e629c6b	Altyazı indiriliyor, lütfen bekle...
 25e336d	Bu videonun indirildiği adres bilinmiyor (ekran kaydı, editör çıktısı ya da başka programla indirilmiş olabilir), bu yüzden altyazı internetten alınamıyor.\n\n\"Altyazı dosyası yükle\" ile bilgisayarındaki bir .srt dosyasını açabilirsin.
@@ -968,13 +925,9 @@ c7aef38	Görseller
 a698b9f	Gece mavisi
 973294c	Yüksek kontrast
 ddf8cfa	Tür
-49968c5	Biçim
 ec51201	Kalite
 c94918b	Altyazı
-7397e47	Klasör
-568fdc9	Tümünü göster
 6ae1bca	Tema
-ccdefc1	Araç çubuğu
 4c71241	\uEB9F  Görseller
 8d581ef	Windows Graphics Capture
 c34e5dc	%d FPS
@@ -993,7 +946,81 @@ f133e2b	Ctrl+Tab  ·  Ctrl+T  ·  Ctrl+W\tSonraki sekme  ·  yeni sekme  ·  sek
 6600a01	VideoDownloader %s indiriliyor... %%%d
 6600a02	VideoDownloader %ls çıktı. Sende kurulu olan: %ls.\n\n%ls%lsŞimdi indirilip yeni sürüme geçilsin mi?\n(Program kendiliğinden kapanıp yeni sürümle açılır. Açık oynatıcı da kapanır.)
 6600a03	VideoDownloader %ls indirildi. İşin bitince geçmek için sorulacak.
-6600a04	Güncellemeleri şimdi denetle  (kurulu sürüm: %s)
 6600a05	Bu dosya açılamadı. Silinmiş, taşınmış ya da bozulmuş olabilir.
 6600a06	Projede klip sınırına ulaşıldı.
+6700000	Anlık tekrar
+6700001	Anlık tekrar: AÇIK
+6700002	Anlık tekrar: KAPALI
+6700003	Sırasını değiştir
+6700004	Profesyonel video motoru
+6700005	Siteye giriş yap
+6700006	Siteye giriş yap...
+6700007	Videoyu sayfadan yakala...
+6700008	Oturum dosyası yükle
+6700009	Kayıt başlayınca pencereyi küçült
+670000a	Kaydı başlat / bitir
+670000b	Duraklat / devam et
+670000c	İndirince küçült
+670000d	Ayarlar > İndirme > \"İndirince küçült\" açıkken, verimsiz sıkıştırılmış videolar (çoğu sitenin H.264 videoları) indikten sonra arka planda AV1'e çevrilir ve genelde yarı yarıya küçülür. YouTube videoları zaten en küçük biçimde (AV1/Opus) indirilir.
+670000e	Tür\tBağlantı bir listenin içindeyse yalnızca o videoyu mu, yoksa listenin tamamını mı indireceğini seçersin. Liste indirmeleri Oynatma listeleri sekmesinde kendi klasörlerinde toplanır.
+670000f	Kalite\t\"En iyi\" videonun en yüksek çözünürlüğünü ve kare hızını (60 fps varsa 60 fps) seçer, aynı görüntüyü en küçük boyutta veren kodlayıcıyı tercih eder. 1080p, 720p gibi bir üst sınır seçersen dosya daha küçük olur. Yalnızca ses (MP3) de buradan seçilir.
+6700010	Kalite\tDüşük (720p'ye küçültür, en küçük dosya), Orta (önerilen), Yüksek (en net). Dosya biçimi ve diğer kayıt seçenekleri Ayarlar > Ekran kaydı bölümündedir.
+6700011	Diğer indirme seçenekleri
+6700012	Videonun çözünürlüğü ya da yalnızca ses (MP3). Düşük çözünürlük daha küçük dosya demek
+6700013	İndirme ayarları
+6700014	Kayıpsız ve anında (yeniden kodlamadan)
+6700015	Kayıpsız ve anında (yalnızca efektsiz kesimlerde)
+6700016	MP4 – AV1 (en küçük dosya, daha uzun sürer)
+6700017	Diğer biçimler
+6700018	Dönüştür ve paylaş
+6700019	İndirildiği sayfa
+670001a	Ayarlar
+670001b	Dil, tema, indirme, kayıt ve güncelleme ayarları
+670001c	Site altyazı için giriş istiyor. Ana pencerede Ayarlar > Siteler ve giriş bölümünden giriş yapıp tekrar dene.
+670001d	Anlık tekrar kapalı.\n\nAçmak için Ekran kaydı sekmesinde \"Anlık tekrar\"ı aç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir.
+670001e	F8'e basınca son 30 saniye kaydedilir. Bunun için arka planda sürekli hazır bekler.
+670001f	Son 30 saniyeyi kaydet
+6700020	Kısayollar oyun içindeyken ve program küçültülmüşken de çalışır.
+6700021	Kayıt ayarları
+6700022	Genel
+6700023	İndirme
+6700024	Siteler ve giriş
+6700025	Güncelleme ve destek
+6700026	Otomatik
+6700027	Uyumlu (H.264)
+6700028	En küçük (AV1)
+6700029	Dil
+670002a	İndirme çubuğunda göster
+670002b	Aynı anda indirilecek video
+670002c	Otomatik: bu bilgisayarın açabildiği en küçük dosya.
+670002d	Windows için AV1 desteği
+670002e	AV1 videolar Windows'un kendi oynatıcısında da açılır. Ücretsizdir.
+670002f	Ekle
+6700030	Uyumlu biçim kullanılırken kapalıdır.
+6700031	Arka planda AV1'e çevirir, zaten küçük olanlara dokunmaz.
+6700032	Sponsor bölümlerini çıkar
+6700033	YouTube videolarındaki reklam bölümleri kesilir (SponsorBlock).
+6700034	Tarayıcıdaki girişi kullan
+6700035	Giriş isteyen videolarda Firefox, Edge ya da Chrome'daki oturumun kullanılır.
+6700036	Program içi tarayıcı açılır. Giriş bilgilerin bu bilgisayarda kalır.
+6700037	Giriş yap
+6700038	Dosya seç
+6700039	Unut
+670003a	Dosya biçimi
+670003b	Otomatik en küçük dosyayı verir. H.264 her cihazda açılır ama yaklaşık 2 kat büyüktür.
+670003c	Kayıt bitince küçült
+670003d	Arka planda çalışır, kayıt ve oyun sırasında bekler.
+670003e	Kayıt bitince yerini ve adını sor
+670003f	Kapalıyken kayıtlar doğrudan kayıt klasörüne kaydedilir.
+6700040	Bu, bilgisayarında kurulu olan sürüm.
+6700041	Yeni sürüm ara
+6700042	Yeni sürüm çıkınca önce sana sorulur.
+6700043	İndirme aracı (yt-dlp)
+6700044	Bir site indirmemeye başlarsa önce bunu güncelle.
+6700045	Güncelle
+6700046	Program çökerse geliştiriciye gönderilen teknik bilgi.
+6700047	1 (sırayla)
+6700048	F8\tAnlık tekrar açıkken son 30 saniyeyi kaydeder.
+670004a	Kayıt yeri\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\VideoDownloader.
+670004b	Kayıt yeri
 6610a01	Yarım kalan ekran kaydı kurtarıldı: %s

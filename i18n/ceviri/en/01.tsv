@@ -24,39 +24,24 @@ cbabb7d None
 9274d5a Type:  %s  ▾
 16cf970 Playlist
 e3aa80f Single video
-6820af0 Format:  %s  ▾
 c012823 Audio (MP3)
-dfbe2b0 Video (MP4)
 62fa86c Quality:  %s  ▾
 bc198e7 Subtitles:  %s  ▾
 201c793 Save to:  %.60s  ▾
-8fbab61 Options  ▾
 54df88e   Paste link
 93df6ce Downloads the video link you copied in your browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo and more than 1800 sites (Ctrl+V)
-a67c7e2 Compress after download, remove ad segments, sites that require sign-in, simultaneous downloads
 2be79d4 If the link is in a playlist: just this video, or the whole playlist
-4a2a6d9 Video (MP4) or audio only (MP3)
-4e3fbb0 Best: the video's highest resolution and 60 fps. A lower choice means a smaller file
 0a71131 Also download subtitles in your language and/or English, if available
 d69d658 Folder where downloaded files are saved
 b36be45 Single video  (only that video, even if the link has a playlist)
 665c7e9 Playlist  (the whole list)
 2f3d8ee Audio only (MP3)
-f38bdec Compress after download (off in compatible format: AV1 may not open on this or other computers)
-2d86f87 Compress after download – smallest file (AV1, in the background; leaves already efficient files alone)
 987b1bc Automatic (this computer can play AV1: smallest file)
 640e846 Automatic (this computer can't play AV1: H.264, opens everywhere)
 7535667 Opens on every computer (H.264 + AAC, if you'll send it to others)
 4b605ab Always smallest (AV1; some computers need an add-on)
-807ace3 Add free AV1 support to Windows (Microsoft Store)...
 5276f20 Video format
-fd1d65e YouTube: remove sponsor/ad segments from the video (SponsorBlock)
-f9c2598 Use saved sign-ins for sites that require login (in-app sign-in, Firefox, Edge, Chrome)
-253549a Sign in to a site (in-app browser)...
-5caaaf7 Load a cookie file (cookies.txt)...
 2b36709 Forget saved sign-ins
-f7f0010 1 download at a time (one after another)
-a58c879 %d downloads at a time
 c4116ad Check for updates automatically
 1a69769 Sign-in saved. Videos that require login will now be downloaded with this session.
 10d9d9f Cookie file (*.txt)\0*.txt\0All files\0*.*\0

@@ -53,7 +53,6 @@ bd0f9b4 Se connecter à un site – VideoDownloader
 8f7c3f4 Couper, assembler, ajouter texte/musique/logo et exporter
 dddae25   Guide
 5e3ca26 Guide de toutes les fonctions du programme et raccourcis
-9b459ac Langue du programme (Language)
 afd7106 Prêt. Copie un lien vidéo dans ton navigateur et appuie sur \"Coller le lien\" (ou Ctrl+V).
 d533601 Impossible de préparer les fichiers du programme. Un antivirus les a peut-être bloqués ; rouvre le programme.
 f4da495 Un enregistrement est en cours. L'arrêter et quitter ?\n\n(Si tu réponds Non, le programme reste ouvert.)
@@ -134,7 +133,5 @@ e979e2e Moyenne
 3d705f3 Micro: DÉSACTIVÉ
 36b9866 Micro :  %.80s  ▾
 ef1871b Enregistrer dans :  %.80s  ▾
-86a8162 DEMANDER où enregistrer à la fin
-a5045e2 Sauver automatiquement dans le dossier
 2897fcd Réduire la fenêtre en enregistrant: OUI
 64ed41f Réduire la fenêtre en enregistrant: NON

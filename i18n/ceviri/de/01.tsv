@@ -24,39 +24,24 @@ cbabb7d Keine
 9274d5a Typ:  %s  ▾
 16cf970 Playlist
 e3aa80f Einzelnes Video
-6820af0 Format:  %s  ▾
 c012823 Audio (MP3)
-dfbe2b0 Video (MP4)
 62fa86c Qualität:  %s  ▾
 bc198e7 Untertitel:  %s  ▾
 201c793 Speicherort:  %.60s  ▾
-8fbab61 Optionen  ▾
 54df88e   Link einfügen
 93df6ce Lädt den Videolink herunter, den du im Browser kopiert hast: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo und über 1800 weitere Seiten (Strg+V)
-a67c7e2 Nach dem Download verkleinern, Werbeabschnitte entfernen, Seiten mit Anmeldung, gleichzeitige Downloads
 2be79d4 Wenn der Link in einer Playlist ist: nur dieses Video oder die ganze Playlist
-4a2a6d9 Video (MP4) oder nur Audio (MP3)
-4e3fbb0 Beste: höchste Auflösung des Videos und 60 fps. Eine niedrigere Wahl ergibt eine kleinere Datei
 0a71131 Untertitel in deiner Sprache und/oder Englisch mit herunterladen, falls vorhanden
 d69d658 Ordner, in dem heruntergeladene Dateien gespeichert werden
 b36be45 Einzelnes Video  (nur dieses Video, auch wenn der Link eine Playlist enthält)
 665c7e9 Playlist  (die ganze Liste)
 2f3d8ee Nur Audio (MP3)
-f38bdec Nach dem Download verkleinern (im kompatiblen Format aus: AV1 öffnet sich evtl. nicht auf diesem oder anderen Computern)
-2d86f87 Nach dem Download verkleinern – kleinste Datei (AV1, im Hintergrund; bereits effiziente Dateien bleiben unverändert)
 987b1bc Automatisch (dieser Computer kann AV1 abspielen: kleinste Datei)
 640e846 Automatisch (dieser Computer kann kein AV1 abspielen: H.264, öffnet sich überall)
 7535667 Öffnet sich auf jedem Computer (H.264 + AAC, wenn du es weitergibst)
 4b605ab Immer am kleinsten (AV1; manche Computer brauchen eine Erweiterung)
-807ace3 Kostenlose AV1-Unterstützung zu Windows hinzufügen (Microsoft Store)...
 5276f20 Videoformat
-fd1d65e YouTube: Sponsor-/Werbeabschnitte aus dem Video entfernen (SponsorBlock)
-f9c2598 Gespeicherte Anmeldung für Seiten mit Login verwenden (In-App-Anmeldung, Firefox, Edge, Chrome)
-253549a Bei einer Seite anmelden (In-App-Browser)...
-5caaaf7 Cookie-Datei laden (cookies.txt)...
 2b36709 Gespeicherte Anmeldungen vergessen
-f7f0010 1 Download gleichzeitig (nacheinander)
-a58c879 %d Downloads gleichzeitig
 c4116ad Automatisch nach Updates suchen
 1a69769 Anmeldung gespeichert. Videos, die einen Login erfordern, werden jetzt mit dieser Sitzung heruntergeladen.
 10d9d9f Cookie-Datei (*.txt)\0*.txt\0Alle Dateien\0*.*\0

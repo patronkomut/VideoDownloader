@@ -16,9 +16,6 @@ ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
 966e141 MP4 – 720p (kleine Datei)
 b480deb MP4 – H.265 (halbe Größe, neuere Geräte)
 df63b75 Quellqualität
-f00cfcf MP4 – AV1 (kleinste Datei; gut zum Hochladen auf YouTube, Export dauert länger)
-0ee84ec Verlustfrei und sofort – ohne Neukodierung (kein Qualitätsverlust; Schnitte landen auf dem nächsten Keyframe)
-4845def Verlustfrei und sofort – nur bei Schnitt-/Verbinde-Projekten ohne Effekte
 a05cfb8 GIF (ohne Ton, für kurze Clips)
 a7310d2 Nur Ton – MP3
 449a649 Hoch (große Datei)
@@ -62,8 +59,6 @@ c925e02 Automatische Untertitel stoppen
 3bfab76 Gesprochene Sprache: %s
 f5dce2b Automatische Untertitel (Sprache in Text umwandeln)
 831387b Aktuelles Vorschaubild als Bild speichern (PNG)
-f554446 Professionelle Video-Engine (Shotcut-Engine: Vorschau = Export, transparenter Greenscreen)
-0a7e50a In Shotcut öffnen (mehrere Spuren, Keyframes, automatische Untertitel...)
 763459d Neues Projekt starten? Ungespeicherte Änderungen und der Rückgängig-Verlauf gehen verloren. Die Originalvideos bleiben erhalten.
 83850c8 Projekt öffnen
 8732979 Projekt geöffnet.
@@ -110,16 +105,11 @@ cdb4622 Vorschau konnte nicht gestartet werden.
 95f0171 VideoDownloader besteht aus vier Bereichen: Bibliothek (herunterladen und ansehen), Bildschirmaufnahme, Editor und diese Anleitung. Zwischen ihnen wechselst du mit den Reitern oben. Bleibt die Maus kurz über einer Schaltfläche, erklärt ein kurzer Hinweis, was sie tut.
 26dcc2d Kopiere im Browser die Adresse des Videos. Neben YouTube werden Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit und über 1800 Websites unterstützt. Auch auf nicht gelisteten Seiten wird versucht, das Video zu finden.
 ce82ae9 Bei Videos, die eine Anmeldung erfordern (z. B. privater Instagram-Beitrag), probiert das Programm automatisch die Sitzung deines Browsers auf diesem Computer. Am besten klappt es mit Firefox: in Firefox auf der Website anmelden, Firefox schließen und ERNEUT VERSUCHEN drücken.
-bf63b45 Ist unter Optionen \"Nach dem Download verkleinern\" an, werden ineffizient komprimierte Videos (die H.264-Videos der meisten Seiten) nach dem Download im Hintergrund in AV1 umgewandelt und meist um die Hälfte kleiner. YouTube-Videos werden bereits im kleinsten Format (AV1/Opus) geladen.
 1319b98 Drücke im Reiter Bibliothek auf \"Link einfügen\" (oder Strg+V). Der Download startet sofort, der Fortschritt erscheint oben in der Liste.
 e045947 Wenn der Download fertig ist, doppelklicke auf das Video: der Player öffnet sich.
 3c407c4 Videos und Playlists herunterladen
 99ffbc9 Die Auswahlmenüs neben der Link-Schaltfläche legen den nächsten Download fest. Deine Auswahl wird gespeichert.
-1c32582 Umfang\tLiegt der Link in einer Liste, wählst du, ob nur dieses Video oder die ganze Liste geladen wird. Playlist-Downloads werden im Reiter Playlists in eigenen Ordnern gesammelt.
-7e68ff5 Format\tVideo (MP4) oder nur Ton (MP3).
-1ea1481 Qualität\t\"Beste\" wählt die höchste Auflösung und Bildrate des Videos (60 fps, falls vorhanden) und bevorzugt den Codec, der dasselbe Bild in der kleinsten Größe liefert. Mit einer Obergrenze wie 1080p oder 720p wird die Datei kleiner.
 7f4330c Untertitel\tLädt, falls vorhanden, Untertitel in deiner Sprache, auf Englisch oder beides. Im Player mit der Taste V ein- und ausschalten.
-d913c54 Ordner\tWo einzelne Videos gespeichert werden. Standard: Videos\\VideoDownloader.
 cf31f7e Mit den Schaltflächen in der Download-Zeile kannst du pausieren, fortsetzen oder abbrechen. Wird das Programm geschlossen, setzt du einen unfertigen Download später mit \"Fortsetzen\" an derselben Stelle fort.
 e150e0a Bibliothek
 3eb321e Alles, was du herunterlädst, aufnimmst und im Editor erstellst, steht hier. Mit 4K Video Downloader+ geladene Videos und Playlists erscheinen ebenfalls automatisch hier; du musst sie nicht erneut laden.

@@ -53,7 +53,6 @@ bd0f9b4 Accedi a un sito – VideoDownloader
 8f7c3f4 Taglia e unisci video, aggiungi testo/musica/logo ed esporta
 dddae25   Guida
 5e3ca26 Guida a tutte le funzioni del programma e scorciatoie
-9b459ac Lingua del programma (Language)
 afd7106 Pronto. Copia il link di un video dal browser e premi \"Incolla link\" (o Ctrl+V).
 d533601 Impossibile preparare i file del programma. Forse un antivirus li ha bloccati; riapri il programma.
 f4da495 C'è una registrazione in corso. Fermarla e uscire?\n\n(Se scegli No, il programma resta aperto.)
@@ -134,7 +133,5 @@ e979e2e Media
 3d705f3 Microfono: NO
 36b9866 Microfono:  %.80s  ▾
 ef1871b Salva in:  %.80s  ▾
-86a8162 CHIEDI dove salvare alla fine
-a5045e2 Salva automaticamente in Registrazioni
 2897fcd Riduci a icona quando registri: SÌ
 64ed41f Riduci a icona quando registri: NO

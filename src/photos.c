@@ -154,12 +154,13 @@ void PhotosThumbnail(LPARAM result) {
     free(d);
     Pump();
 }
+static BOOL ActionVisible(int id) { return item>=0 || id<P_SAVE || id==P_MORE || (id==P_EXPAND && expanded); }   // seçili resim yokken resim düğmeleri gizli
 static void SelectImage(int idx) {
     generation++; ReleasePicture(&image);
     item=idx>=0 && idx<files.count ? idx : -1;
     imageTried=FALSE; zoom=0; panX=panY=0;
     for(int id=P_SAVE;id<=P_EXPAND;id++)
-        EnableWindow(CTRL(id),item>=0 || id==P_MORE || (id==P_EXPAND && expanded));
+        ShowWindow(CTRL(id),shown && ActionVisible(id)?SW_SHOW:SW_HIDE);
     if (item>=0) SendMessageW(FILES,LB_SETCURSEL,item,0);
     InvalidateRect(VIEW,NULL,FALSE); InvalidateRect(g_hwnd,NULL,FALSE);
     Pump();
@@ -596,6 +597,7 @@ void PhotosCreate(HWND owner,BOOL trDirs) {
             owner,(HMENU)(INT_PTR)id,GetModuleHandleW(NULL),NULL);
         SendMessageW(CTRL(id),WM_SETFONT,(WPARAM)g_fNorm,FALSE);
         if (id!=P_VIEW) SendMessageW(CTRL(id),LB_SETITEMHEIGHT,0,S(76));
+        if (id!=P_VIEW) DarkScroll(CTRL(id));
         SetWindowSubclass(CTRL(id),PaneProc,id,0);
     }
     const wchar_t *labels[]={TR(L"Fotoğraf ekle"), TR(L"Ekran görüntüsü"), TR(L"Yeni albüm"),
@@ -647,7 +649,7 @@ void PhotosShow(BOOL visible) {
     shown=visible;
     DragAcceptFiles(g_hwnd,visible);
     for (int id=P_ALBUMS;id<P_END;id++)
-        ShowWindow(CTRL(id),visible && (!expanded || id>=P_VIEW)?SW_SHOW:SW_HIDE);
+        ShowWindow(CTRL(id),visible && (!expanded || id>=P_VIEW) && ActionVisible(id)?SW_SHOW:SW_HIDE);
     if (visible) {
         if (!EnsureFolders()) SetStatusText(TR(L"Dosya yazılamadı."));
         Refresh(previous);

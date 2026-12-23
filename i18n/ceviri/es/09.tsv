@@ -1,7 +1,6 @@
 f8654a6	A la lista:  %.60s  ▾
 8818cb5	Descarga el enlace de vídeo que copiaste en el navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo y más de 1800 sitios; en sitios no reconocidos el vídeo se captura con el navegador integrado (Ctrl+V)
 5f96891	Carpeta de los archivos descargados, o una lista a la que descargar directamente
-0612722	Capturar el vídeo de una página (navegador integrado)...
 a6b4a7f	Descargar en la carpeta de descargas (sin lista)
 3738193	Descargar directamente en una lista de reproducción
 bd85cab	Las descargas irán a la carpeta de descargas.
@@ -41,7 +40,6 @@ d012c50	Subir\tAlt+↑
 1be7716	Bajar\tAlt+↓
 983b3ac	Mover al principio
 aa11cd3	Mover al final
-5ab0eb0	Cambiar orden (o arrastrar y soltar)
 121592c	Elegir una imagen del ordenador...
 468a650	Volver a la portada predeterminada
 300302e	Cambiar portada de la lista
@@ -67,7 +65,6 @@ de4279a	Archivos de subtítulos (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt
 f4392ef	Subtítulos descargados y activados
 3048cf4	No se encontraron subtítulos en el sitio para este vídeo.
 6fcc18e	El sitio dice que ahora hay demasiadas solicitudes. Inténtalo en unos minutos.
-7da8575	El sitio pide iniciar sesión para los subtítulos. Inicia sesión con Opciones > Iniciar sesión en un sitio (navegador integrado) en la ventana principal y vuelve a intentarlo.
 652b198	No se pudo conectar con el sitio. Revisa tu conexión a Internet.
 e629c6b	Descargando subtítulos, espera...
 25e336d	No se conoce la dirección de la que se descargó este vídeo (puede ser una grabación de pantalla, una exportación del editor o descargado con otro programa), así que no se pueden obtener subtítulos de internet.\n\nCon \"Cargar archivo de subtítulos\" puedes abrir un archivo .srt de tu ordenador.

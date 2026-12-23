@@ -22,19 +22,35 @@ void ThemeInit(void) {
     if ((unsigned)theme>=ARRAYSIZE(palettes)) theme=0;
     g_palette=&palettes[theme];
     hidden=GetSettingInt(L"GizliAraclar",0)&31;
+    // Biçim artık Kalite düğmesinde: eskiden yalnız biri gizlendiyse düğme görünür kalsın.
+    if ((hidden&6)!=6) hidden&=~6;
 }
 BOOL ToolbarVisible(int i) { return i<0 || i>=5 || !(hidden&(1<<i)); }
-void AppearanceMenu(HMENU root) {
-    HMENU colors=CreatePopupMenu(), bar=CreatePopupMenu();
-    const wchar_t *themes[]={TR(L"Koyu"),TR(L"Gece mavisi"),TR(L"Yüksek kontrast")};
-    const wchar_t *buttons[]={TR(L"Tür"),TR(L"Biçim"),TR(L"Kalite"),TR(L"Altyazı"),TR(L"Klasör")};
-    for(int i=0;i<3;i++) AppendMenuW(colors,MF_STRING|(i==theme?MF_CHECKED:0),2000+i,themes[i]);
-    for(int i=0;i<5;i++) AppendMenuW(bar,MF_STRING|(ToolbarVisible(i)?MF_CHECKED:0),2010+i,buttons[i]);
-    AppendMenuW(bar,MF_SEPARATOR,0,NULL);
-    AppendMenuW(bar,MF_STRING,2020,TR(L"Tümünü göster"));
-    AppendMenuW(root,MF_POPUP,(UINT_PTR)colors,TR(L"Tema"));
-    AppendMenuW(root,MF_POPUP,(UINT_PTR)bar,TR(L"Araç çubuğu"));
-    AppendMenuW(root,MF_SEPARATOR,0,NULL);
+int ThemeNow(void) { return theme; }
+const wchar_t *ThemeName(int i) {
+    static const wchar_t *names[]={L"Koyu",L"Gece mavisi",L"Yüksek kontrast"};
+    return TR(names[i]);
+}
+// Windows'un açılır menüleri ve kaydırma çubukları programla aynı koyu görünümde olsun (Windows 10 1903 ve sonrası).
+// Bu iki işlevin adı yok, yalnız sıra numarası var. Eski Windows'ta 135'in anlamı farklı olduğu için sürüme bakılır.
+void DarkMenus(void) {
+    typedef LONG (WINAPI *Version)(OSVERSIONINFOW *);
+    OSVERSIONINFOW v={sizeof(v)};
+    Version version=(Version)(void *)GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"RtlGetVersion");
+    if (!version || version(&v) || v.dwMajorVersion<10 || v.dwBuildNumber<18362) return;
+    HMODULE ux=LoadLibraryW(L"uxtheme.dll");
+    if (!ux) return;
+    int (WINAPI *mode)(int)=(int (WINAPI *)(int))(void *)GetProcAddress(ux,MAKEINTRESOURCEA(135));
+    void (WINAPI *flush)(void)=(void (WINAPI *)(void))(void *)GetProcAddress(ux,MAKEINTRESOURCEA(136));
+    if (mode && flush) { mode(2); flush(); }   // 2: her zaman koyu
+}
+void DarkScroll(HWND h) {
+    static HRESULT (WINAPI *set)(HWND,LPCWSTR,LPCWSTR);
+    if (!set) {
+        HMODULE ux=LoadLibraryW(L"uxtheme.dll");
+        if (ux) set=(HRESULT (WINAPI *)(HWND,LPCWSTR,LPCWSTR))(void *)GetProcAddress(ux,"SetWindowTheme");
+    }
+    if (set) set(h,L"DarkMode_Explorer",NULL);
 }
 BOOL AppearanceChoose(int id) {
     if (id>=2000 && id<=2002) {
@@ -52,9 +68,10 @@ BOOL AppearanceChoose(int id) {
         SaveSettingInt(L"Tema",theme);
         RedrawWindow(g_hwnd,NULL,NULL,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN|RDW_FRAME);
     } else if ((id>=2010 && id<=2014) || id==2020) {
-        hidden=id==2020 ? 0 : hidden^(1<<(id-2010));
+        int bits=id==2011 || id==2012 ? 6 : 1<<(id-2010);   // Biçim ve Kalite aynı düğme
+        hidden=id==2020 ? 0 : hidden^bits;
         SaveSettingInt(L"GizliAraclar",hidden);
-        RECT r; GetClientRect(g_hwnd,&r); DlLayout(r.right); DlShow(TRUE);
+        RECT r; GetClientRect(g_hwnd,&r); DlLayout(r.right); DlShow(SectionNow()==0);
     } else return FALSE;
     return TRUE;
 }

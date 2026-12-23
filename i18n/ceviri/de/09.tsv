@@ -1,7 +1,6 @@
 f8654a6	In Playlist:  %.60s  ▾
 8818cb5	Lädt den Videolink herunter, den du im Browser kopiert hast: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo und über 1800 Seiten; auf unbekannten Seiten wird das Video mit dem eingebauten Browser erfasst (Strg+V)
 5f96891	Ordner für heruntergeladene Dateien oder eine Playlist, in die direkt geladen wird
-0612722	Video von einer Seite erfassen (eingebauter Browser)...
 a6b4a7f	In den Download-Ordner laden (keine Playlist)
 3738193	Direkt in eine Playlist laden
 bd85cab	Downloads landen im Download-Ordner.
@@ -41,7 +40,6 @@ d012c50	Nach oben\tAlt+↑
 1be7716	Nach unten\tAlt+↓
 983b3ac	Ganz nach oben
 aa11cd3	Ganz nach unten
-5ab0eb0	Reihenfolge ändern (oder ziehen und ablegen)
 121592c	Bild vom Computer wählen...
 468a650	Zurück zum Standard-Cover
 300302e	Playlist-Cover ändern
@@ -67,7 +65,6 @@ de4279a	Untertiteldateien (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.ass
 f4392ef	Untertitel heruntergeladen und eingeschaltet
 3048cf4	Für dieses Video wurden auf der Seite keine Untertitel gefunden.
 6fcc18e	Die Seite meldet gerade zu viele Anfragen. Versuch es in ein paar Minuten erneut.
-7da8575	Die Seite verlangt für Untertitel eine Anmeldung. Melde dich im Hauptfenster unter Optionen > Bei einer Seite anmelden (In-App-Browser) an und versuch es erneut.
 652b198	Keine Verbindung zur Seite. Prüfe deine Internetverbindung.
 e629c6b	Untertitel werden geladen, bitte warten...
 25e336d	Die Adresse, von der dieses Video stammt, ist unbekannt (vielleicht eine Bildschirmaufnahme, ein Editor-Export oder mit einem anderen Programm geladen), daher können keine Untertitel aus dem Internet geholt werden.\n\nMit \"Untertiteldatei laden\" kannst du eine .srt-Datei von deinem Computer öffnen.

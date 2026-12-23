@@ -11,7 +11,6 @@ b2d6522 M  ·  R  ·  L  ·  V\tStumm  ·  Wiederholen  ·  Liste ein/aus  ·  U
 aa6d496 Ein Bildschirmrekorder im Stil von Bandicam. Aufnahmen nutzen den Hardware-Encoder deiner Grafikkarte: flüssige 60 fps, kleine Dateien. Bei der ersten Aufnahme wählt das Programm selbst die beste Methode für deinen Computer.
 5f110ef Quelle\tVollbild (bei mehreren Monitoren welcher), ein einzelnes Fenster oder ein mit der Maus gewählter Bereich.
 3fdd62d FPS\t60 für flüssiges Bild, 30 für kleinere Dateien.
-1155f4b Qualität\tNiedrig (auf 720p verkleinert, kleinste Datei), Mittel (empfohlen), Hoch (am schärfsten).
 9e28c5a Ton\tComputerton und Mikrofon werden getrennt ein- und ausgeschaltet; das Mikrofon wählst du aus der Liste.
 c122bf2 F9\tAufnahme starten / beenden. Funktioniert auch bei minimiertem Programm.
 bbf5854 F10\tPause / fortsetzen. Pausierte Teile kommen nicht ins Video.

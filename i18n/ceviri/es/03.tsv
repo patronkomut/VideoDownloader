@@ -16,9 +16,6 @@ ff15720 MP4 – 1080p (YouTube, Instagram, TikTok)
 966e141 MP4 – 720p (archivo pequeño)
 b480deb MP4 – H.265 (mitad de tamaño, dispositivos nuevos)
 df63b75 Calidad original
-f00cfcf MP4 – AV1 (archivo más pequeño; ideal para subir a YouTube, la exportación tarda más)
-0ee84ec Sin pérdida e instantáneo – sin recodificar (no pierde calidad; los cortes caen en el fotograma clave más cercano)
-4845def Sin pérdida e instantáneo – solo en proyectos de cortar/unir sin efectos
 a05cfb8 GIF (sin sonido, para clips cortos)
 a7310d2 Solo audio – MP3
 449a649 Alta (archivo grande)
@@ -62,8 +59,6 @@ c925e02 Detener los subtítulos automáticos
 3bfab76 Idioma hablado: %s
 f5dce2b Subtítulos automáticos (transcribir el habla)
 831387b Guardar el fotograma de la vista previa como imagen (PNG)
-f554446 Motor de video profesional (motor de Shotcut: vista previa = exportación, pantalla verde transparente)
-0a7e50a Abrir en Shotcut (varias pistas, fotogramas clave, subtítulos automáticos...)
 763459d ¿Crear un proyecto nuevo? Se perderán los cambios sin guardar y el historial de deshacer. Se conservarán los vídeos originales.
 83850c8 Abrir proyecto
 8732979 Proyecto abierto.
@@ -110,16 +105,11 @@ cdb4622 No se pudo iniciar la vista previa.
 95f0171 VideoDownloader tiene cuatro secciones: Biblioteca (descargar y ver), Grabación de pantalla, Editor y esta Guía. Cambia entre ellas con las pestañas de arriba. Si dejas el ratón un momento sobre cualquier botón, aparece una nota que explica para qué sirve.
 26dcc2d Copia la dirección del video en el navegador. Además de YouTube, se admiten Instagram, TikTok, X (Twitter), Facebook, Twitch, Vimeo, Dailymotion, Reddit y más de 1800 sitios. En sitios que no están en la lista, el programa intenta encontrar igualmente el video de la página.
 ce82ae9 En un video que pide iniciar sesión (p. ej., una publicación privada de Instagram), el programa prueba automáticamente la sesión del navegador de este equipo. Funciona mejor con Firefox: inicia sesión en el sitio con Firefox, cierra Firefox y pulsa REINTENTAR.
-bf63b45 Con Opciones > \"Comprimir al descargar\" activado, los videos comprimidos de forma poco eficiente (los H.264 de la mayoría de sitios) se convierten a AV1 en segundo plano tras descargarse y suelen quedarse en la mitad. Los videos de YouTube ya se descargan en el formato más pequeño (AV1/Opus).
 1319b98 En la pestaña Biblioteca, pulsa \"Pegar enlace\" (o Ctrl+V). La descarga empieza enseguida y su progreso aparece arriba en la lista.
 e045947 Cuando termine la descarga, haz doble clic en el video: se abre el reproductor.
 3c407c4 Descargar videos y listas de reproducción
 99ffbc9 Las opciones desplegables junto al botón de enlace definen la próxima descarga. Tus elecciones se recuerdan.
-1c32582 Alcance\tSi el enlace está dentro de una lista, eliges si descargar solo ese video o la lista completa. Las listas se guardan en sus propias carpetas en la pestaña Listas de reproducción.
-7e68ff5 Formato\tVideo (MP4) o solo audio (MP3).
-1ea1481 Calidad\t\"La mejor\" elige la mayor resolución y velocidad de fotogramas del video (60 fps si existe) y prefiere el códec que da la misma imagen con el menor tamaño. Si eliges un límite como 1080p o 720p, el archivo será más pequeño.
 7f4330c Subtítulos\tDescarga, si existen, subtítulos en tu idioma, en inglés o ambos. En el reproductor se activan y desactivan con la tecla V.
-d913c54 Carpeta\tDónde se guardan los videos sueltos. Predeterminada: Videos\\VideoDownloader.
 cf31f7e Con los botones de la fila de descarga puedes pausar, reanudar o cancelar. Si el programa se cierra, más tarde continúas la descarga a medias desde donde quedó con \"Reanudar\".
 e150e0a Biblioteca
 3eb321e Aquí aparece todo lo que descargas, grabas y preparas en el editor. Los videos y listas descargados con 4K Video Downloader+ también aparecen aquí automáticamente; no hace falta volver a descargarlos.

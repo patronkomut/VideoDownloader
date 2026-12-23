@@ -1,7 +1,6 @@
 f8654a6	Na playlist:  %.60s  ▾
 8818cb5	Baixa o link de vídeo que você copiou no navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e mais de 1800 sites; em sites não reconhecidos, o vídeo é capturado com o navegador integrado (Ctrl+V)
 5f96891	Pasta dos arquivos baixados, ou uma playlist para baixar direto nela
-0612722	Capturar o vídeo de uma página (navegador integrado)...
 a6b4a7f	Baixar na pasta de downloads (sem playlist)
 3738193	Baixar direto em uma playlist
 bd85cab	Os downloads irão para a pasta de downloads.
@@ -41,7 +40,6 @@ d012c50	Mover para cima\tAlt+↑
 1be7716	Mover para baixo\tAlt+↓
 983b3ac	Mover para o topo
 aa11cd3	Mover para o fim
-5ab0eb0	Mudar a ordem (ou arrastar e soltar)
 121592c	Escolher uma imagem do computador...
 468a650	Voltar à capa padrão
 300302e	Mudar a capa da playlist
@@ -67,7 +65,6 @@ de4279a	Arquivos de legendas (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.
 f4392ef	Legendas baixadas e ativadas
 3048cf4	Nenhuma legenda foi encontrada no site para este vídeo.
 6fcc18e	O site diz que há solicitações demais agora. Tente de novo em alguns minutos.
-7da8575	O site pede login para as legendas. Entre com Opções > Entrar em um site (navegador integrado) na janela principal e tente de novo.
 652b198	Não foi possível conectar ao site. Verifique sua conexão com a internet.
 e629c6b	Baixando legendas, aguarde...
 25e336d	O endereço de onde este vídeo foi baixado é desconhecido (pode ser uma gravação de tela, uma exportação do editor ou baixado com outro programa), então não dá para buscar legendas na internet.\n\nCom \"Carregar arquivo de legendas\" você pode abrir um arquivo .srt do seu computador.

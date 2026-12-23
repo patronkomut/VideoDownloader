@@ -870,25 +870,19 @@ static void ItemMenu(int row, POINT pt) {
         if (n > 1) AppendMenuW(m, MF_STRING, M_PLAYSEL, TR(L"Sadece seçilenleri oynat"));
     }
     if (!x->isPl && IsVideoExt(x->path)) AppendMenuW(m, MF_STRING, M_EDIT, n > 1 ? TR(L"Seçilenleri editöre ekle") : TR(L"Editöre ekle"));
-    if (!x->isPl && IsVideoExt(x->path) && n == 1) AppendMenuW(m, MF_STRING, M_PRO, TR(L"Profesyonel editörde aç (Shotcut)"));
-    if (!x->isPl && IsVideoExt(x->path)) AppendMenuW(m, MF_STRING, M_SHARE, n > 1 ? TR(L"Seçilenleri paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)") : TR(L"Paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)"));
+    HMENU conv = CreatePopupMenu();
+    if (!x->isPl && IsVideoExt(x->path)) AppendMenuW(conv, MF_STRING, M_SHARE, n > 1 ? TR(L"Seçilenleri paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)") : TR(L"Paylaşmak için kaydet (her bilgisayarda ek ayarsız açılır)"));
     HMENU ups = NULL;
     if (UpsBusy()) AppendMenuW(m, MF_STRING, M_UPS_STOP, TR(L"4K'ya yükseltmeyi durdur"));
     else if (!x->isPl && IsVideoExt(x->path) && n == 1) {
         ups = CreatePopupMenu();
         AppendMenuW(ups, MF_STRING, M_UPS_FAST, TR(L"Hızlı (oyun, çizgi film, ekran kaydı için iyi)"));
         AppendMenuW(ups, MF_STRING | (((x->w && x->h) ? (x->w < x->h ? x->w : x->h) : 0) > 720 ? MF_GRAYED : 0), M_UPS_BEST, ((x->w && x->h) ? (x->w < x->h ? x->w : x->h) : 0) > 720 ? TR(L"En iyi kalite (yalnızca 720p ve altı videolar için; bu video için çok yavaş olur)") : TR(L"En iyi kalite (gerçek çekimler için, çok yavaş)"));
-        AppendMenuW(m, MF_POPUP, (UINT_PTR)ups, TR(L"4K'ya yükselt (yapay zeka)"));
+        AppendMenuW(conv, MF_POPUP, (UINT_PTR)ups, TR(L"4K'ya yükselt (yapay zeka)"));
     }
-    if (!x->isPl && IsVideoExt(x->path)) AppendMenuW(m, MF_STRING, M_SHRINK, n > 1 ? TR(L"Seçilenleri küçült (daha az yer kaplasın)") : TR(L"Dosyayı küçült (daha az yer kaplasın)"));
-    AppendMenuW(m, MF_STRING, M_DETAILS, TR(L"Detayları göster"));
-    AppendMenuW(m, MF_SEPARATOR, 0, NULL);
-    AppendMenuW(m, MF_STRING, M_SHOW, TR(L"Klasörde göster"));
-    if (x->isPl) AppendMenuW(m, MF_STRING, M_OPENDIR2, TR(L"Klasörünü aç"));
-    if (!x->isPl && x->url[0]) {
-        AppendMenuW(m, MF_STRING, M_COPYURL, TR(L"Bağlantı adresini kopyala"));
-        AppendMenuW(m, MF_STRING, M_OPENURL, TR(L"Bağlantıyı tarayıcıda aç"));
-    }
+    if (!x->isPl && IsVideoExt(x->path)) AppendMenuW(conv, MF_STRING, M_SHRINK, n > 1 ? TR(L"Seçilenleri küçült (daha az yer kaplasın)") : TR(L"Dosyayı küçült (daha az yer kaplasın)"));
+    if (!x->isPl && IsVideoExt(x->path) && n == 1) AppendMenuW(conv, MF_STRING, M_PRO, TR(L"Profesyonel editörde aç (Shotcut)"));
+    if (GetMenuItemCount(conv) > 0) AppendMenuW(m, MF_POPUP, (UINT_PTR)conv, TR(L"Dönüştür ve paylaş")); else DestroyMenu(conv);
     AppendMenuW(m, MF_SEPARATOR, 0, NULL);
     wchar_t parent[MAX_PATH]; lstrcpynW(parent, x->path, MAX_PATH); { wchar_t *bs = wcsrchr(parent, L'\\'); if (bs) *bs = 0; }
     AddTargets(sub, x->isPl ? x->path : parent);
@@ -902,7 +896,7 @@ static void ItemMenu(int row, POINT pt) {
         AppendMenuW(ord, MF_STRING | g, M_DOWN, TR(L"Aşağı taşı\tAlt+↓"));
         AppendMenuW(ord, MF_STRING | g, M_TOP, TR(L"En üste taşı"));
         AppendMenuW(ord, MF_STRING | g, M_BOTTOM, TR(L"En alta taşı"));
-        AppendMenuW(m, MF_POPUP, (UINT_PTR)ord, TR(L"Sırasını değiştir (ya da sürükleyip bırak)"));
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)ord, TR(L"Sırasını değiştir"));
     }
     if (n == 1 && x->isPl) {
         wchar_t cv[MAX_PATH]; CoverPath(x->path, cv);
@@ -917,6 +911,16 @@ static void ItemMenu(int row, POINT pt) {
         AppendMenuW(th, MF_STRING | (MetaHasCustomThumb(x->path) ? 0 : MF_GRAYED), M_THUMB_RESET, TR(L"Varsayılan küçük resme dön"));
         AppendMenuW(m, MF_POPUP, (UINT_PTR)th, TR(L"Küçük resmi değiştir"));
     } else DestroyMenu(th);
+    AppendMenuW(m, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(m, MF_STRING, M_SHOW, TR(L"Klasörde göster"));
+    if (x->isPl) AppendMenuW(m, MF_STRING, M_OPENDIR2, TR(L"Klasörünü aç"));
+    if (!x->isPl && x->url[0]) {
+        HMENU link = CreatePopupMenu();
+        AppendMenuW(link, MF_STRING, M_OPENURL, TR(L"Bağlantıyı tarayıcıda aç"));
+        AppendMenuW(link, MF_STRING, M_COPYURL, TR(L"Bağlantı adresini kopyala"));
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)link, TR(L"İndirildiği sayfa"));
+    }
+    AppendMenuW(m, MF_STRING, M_DETAILS, TR(L"Detayları göster"));
     AppendMenuW(m, MF_SEPARATOR, 0, NULL);
     AppendMenuW(m, MF_STRING, M_DELETE, n > 1 ? TR(L"Seçilenleri sil") : TR(L"Sil..."));
     int cmd = TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTBUTTON, pt.x, pt.y, 0, g_hwnd, NULL);
@@ -1311,6 +1315,7 @@ void LibCreate(HWND h) {
     ShowWindow(L_pickFile, SW_HIDE);
     L_lb = CreateWindowW(L"LISTBOX", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_TABSTOP | LBS_NOTIFY | LBS_EXTENDEDSEL |
                          LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOINTEGRALHEIGHT, 0, 0, 10, 10, h, (HMENU)ID_LIST, NULL, NULL);
+    DarkScroll(L_lb);
     L_oldProc = (WNDPROC)SetWindowLongPtrW(L_lb, GWLP_WNDPROC, (LONG_PTR)ListProc);
     if (!L_embed) AddTip(L_lb, TR(L"Çift tıkla: oynat · Sürükle-bırak: sırayı değiştir ya da listeye taşı · F2: yeniden adlandır · Sağ tık ya da ⋮: küçük resim, sil, listeye ekle, editörde aç"));
 
@@ -1364,12 +1369,10 @@ void LibPaint(HDC dc, int w, int h) {
     wchar_t t[600], a[32], b[32];
     FmtSize(L_totSize, a); FmtTime(L_totDur, b);
     int cnt = 0; for (int i = 0; i < nR; i++) if (R[i].type == 1) cnt++;
-    if (L_inPl) wsprintfW(t, L"%.200s", L_plName);
-    else wsprintfW(t, L"%s", TR(TABNAMES[L_tab]));
     int x = L_inPl ? S(24) + L_backW + S(14) : S(24);
-    TextAt(dc, x, L_Y(174), t, g_fBig, C_WHITE);
+    if (L_inPl) { wsprintfW(t, L"%.200s", L_plName); TextAt(dc, x, L_Y(174), t, g_fBig, C_WHITE); }   // sekmenin adı zaten üstte yazıyor
     if (L_totDur > 0) wsprintfW(t, TR(L"%d öğe · %s · %s"), cnt, b, a); else wsprintfW(t, TR(L"%d öğe · %s"), cnt, a);
-    TextAt(dc, x, L_Y(195), t, g_fTiny, C_GRAY);
+    if (L_inPl) TextAt(dc, x, L_Y(195), t, g_fTiny, C_GRAY); else TextAt(dc, x, L_Y(184), t, g_fSmall, C_GRAY);
 }
 void LibShow(BOOL show) {
     int sw = show ? SW_SHOW : SW_HIDE;

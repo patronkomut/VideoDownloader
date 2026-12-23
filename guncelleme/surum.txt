@@ -1,6 +1,6 @@
-surum 6.6.1
-app 3765248 617e376a5f093710f125873fb1a3e3318ff0748b265582f280460e9ddf92a86c
+surum 6.7.0
+app 3788800 caadf60b7085a9102e642656eadf6f4c4d911b8f5f5f4e2f3fd7a5f6b1eb69d9
 paket 0
 tam 0 -
-not Ekran kaydında ses ile görüntü artık birlikte başlıyor (ses yaklaşık 0,13 saniye öndeydi). Kayıtta kulaklık değişimi ve sessizlik sesi kaydırmıyor. Editördeki "Dışa aktar" düğmesi çalışıyor. Yarıda kalan kayıtlar sonraki açılışta kurtarılıyor.
-not-en Sound and picture now start together in screen recordings (sound was about 0.13 seconds ahead). Changing headphones or silence no longer shifts the sound. The editor's Export button works. Unfinished recordings are recovered at the next start.
+not Arayüz sadeleşti: bütün ayarlar yeni Ayarlar sekmesinde, menüler daha kısa ve koyu temaya uygun. Yalnızca ses (MP3) artık Kalite menüsünde. Editördeki Dışa aktar düğmesi çalışıyor, kayıtlarda ses ve görüntü birlikte başlıyor. Hiçbir özellik kaldırılmadı.
+not-en A simpler interface: all settings are in the new Settings tab, and menus are shorter and follow the dark theme. Audio only (MP3) is now in the Quality menu. The editor's Export button works, and recorded sound starts together with the picture. No feature was removed.

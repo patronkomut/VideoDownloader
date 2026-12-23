@@ -89,6 +89,7 @@ static void CALLBACK Poll(HWND h, UINT m, UINT_PTR id, DWORD t) {
             PhotosTest(action,p); free(action); free(p);
         }
         else if (sscanf(line, "SEC %d", &a) == 1) ShowSectionExt(a);
+        else if (sscanf(line, "SETTINGS %d", &a) == 1) { SettingsOpen(a); ShowSectionExt(SEC_SETTINGS); }
         else if (sscanf(line, "LIBTAB %d", &a) == 1) { LibSelectTab(a); TLog("LIBTAB ok"); }
         else if (sscanf(line, "LIBSORT %d", &a) == 1) LibTestSort(a);
         else if (!strcmp(line, "LIBDUMP")) { LibRefresh(); LibTestDump(); }

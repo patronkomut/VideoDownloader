@@ -488,22 +488,7 @@ void HataOnPending(int n) {
     HANDLE t = CreateThread(NULL, 0, SendAllThread, (LPVOID)(INT_PTR)ok, 0, NULL); if (t) CloseHandle(t);
 }
 
-// Seçenekler menüsü
-void HataMenu(HMENU m, int idBase) {
-    int a = GetSettingInt(L"HataRaporu", 0);
-    HMENU u = CreatePopupMenu();
-    AppendMenuW(u, MF_STRING | (a == 0 ? MF_CHECKED : 0), idBase + 0, TR(L"Göndermeden önce sor"));
-    AppendMenuW(u, MF_STRING | (a == 1 ? MF_CHECKED : 0), idBase + 1, TR(L"Sormadan gönder"));
-    AppendMenuW(u, MF_STRING | (a == 2 ? MF_CHECKED : 0), idBase + 2, TR(L"Gönderme"));
-    AppendMenuW(u, MF_SEPARATOR, 0, NULL);
-    AppendMenuW(u, MF_STRING, idBase + 3, TR(L"Hata raporları klasörünü aç"));
-    AppendMenuW(m, MF_POPUP, (UINT_PTR)u, TR(L"Hata raporları"));
-}
-BOOL HataMenuSec(int c, int idBase) {
-    if (c >= idBase && c <= idBase + 2) { SaveSettingInt(L"HataRaporu", c - idBase); return TRUE; }
-    if (c == idBase + 3) { SHCreateDirectoryExW(NULL, H_dir, NULL); wchar_t a[MAX_PATH + 4]; wsprintfW(a, L"\"%s\"", H_dir); ExplorerOpen(a); return TRUE; }
-    return FALSE;
-}
+void HataKlasorAc(void) { SHCreateDirectoryExW(NULL, H_dir, NULL); wchar_t a[MAX_PATH + 4]; wsprintfW(a, L"\"%s\"", H_dir); ExplorerOpen(a); }
 // ---------- Windows Akıllı Uygulama Denetimi (Smart App Control) ----------
 // İmzasız araçları (yt-dlp'nin modülleri, ffmpeg, libmpv DLL'leri) engelleyebilir. Windows bunu "Bozuk Görüntü"
 // (0xC0E90002) ya da ERROR_SYSTEM_INTEGRITY_POLICY_VIOLATION (4551) olarak bildirir; dosyalar bozuk değildir.

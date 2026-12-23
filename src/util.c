@@ -401,6 +401,12 @@ int BtnFitWidth(HWND b) {
     ReleaseDC(b, dc);
     return a.cx + (val[0] ? v.cx + S(8) : 0) + (ic ? S(26) : 0) + (chev ? S(22) : 0) + S(26);
 }
+void DrawSwitch(HDC dc, RECT *r, BOOL on, BOOL disabled) {
+    FillRound(dc, r, disabled ? RGB(70, 70, 70) : on ? C_GREEN : RGB(90, 90, 90), S(20));
+    int x = on ? r->right - S(18) : r->left + S(2), cy = (r->top + r->bottom) / 2;
+    RECT knob = { x, cy - S(8), x + S(16), cy + S(8) };
+    FillRound(dc, &knob, disabled ? RGB(150, 150, 150) : RGB(245, 245, 245), S(16));
+}
 void DrawButton(DRAWITEMSTRUCT *d) {
     HWND hb = d->hwndItem;
     LONG_PTR v = GetWindowLongPtrW(hb, GWLP_USERDATA);
@@ -455,10 +461,7 @@ void DrawButton(DRAWITEMSTRUCT *d) {
                 DrawTextW(dc, lab, -1, &lr, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
                 int cy = (r.top + r.bottom) / 2;
                 RECT trk = { r.right - S(54), cy - S(10), r.right - S(14), cy + S(10) };
-                FillRound(dc, &trk, dis ? RGB(70, 70, 70) : st ? C_GREEN : RGB(90, 90, 90), S(20));
-                int kx = st ? trk.right - S(18) : trk.left + S(2);
-                RECT kn = { kx, cy - S(8), kx + S(16), cy + S(8) };
-                FillRound(dc, &kn, RGB(245, 245, 245), S(16));
+                DrawSwitch(dc, &trk, st, dis);
                 return;
             }
         }

@@ -11,7 +11,6 @@ b2d6522 M  ·  R  ·  L  ·  V\tMudo  ·  repetição  ·  mostrar/ocultar lista
 aa6d496 Um gravador de tela no estilo do Bandicam. As gravações usam o codificador de hardware da placa de vídeo: 60 fps fluidos e arquivos pequenos. Na primeira gravação o programa escolhe sozinho o melhor método para o seu computador.
 5f110ef Fonte\tTela cheia (qual delas, se houver vários monitores), uma única janela ou uma área que você seleciona com o mouse.
 3fdd62d FPS\t60 para imagem fluida, 30 para arquivos menores.
-1155f4b Qualidade\tBaixa (reduz para 720p, menor arquivo), Média (recomendada), Alta (mais nítida).
 9e28c5a Áudio\tSom do computador e microfone são ligados e desligados separadamente; escolha o microfone na lista.
 c122bf2 F9\tIniciar / parar a gravação. Funciona mesmo com o programa minimizado.
 bbf5854 F10\tPausar / continuar. As partes pausadas não entram no vídeo.

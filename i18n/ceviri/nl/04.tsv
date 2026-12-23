@@ -11,7 +11,6 @@ b2d6522 M  ·  R  ·  L  ·  V\tDempen  ·  herhalen  ·  lijst tonen/verbergen 
 aa6d496 Een schermrecorder in de stijl van Bandicam. Opnamen gebruiken de hardware-encoder van je videokaart: vloeiende 60 fps, kleine bestanden. Bij de eerste opname kiest het programma zelf de beste methode voor je computer.
 5f110ef Bron\tVolledig scherm (welke, bij meerdere monitoren), één venster of een gebied dat je met de muis kiest.
 3fdd62d FPS\t60 voor vloeiend beeld, 30 voor kleinere bestanden.
-1155f4b Kwaliteit\tLaag (verkleint naar 720p, kleinste bestand), Gemiddeld (aanbevolen), Hoog (scherpst).
 9e28c5a Geluid\tComputergeluid en microfoon zet je los van elkaar aan en uit; de microfoon kies je uit de lijst.
 c122bf2 F9\tOpname starten / stoppen. Werkt ook als het programma geminimaliseerd is.
 bbf5854 F10\tPauzeren / hervatten. Gepauzeerde delen komen niet in de video.

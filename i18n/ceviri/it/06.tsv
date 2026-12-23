@@ -26,7 +26,6 @@ d498bad ❚❚ IN PAUSA
 ecddd27 Ferma la registrazione (F9)
 f839706 RIPRENDI
 0055601 Scelta del metodo di registrazione più fluido per questo computer (solo alla prima registrazione, pochi secondi)...
-f801976 Il replay istantaneo è disattivato.\n\nPer attivarlo, scegli \"Replay istantaneo\" nel menu Qualità della scheda Registrazione schermo. Poi, premendo F8 nel gioco vengono salvati gli ultimi 30 secondi.
 da3d0e7 Replay istantaneo %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95 La finestra scelta non è più aperta. Scegli di nuovo la sorgente.
 c98ba25 Impossibile avviare la registrazione.
@@ -50,7 +49,6 @@ c9468b4 Registra l'audio del computer
 a9f864e Registra il microfono
 18fa4ee Quale microfono usare
 75005fd Cartella in cui vengono salvate le registrazioni
-a420748 Chiedere dove e con quale nome salvare il file alla fine della registrazione?
 21dcac7 Ridurre a icona il programma all'avvio della registrazione?
 bf57451 Mostra le registrazioni nella Libreria
 e16809b VIDEO
@@ -68,19 +66,11 @@ c9d1222  + codifica NVIDIA
 7e5509d Duplicazione desktop
 6cca0cd codifica NVIDIA
 fddeb3c Se sono attivi entrambi, l'audio viene mixato.
-c76368b Audio del computer: giochi, video, musica ecc.
 fe621f0 F9: avvia / ferma la registrazione      F10: pausa / riprendi      F8: salva gli ultimi 30 secondi (replay istantaneo)\nReplay istantaneo: %s\nPer impostazione predefinita le registrazioni vengono raccolte nella sezione \"Registrazioni\" della libreria. Le scorciatoie funzionano anche con il programma ridotto a icona e nei giochi.
-d740c15 ATTIVO – pronto in background
-606031e attivo, avvio...
-f2190c6 disattivato (puoi attivarlo dal menu Qualità)
 4fed9d9 Bassa – file più piccolo (riduce a 720p)
 2ac2384 Media – consigliata (buona immagine, file piccolo)
 c494088 Alta – immagine nitida (file più grande)
 b0b4e8c Molto alta – la più vicina all'originale, niente sfocature nemmeno nelle scene veloci (file grande)
-55b5fb0 Formato file: automatico – file più piccolo (HEVC/AV1, consigliato)
-d47819a Formato file: H.264 – si apre su qualsiasi dispositivo (circa 2 volte più grande)
-9ee4cc2 Replay istantaneo: premi F8 nel gioco per salvare gli ultimi 30 secondi (sempre pronto in background)
-5a75525 Riduci ancora dopo la registrazione (AV1, in background; attende durante registrazione/gioco)
 5f727ad Replay istantaneo attivo: premi F8 nel gioco per salvare gli ultimi 30 secondi nella cartella Registrazioni.
 8dbc291 Replay istantaneo disattivato.
 1ee47ea Impossibile creare la registrazione.\n\nDettagli:\n%.1100s

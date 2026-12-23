@@ -1,0 +1,75 @@
+6700000	Direct terugkijken
+6700001	Direct terugkijken: AAN
+6700002	Direct terugkijken: UIT
+6700003	Volgorde wijzigen
+6700004	Professionele video-engine
+6700005	Inloggen op een site
+6700006	Inloggen op een site...
+6700007	Video van een pagina vastleggen...
+6700008	Cookiebestand laden
+6700009	Venster minimaliseren bij start opname
+670000a	Opname starten / stoppen
+670000b	Pauzeren / hervatten
+670000c	Verkleinen na download
+670000d	Als Instellingen > Download > \"Verkleinen na download\" aan staat, worden inefficiënt gecomprimeerde video's (de H.264-video's van de meeste sites) na het downloaden op de achtergrond omgezet naar AV1 en meestal half zo groot. YouTube-video's worden al in het kleinste formaat (AV1/Opus) gedownload.
+670000e	Type\tAls de link in een lijst staat, kies je of alleen die video of de hele lijst wordt gedownload. Afspeellijsten komen in eigen mappen op het tabblad Afspeellijsten.
+670000f	Kwaliteit\t\"Beste\" kiest de hoogste resolutie en framerate van de video (60 fps als die er is) en verkiest de codec die hetzelfde beeld in het kleinste bestand geeft. Met een limiet als 1080p of 720p wordt het bestand kleiner. Alleen audio (MP3) kies je ook hier.
+6700010	Kwaliteit\tLaag (verkleint naar 720p, kleinste bestand), Gemiddeld (aanbevolen), Hoog (scherpst). Bestandsformaat en andere opnameopties staan onder Instellingen > Schermopname.
+6700011	Meer downloadopties
+6700012	Resolutie van de video of alleen audio (MP3). Een lagere resolutie geeft een kleiner bestand
+6700013	Downloadinstellingen
+6700014	Verliesvrij en direct (zonder hercoderen)
+6700015	Verliesvrij en direct (alleen bij knippen zonder effecten)
+6700016	MP4 – AV1 (kleinste bestand, duurt langer)
+6700017	Andere formaten
+6700018	Converteren en delen
+6700019	Bronpagina
+670001a	Instellingen
+670001b	Instellingen voor taal, thema, downloads, opname en updates
+670001c	De site vraagt om in te loggen voor ondertitels. Log in het hoofdvenster in via Instellingen > Sites en inloggen en probeer het opnieuw.
+670001d	Direct terugkijken staat uit.\n\nZet \"Direct terugkijken\" aan op het tabblad Schermopname. Daarna slaat F8 in een game de laatste 30 seconden op.
+670001e	F8 slaat de laatste 30 seconden op. Daarvoor blijft dit steeds klaarstaan op de achtergrond.
+670001f	Laatste 30 seconden opslaan
+6700020	Sneltoetsen werken ook in games en als het programma geminimaliseerd is.
+6700021	Opname-instellingen
+6700022	Algemeen
+6700023	Download
+6700024	Sites en inloggen
+6700025	Updates en hulp
+6700026	Automatisch
+6700027	Compatibel (H.264)
+6700028	Kleinste (AV1)
+6700029	Taal
+670002a	In de downloadbalk tonen
+670002b	Video's tegelijk downloaden
+670002c	Automatisch: het kleinste bestand dat deze computer kan afspelen.
+670002d	AV1-ondersteuning voor Windows
+670002e	AV1-video's openen dan ook in de speler van Windows. Gratis.
+670002f	Toevoegen
+6700030	Staat uit zolang het compatibele formaat wordt gebruikt.
+6700031	Zet op de achtergrond om naar AV1 en laat al kleine bestanden met rust.
+6700032	Sponsorfragmenten verwijderen
+6700033	Knipt reclamefragmenten uit YouTube-video's (SponsorBlock).
+6700034	Browserlogin gebruiken
+6700035	Gebruikt je sessie in Firefox, Edge of Chrome voor video's waarvoor je moet inloggen.
+6700036	Opent de ingebouwde browser. Je inloggegevens blijven op deze computer.
+6700037	Inloggen
+6700038	Bestand kiezen
+6700039	Vergeten
+670003a	Bestandsformaat
+670003b	Automatisch geeft het kleinste bestand. H.264 werkt op elk apparaat, maar is ongeveer 2 keer zo groot.
+670003c	Verkleinen na opname
+670003d	Werkt op de achtergrond en wacht terwijl je opneemt of speelt.
+670003e	Na opname om plek en naam vragen
+670003f	Als dit uit staat, gaan opnamen direct naar de opnamemap.
+6700040	Dit is de versie die op je computer staat.
+6700041	Nieuwe versie zoeken
+6700042	Bij een nieuwe versie wordt het je altijd eerst gevraagd.
+6700043	Downloadprogramma (yt-dlp)
+6700044	Werkt downloaden van een site niet meer, werk dan eerst dit bij.
+6700045	Bijwerken
+6700046	Technische gegevens die bij een crash naar de ontwikkelaar gaan.
+6700047	1 (één voor één)
+6700048	F8\tSlaat de laatste 30 seconden op als direct terugkijken aan staat.
+670004a	Opslaan in\tWaar losse video's worden opgeslagen. Standaard: Video's\\VideoDownloader.
+670004b	Opslaan in

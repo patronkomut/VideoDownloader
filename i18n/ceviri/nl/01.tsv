@@ -24,39 +24,24 @@ cbabb7d Geen
 9274d5a Type:  %s  ▾
 16cf970 Afspeellijst
 e3aa80f Losse video
-6820af0 Formaat:  %s  ▾
 c012823 Audio (MP3)
-dfbe2b0 Video (MP4)
 62fa86c Kwaliteit:  %s  ▾
 bc198e7 Ondertitels:  %s  ▾
 201c793 Opslaan in:  %.60s  ▾
-8fbab61 Opties  ▾
 54df88e   Link plakken
 93df6ce Downloadt de videolink die je in je browser hebt gekopieerd: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo en meer dan 1800 sites (Ctrl+V)
-a67c7e2 Verkleinen na download, reclame verwijderen, sites met inloggen, gelijktijdige downloads
 2be79d4 Als de link in een afspeellijst staat: alleen deze video of de hele afspeellijst
-4a2a6d9 Video (MP4) of alleen audio (MP3)
-4e3fbb0 Beste: de hoogste resolutie van de video en 60 fps. Een lagere keuze geeft een kleiner bestand
 0a71131 Download ook ondertitels in jouw taal en/of Engels, indien beschikbaar
 d69d658 Map waarin gedownloade bestanden worden opgeslagen
 b36be45 Losse video  (alleen die video, ook als de link een afspeellijst bevat)
 665c7e9 Afspeellijst  (de hele lijst)
 2f3d8ee Alleen audio (MP3)
-f38bdec Verkleinen na download (uit in compatibel formaat: AV1 opent mogelijk niet op deze of andere computers)
-2d86f87 Verkleinen na download – kleinste bestand (AV1, op de achtergrond; laat al efficiënte bestanden met rust)
 987b1bc Automatisch (deze computer kan AV1 afspelen: kleinste bestand)
 640e846 Automatisch (deze computer kan geen AV1 afspelen: H.264, opent overal)
 7535667 Opent op elke computer (H.264 + AAC, als je het naar anderen stuurt)
 4b605ab Altijd de kleinste (AV1; sommige computers hebben een extensie nodig)
-807ace3 Gratis AV1-ondersteuning aan Windows toevoegen (Microsoft Store)...
 5276f20 Videoformaat
-fd1d65e YouTube: sponsor-/reclamedelen uit de video verwijderen (SponsorBlock)
-f9c2598 Opgeslagen aanmelding gebruiken voor sites met inloggen (ingebouwd inloggen, Firefox, Edge, Chrome)
-253549a Inloggen op een site (ingebouwde browser)...
-5caaaf7 Cookiebestand laden (cookies.txt)...
 2b36709 Opgeslagen aanmeldingen vergeten
-f7f0010 1 download tegelijk (na elkaar)
-a58c879 %d downloads tegelijk
 c4116ad Automatisch op updates controleren
 1a69769 Aanmelding opgeslagen. Video's waarvoor je moet inloggen, worden nu met deze sessie gedownload.
 10d9d9f Cookiebestand (*.txt)\0*.txt\0Alle bestanden\0*.*\0
