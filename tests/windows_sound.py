@@ -88,6 +88,7 @@ def finish(known):
 
 def flashes(count):
     out = sp.run([flasher, str(count)], capture_output=True, text=True, timeout=60, check=True).stdout
+    print(out, flush=True)
     return [tuple(map(float, m)) for m in re.findall(r'FLASH (\S+) TONE (\S+)', out)]
 
 
@@ -104,6 +105,7 @@ def onsets(path):
     raw = sp.run([tools / 'ffmpeg.exe', '-v', 'error', '-i', path, '-vn', '-af', 'aresample=async=1:first_pts=0', '-ac', '1',
                   '-ar', '48000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
     samples, step = array.array('h', raw[:len(raw) // 2 * 2]), 48
+    print(f'sound in the file: {len(samples) / 48000:.2f} s, peak {max(map(abs, samples), default=0)}', flush=True)
     loud, last = [], -48000
     for i in range(0, len(samples) - step, step):
         if max(map(abs, samples[i:i + step])) > 1500:
