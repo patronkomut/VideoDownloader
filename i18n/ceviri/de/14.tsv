@@ -1,0 +1,75 @@
+6700000	Sofortwiederholung
+6700001	Sofortwiederholung: AN
+6700002	Sofortwiederholung: AUS
+6700003	Reihenfolge ändern
+6700004	Professionelle Video-Engine
+6700005	Bei einer Seite anmelden
+6700006	Bei einer Seite anmelden...
+6700007	Video von einer Seite erfassen...
+6700008	Cookie-Datei laden
+6700009	Fenster beim Aufnahmestart minimieren
+670000a	Aufnahme starten / beenden
+670000b	Pause / fortsetzen
+670000c	Nach dem Download verkleinern
+670000d	Ist unter Einstellungen > Download > \"Nach dem Download verkleinern\" an, werden ineffizient komprimierte Videos (die H.264-Videos der meisten Seiten) nach dem Download im Hintergrund in AV1 umgewandelt und meist um die Hälfte kleiner. YouTube-Videos werden bereits im kleinsten Format (AV1/Opus) geladen.
+670000e	Typ\tLiegt der Link in einer Liste, wählst du, ob nur dieses Video oder die ganze Liste geladen wird. Playlist-Downloads werden im Reiter Playlists in eigenen Ordnern gesammelt.
+670000f	Qualität\t\"Beste\" wählt die höchste Auflösung und Bildrate des Videos (60 fps, falls vorhanden) und bevorzugt den Codec, der dasselbe Bild in der kleinsten Größe liefert. Mit einer Obergrenze wie 1080p oder 720p wird die Datei kleiner. Auch nur Audio (MP3) wählst du hier.
+6700010	Qualität\tNiedrig (auf 720p verkleinert, kleinste Datei), Mittel (empfohlen), Hoch (am schärfsten). Dateiformat und weitere Aufnahmeoptionen findest du unter Einstellungen > Bildschirmaufnahme.
+6700011	Weitere Download-Optionen
+6700012	Auflösung des Videos oder nur Audio (MP3). Eine niedrigere Auflösung bedeutet eine kleinere Datei
+6700013	Download-Einstellungen
+6700014	Verlustfrei und sofort (ohne Neukodierung)
+6700015	Verlustfrei und sofort (nur bei Schnitten ohne Effekte)
+6700016	MP4 – AV1 (kleinste Datei, dauert länger)
+6700017	Weitere Formate
+6700018	Umwandeln und teilen
+6700019	Ursprungsseite
+670001a	Einstellungen
+670001b	Einstellungen für Sprache, Design, Downloads, Aufnahme und Updates
+670001c	Die Seite verlangt für Untertitel eine Anmeldung. Melde dich im Hauptfenster unter Einstellungen > Seiten und Anmeldung an und versuche es erneut.
+670001d	Die Sofortwiederholung ist aus.\n\nSchalte im Tab Bildschirmaufnahme \"Sofortwiederholung\" ein. Danach speichert F8 im Spiel die letzten 30 Sekunden.
+670001e	F8 speichert die letzten 30 Sekunden. Dafür läuft die Funktion ständig im Hintergrund.
+670001f	Letzte 30 Sekunden speichern
+6700020	Tastenkürzel funktionieren auch im Spiel und wenn das Programm minimiert ist.
+6700021	Aufnahme-Einstellungen
+6700022	Allgemein
+6700023	Download
+6700024	Seiten und Anmeldung
+6700025	Updates und Hilfe
+6700026	Automatisch
+6700027	Kompatibel (H.264)
+6700028	Am kleinsten (AV1)
+6700029	Sprache
+670002a	In der Download-Leiste anzeigen
+670002b	Gleichzeitige Downloads
+670002c	Automatisch: die kleinste Datei, die dieser Computer abspielen kann.
+670002d	AV1-Unterstützung für Windows
+670002e	AV1-Videos laufen dann auch im Windows-eigenen Player. Kostenlos.
+670002f	Hinzufügen
+6700030	Aus, solange das kompatible Format verwendet wird.
+6700031	Wandelt im Hintergrund in AV1 um und lässt bereits kleine Dateien unberührt.
+6700032	Sponsor-Abschnitte entfernen
+6700033	Schneidet Werbeabschnitte aus YouTube-Videos heraus (SponsorBlock).
+6700034	Browser-Anmeldung verwenden
+6700035	Bei Videos mit Anmeldung wird deine Sitzung in Firefox, Edge oder Chrome verwendet.
+6700036	Öffnet den integrierten Browser. Deine Anmeldedaten bleiben auf diesem Computer.
+6700037	Anmelden
+6700038	Datei wählen
+6700039	Vergessen
+670003a	Dateiformat
+670003b	Automatisch ergibt die kleinste Datei. H.264 läuft auf jedem Gerät, ist aber etwa doppelt so groß.
+670003c	Nach der Aufnahme verkleinern
+670003d	Läuft im Hintergrund und wartet, während du aufnimmst oder spielst.
+670003e	Nach der Aufnahme nach Ort und Namen fragen
+670003f	Wenn aus, landen Aufnahmen direkt im Aufnahmeordner.
+6700040	Diese Version ist auf deinem Computer installiert.
+6700041	Nach neuer Version suchen
+6700042	Bei einer neuen Version wirst du immer zuerst gefragt.
+6700043	Download-Werkzeug (yt-dlp)
+6700044	Wenn eine Seite nicht mehr lädt, aktualisiere zuerst dies.
+6700045	Aktualisieren
+6700046	Technische Daten, die bei einem Absturz an den Entwickler gehen.
+6700047	1 (nacheinander)
+6700048	F8\tSpeichert die letzten 30 Sekunden, wenn die Sofortwiederholung an ist.
+670004a	Speicherort\tWo einzelne Videos gespeichert werden. Standard: Videos\\VideoDownloader.
+670004b	Speicherort

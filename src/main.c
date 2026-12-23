@@ -3,7 +3,7 @@
 #include "ui.h"
 
 static const char MAGIC[8] = {'Y','T','H','Z','P','A','Y','L'};
-enum { ID_SEC0 = 200, ID_SEC1, ID_SEC2, ID_SEC3, ID_LANG, ID_IMAGES };
+enum { ID_SEC0 = 200, ID_SEC1, ID_SEC2, ID_SEC3, ID_SETTINGS, ID_IMAGES };
 
 HWND g_hwnd;
 HFONT g_fTitle, g_fBig, g_fNorm, g_fSmall, g_fTiny, g_fIcon, g_fIconBig, g_fSemi;
@@ -13,7 +13,7 @@ wchar_t g_tools[MAX_PATH], g_root[MAX_PATH], g_dirV[MAX_PATH], g_dirA[MAX_PATH],
         g_dirE[MAX_PATH], g_dirR[MAX_PATH], g_meta[MAX_PATH], g_ini[MAX_PATH];
 volatile BOOL g_ready = FALSE, g_updating = FALSE;
 
-static HWND g_sec[5], g_langBtn;
+static HWND g_sec[6];   // sırası: ShowSection numaraları
 static int g_secSel = 0;
 static wchar_t g_status[512] = L"";
 const wchar_t *StatusTextNow(void) { return g_status; }
@@ -169,7 +169,7 @@ static DWORD WINAPI PrepareThread(LPVOID p) {
     return 0;
 }
 
-// arg: 0 elle (Seçenekler menüsü), 1 otomatik (günde bir kez, sessiz)
+// arg: 0 elle (Ayarlar), 1 otomatik (günde bir kez, sessiz)
 static DWORD WINAPI YtUpdateThread(LPVOID arg) {
     if (arg) VdBackgroundThread(IDLE_PRIORITY_CLASS);           // otomatik güncelleme bilgisayarı yormasın
     wchar_t exe[MAX_PATH], cmd[MAX_PATH + 16];
@@ -245,7 +245,7 @@ static void Layout(void) {
     RECT cr; GetClientRect(g_hwnd, &cr);
     int w = cr.right, h = cr.bottom;
     int x = S(24) + S(28) + S(10) + g_titleW + S(28);
-    HWND tabs[]={g_sec[0],g_sec[1],g_sec[2],g_sec[4],g_langBtn,g_sec[3]};
+    HWND tabs[]={g_sec[0],g_sec[1],g_sec[2],g_sec[SEC_IMAGES],g_sec[SEC_SETTINGS],g_sec[3]};
     int room=w-x-S(16)-5*S(4), total=0;
     for (int i=0;i<6;i++) total+=BtnFitWidth(tabs[i]);
     for (int i=0;i<6;i++) {
@@ -256,6 +256,7 @@ static void Layout(void) {
         x+=bw+S(4);
     }
     GuideLayout(w, h);
+    SettingsLayout(w, h);
     DlLayout(w);
     LibLayout(w, h);
     RecLayout(w, h);
@@ -266,8 +267,9 @@ static void Layout(void) {
 void ShowSectionExt(int s);
 static void ShowSection(int s) {
     g_secSel = s;
-    for (int i = 0; i < 5; i++) BtnOn(g_sec[i], i == s);
+    for (int i = 0; i < 6; i++) BtnOn(g_sec[i], i == s);
     GuideShow(s == 3);
+    SettingsShow(s == SEC_SETTINGS);
     DlShow(s == 0);
     LibShow(s == 0);
     RecShow(s == 1);
@@ -305,16 +307,11 @@ static void Paint(HWND h) {
     EndPaint(h, &ps);
 }
 
-// dil menüsü: seçilince ayar kaydedilir, program yeni dille yeniden açılır
+// dil seçilince ayar kaydedilir, program yeni dille yeniden açılır
 void LangRestart(void);
-static void LangMenu(void) {
-    HMENU m = CreatePopupMenu();
-    for (int i = 0; i < LangCount(); i++) AppendMenuW(m, MF_STRING | (i == LangCur() ? MF_CHECKED : 0), 1 + i, LangNative(i));
-    RECT br; GetWindowRect(g_langBtn, &br);
-    int c = TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTALIGN, br.right, br.bottom, 0, g_hwnd, NULL);
-    DestroyMenu(m);
-    if (c < 1 || c - 1 == LangCur()) return;
-    LangSet(c - 1);
+void LangChoose(int i) {
+    if (i < 0 || i >= LangCount() || i == LangCur()) return;
+    LangSet(i);
     if (Msg(NULL, TR(L"Programın dili değiştirildi. Program şimdi yeniden başlatılsın mı?\n\n(Hayır dersen bir dahaki açılışta geçerli olur.)"), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
     LangRestart();
 }
@@ -393,10 +390,10 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         AddTip(g_sec[2], TR(L"Videoları kes, birleştir, yazı/müzik/logo ekle ve dışa aktar"));
         g_sec[3] = Btn(h, TR(L"\uE897  Rehber"), ID_SEC3, 0, 0, 10, 10);
         AddTip(g_sec[3], TR(L"Programın her özelliğinin nasıl kullanıldığını anlatan rehber ve kısayollar"));
-        { wchar_t lb[64]; wsprintfW(lb, L"\uE774  %s", LangNative(LangCur())); g_langBtn = Btn(h, lb, ID_LANG, 0, 0, 10, 10); BtnStyle(g_langBtn, BST_TAB, FALSE);
-          AddTip(g_langBtn, LangIsTr() ? L"Programın dili (Language)" : TR(L"Programın dili")); }
+        { wchar_t t[80]; _snwprintf(t, 79, L"\uE713  %ls", TR(L"Ayarlar")); t[79] = 0; g_sec[SEC_SETTINGS] = Btn(h, t, ID_SETTINGS, 0, 0, 10, 10); }
+        AddTip(g_sec[SEC_SETTINGS], TR(L"Dil, tema, indirme, kayıt ve güncelleme ayarları"));
         g_sec[4] = Btn(h, TR(L"\uEB9F  Görseller"), ID_IMAGES, 0, 0, 10, 10);
-        for (int i = 0; i < 5; i++) BtnStyle(g_sec[i], BST_TAB, FALSE);
+        for (int i = 0; i < 6; i++) BtnStyle(g_sec[i], BST_TAB, FALSE);
         BtnOn(g_sec[0], TRUE);
         DlCreateToolbar(h);
         LibCreate(h);
@@ -404,6 +401,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         PhotosCreate(h,g_trDirs);
         EdCreate(h);
         GuideCreate(h);
+        SettingsCreate(h);
         taskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
         TrayAdd(h);
         {
@@ -437,7 +435,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (id >= ID_SEC0 && id <= ID_SEC3) { ShowSection(id - ID_SEC0); return 0; }
         if (id == ID_IMAGES) { ShowSection(SEC_IMAGES); return 0; }
         if (PhotosCommand(id,HIWORD(w))) return 0;
-        if (id == ID_LANG) { LangMenu(); return 0; }
+        if (id == ID_SETTINGS) { ShowSection(SEC_SETTINGS); return 0; }
         if (DlCommand(id)) return 0;
         if (RecCommand(id)) return 0;
         if (EdCommand(id, HIWORD(w), (HWND)l)) return 0;
@@ -449,6 +447,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         SetStatusText(g_ready ? TR(L"Hazır. Tarayıcıdan bir video bağlantısı kopyala ve \"Bağlantıyı Yapıştır\"a bas (ya da Ctrl+V).")
                               : g_prepErr[0] ? g_prepErr : TR(L"Program dosyaları hazırlanamadı. Antivirüs engellemiş olabilir; programı yeniden aç."));
         if (g_ready && g_njobs) LibRefresh();
+        SettingsRefresh();
         MetaKick();
         { static BOOL once = FALSE; if (!once) { once = TRUE; TestInit();
             if (g_ready) { ExtImportAsync(); DenoEnsure(); ColorFixAsync(); UpdAfterStart(g_updOld); }
@@ -480,6 +479,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     }
     case WM_YT_RESULT:
         if (w == 0) SaveSettingInt(L"YtdlpGuncellemeGunu", Today());
+        SettingsRefresh();
         if (!l) SetStatusText(w == 0 ? TR(L"yt-dlp güncel.") : TR(L"Güncelleme denetlenemedi."));
         return 0;
     case WM_UPD_CONSENT: return UpdConsent((BOOL)w);
@@ -615,6 +615,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
     if (!playList) IniToUnicode();
     LangInit();
     ThemeInit();
+    DarkMenus();
     lstrcpynW(g_status, TR(L"Hazırlanıyor, lütfen bekleyin..."), 512);
     ChooseDirNames();
     PathJoin(g_dirP, g_root, DirName(3));
@@ -698,3 +699,4 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmdl, int show) {
 }
 
 void ShowSectionExt(int s) { ShowSection(s); }
+int SectionNow(void) { return g_secSel; }

@@ -11,7 +11,6 @@ b2d6522 M  ·  R  ·  L  ·  V\tMuet  ·  boucle  ·  afficher/masquer la liste 
 aa6d496 Un enregistreur d'écran façon Bandicam. Les enregistrements utilisent l'encodeur matériel de ta carte graphique : 60 i/s fluides, petits fichiers. Au premier enregistrement, le programme choisit lui-même la meilleure méthode pour ton ordinateur.
 5f110ef Source\tPlein écran (lequel, si tu as plusieurs écrans), une seule fenêtre ou une zone choisie à la souris.
 3fdd62d FPS\t60 pour une image fluide, 30 pour des fichiers plus petits.
-1155f4b Qualité\tBasse (réduit en 720p, fichier le plus petit), Moyenne (recommandée), Haute (la plus nette).
 9e28c5a Son\tLe son de l'ordinateur et le micro s'activent séparément ; choisis le micro dans la liste.
 c122bf2 F9\tDémarrer / arrêter l'enregistrement. Fonctionne aussi programme réduit.
 bbf5854 F10\tPause / reprise. Les passages en pause ne sont pas dans la vidéo.

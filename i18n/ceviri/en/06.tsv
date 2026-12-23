@@ -26,7 +26,6 @@ d498bad ❚❚ PAUSED
 ecddd27 Stop recording (F9)
 f839706 RESUME
 0055601 Choosing the smoothest recording method for this computer (first recording only, a few seconds)...
-f801976 Instant replay is off.\n\nTo turn it on, choose \"Instant replay\" in the Quality menu of the Screen recorder tab. Then press F8 in a game to save the last 30 seconds.
 da3d0e7 Instant replay %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95 The window you chose is no longer open. Choose the source again.
 c98ba25 Could not start recording.
@@ -50,7 +49,6 @@ c9468b4 Record the sound coming from the computer
 a9f864e Record the microphone
 18fa4ee Which microphone to use
 75005fd Folder where recordings are saved
-a420748 Ask where and under what name to save the file when recording ends?
 21dcac7 Minimize the program when recording starts?
 bf57451 Show recordings in the Library
 e16809b VIDEO
@@ -68,19 +66,11 @@ c9d1222  + NVIDIA encoding
 7e5509d Desktop Duplication
 6cca0cd NVIDIA encoding
 fddeb3c If both are on, the sounds are mixed.
-c76368b Computer sound: games, videos, music, etc.
 fe621f0 F9: start / stop recording      F10: pause / resume      F8: save the last 30 seconds (instant replay)\nInstant replay: %s\nBy default, recordings are collected in the \"Recordings\" section of the library. The shortcuts also work while the program is minimized and in games.
-d740c15 ON – ready in the background
-606031e on, starting...
-f2190c6 off (you can turn it on from the Quality menu)
 4fed9d9 Low – smallest file (scales down to 720p)
 2ac2384 Medium – recommended (good picture, small file)
 c494088 High – sharp picture (bigger file)
 b0b4e8c Very high – closest to the original, no blur even in fast scenes (big file)
-55b5fb0 File format: automatic – smallest file (HEVC/AV1, recommended)
-d47819a File format: H.264 – opens on every device (about 2× bigger)
-9ee4cc2 Instant replay: press F8 in a game to save the last 30 seconds (always ready in the background)
-5a75525 Shrink further after recording (AV1, in the background; waits during recording/games)
 5f727ad Instant replay is on: press F8 in a game to save the last 30 seconds to the Recordings folder.
 8dbc291 Instant replay turned off.
 1ee47ea Could not create the recording.\n\nDetails:\n%.1100s

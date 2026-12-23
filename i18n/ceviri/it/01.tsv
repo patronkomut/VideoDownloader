@@ -24,39 +24,24 @@ cbabb7d Nessuno
 9274d5a Tipo:  %s  ▾
 16cf970 Playlist
 e3aa80f Video singolo
-6820af0 Formato:  %s  ▾
 c012823 Audio (MP3)
-dfbe2b0 Video (MP4)
 62fa86c Qualità:  %s  ▾
 bc198e7 Sottotitoli:  %s  ▾
 201c793 Salva in:  %.60s  ▾
-8fbab61 Opzioni  ▾
 54df88e   Incolla link
 93df6ce Scarica il link video copiato nel browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e oltre 1800 siti (Ctrl+V)
-a67c7e2 Compressione dopo il download, rimozione pubblicità, siti con accesso, download simultanei
 2be79d4 Se il link è in una playlist: solo questo video o l'intera playlist
-4a2a6d9 Video (MP4) o solo audio (MP3)
-4e3fbb0 Migliore: la risoluzione più alta del video e 60 fps. Una scelta inferiore dà un file più piccolo
 0a71131 Scarica anche i sottotitoli nella tua lingua e/o in inglese, se disponibili
 d69d658 Cartella in cui vengono salvati i file scaricati
 b36be45 Video singolo  (solo quel video, anche se il link contiene una playlist)
 665c7e9 Playlist  (l'intera lista)
 2f3d8ee Solo audio (MP3)
-f38bdec Comprimi dopo il download (disattivato nel formato compatibile: l'AV1 potrebbe non aprirsi su questo o altri computer)
-2d86f87 Comprimi dopo il download – file più piccolo (AV1, in background; non tocca i file già efficienti)
 987b1bc Automatico (questo computer riproduce l'AV1: file più piccolo)
 640e846 Automatico (questo computer non riproduce l'AV1: H.264, si apre ovunque)
 7535667 Si apre su ogni computer (H.264 + AAC, se lo invierai ad altri)
 4b605ab Sempre il più piccolo (AV1; alcuni computer richiedono un'estensione)
-807ace3 Aggiungi a Windows il supporto AV1 gratuito (Microsoft Store)...
 5276f20 Formato video
-fd1d65e YouTube: rimuovi dal video i segmenti sponsorizzati/pubblicitari (SponsorBlock)
-f9c2598 Usa gli accessi salvati per i siti che lo richiedono (accesso integrato, Firefox, Edge, Chrome)
-253549a Accedi a un sito (browser integrato)...
-5caaaf7 Carica file di cookie (cookies.txt)...
 2b36709 Dimentica gli accessi salvati
-f7f0010 1 download alla volta (uno dopo l'altro)
-a58c879 %d download alla volta
 c4116ad Controlla automaticamente gli aggiornamenti
 1a69769 Accesso salvato. I video che richiedono l'accesso verranno ora scaricati con questa sessione.
 10d9d9f File di cookie (*.txt)\0*.txt\0Tutti i file\0*.*\0

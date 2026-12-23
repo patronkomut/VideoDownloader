@@ -1,0 +1,75 @@
+6700000	Repetición instantánea
+6700001	Repetición instantánea: SÍ
+6700002	Repetición instantánea: NO
+6700003	Cambiar orden
+6700004	Motor de video profesional
+6700005	Iniciar sesión en un sitio
+6700006	Iniciar sesión en un sitio...
+6700007	Capturar el vídeo de una página...
+6700008	Cargar archivo de cookies
+6700009	Minimizar al empezar a grabar
+670000a	Iniciar / detener la grabación
+670000b	Pausar / continuar
+670000c	Comprimir al descargar
+670000d	Con Ajustes > Descarga > \"Comprimir al descargar\" activado, los videos comprimidos de forma poco eficiente (los H.264 de la mayoría de sitios) se convierten a AV1 en segundo plano tras descargarse y suelen quedarse en la mitad. Los videos de YouTube ya se descargan en el formato más pequeño (AV1/Opus).
+670000e	Tipo\tSi el enlace está dentro de una lista, eliges si descargar solo ese video o la lista completa. Las listas se guardan en sus propias carpetas en la pestaña Listas de reproducción.
+670000f	Calidad\t\"La mejor\" elige la mayor resolución y velocidad de fotogramas del video (60 fps si existe) y prefiere el códec que da la misma imagen con el menor tamaño. Si eliges un límite como 1080p o 720p, el archivo será más pequeño. Aquí también se elige solo audio (MP3).
+6700010	Calidad\tBaja (reduce a 720p, archivo más pequeño), Media (recomendada), Alta (la más nítida). El formato de archivo y otras opciones están en Ajustes > Grabación de pantalla.
+6700011	Más opciones de descarga
+6700012	Resolución del video o solo audio (MP3). Una resolución más baja da un archivo más pequeño
+6700013	Ajustes de descarga
+6700014	Sin pérdida e instantáneo (sin recodificar)
+6700015	Sin pérdida e instantáneo (solo cortes sin efectos)
+6700016	MP4 – AV1 (archivo más pequeño, tarda más)
+6700017	Otros formatos
+6700018	Convertir y compartir
+6700019	Página de origen
+670001a	Ajustes
+670001b	Ajustes de idioma, tema, descarga, grabación y actualización
+670001c	El sitio pide iniciar sesión para los subtítulos. En la ventana principal, inicia sesión en Ajustes > Sitios e inicio de sesión e inténtalo de nuevo.
+670001d	La repetición instantánea está desactivada.\n\nActiva \"Repetición instantánea\" en la pestaña Grabación de pantalla. Después, F8 guarda los últimos 30 segundos del juego.
+670001e	F8 guarda los últimos 30 segundos. Para ello queda siempre lista en segundo plano.
+670001f	Guardar los últimos 30 segundos
+6700020	Los atajos también funcionan dentro del juego y con el programa minimizado.
+6700021	Ajustes de grabación
+6700022	General
+6700023	Descarga
+6700024	Sitios e inicio de sesión
+6700025	Actualizaciones y ayuda
+6700026	Automático
+6700027	Compatible (H.264)
+6700028	El más pequeño (AV1)
+6700029	Idioma
+670002a	Mostrar en la barra de descarga
+670002b	Videos que se descargan a la vez
+670002c	Automático: el archivo más pequeño que este equipo puede reproducir.
+670002d	Compatibilidad con AV1 en Windows
+670002e	Los videos AV1 también se abrirán en el reproductor de Windows. Es gratis.
+670002f	Añadir
+6700030	Desactivado mientras se usa el formato compatible.
+6700031	Convierte a AV1 en segundo plano y no toca los archivos que ya son pequeños.
+6700032	Quitar segmentos patrocinados
+6700033	Corta los segmentos publicitarios de los videos de YouTube (SponsorBlock).
+6700034	Usar la sesión del navegador
+6700035	Usa tu sesión de Firefox, Edge o Chrome en los videos que piden iniciar sesión.
+6700036	Se abre el navegador integrado. Tus datos de acceso se quedan en este equipo.
+6700037	Iniciar sesión
+6700038	Elegir archivo
+6700039	Olvidar
+670003a	Formato de archivo
+670003b	Automático da el archivo más pequeño. H.264 se abre en todos los dispositivos, pero ocupa cerca del doble.
+670003c	Comprimir al terminar la grabación
+670003d	Trabaja en segundo plano y espera mientras grabas o juegas.
+670003e	Preguntar lugar y nombre al terminar
+670003f	Si está desactivado, las grabaciones van directas a su carpeta.
+6700040	Esta es la versión instalada en tu equipo.
+6700041	Buscar nueva versión
+6700042	Cuando haya una versión nueva, siempre se te preguntará antes.
+6700043	Herramienta de descarga (yt-dlp)
+6700044	Si un sitio deja de descargar, actualiza esto primero.
+6700045	Actualizar
+6700046	Información técnica que se envía al desarrollador si el programa falla.
+6700047	1 (de uno en uno)
+6700048	F8\tGuarda los últimos 30 segundos si la repetición instantánea está activada.
+670004a	Guardar en\tDónde se guardan los videos sueltos. Predeterminada: Videos\\VideoDownloader.
+670004b	Guardar en

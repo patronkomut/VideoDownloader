@@ -1,6 +1,5 @@
 6600a01	VideoDownloader %s wordt gedownload... %%%d
 6600a02	VideoDownloader %ls is uit. Geïnstalleerd is: %ls.\n\n%ls%lsNu downloaden en overstappen op de nieuwe versie?\n(Het programma sluit vanzelf en opent opnieuw in de nieuwe versie. Een open speler wordt ook gesloten.)
 6600a03	VideoDownloader %ls is gedownload. Je krijgt de vraag om over te stappen zodra de lopende taak klaar is.
-6600a04	Nu naar updates zoeken  (geïnstalleerde versie: %s)
 6600a05	Dit bestand kon niet worden geopend. Misschien is het verwijderd, verplaatst of beschadigd.
 6600a06	Het project heeft de limiet voor clips bereikt.

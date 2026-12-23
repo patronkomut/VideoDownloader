@@ -1,0 +1,75 @@
+6700000	Relecture instantanée
+6700001	Relecture instantanée: ACTIVÉ
+6700002	Relecture instantanée: DÉSACTIVÉ
+6700003	Changer l'ordre
+6700004	Moteur vidéo professionnel
+6700005	Se connecter à un site
+6700006	Se connecter à un site...
+6700007	Capturer la vidéo d'une page...
+6700008	Charger un fichier de cookies
+6700009	Réduire la fenêtre en enregistrant
+670000a	Démarrer / arrêter l'enregistrement
+670000b	Pause / reprise
+670000c	Compresser après le téléchargement
+670000d	Quand Paramètres > Téléchargement > \"Compresser après le téléchargement\" est activé, les vidéos mal compressées (les vidéos H.264 de la plupart des sites) sont converties en AV1 en arrière-plan et perdent souvent la moitié de leur taille. Les vidéos YouTube sont déjà téléchargées au format le plus compact (AV1/Opus).
+670000e	Type\tSi le lien fait partie d'une liste, choisis de télécharger seulement cette vidéo ou toute la liste. Les playlists sont rangées dans leurs propres dossiers dans l'onglet Playlists.
+670000f	Qualité\t\"Meilleure\" choisit la plus haute résolution et la plus haute fréquence d'images (60 i/s si disponible) et préfère le codec qui donne la même image avec la plus petite taille. Une limite comme 1080p ou 720p donne un fichier plus petit. L'audio seul (MP3) se choisit aussi ici.
+6700010	Qualité\tBasse (réduit en 720p, fichier le plus petit), Moyenne (recommandée), Haute (la plus nette). Le format de fichier et les autres options sont dans Paramètres > Enregistreur d'écran.
+6700011	Plus d'options de téléchargement
+6700012	Résolution de la vidéo, ou audio seul (MP3). Une résolution plus basse donne un fichier plus petit
+6700013	Paramètres de téléchargement
+6700014	Sans perte et instantané (sans réencodage)
+6700015	Sans perte et instantané (coupes sans effets uniquement)
+6700016	MP4 – AV1 (fichier le plus petit, plus long)
+6700017	Autres formats
+6700018	Convertir et partager
+6700019	Page d'origine
+670001a	Paramètres
+670001b	Langue, thème, téléchargement, enregistrement et mises à jour
+670001c	Le site demande une connexion pour les sous-titres. Dans la fenêtre principale, connecte-toi dans Paramètres > Sites et connexion, puis réessaie.
+670001d	La relecture instantanée est désactivée.\n\nActive \"Relecture instantanée\" dans l'onglet Enregistreur d'écran. Ensuite, F8 en jeu enregistre les 30 dernières secondes.
+670001e	F8 enregistre les 30 dernières secondes. Pour cela, la fonction reste prête en arrière-plan.
+670001f	Enregistrer les 30 dernières secondes
+6700020	Les raccourcis marchent aussi en jeu et quand le programme est réduit.
+6700021	Paramètres d'enregistrement
+6700022	Général
+6700023	Téléchargement
+6700024	Sites et connexion
+6700025	Mises à jour et aide
+6700026	Automatique
+6700027	Compatible (H.264)
+6700028	Le plus petit (AV1)
+6700029	Langue
+670002a	Afficher dans la barre de téléchargement
+670002b	Vidéos téléchargées en même temps
+670002c	Automatique : le plus petit fichier que cet ordinateur peut lire.
+670002d	Prise en charge d'AV1 par Windows
+670002e	Les vidéos AV1 s'ouvriront aussi dans le lecteur de Windows. C'est gratuit.
+670002f	Ajouter
+6700030	Désactivé tant que le format compatible est utilisé.
+6700031	Convertit en AV1 en arrière-plan, sans toucher aux fichiers déjà petits.
+6700032	Retirer les passages sponsorisés
+6700033	Coupe les passages publicitaires des vidéos YouTube (SponsorBlock).
+6700034	Utiliser la connexion du navigateur
+6700035	Utilise ta session Firefox, Edge ou Chrome pour les vidéos qui exigent une connexion.
+6700036	Ouvre le navigateur intégré. Tes identifiants restent sur cet ordinateur.
+6700037	Se connecter
+6700038	Choisir
+6700039	Oublier
+670003a	Format de fichier
+670003b	Automatique donne le plus petit fichier. H.264 s'ouvre partout mais pèse environ 2 fois plus.
+670003c	Compresser après l'enregistrement
+670003d	Tourne en arrière-plan et attend pendant un enregistrement ou un jeu.
+670003e	Demander l'emplacement et le nom à la fin
+670003f	Si désactivé, les enregistrements vont directement dans leur dossier.
+6700040	C'est la version installée sur ton ordinateur.
+6700041	Chercher une nouvelle version
+6700042	On te demande toujours avant d'installer une nouvelle version.
+6700043	Outil de téléchargement (yt-dlp)
+6700044	Si un site ne se télécharge plus, mets d'abord ceci à jour.
+6700045	Mettre à jour
+6700046	Informations techniques envoyées au développeur en cas de plantage.
+6700047	1 (l'une après l'autre)
+6700048	F8\tEnregistre les 30 dernières secondes quand la relecture instantanée est activée.
+670004a	Enregistrer dans\tEmplacement des vidéos uniques. Par défaut : Vidéos\\VideoDownloader.
+670004b	Enregistrer dans

@@ -1,0 +1,75 @@
+6700000	Replay instantâneo
+6700001	Replay instantâneo: LIGADO
+6700002	Replay instantâneo: DESLIGADO
+6700003	Mudar a ordem
+6700004	Motor de vídeo profissional
+6700005	Entrar em um site
+6700006	Entrar em um site...
+6700007	Capturar o vídeo de uma página...
+6700008	Carregar arquivo de cookies
+6700009	Minimizar ao começar a gravar
+670000a	Iniciar / parar a gravação
+670000b	Pausar / continuar
+670000c	Compactar após baixar
+670000d	Com Configurações > Download > \"Compactar após baixar\" ligado, vídeos comprimidos de forma ineficiente (os H.264 da maioria dos sites) são convertidos para AV1 em segundo plano depois de baixados e geralmente ficam com metade do tamanho. Os vídeos do YouTube já são baixados no menor formato (AV1/Opus).
+670000e	Tipo\tSe o link estiver dentro de uma lista, você escolhe baixar só esse vídeo ou a lista inteira. As playlists ficam em pastas próprias na aba Playlists.
+670000f	Qualidade\t\"Melhor\" escolhe a maior resolução e taxa de quadros do vídeo (60 fps se houver) e prefere o codec que dá a mesma imagem no menor tamanho. Escolhendo um limite como 1080p ou 720p, o arquivo fica menor. Só áudio (MP3) também é escolhido aqui.
+6700010	Qualidade\tBaixa (reduz para 720p, menor arquivo), Média (recomendada), Alta (mais nítida). O formato do arquivo e outras opções ficam em Configurações > Gravador de tela.
+6700011	Mais opções de download
+6700012	Resolução do vídeo ou só áudio (MP3). Resolução menor significa arquivo menor
+6700013	Configurações de download
+6700014	Sem perdas e instantâneo (sem recodificar)
+6700015	Sem perdas e instantâneo (só para cortes sem efeitos)
+6700016	MP4 – AV1 (menor arquivo, demora mais)
+6700017	Outros formatos
+6700018	Converter e compartilhar
+6700019	Página de origem
+670001a	Configurações
+670001b	Configurações de idioma, tema, download, gravação e atualização
+670001c	O site pede login para as legendas. Na janela principal, entre em Configurações > Sites e login e tente de novo.
+670001d	O replay instantâneo está desligado.\n\nLigue \"Replay instantâneo\" na aba Gravador de tela. Depois, F8 salva os últimos 30 segundos do jogo.
+670001e	F8 salva os últimos 30 segundos. Para isso, fica sempre pronto em segundo plano.
+670001f	Salvar os últimos 30 segundos
+6700020	Os atalhos também funcionam dentro do jogo e com o programa minimizado.
+6700021	Configurações de gravação
+6700022	Geral
+6700023	Download
+6700024	Sites e login
+6700025	Atualizações e suporte
+6700026	Automático
+6700027	Compatível (H.264)
+6700028	Menor (AV1)
+6700029	Idioma
+670002a	Mostrar na barra de download
+670002b	Vídeos baixados ao mesmo tempo
+670002c	Automático: o menor arquivo que este computador consegue abrir.
+670002d	Suporte a AV1 no Windows
+670002e	Os vídeos AV1 também abrirão no player do Windows. É grátis.
+670002f	Adicionar
+6700030	Desligado enquanto o formato compatível é usado.
+6700031	Converte para AV1 em segundo plano e não mexe nos arquivos que já são pequenos.
+6700032	Remover trechos patrocinados
+6700033	Corta os trechos de propaganda dos vídeos do YouTube (SponsorBlock).
+6700034	Usar o login do navegador
+6700035	Usa sua sessão do Firefox, Edge ou Chrome nos vídeos que pedem login.
+6700036	Abre o navegador interno. Seus dados de login ficam neste computador.
+6700037	Entrar
+6700038	Escolher arquivo
+6700039	Esquecer
+670003a	Formato do arquivo
+670003b	Automático gera o menor arquivo. H.264 abre em qualquer aparelho, mas tem cerca do dobro do tamanho.
+670003c	Compactar ao terminar a gravação
+670003d	Trabalha em segundo plano e espera enquanto você grava ou joga.
+670003e	Perguntar local e nome ao terminar
+670003f	Se desligado, as gravações vão direto para a pasta de gravações.
+6700040	Esta é a versão instalada no seu computador.
+6700041	Procurar nova versão
+6700042	Quando sair uma versão nova, você sempre será consultado antes.
+6700043	Ferramenta de download (yt-dlp)
+6700044	Se um site parar de baixar, atualize isto primeiro.
+6700045	Atualizar
+6700046	Informações técnicas enviadas ao desenvolvedor se o programa travar.
+6700047	1 (um por vez)
+6700048	F8\tSalva os últimos 30 segundos quando o replay instantâneo está ligado.
+670004a	Salvar em\tOnde os vídeos avulsos são salvos. Padrão: Vídeos\\VideoDownloader.
+670004b	Salvar em

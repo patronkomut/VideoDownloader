@@ -11,7 +11,6 @@ b2d6522 M  ·  R  ·  L  ·  V\tSilencio  ·  repetir  ·  mostrar/ocultar lista
 aa6d496 Un grabador de pantalla al estilo de Bandicam. Las grabaciones usan el codificador por hardware de tu tarjeta gráfica: 60 fps fluidos y archivos pequeños. En la primera grabación el programa elige solo el mejor método para tu equipo.
 5f110ef Fuente\tPantalla completa (cuál, si tienes varios monitores), una sola ventana o una zona que eliges con el ratón.
 3fdd62d FPS\t60 para imagen fluida, 30 para archivos más pequeños.
-1155f4b Calidad\tBaja (reduce a 720p, archivo más pequeño), Media (recomendada), Alta (la más nítida).
 9e28c5a Audio\tEl sonido del equipo y el micrófono se activan por separado; eliges el micrófono de la lista.
 c122bf2 F9\tIniciar / detener la grabación. Funciona aunque el programa esté minimizado.
 bbf5854 F10\tPausar / continuar. Las partes en pausa no entran en el video.

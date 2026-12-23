@@ -1,7 +1,6 @@
 f8654a6	Nella playlist:  %.60s  ▾
 8818cb5	Scarica il link video che hai copiato nel browser: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e oltre 1800 siti; sui siti non riconosciuti il video viene catturato con il browser integrato (Ctrl+V)
 5f96891	Cartella dei file scaricati, o una playlist in cui scaricare direttamente
-0612722	Cattura il video da una pagina (browser integrato)...
 a6b4a7f	Scarica nella cartella download (senza playlist)
 3738193	Scarica direttamente in una playlist
 bd85cab	I download andranno nella cartella download.
@@ -41,7 +40,6 @@ d012c50	Sposta su\tAlt+↑
 1be7716	Sposta giù\tAlt+↓
 983b3ac	Sposta in cima
 aa11cd3	Sposta in fondo
-5ab0eb0	Cambia ordine (o trascina e rilascia)
 121592c	Scegli un'immagine dal computer...
 468a650	Torna alla copertina predefinita
 300302e	Cambia copertina della playlist
@@ -67,7 +65,6 @@ de4279a	File di sottotitoli (*.srt, *.vtt, *.ass, *.ssa, *.sub)\0*.srt;*.vtt;*.a
 f4392ef	Sottotitoli scaricati e attivati
 3048cf4	Nessun sottotitolo trovato sul sito per questo video.
 6fcc18e	Il sito segnala troppe richieste in questo momento. Riprova tra qualche minuto.
-7da8575	Il sito chiede l'accesso per i sottotitoli. Accedi con Opzioni > Accedi a un sito (browser integrato) nella finestra principale e riprova.
 652b198	Impossibile collegarsi al sito. Controlla la connessione a Internet.
 e629c6b	Download dei sottotitoli, attendi...
 25e336d	L'indirizzo da cui è stato scaricato questo video è sconosciuto (registrazione schermo, esportazione dell'editor o scaricato con un altro programma), quindi i sottotitoli non possono essere presi da internet.\n\nCon \"Carica file di sottotitoli\" puoi aprire un file .srt dal tuo computer.

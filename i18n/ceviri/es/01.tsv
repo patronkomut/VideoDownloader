@@ -24,39 +24,24 @@ cbabb7d Ninguno
 9274d5a Tipo:  %s  ▾
 16cf970 Lista de reproducción
 e3aa80f Video único
-6820af0 Formato:  %s  ▾
 c012823 Audio (MP3)
-dfbe2b0 Video (MP4)
 62fa86c Calidad:  %s  ▾
 bc198e7 Subtítulos:  %s  ▾
 201c793 Guardar en:  %.60s  ▾
-8fbab61 Opciones  ▾
 54df88e   Pegar enlace
 93df6ce Descarga el enlace de video que copiaste en el navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo y más de 1800 sitios (Ctrl+V)
-a67c7e2 Comprimir al descargar, quitar anuncios, sitios que piden inicio de sesión, descargas simultáneas
 2be79d4 Si el enlace está en una lista: solo este video o toda la lista de reproducción
-4a2a6d9 Video (MP4) o solo audio (MP3)
-4e3fbb0 La mejor: la resolución más alta del video y 60 fps. Una opción menor da un archivo más pequeño
 0a71131 Descargar también los subtítulos en tu idioma y/o en inglés, si existen
 d69d658 Carpeta donde se guardan los archivos descargados
 b36be45 Video único  (solo ese video, aunque el enlace tenga una lista)
 665c7e9 Lista de reproducción  (la lista completa)
 2f3d8ee Solo audio (MP3)
-f38bdec Comprimir al descargar (desactivado en formato compatible: el AV1 podría no abrirse en este u otro equipo)
-2d86f87 Comprimir al descargar – archivo más pequeño (AV1, en segundo plano; no toca los que ya son eficientes)
 987b1bc Automático (este equipo puede reproducir AV1: archivo más pequeño)
 640e846 Automático (este equipo no reproduce AV1: H.264, se abre en todas partes)
 7535667 Que se abra en cualquier equipo (H.264 + AAC, si lo vas a enviar a otros)
 4b605ab Siempre el más pequeño (AV1; algunos equipos necesitan un complemento)
-807ace3 Añadir compatibilidad gratuita con AV1 a Windows (Microsoft Store)...
 5276f20 Formato de video
-fd1d65e YouTube: quitar del video los segmentos de patrocinio/anuncios (SponsorBlock)
-f9c2598 Usar las sesiones guardadas en sitios que piden inicio de sesión (inicio integrado, Firefox, Edge, Chrome)
-253549a Iniciar sesión en un sitio (navegador integrado)...
-5caaaf7 Cargar archivo de cookies (cookies.txt)...
 2b36709 Olvidar las sesiones guardadas
-f7f0010 1 descarga a la vez (una tras otra)
-a58c879 %d descargas a la vez
 c4116ad Buscar actualizaciones automáticamente
 1a69769 Sesión guardada. Los videos que piden inicio de sesión se descargarán ahora con esta sesión.
 10d9d9f Archivo de cookies (*.txt)\0*.txt\0Todos los archivos\0*.*\0

@@ -11,7 +11,6 @@ b2d6522 M  ·  R  ·  L  ·  V\tMuto  ·  ripetizione  ·  mostra/nascondi lista
 aa6d496 Un registratore dello schermo in stile Bandicam. Le registrazioni usano l'encoder hardware della scheda video: 60 fps fluidi e file piccoli. Alla prima registrazione il programma sceglie da solo il metodo migliore per il tuo computer.
 5f110ef Sorgente\tSchermo intero (quale, se hai più monitor), una singola finestra o un'area scelta con il mouse.
 3fdd62d FPS\t60 per un'immagine fluida, 30 per file più piccoli.
-1155f4b Qualità\tBassa (riduce a 720p, file più piccolo), Media (consigliata), Alta (la più nitida).
 9e28c5a Audio\tL'audio del computer e il microfono si attivano separatamente; scegli il microfono dall'elenco.
 c122bf2 F9\tAvvia / ferma la registrazione. Funziona anche con il programma ridotto a icona.
 bbf5854 F10\tPausa / riprendi. Le parti in pausa non finiscono nel video.

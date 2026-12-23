@@ -53,7 +53,6 @@ bd0f9b4 Bei einer Website anmelden – VideoDownloader
 8f7c3f4 Videos schneiden, zusammenfügen, Text/Musik/Logo hinzufügen und exportieren
 dddae25   Anleitung
 5e3ca26 Anleitung zu allen Funktionen des Programms und Tastenkürzel
-9b459ac Sprache des Programms (Language)
 afd7106 Bereit. Kopiere im Browser einen Videolink und drücke \"Link einfügen\" (oder Strg+V).
 d533601 Programmdateien konnten nicht vorbereitet werden. Möglicherweise hat ein Virenschutz sie blockiert; öffne das Programm erneut.
 f4da495 Eine Aufnahme läuft. Aufnahme beenden und schließen?\n\n(Bei Nein bleibt das Programm offen.)
@@ -134,7 +133,5 @@ e979e2e Mittel
 3d705f3 Mikrofon: AUS
 36b9866 Mikrofon:  %.80s  ▾
 ef1871b Speicherort:  %.80s  ▾
-86a8162 Am Ende FRAGEN, wo gespeichert wird
-a5045e2 Automatisch im Aufnahmeordner speichern
 2897fcd Fenster beim Aufnahmestart minimieren: JA
 64ed41f Fenster beim Aufnahmestart minimieren: NEIN

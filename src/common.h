@@ -24,7 +24,10 @@
 typedef struct { COLORREF bg, head, panel, panel2, hover, row, sep, edit, white, gray, dis, red, red_d, green, green_d, selbg; } Palette;
 extern const Palette *g_palette;
 void ThemeInit(void);
-void AppearanceMenu(HMENU root);
+int ThemeNow(void);
+const wchar_t *ThemeName(int i);
+void DarkMenus(void);          // açılır menüler koyu
+void DarkScroll(HWND h);       // kaydırma çubuğu koyu
 BOOL AppearanceChoose(int id);
 BOOL ToolbarVisible(int i);
 #define C_BG (g_palette->bg)
@@ -243,6 +246,12 @@ void DlLayout(int w);
 void DlShow(BOOL show);
 BOOL DlCommand(int id);
 void DlStopAll(void);
+enum { DO_PARALLEL, DO_COMPAT, DO_SHRINK, DO_SPONSOR, DO_SESSION, DO_HASLOGIN };
+int DlOption(int what);
+void DlOptionSet(int what, int v);
+void DlSiteLogin(void);
+void DlLoadCookies(void);
+void DlForgetLogins(void);
 void DlPasteTo(const wchar_t *dir);
 void DlCheckDestination(void);
 void DlPlaylistRenamed(const wchar_t *from, const wchar_t *to);
@@ -254,6 +263,9 @@ void RecLayout(int w, int h);
 void RecPaint(HDC dc, int w, int h);
 void RecShow(BOOL show);
 BOOL RecCommand(int id);
+enum { RO_H264, RO_SHRINK, RO_REPLAY, RO_ASK, RO_MINIMIZE };
+int RecOption(int what);
+void RecOptionSet(int what, int v);
 void RecOnHotkey(int id);
 void RecOnTimer(void);
 BOOL RecBusy(void);
@@ -324,8 +336,7 @@ void SacGoster(void);
 void HataOnPending(int n);
 int HataRaporuMain(const wchar_t *base);
 void HataBekleyenler(void);
-void HataMenu(HMENU m, int idBase);
-BOOL HataMenuSec(int c, int idBase);
+void HataKlasorAc(void);
 const wchar_t *HataKlasor(void);
 const wchar_t *StatusTextNow(void);
 #ifdef VD_TEST
@@ -366,6 +377,17 @@ void LibWatchStart(void);
 void GuideCreate(HWND parent);
 void GuideLayout(int w, int h);
 void GuideShow(BOOL show);
+// ---------- ayarlar sayfası (settings.c) ----------
+#define SEC_SETTINGS 5
+enum { SET_GENERAL, SET_DOWNLOAD, SET_SITES, SET_RECORD, SET_ABOUT };
+void SettingsCreate(HWND parent);
+void SettingsLayout(int w, int h);
+void SettingsShow(BOOL show);
+void SettingsRefresh(void);
+void SettingsOpen(int section);
+void LangChoose(int i);
+int SectionNow(void);
+void DrawSwitch(HDC dc, RECT *r, BOOL on, BOOL disabled);
 void LibOnDirty(void);
 BOOL LibIsDirty(void);
 // ---------- küçültme kuyruğu (shrink.c) ----------

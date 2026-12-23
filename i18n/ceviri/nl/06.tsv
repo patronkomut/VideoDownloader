@@ -26,7 +26,6 @@ d498bad ❚❚ GEPAUZEERD
 ecddd27 Opname stoppen (F9)
 f839706 HERVAT
 0055601 De vloeiendste opnamemethode voor deze computer wordt gekozen (alleen bij de eerste opname, een paar seconden)...
-f801976 Direct terugkijken staat uit.\n\nZet het aan door in het tabblad Schermopname in het menu Kwaliteit \"Direct terugkijken\" te kiezen. Daarna slaat F8 in een game de laatste 30 seconden op.
 da3d0e7 Direct terugkijken %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95 Het gekozen venster is niet meer open. Kies de bron opnieuw.
 c98ba25 Kan de opname niet starten.
@@ -50,7 +49,6 @@ c9468b4 Geluid van de computer opnemen
 a9f864e Microfoon opnemen
 18fa4ee Welke microfoon gebruikt wordt
 75005fd Map waarin opnamen worden opgeslagen
-a420748 Aan het einde van de opname vragen waar en onder welke naam het bestand wordt opgeslagen?
 21dcac7 Programma minimaliseren als de opname start?
 bf57451 Opnamen in de Bibliotheek tonen
 e16809b BEELD
@@ -68,19 +66,11 @@ c9d1222  + NVIDIA-codering
 7e5509d Bureaubladduplicatie
 6cca0cd NVIDIA-codering
 fddeb3c Staan beide aan, dan worden de geluiden gemengd.
-c76368b Computergeluid: games, video's, muziek enz.
 fe621f0 F9: opname starten / stoppen      F10: pauzeren / hervatten      F8: laatste 30 seconden opslaan (direct terugkijken)\nDirect terugkijken: %s\nOpnamen komen standaard in het onderdeel \"Opnamen\" van de bibliotheek. De sneltoetsen werken ook als het programma geminimaliseerd is en in games.
-d740c15 AAN – staat klaar op de achtergrond
-606031e aan, wordt gestart...
-f2190c6 uit (aan te zetten via het menu Kwaliteit)
 4fed9d9 Laag – kleinste bestand (verkleint naar 720p)
 2ac2384 Gemiddeld – aanbevolen (goed beeld, klein bestand)
 c494088 Hoog – scherp beeld (groter bestand)
 b0b4e8c Zeer hoog – het dichtst bij het origineel, ook bij snelle scènes niet wazig (groot bestand)
-55b5fb0 Bestandsformaat: automatisch – kleinste bestand (HEVC/AV1, aanbevolen)
-d47819a Bestandsformaat: H.264 – opent op elk apparaat (ongeveer 2× groter)
-9ee4cc2 Direct terugkijken: druk in een game op F8 om de laatste 30 seconden op te slaan (altijd klaar op de achtergrond)
-5a75525 Na de opname nog verder verkleinen (AV1, op de achtergrond; wacht tijdens opname/game)
 5f727ad Direct terugkijken staat aan: druk in een game op F8 om de laatste 30 seconden in de map Opnamen op te slaan.
 8dbc291 Direct terugkijken uitgezet.
 1ee47ea Kan de opname niet maken.\n\nDetails:\n%.1100s

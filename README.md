@@ -12,6 +12,29 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.7.0
+
+This version makes the program simpler to look at and to use. No feature was removed.
+
+**Settings page**
+
+- **All settings are in one place.** The new Settings tab has five pages: General, Download, Sites and sign-in, Screen recorder, and Updates and support. Each row holds one setting with a short explanation. It replaces the long Options menu and the separate language button.
+- The page says plainly which version is installed. The old menu showed the installed version next to "Check for updates", which looked like a new version waiting.
+
+**Simpler menus**
+
+- **Download bar:** Quality, Type, Subtitles and Save to. Audio only (MP3) is now chosen under Quality. Catching a video from a page and signing in are behind the ••• button.
+- **Library:** the right-click menu is shorter. Related commands are grouped under "Convert and share", "Source page" and "Change order".
+- **Screen recorder:** instant replay is a visible switch, and the F9, F10 and F8 keys are shown below the cards. File format and other rarely changed options moved to Settings.
+- **Editor:** the export menu shows the common choices first and keeps H.265, AV1, GIF and MP3 under "Other formats".
+- **Images:** buttons that need a selected image appear only when one is selected.
+- Menus and scroll bars follow the dark look of the program on Windows 10 version 1903 and later.
+
+**Also changed**
+
+- Turning on instant replay shows the switch as on at once, while the recording method is still being tested.
+- The guide follows the new layout, and all new text is translated into the 14 languages.
+
 ## 6.6.0
 
 **Updating**
@@ -195,7 +218,7 @@ Copy a video link in your browser and press **Paste link** (or **Ctrl+V**) on th
   - **Always smallest:** AV1.
 - **Subtitles** in your language, in English, or both.
 - **Up to 4 downloads at once.** Pause, resume and cancel. Unfinished downloads continue later from where they stopped.
-- **Sign-in videos:** browser session lookup is off by default. Enable it under Options to try Firefox, Edge and Chrome. There is also a built-in sign-in window. You can load a `cookies.txt` file too, and "Forget saved sign-ins" removes them again.
+- **Sign-in videos:** browser session lookup is off by default. Enable it under **Settings → Sites and sign-in** to try Firefox, Edge and Chrome. There is also a built-in sign-in window. You can load a `cookies.txt` file too, and "Forget saved sign-ins" removes them again.
 - **SponsorBlock:** optionally cut sponsor and ad segments out of YouTube videos.
 - **Metadata and chapters** are embedded in the file.
 
@@ -318,9 +341,9 @@ On Turkish systems the folder names are Turkish (Videolar, Ses, Kayıtlar, Oynat
 
 ## Updates
 
-Automatic checks read version information shortly after the program starts and every three hours while it is open. VideoDownloader asks once before downloading a new executable, then restarts in the new version by itself. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Options → Check for updates now** for a manual check. The latest version number comes from the GitHub API, and both update files are read from that exact revision.
+Automatic checks read version information shortly after the program starts and every three hours while it is open. VideoDownloader asks once before downloading a new executable, then restarts in the new version by itself. It checks the published SHA-256 and checks the file again before launching it. A matching digest does not authenticate the publisher. Use **Settings → Updates and support → Check for new version** for a manual check. The latest version number comes from the GitHub API, and both update files are read from that exact revision.
 
-The download engine (yt-dlp) needs frequent updates because sites such as YouTube change often. While **Options → Check for updates automatically** is on, it is updated once a day, shortly after the program starts and only when no download is running. You can also run **Options → Check for and install yt-dlp updates** at any time.
+The download engine (yt-dlp) needs frequent updates because sites such as YouTube change often. While **Settings → Updates and support → Check for updates automatically** is on, it is updated once a day, shortly after the program starts and only when no download is running. You can also update it there at any time, under **Download tool (yt-dlp)**.
 
 Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
 
@@ -333,7 +356,7 @@ Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
 - A report contains: program version, Windows version, graphics card name, the program's language, the status-bar text and the error location. For crashes and freezes it also includes a small snapshot of the program's memory (minidump), which may contain file names or video links. **Your videos and personal files are never sent.**
 - A random installation number (not linked to you) is used to count how many PCs see the same error.
 - Reports go to [Sentry](https://sentry.io) (EU region) and are deleted after 30 days.
-- Choose **Ask before sending**, **Send without asking** or **Don't send** under **Options → Error reports**. Reports you decline are deleted from your PC.
+- Choose **Ask before sending**, **Send without asking** or **Don't send** under **Settings → Updates and support → Error reports**. Reports you decline are deleted from your PC.
 
 ---
 
@@ -349,13 +372,13 @@ Update files live in the [`guncelleme/`](guncelleme) folder of this repository.
 ## Troubleshooting and FAQ
 
 **A video I sent to a friend does not open on their PC.**
-Their Windows probably lacks AV1 or HEVC support. Right-click the video → **Save for sharing**, or set **Options → Video format → Opens on every computer (H.264 + AAC)** before downloading.
+Their Windows probably lacks AV1 or HEVC support. Right-click the video → **Save for sharing**, or set **Settings → Download → Video format → Opens on every computer (H.264 + AAC)** before downloading.
 
 **"Sign-in required" or "private video".**
-Enable saved browser sessions in Options, sign in to the site in Firefox, close Firefox and press **Retry**. Or use **Options → Sign in to a site (in-app browser)** inside the program. Chrome's newer cookie encryption cannot be read by any external program.
+Turn on **Settings → Sites and sign-in → Use my browser sign-in**, sign in to the site in Firefox, close Firefox and press **Retry**. Or use **Sign in to a site** on the same page. Chrome's newer cookie encryption cannot be read by any external program.
 
 **A site stopped working.**
-The download engine (yt-dlp) updates itself once a day. To update it right away, use **Options → Check for and install yt-dlp updates**, then press **Retry**.
+The download engine (yt-dlp) updates itself once a day. To update it right away, use **Settings → Updates and support → Download tool (yt-dlp)**, then press **Retry**.
 
 **My antivirus complains.**
 The program is not signed yet, and portable programs that download tools are sometimes flagged by mistake. You can check the file on [VirusTotal](https://www.virustotal.com).

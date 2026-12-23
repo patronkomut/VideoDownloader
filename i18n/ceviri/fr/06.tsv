@@ -26,7 +26,6 @@ d498bad ❚❚ EN PAUSE
 ecddd27 Arrêter l'enregistrement (F9)
 f839706 REPRENDRE
 0055601 Choix de la méthode d'enregistrement la plus fluide pour cet ordinateur (premier enregistrement seulement, quelques secondes)...
-f801976 La relecture instantanée est désactivée.\n\nPour l'activer, choisis \"Relecture instantanée\" dans le menu Qualité de l'onglet Enregistreur d'écran. Ensuite, F8 en jeu enregistre les 30 dernières secondes.
 da3d0e7 Relecture instantanée %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95 La fenêtre choisie n'est plus ouverte. Choisis à nouveau la source.
 c98ba25 Impossible de démarrer l'enregistrement.
@@ -50,7 +49,6 @@ c9468b4 Enregistrer le son de l'ordinateur
 a9f864e Enregistrer le micro
 18fa4ee Micro à utiliser
 75005fd Dossier où sont sauvegardés les enregistrements
-a420748 Demander où et sous quel nom sauvegarder le fichier à la fin de l'enregistrement ?
 21dcac7 Réduire le programme au démarrage de l'enregistrement ?
 bf57451 Voir les enregistrements dans la Bibliothèque
 e16809b IMAGE
@@ -68,19 +66,11 @@ c9d1222  + encodage NVIDIA
 7e5509d Duplication du bureau
 6cca0cd encodage NVIDIA
 fddeb3c Si les deux sont activés, les sons sont mélangés.
-c76368b Son de l'ordinateur : jeux, vidéos, musique, etc.
 fe621f0 F9 : démarrer / arrêter      F10 : pause / reprendre      F8 : sauvegarder les 30 dernières secondes (relecture instantanée)\nRelecture instantanée : %s\nPar défaut, les enregistrements sont rangés dans la section \"Enregistrements\" de la bibliothèque. Les raccourcis fonctionnent aussi quand le programme est réduit et en jeu.
-d740c15 ACTIVÉE – prête en arrière-plan
-606031e activée, démarrage...
-f2190c6 désactivée (tu peux l'activer dans le menu Qualité)
 4fed9d9 Basse – fichier le plus petit (réduit en 720p)
 2ac2384 Moyenne – recommandée (bonne image, petit fichier)
 c494088 Haute – image nette (fichier plus gros)
 b0b4e8c Très haute – au plus près de l'original, pas de flou même dans les scènes rapides (gros fichier)
-55b5fb0 Format de fichier : automatique – fichier le plus petit (HEVC/AV1, recommandé)
-d47819a Format de fichier : H.264 – lisible sur tous les appareils (environ 2× plus gros)
-9ee4cc2 Relecture instantanée : F8 en jeu sauvegarde les 30 dernières secondes (toujours prête en arrière-plan)
-5a75525 Réduire encore après l'enregistrement (AV1, en arrière-plan ; attend pendant l'enregistrement ou le jeu)
 5f727ad Relecture instantanée activée : F8 en jeu sauvegarde les 30 dernières secondes dans le dossier Enregistrements.
 8dbc291 Relecture instantanée désactivée.
 1ee47ea Impossible de créer l'enregistrement.\n\nDétails :\n%.1100s

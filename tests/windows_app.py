@@ -51,6 +51,13 @@ user.GetDlgItemTextW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p
 user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
 user.GetDlgItem.argtypes = [ctypes.c_void_p, ctypes.c_int]
 user.GetDlgItem.restype = ctypes.c_void_p
+user.GetWindowRect.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+user.GetDC.argtypes = [ctypes.c_void_p]
+user.GetDC.restype = ctypes.c_void_p
+user.ReleaseDC.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+gdi = ctypes.WinDLL('gdi32')
+gdi.GetPixel.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
+gdi.GetPixel.restype = ctypes.c_uint
 user.IsWindowEnabled.argtypes = [ctypes.c_void_p]
 user.IsWindowVisible.argtypes = [ctypes.c_void_p]
 
@@ -87,6 +94,22 @@ def close_window(name):
     hwnd = window(name)
     assert hwnd and user.PostMessageW(hwnd, 16, 0, 0)
     wait_for(lambda: not window(name), 'closed '+name, 20)
+
+
+def dark_menu(command_id, label):
+    """Open a popup menu with a button command, check that it is drawn dark and close it again."""
+    assert user.PostMessageW(window(), 0x111, command_id, 0)
+    menu = wait_for(lambda: window('#32768'), label, 20)
+    time.sleep(1)
+    area = (ctypes.c_long*4)()
+    assert user.GetWindowRect(menu, area)
+    screen = user.GetDC(None)
+    colors = [gdi.GetPixel(screen, area[0]+6, y) for y in range(area[1]+6, area[3]-6, 4)]
+    user.ReleaseDC(None, screen)
+    bright = sum(max(c & 255, c >> 8 & 255, c >> 16 & 255) > 128 for c in colors)
+    assert user.PostMessageW(window(), 0x1F, 0, 0)   # WM_CANCELMODE
+    wait_for(lambda: not window('#32768'), 'closed '+label, 20)
+    assert colors and bright*4 < len(colors), [hex(c) for c in colors]
 
 
 def probe(path, kinds, minimum=1):
@@ -145,6 +168,12 @@ try:
     assert not user.IsWindowVisible(user.GetDlgItem(window(),505))
     send('APPEAR 2020', 'APPEAR ok')
     assert user.IsWindowVisible(user.GetDlgItem(window(),505))
+    # Every settings page opens, and popup menus follow the dark theme.
+    for page in range(5):
+        send(f'SETTINGS {page}')
+        assert not user.IsWindowVisible(user.GetDlgItem(window(),505))
+    send('SEC 0')
+    dark_menu(506, 'download options menu')
     fixture = media/'sample.mp4'
     sp.run([tools/'ffmpeg.exe','-v','error','-f','lavfi','-i','testsrc2=size=640x360:rate=24',
             '-f','lavfi','-i','sine=frequency=440:sample_rate=48000','-t','5','-c:v','libx264',
@@ -332,6 +361,8 @@ try:
     send('DLDEST', 'DLDEST ok')
     print('PASS download into playlist, cover and playlist rename')
     send(f'SEC 2\nEDCLEAR\nEDADD {downloaded}')
+    time.sleep(2)
+    dark_menu(713, 'editor export menu')   # its command number once collided with a recorder notification
     send(f'EDLOSS {work/"copy.mp4"}','dışa aktarma bitti')
     probe(work/'copy.mp4',av,4.9)
     broken = work/'broken.vdp'

@@ -11,7 +11,6 @@ b2d6522 M  ·  R  ·  L  ·  V\tMute  ·  loop  ·  show/hide list  ·  subtitle
 aa6d496 A Bandicam-style screen recorder. Recordings use your graphics card's hardware encoder: smooth 60 fps, small files. The program picks the best method for your computer on the first recording.
 5f110ef Source\tFull screen (which one, if you have several monitors), a single window or an area you select with the mouse.
 3fdd62d FPS\t60 for smooth motion, 30 for smaller files.
-1155f4b Quality\tLow (scales to 720p, smallest file), Medium (recommended), High (sharpest).
 9e28c5a Audio\tComputer sound and microphone are turned on and off separately; pick the microphone from the list.
 c122bf2 F9\tStart / stop recording. Works even when the program is minimized.
 bbf5854 F10\tPause / resume. Paused parts are left out of the video.

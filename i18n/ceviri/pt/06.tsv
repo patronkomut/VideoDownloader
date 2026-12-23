@@ -26,7 +26,6 @@ d498bad ❚❚ PAUSADO
 ecddd27 Parar a gravação (F9)
 f839706 RETOMAR
 0055601 Escolhendo o método de gravação mais fluido para este computador (só na primeira gravação, alguns segundos)...
-f801976 O replay instantâneo está desligado.\n\nPara ligá-lo, escolha \"Replay instantâneo\" no menu Qualidade da aba Gravador de tela. Depois, ao apertar F8 no jogo, os últimos 30 segundos são salvos.
 da3d0e7 Replay instantâneo %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95 A janela escolhida não está mais aberta. Escolha a fonte de novo.
 c98ba25 Não foi possível iniciar a gravação.
@@ -50,7 +49,6 @@ c9468b4 Gravar o som do computador
 a9f864e Gravar o microfone
 18fa4ee Qual microfone usar
 75005fd Pasta onde as gravações são salvas
-a420748 Perguntar onde e com que nome salvar o arquivo quando a gravação terminar?
 21dcac7 Minimizar o programa quando a gravação começar?
 bf57451 Ver as gravações na Biblioteca
 e16809b IMAGEM
@@ -68,19 +66,11 @@ c9d1222  + codificação NVIDIA
 7e5509d Duplicação da Área de Trabalho
 6cca0cd codificação NVIDIA
 fddeb3c Se os dois estiverem ligados, os sons são misturados.
-c76368b Som do computador: jogos, vídeos, música etc.
 fe621f0 F9: iniciar / parar a gravação      F10: pausar / retomar      F8: salvar os últimos 30 segundos (replay instantâneo)\nReplay instantâneo: %s\nPor padrão, as gravações ficam na seção \"Gravações\" da biblioteca. Os atalhos também funcionam com o programa minimizado e dentro dos jogos.
-d740c15 LIGADO – pronto em segundo plano
-606031e ligado, iniciando...
-f2190c6 desligado (você pode ligá-lo no menu Qualidade)
 4fed9d9 Baixa – menor arquivo (reduz para 720p)
 2ac2384 Média – recomendada (boa imagem, arquivo pequeno)
 c494088 Alta – imagem nítida (arquivo maior)
 b0b4e8c Muito alta – o mais próximo do original, sem borrar nem em cenas rápidas (arquivo grande)
-55b5fb0 Formato do arquivo: automático – menor arquivo (HEVC/AV1, recomendado)
-d47819a Formato do arquivo: H.264 – abre em qualquer aparelho (cerca de 2× maior)
-9ee4cc2 Replay instantâneo: aperte F8 no jogo para salvar os últimos 30 segundos (sempre pronto em segundo plano)
-5a75525 Compactar ainda mais após a gravação (AV1, em segundo plano; espera durante gravação/jogo)
 5f727ad Replay instantâneo ligado: aperte F8 no jogo para salvar os últimos 30 segundos na pasta Gravações.
 8dbc291 Replay instantâneo desligado.
 1ee47ea Não foi possível criar a gravação.\n\nDetalhes:\n%.1100s

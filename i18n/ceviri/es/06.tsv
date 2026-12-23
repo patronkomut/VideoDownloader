@@ -26,7 +26,6 @@ d498bad ❚❚ EN PAUSA
 ecddd27 Detener la grabación (F9)
 f839706 REANUDAR
 0055601 Eligiendo el método de grabación más fluido para este equipo (solo en la primera grabación, unos segundos)...
-f801976 La repetición instantánea está desactivada.\n\nPara activarla, elige \"Repetición instantánea\" en el menú Calidad de la pestaña Grabación de pantalla. Después, al pulsar F8 en un juego se guardan los últimos 30 segundos.
 da3d0e7 Repetición instantánea %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95 La ventana que elegiste ya no está abierta. Vuelve a elegir la fuente.
 c98ba25 No se pudo iniciar la grabación.
@@ -50,7 +49,6 @@ c9468b4 Grabar el sonido del equipo
 a9f864e Grabar el micrófono
 18fa4ee Qué micrófono usar
 75005fd Carpeta donde se guardan las grabaciones
-a420748 ¿Preguntar dónde y con qué nombre guardar el archivo al terminar la grabación?
 21dcac7 ¿Minimizar el programa al empezar a grabar?
 bf57451 Ver las grabaciones en la Biblioteca
 e16809b IMAGEN
@@ -68,19 +66,11 @@ c9d1222  + codificación NVIDIA
 7e5509d Duplicación de escritorio
 6cca0cd codificación NVIDIA
 fddeb3c Si ambos están activados, los sonidos se mezclan.
-c76368b Sonido del equipo: juegos, videos, música, etc.
 fe621f0 F9: iniciar / detener la grabación      F10: pausar / reanudar      F8: guardar los últimos 30 segundos (repetición instantánea)\nRepetición instantánea: %s\nDe forma predeterminada, las grabaciones se reúnen en la sección \"Grabaciones\" de la biblioteca. Los atajos también funcionan con el programa minimizado y dentro de los juegos.
-d740c15 ACTIVADA – lista en segundo plano
-606031e activada, iniciando...
-f2190c6 desactivada (puedes activarla en el menú Calidad)
 4fed9d9 Baja – archivo más pequeño (reduce a 720p)
 2ac2384 Media – recomendada (buena imagen, archivo pequeño)
 c494088 Alta – imagen nítida (archivo más grande)
 b0b4e8c Muy alta – lo más parecido al original, sin desenfoque ni en escenas rápidas (archivo grande)
-55b5fb0 Formato de archivo: automático – archivo más pequeño (HEVC/AV1, recomendado)
-d47819a Formato de archivo: H.264 – se abre en cualquier dispositivo (unas 2 veces más grande)
-9ee4cc2 Repetición instantánea: pulsa F8 en un juego para guardar los últimos 30 segundos (siempre lista en segundo plano)
-5a75525 Reducir aún más al terminar de grabar (AV1, en segundo plano; espera durante la grabación o el juego)
 5f727ad Repetición instantánea activada: pulsa F8 en un juego para guardar los últimos 30 segundos en la carpeta Grabaciones.
 8dbc291 Repetición instantánea desactivada.
 1ee47ea No se pudo crear la grabación.\n\nDetalles:\n%.1100s

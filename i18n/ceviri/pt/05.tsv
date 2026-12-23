@@ -53,7 +53,6 @@ bd0f9b4 Entrar em um site – VideoDownloader
 8f7c3f4 Corte e junte vídeos, adicione texto/música/logo e exporte
 dddae25   Guia
 5e3ca26 Guia de todos os recursos do programa e atalhos
-9b459ac Idioma do programa (Language)
 afd7106 Pronto. Copie um link de vídeo no navegador e clique em \"Colar link\" (ou Ctrl+V).
 d533601 Não foi possível preparar os arquivos do programa. Talvez um antivírus tenha bloqueado; abra o programa de novo.
 f4da495 Há uma gravação em andamento. Parar a gravação e sair?\n\n(Se escolher Não, o programa continua aberto.)
@@ -134,7 +133,5 @@ e979e2e Média
 3d705f3 Microfone: DESLIGADO
 36b9866 Microfone:  %.80s  ▾
 ef1871b Salvar em:  %.80s  ▾
-86a8162 PERGUNTAR onde salvar ao terminar
-a5045e2 Salvar automaticamente em Gravações
 2897fcd Minimizar ao começar a gravar: SIM
 64ed41f Minimizar ao começar a gravar: NÃO

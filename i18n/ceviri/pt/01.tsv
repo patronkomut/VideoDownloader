@@ -24,39 +24,24 @@ cbabb7d Nenhuma
 9274d5a Tipo:  %s  ▾
 16cf970 Playlist
 e3aa80f Vídeo único
-6820af0 Formato:  %s  ▾
 c012823 Áudio (MP3)
-dfbe2b0 Vídeo (MP4)
 62fa86c Qualidade:  %s  ▾
 bc198e7 Legendas:  %s  ▾
 201c793 Salvar em:  %.60s  ▾
-8fbab61 Opções  ▾
 54df88e   Colar link
 93df6ce Baixa o link de vídeo que você copiou no navegador: YouTube, Instagram, TikTok, X, Facebook, Twitch, Vimeo e mais de 1800 sites (Ctrl+V)
-a67c7e2 Compactar após baixar, remover anúncios, sites que exigem login, downloads simultâneos
 2be79d4 Se o link estiver em uma playlist: só este vídeo ou a playlist inteira
-4a2a6d9 Vídeo (MP4) ou só áudio (MP3)
-4e3fbb0 Melhor: a maior resolução do vídeo e 60 fps. Uma opção menor gera um arquivo menor
 0a71131 Baixar também as legendas no seu idioma e/ou em inglês, se houver
 d69d658 Pasta onde os arquivos baixados são salvos
 b36be45 Vídeo único  (só esse vídeo, mesmo que o link tenha uma playlist)
 665c7e9 Playlist  (a lista inteira)
 2f3d8ee Só áudio (MP3)
-f38bdec Compactar após baixar (desativado no formato compatível: o AV1 pode não abrir neste ou em outro computador)
-2d86f87 Compactar após baixar – menor arquivo (AV1, em segundo plano; não mexe nos que já são eficientes)
 987b1bc Automático (este computador reproduz AV1: menor arquivo)
 640e846 Automático (este computador não reproduz AV1: H.264, abre em qualquer lugar)
 7535667 Abrir em qualquer computador (H.264 + AAC, se for enviar para outras pessoas)
 4b605ab Sempre o menor (AV1; alguns computadores precisam de um complemento)
-807ace3 Adicionar suporte gratuito a AV1 no Windows (Microsoft Store)...
 5276f20 Formato de vídeo
-fd1d65e YouTube: remover do vídeo trechos de patrocínio/anúncios (SponsorBlock)
-f9c2598 Usar logins salvos em sites que exigem login (login integrado, Firefox, Edge, Chrome)
-253549a Entrar em um site (navegador integrado)...
-5caaaf7 Carregar arquivo de cookies (cookies.txt)...
 2b36709 Esquecer logins salvos
-f7f0010 1 download por vez (um após o outro)
-a58c879 %d downloads por vez
 c4116ad Verificar atualizações automaticamente
 1a69769 Login salvo. Vídeos que exigem login agora serão baixados com esta sessão.
 10d9d9f Arquivo de cookies (*.txt)\0*.txt\0Todos os arquivos\0*.*\0

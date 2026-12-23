@@ -26,7 +26,6 @@ d498bad ❚❚ PAUSIERT
 ecddd27 Aufnahme beenden (F9)
 f839706 WEITER
 0055601 Die flüssigste Aufnahmemethode für diesen Computer wird gewählt (nur bei der ersten Aufnahme, wenige Sekunden)...
-f801976 Sofortwiederholung ist aus.\n\nZum Einschalten im Tab Bildschirmaufnahme im Menü Qualität \"Sofortwiederholung\" wählen. Danach speichert F8 im Spiel die letzten 30 Sekunden.
 da3d0e7 Sofortwiederholung %04d-%02d-%02d %02d.%02d.%02d.mp4
 797bf95 Das gewählte Fenster ist nicht mehr geöffnet. Wähle die Quelle erneut.
 c98ba25 Aufnahme konnte nicht gestartet werden.
@@ -50,7 +49,6 @@ c9468b4 Ton vom Computer aufnehmen
 a9f864e Mikrofon aufnehmen
 18fa4ee Welches Mikrofon verwendet werden soll
 75005fd Ordner, in dem Aufnahmen gespeichert werden
-a420748 Am Ende der Aufnahme fragen, wo und unter welchem Namen gespeichert wird?
 21dcac7 Programm beim Start der Aufnahme minimieren?
 bf57451 Aufnahmen in der Bibliothek zeigen
 e16809b BILD
@@ -68,19 +66,11 @@ c9d1222  + NVIDIA-Kodierung
 7e5509d Desktopduplizierung
 6cca0cd NVIDIA-Kodierung
 fddeb3c Sind beide an, werden die Töne gemischt.
-c76368b Computerton: Spiele, Videos, Musik usw.
 fe621f0 F9: Aufnahme starten / beenden      F10: pausieren / fortsetzen      F8: letzte 30 Sekunden speichern (Sofortwiederholung)\nSofortwiederholung: %s\nAufnahmen landen standardmäßig im Bereich \"Aufnahmen\" der Bibliothek. Die Tastenkürzel funktionieren auch, wenn das Programm minimiert ist, und im Spiel.
-d740c15 AN – im Hintergrund bereit
-606031e an, wird gestartet...
-f2190c6 aus (im Menü Qualität einschaltbar)
 4fed9d9 Niedrig – kleinste Datei (verkleinert auf 720p)
 2ac2384 Mittel – empfohlen (gutes Bild, kleine Datei)
 c494088 Hoch – scharfes Bild (größere Datei)
 b0b4e8c Sehr hoch – am nächsten am Original, auch in schnellen Szenen nicht verschwommen (große Datei)
-55b5fb0 Dateiformat: automatisch – kleinste Datei (HEVC/AV1, empfohlen)
-d47819a Dateiformat: H.264 – läuft auf jedem Gerät (etwa 2× größer)
-9ee4cc2 Sofortwiederholung: F8 im Spiel speichert die letzten 30 Sekunden (immer im Hintergrund bereit)
-5a75525 Nach der Aufnahme weiter verkleinern (AV1, im Hintergrund; wartet während Aufnahme/Spiel)
 5f727ad Sofortwiederholung ist an: F8 im Spiel speichert die letzten 30 Sekunden im Ordner Aufnahmen.
 8dbc291 Sofortwiederholung ausgeschaltet.
 1ee47ea Aufnahme konnte nicht erstellt werden.\n\nDetails:\n%.1100s

@@ -1,6 +1,5 @@
 6600a01	VideoDownloader %s wird heruntergeladen... %%%d
 6600a02	VideoDownloader %ls ist da. Installiert ist: %ls.\n\n%ls%lsJetzt herunterladen und zur neuen Version wechseln?\n(Das Programm schließt sich von selbst und öffnet sich in der neuen Version. Ein offener Player wird auch geschlossen.)
 6600a03	VideoDownloader %ls ist heruntergeladen. Sobald die laufende Aufgabe fertig ist, wirst du zum Wechsel gefragt.
-6600a04	Jetzt nach Updates suchen  (installierte Version: %s)
 6600a05	Diese Datei konnte nicht geöffnet werden. Sie wurde vielleicht gelöscht, verschoben oder ist beschädigt.
 6600a06	Das Projekt hat die maximale Anzahl an Clips erreicht.

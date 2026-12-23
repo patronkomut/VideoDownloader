@@ -53,7 +53,6 @@ bd0f9b4 Iniciar sesión en un sitio – VideoDownloader
 8f7c3f4 Corta y une videos, añade texto/música/logo y exporta
 dddae25   Guía
 5e3ca26 Guía de todas las funciones del programa y atajos
-9b459ac Idioma del programa (Language)
 afd7106 Listo. Copia un enlace de video en el navegador y pulsa \"Pegar enlace\" (o Ctrl+V).
 d533601 No se pudieron preparar los archivos del programa. Puede que un antivirus los haya bloqueado; vuelve a abrir el programa.
 f4da495 Hay una grabación en curso. ¿Detenerla y salir?\n\n(Si dices No, el programa sigue abierto.)
@@ -134,7 +133,5 @@ e979e2e Media
 3d705f3 Micrófono: NO
 36b9866 Micrófono:  %.80s  ▾
 ef1871b Guardar en:  %.80s  ▾
-86a8162 PREGUNTAR dónde guardar al terminar
-a5045e2 Guardar automáticamente en Grabaciones
 2897fcd Minimizar al empezar a grabar: SÍ
 64ed41f Minimizar al empezar a grabar: NO
