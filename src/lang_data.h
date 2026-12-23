@@ -1,5 +1,5 @@
 // Bu dosya araclar/dil_uret.py ile üretilir; elle düzenleme.
-#define LD_N 1025
+#define LD_N 1026
 static const wchar_t *const LD_SRC[LD_N] = {
     L"Otomatik algıla",
     L"İnternete bağlanılamadı.",
@@ -1026,6 +1026,7 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"F8\tAnlık tekrar açıkken son 30 saniyeyi kaydeder.",
     L"Kayıt yeri\tTek videoların kaydedileceği yer. Varsayılan: Videolar\\VideoDownloader.",
     L"Kayıt yeri",
+    L"Yarım kalan ekran kaydı kurtarıldı: %s",
 };
 static const wchar_t *const LD_en[LD_N] = {
     L"Detect automatically",
@@ -2053,6 +2054,7 @@ static const wchar_t *const LD_en[LD_N] = {
     L"F8\tSaves the last 30 seconds while instant replay is on.",
     L"Save to\tWhere single videos are saved. Default: Videos\\VideoDownloader.",
     L"Save to",
+    L"An unfinished screen recording was recovered: %s",
 };
 static const wchar_t *const LD_de[LD_N] = {
     L"Automatisch erkennen",
@@ -3080,6 +3082,7 @@ static const wchar_t *const LD_de[LD_N] = {
     L"F8\tSpeichert die letzten 30 Sekunden, wenn die Sofortwiederholung an ist.",
     L"Speicherort\tWo einzelne Videos gespeichert werden. Standard: Videos\\VideoDownloader.",
     L"Speicherort",
+    L"Eine unterbrochene Bildschirmaufnahme wurde wiederhergestellt: %s",
 };
 static const wchar_t *const LD_fr[LD_N] = {
     L"Détection automatique",
@@ -4107,6 +4110,7 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"F8\tEnregistre les 30 dernières secondes quand la relecture instantanée est activée.",
     L"Enregistrer dans\tEmplacement des vidéos uniques. Par défaut : Vidéos\\VideoDownloader.",
     L"Enregistrer dans",
+    L"Un enregistrement d’écran inachevé a été récupéré : %s",
 };
 static const wchar_t *const LD_es[LD_N] = {
     L"Detectar automáticamente",
@@ -5134,6 +5138,7 @@ static const wchar_t *const LD_es[LD_N] = {
     L"F8\tGuarda los últimos 30 segundos si la repetición instantánea está activada.",
     L"Guardar en\tDónde se guardan los videos sueltos. Predeterminada: Videos\\VideoDownloader.",
     L"Guardar en",
+    L"Se recuperó una grabación de pantalla sin terminar: %s",
 };
 static const wchar_t *const LD_pt[LD_N] = {
     L"Detectar automaticamente",
@@ -6161,6 +6166,7 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"F8\tSalva os últimos 30 segundos quando o replay instantâneo está ligado.",
     L"Salvar em\tOnde os vídeos avulsos são salvos. Padrão: Vídeos\\VideoDownloader.",
     L"Salvar em",
+    L"Uma gravação de tela inacabada foi recuperada: %s",
 };
 static const wchar_t *const LD_it[LD_N] = {
     L"Rileva automaticamente",
@@ -7188,6 +7194,7 @@ static const wchar_t *const LD_it[LD_N] = {
     L"F8\tSalva gli ultimi 30 secondi quando il replay istantaneo è attivo.",
     L"Salva in\tDove vengono salvati i singoli video. Predefinita: Video\\VideoDownloader.",
     L"Salva in",
+    L"È stata recuperata una registrazione dello schermo incompleta: %s",
 };
 static const wchar_t *const LD_nl[LD_N] = {
     L"Automatisch herkennen",
@@ -8215,6 +8222,7 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"F8\tSlaat de laatste 30 seconden op als direct terugkijken aan staat.",
     L"Opslaan in\tWaar losse video's worden opgeslagen. Standaard: Video's\\VideoDownloader.",
     L"Opslaan in",
+    L"Een onvoltooide schermopname is hersteld: %s",
 };
 static const wchar_t *const LD_ru[LD_N] = {
     L"Определить автоматически",
@@ -9242,6 +9250,7 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"F8\tСохраняет последние 30 секунд, если включён мгновенный повтор.",
     L"Сохранять в\tКуда сохраняются отдельные видео. По умолчанию: Видео\\VideoDownloader.",
     L"Сохранять в",
+    L"Восстановлена незавершённая запись экрана: %s",
 };
 static const wchar_t *const LD_ar[LD_N] = {
     L"اكتشاف تلقائي",
@@ -10269,6 +10278,7 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"F8\tيحفظ آخر 30 ثانية عندما تكون الإعادة الفورية مشغّلة.",
     L"مكان الحفظ\tمكان حفظ الفيديوهات المفردة. الافتراضي: مقاطع الفيديو\\VideoDownloader.",
     L"مكان الحفظ",
+    L"تم استرداد تسجيل شاشة غير مكتمل: %s",
 };
 static const wchar_t *const LD_hi[LD_N] = {
     L"अपने-आप पहचानें",
@@ -11296,6 +11306,7 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"F8\tइंस्टेंट रीप्ले चालू होने पर पिछले 30 सेकंड सेव करता है।",
     L"सहेजने की जगह\tएकल वीडियो कहाँ सहेजे जाएँ। डिफ़ॉल्ट: वीडियो\\VideoDownloader।",
     L"सहेजने की जगह",
+    L"अधूरी स्क्रीन रिकॉर्डिंग वापस मिल गई: %s",
 };
 static const wchar_t *const LD_zh[LD_N] = {
     L"自动检测",
@@ -12323,6 +12334,7 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"F8\t即时回放开启时，保存最近 30 秒。",
     L"保存位置\t单个视频的保存位置。默认：视频\\VideoDownloader。",
     L"保存位置",
+    L"已恢复未完成的屏幕录制：%s",
 };
 static const wchar_t *const LD_ja[LD_N] = {
     L"自動検出",
@@ -13350,6 +13362,7 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"F8\tインスタントリプレイがオンのとき、直前の 30 秒を保存します。",
     L"保存先\t単一の動画の保存先。既定: ビデオ\\VideoDownloader。",
     L"保存先",
+    L"中断された画面録画を復元しました: %s",
 };
 static const wchar_t *const LD_ko[LD_N] = {
     L"자동 감지",
@@ -14377,5 +14390,6 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"F8\t인스턴트 리플레이가 켜져 있으면 마지막 30초를 저장합니다.",
     L"저장 위치\t단일 동영상이 저장되는 곳. 기본값: 동영상\\VideoDownloader.",
     L"저장 위치",
+    L"중단된 화면 녹화를 복구했습니다: %s",
 };
 static const wchar_t *const *const LD_TAB[] = { 0, LD_en, LD_de, LD_fr, LD_es, LD_pt, LD_it, LD_nl, LD_ru, LD_ar, LD_hi, LD_zh, LD_ja, LD_ko };

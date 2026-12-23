@@ -35,6 +35,22 @@ This version makes the program simpler to look at and to use. No feature was rem
 - Turning on instant replay shows the switch as on at once, while the recording method is still being tested.
 - The guide follows the new layout, and all new text is translated into the 14 languages.
 
+## 6.6.1
+
+**Recording**
+
+- **Sound and picture now start together.** Windows delivers the first frames of a screen capture late, and the recording used them to decide where the sound begins, so sound ran about 0.13 seconds ahead of the picture. Those first frames are now skipped.
+- Sound is placed by the time Windows stamps on it instead of by the moment it arrives. Silence, changing headphones and long recordings no longer move the sound against the picture.
+- Changing the default microphone during a recording is followed too, and a recording started without any sound device picks up the sound when one is connected.
+- 5.1 and 7.1 sound keeps the centre channel, so speech is no longer missing from the recording.
+- Instant replay on cards that record in AV1 saved a file with sound but no picture. It has both now.
+- A recording left unfinished by a crash or a power cut is saved to the recordings folder at the next start.
+- The screen no longer switches off during a recording.
+
+**Editor**
+
+- **The Export button works.** It did nothing when clicked, because the screen recorder used the same internal number.
+
 ## 6.6.0
 
 **Updating**

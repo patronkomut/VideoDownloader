@@ -3,3 +3,4 @@
 6600a03	VideoDownloader %ls está descargado. Se te preguntará si quieres cambiar cuando termine la tarea en curso.
 6600a05	No se pudo abrir este archivo. Puede que se haya borrado, movido o dañado.
 6600a06	El proyecto ha llegado al límite de clips.
+6610a01	Se recuperó una grabación de pantalla sin terminar: %s

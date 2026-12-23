@@ -5123,5 +5123,10 @@
   "id": "670004b",
   "tr": "Kayıt yeri",
   "at": "settings.c"
+ },
+ {
+  "id": "6610a01",
+  "tr": "Yarım kalan ekran kaydı kurtarıldı: %s",
+  "at": "recorder.c"
  }
 ]

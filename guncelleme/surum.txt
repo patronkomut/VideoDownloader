@@ -1,6 +1,6 @@
-surum 6.6.0
-app 3759616 2e74e74df8fc7dc324100ed4fe4608e22ae832fe76a9c594c09b652e241ad11f
+surum 6.7.0
+app 3788800 caadf60b7085a9102e642656eadf6f4c4d911b8f5f5f4e2f3fd7a5f6b1eb69d9
 paket 0
 tam 0 -
-not Güncelleme düzeltildi: tek soru, ilerleme yüzdesi, ardından program kendiliğinden yeni sürümle açılır; aç kapa gerekmez. Yirmiden fazla hata da giderildi: sessizlikten sonra kaymayan kayıt sesi, uzun başlıklı indirmeler, editörde ters klip kırpma ve kare dondurma.
-not-en Updating is fixed: one question, a progress percentage, then the app reopens in the new version by itself. More than twenty other bugs are fixed too: recorded sound stays in sync after silence, downloads with long titles, trimming reversed clips and freezing frames in the editor.
+not Arayüz sadeleşti: bütün ayarlar yeni Ayarlar sekmesinde, menüler daha kısa ve koyu temaya uygun. Yalnızca ses (MP3) artık Kalite menüsünde. Editördeki Dışa aktar düğmesi çalışıyor, kayıtlarda ses ve görüntü birlikte başlıyor. Hiçbir özellik kaldırılmadı.
+not-en A simpler interface: all settings are in the new Settings tab, and menus are shorter and follow the dark theme. Audio only (MP3) is now in the Quality menu. The editor's Export button works, and recorded sound starts together with the picture. No feature was removed.
