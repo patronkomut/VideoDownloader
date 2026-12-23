@@ -27,7 +27,7 @@ enum {TRUE=1,FALSE=0,MAXA=64,MAXT=300,MAXO=32,MAX_PATH=260};
 #define _wcsnicmp wcsncmp
 ''' + ''.join([
     function("resume.h", "static BOOL ParseRange("),
-    function("audio.c", "static float Sample("),
+    function("audio.c", "static float Raw("),
     function("player.c", "static BOOL PlayerHandoff("),
     function("mltw.c", "static int MAssign("),
 ]) + r'''
@@ -44,10 +44,10 @@ int main(void) {
     assert(ParseRange(L"bytes 40-99/100",40,0,&total,&end) && end==total);
     Src s={2,24,0};
     BYTE bytes[]={0,0,128,255,255,127,0,0,0,0,0,64};
-    assert(Sample(&s,bytes,0,0)==-1.0f && Sample(&s,bytes,0,1)>0.999f);
-    assert(Sample(&s,bytes,1,1)==0.5f);
+    assert(Raw(&s,bytes,0,0)==-1.0f && Raw(&s,bytes,0,1)>0.999f);
+    assert(Raw(&s,bytes,1,1)==0.5f);
     s.bits=16; BYTE unaligned[]={0,0,128,0,64};
-    assert(Sample(&s,unaligned+1,0,0)==-1.0f && Sample(&s,unaligned+1,0,1)==0.5f);
+    assert(Raw(&s,unaligned+1,0,0)==-1.0f && Raw(&s,unaligned+1,0,1)==0.5f);
     assert(PlayerHandoff(L"C:\\Temp\\vd_oynat_1024_12345.txt"));
     assert(!PlayerHandoff(L"C:\\Temp\\vd_oynat_1024_1.txt.bak"));
     assert(!PlayerHandoff(L"C:\\Temp\\notes.txt"));

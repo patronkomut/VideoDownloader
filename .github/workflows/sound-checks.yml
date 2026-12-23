@@ -1,0 +1,49 @@
+name: Recorded sound and picture
+on:
+  push:
+    branches: ['reliability/**', 'claude/**']
+    paths: ['src/audio.c', 'src/recorder.c', 'tests/ses/**', 'tests/windows_sound.py', '.github/workflows/sound-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sound:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      # Scream, because Windows itself mixes its sound: what is played there can be recorded, as on a real card.
+      # (VB-CABLE plays, but recording the computer's sound from it gives silence.)
+      # The driver's signature is genuine but its certificate ended in July 2023, so the clock is set back for the install.
+      - name: Virtual playback device
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest https://github.com/duncanthrax/scream/releases/download/4.0/Scream4.0.zip -OutFile "$env:RUNNER_TEMP\scream.zip"
+          if ((Get-FileHash "$env:RUNNER_TEMP\scream.zip").Hash -ne 'FA33E25F9A46C61E4E0CD83362C51C3D2A45C6FE4091AAD7507E240E40F1A520') { throw 'different driver file' }
+          Expand-Archive "$env:RUNNER_TEMP\scream.zip" "$env:RUNNER_TEMP\scream"
+          $install = "$env:RUNNER_TEMP\scream\Install"
+          $store = New-Object System.Security.Cryptography.X509Certificates.X509Store TrustedPublisher, LocalMachine
+          $store.Open('ReadWrite'); $store.Add((Get-AuthenticodeSignature "$install\driver\x64\Scream.sys").SignerCertificate); $store.Close()
+          Start-Service Audiosrv
+          $watch = [Diagnostics.Stopwatch]::StartNew(); $now = Get-Date
+          Set-Date '2023-07-04 12:00' | Out-Null
+          try {
+            $p = Start-Process "$install\helpers\devcon-x64.exe" -ArgumentList 'install','Scream.inf','*Scream' -WorkingDirectory "$install\driver\x64" -PassThru -NoNewWindow
+            if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'driver install is waiting' }
+          } finally { Set-Date ($now + $watch.Elapsed) | Out-Null }
+          Get-PnpDevice -Class MEDIA | Format-Table Status, FriendlyName
+      - name: Build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install ziglang==0.17.1
+          python -m ziglang cc -target x86_64-windows-gnu -O1 tests/ses/flas.c -o "$RUNNER_TEMP/flas.exe" -lole32 -luser32 -lgdi32 -ldwmapi -luuid
+          sed 's/python3 -m ziglang/python -m ziglang/g' src/derle.sh > src/ci-build.sh
+          bash src/ci-build.sh test
+          cp src/app.exe "$RUNNER_TEMP/build.exe"
+      - name: Record and measure
+        shell: bash
+        run: python -u tests/windows_sound.py "$RUNNER_TEMP/build.exe" "$RUNNER_TEMP/flas.exe"

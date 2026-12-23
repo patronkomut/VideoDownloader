@@ -32,31 +32,84 @@ def run(code, name):
         subprocess.run([binary], check=True)
 
 
-# Windows sends no loopback packets while nothing plays. The first sound after the
-# silence must land at the moment it was heard, not where the silence began.
+# Every packet lands at the moment Windows stamped on it. The test signal is its own clock (the value is
+# the time within the second), so any shift, gap or drift between sound and picture can be read from it.
 run(r'''
 #include <assert.h>
+#include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-enum { OUT_RATE = 48000, RING_FRAMES = OUT_RATE * 2 };
-typedef struct { float *ring; int rlen; } Src;
-''' + function('audio.c', 'static void AlignGap(') + r'''
-static float ring[RING_FRAMES * 2];
-static Src fresh(int frames) {
-    Src s = { ring, frames };
-    for (int i = 0; i < RING_FRAMES * 2; i++) ring[i] = i < frames * 2 ? 1 : 9;
-    return s;
+#include <wchar.h>
+typedef int BOOL; typedef unsigned UINT32; typedef unsigned char BYTE;
+typedef void IAudioClient; typedef void IAudioCaptureClient;
+enum { FALSE, TRUE, OUT_RATE = 48000, RING_FRAMES = OUT_RATE * 2, LAT = OUT_RATE / 8 };
+''' + section('audio.c', 'typedef struct {\n    IAudioClient', 'typedef struct {\n    BOOL sys') + function('audio.c', 'static float Raw(')
+    + function('audio.c', 'static void Frame(') + function('audio.c', 'static void AddSilence(') + function('audio.c', 'static void Push(')
+    + function('audio.c', 'static void Take(') + r'''
+static double clock1(double t) { return 0.1 + 0.8 * (t - floor(t)); }
+static unsigned seed = 1;
+static double noise(void) { seed = seed * 1103515245u + 12345; return ((seed >> 16) & 0x7fff) / 16383.5 - 1; }
+// ppm: how much faster the sound card's clock runs; [off, on): nothing plays; [on, ...) optionally another device.
+static void play(int rate, double ppm, double seconds, double off, double on, BOOL swap) {
+    Src s; memset(&s, 0, sizeof s);
+    s.ch = 2; s.rate = rate; s.bits = 32; s.isFloat = TRUE; s.loop = TRUE;
+    s.ring = calloc(RING_FRAMES * 2, sizeof(float));
+    double real = rate * (1 + ppm / 1e6), next = 0.003, worst = 0, bad = 0;
+    int n = rate / 100; float *pk = malloc(n * 2 * sizeof(float)), *out = malloc(OUT_RATE * 2 * sizeof(float));
+    long long written = 0; BOOL swapped = FALSE;
+    for (double now = 0; now < seconds; now += 0.0103) {
+        while (next + n / real <= now) {
+            if (next < off || next >= on) {
+                if (next >= on && swap && !swapped) { s.placed = FALSE; swapped = TRUE; }   // Reopen() keeps the ring only
+                for (int i = 0; i < n; i++) pk[i * 2] = pk[i * 2 + 1] = (float)clock1(next + i / real);
+                Push(&s, (BYTE *)pk, n, FALSE, (next + noise() * 0.0013) * OUT_RATE - written);
+            }
+            next += n / real;
+        }
+        long long due = (long long)(now * OUT_RATE) - written - LAT;
+        if (due <= 0) continue;
+        memset(out, 0, (size_t)due * 2 * sizeof(float));
+        Take(&s, out, (int)due, 1);
+        for (long long i = 0; i < due; i++) {
+            double t = (double)(written + i) / OUT_RATE, p = t - floor(t);
+            if (t < 0.02 || p < 0.03 || p > 0.97) continue;
+            if (t > off - 0.02 && t < on + 0.02) { if (t > off + 0.02 && t < on - 0.02) assert(out[i * 2] == 0); continue; }
+            double e = fabs(out[i * 2] - clock1(t)) / 0.8;
+            if (e > worst) worst = e;
+            if (e > 0.012) bad++;
+        }
+        written += due;
+    }
+    printf("  %d Hz %+.0f ppm %.0f s: worst %.1f ms\n", rate, ppm, seconds, worst * 1000);
+    assert(bad == 0);
+    free(s.ring); free(pk); free(out);
 }
 int main(void) {
-    // Written up to 125 ms before now, 10 ms of new sound: it starts 115 ms further on.
-    Src s = fresh(480);
-    AlignGap(&s, 6000);
-    assert(s.rlen == 6000 && ring[0] == 0 && ring[5520 * 2 - 1] == 0 && ring[5520 * 2] == 1 && ring[6000 * 2 - 1] == 1);
-    // Ordinary jitter and packets that already cover the gap stay untouched.
-    s = fresh(5900); AlignGap(&s, 6000); assert(s.rlen == 5900 && ring[0] == 1);
-    s = fresh(7000); AlignGap(&s, 6000); assert(s.rlen == 7000 && ring[0] == 1);
-    // A long stall never runs past the buffer.
-    s = fresh(480); AlignGap(&s, 10000000); assert(s.rlen == RING_FRAMES && ring[RING_FRAMES * 2 - 1] == 1 && ring[0] == 0);
+    play(48000, 0, 20, 1e9, 1e9, FALSE);
+    play(48000, 200, 600, 1e9, 1e9, FALSE);      // ten minutes on a card that runs fast or slow
+    play(48000, -200, 600, 1e9, 1e9, FALSE);
+    play(44100, 80, 120, 1e9, 1e9, FALSE);
+    play(192000, -80, 20, 1e9, 1e9, FALSE);
+    play(48000, 50, 20, 5.2, 9.7, FALSE);        // silence, then sound
+    play(48000, 50, 20, 5.2, 5.28, TRUE);        // headphones plugged in: a gap shorter than the buffer
+    play(48000, 50, 20, 5.2, 6.1, TRUE);
+    play(48000, 0, 9, 0, 4, FALSE);              // recording starts in silence
+
+    // A long stall never runs past the buffer, and a late packet never overwrites what was written.
+    Src s; memset(&s, 0, sizeof s); s.ch = 2; s.rate = OUT_RATE; s.bits = 32; s.isFloat = TRUE;
+    s.ring = calloc(RING_FRAMES * 2, sizeof(float));
+    float one[960]; for (int i = 0; i < 960; i++) one[i] = 1;
+    Push(&s, (BYTE *)one, 480, FALSE, 1e9); assert(s.rlen == RING_FRAMES);
+    s.rlen = 0; s.placed = FALSE; Push(&s, (BYTE *)one, 480, FALSE, -100); assert(s.rlen == 380 && s.ring[0] == 1);
+    s.rlen = 0; s.placed = FALSE; Push(&s, (BYTE *)one, 480, FALSE, -1e6); assert(s.rlen == 0);
+    // Speech in 5.1 and 7.1 sound is on the centre channel; the bass channel stays out.
+    float wide[8] = { .1f, .2f, .5f, .9f, .1f, 0, 0, .1f }, l, r;
+    s.ch = 8; s.loop = TRUE; Frame(&s, (BYTE *)wide, 0, &l, &r);
+    assert(fabs(l - (.1 + .7071 * .6)) < 1e-4 && fabs(r - (.2 + .7071 * .6)) < 1e-4);
+    s.loop = FALSE; Frame(&s, (BYTE *)wide, 0, &l, &r); assert(l == .1f && r == .2f);
+    s.ch = 1; Frame(&s, (BYTE *)wide, 0, &l, &r); assert(l == .1f && r == .1f);
+    free(s.ring);
 }
 ''', 'audio')
 

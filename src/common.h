@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.6.0"
+#define APP_VERSION L"6.6.1"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
