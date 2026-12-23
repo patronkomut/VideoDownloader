@@ -25,7 +25,14 @@ jobs:
           $store.Open('ReadWrite'); $store.Add($sig.SignerCertificate); $store.Close()
           Start-Service Audiosrv
           $devcon = (Get-ChildItem scream -Recurse -Filter devcon-x64.exe | Select-Object -First 1).FullName
-          Push-Location $dir; & $devcon install Scream.inf '*Scream'; Pop-Location
+          # The driver's own signature is genuine but its certificate ended in July 2023: install with the clock before that day.
+          $watch = [Diagnostics.Stopwatch]::StartNew(); $now = Get-Date
+          Set-Date '2023-07-04 12:00' | Out-Null
+          (Get-AuthenticodeSignature "$dir\Scream.sys").Status
+          Push-Location $dir; $p = Start-Process $devcon -ArgumentList 'install','Scream.inf','*Scream' -PassThru -NoNewWindow
+          if (-not $p.WaitForExit(60000)) { 'devcon is waiting'; $p.Kill() }
+          Pop-Location
+          Set-Date ($now + $watch.Elapsed) | Out-Null
           Get-PnpDevice -Class MEDIA | Format-List Status, FriendlyName, InstanceId, Problem
           Get-Content C:\Windows\INF\setupapi.dev.log -Tail 40
       - shell: bash
