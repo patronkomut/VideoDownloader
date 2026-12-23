@@ -1,5 +1,5 @@
 // Shows a white flash and plays a short tone at the same moment, several times, and prints when each really happened.
-// Usage: flas.exe <count>. Lines: "FLASH <unix seconds> TONE <unix seconds>"; TONE 0 when there is no playback device.
+// Usage: flas.exe <count> | off | on (the playback devices). Lines: "FLASH <unix seconds> TONE <unix seconds>"; TONE 0 when there is no playback device.
 // Between two tones the stream is closed, so Windows sends the recorder nothing at all, as when a game is silent.
 #define COBJMACROS
 #include <windows.h>
@@ -11,6 +11,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 static const GUID METER = { 0xC02216F6, 0x8C67, 0x4B5B, { 0x9D, 0x00, 0xD0, 0x08, 0xE7, 0x3E, 0x00, 0x64 } };   // IAudioMeterInformation
 typedef struct Meter { const struct { void *QueryInterface, *AddRef; ULONG (STDMETHODCALLTYPE *Release)(struct Meter *); HRESULT (STDMETHODCALLTYPE *GetPeakValue)(struct Meter *, float *); } *lpVtbl; } Meter;
@@ -58,9 +59,34 @@ static void Hear(IAudioClient *lc, IAudioCaptureClient *cc, const WAVEFORMATEX *
 }
 static void Paint(HWND h, COLORREF c) { color = c; InvalidateRect(h, NULL, FALSE); UpdateWindow(h); GdiFlush(); DwmFlush(); }
 
+// Turns the playback devices off or on, as the switch in Windows' own sound settings does: programs playing on or recording
+// from them lose them at once, just as when headphones are pulled out.
+static int Devices(int on) {
+    static const GUID CLIENT = { 0x870af99c, 0x171d, 0x4f9e, { 0xaf, 0x0d, 0xe6, 0x3d, 0xf4, 0x0c, 0x2b, 0xc9 } };
+    static const GUID POLICY = { 0xf8679f50, 0x850a, 0x41cf, { 0x9c, 0x72, 0x43, 0x0f, 0x29, 0x02, 0x90, 0xc8 } };
+    typedef struct Policy { void **vtbl; } Policy;
+    typedef HRESULT (STDMETHODCALLTYPE *SetVisible)(Policy *, LPCWSTR, INT);
+    IMMDeviceEnumerator *en = NULL; IMMDeviceCollection *all = NULL; Policy *policy = NULL; UINT n = 0; int done = 0;
+    if (FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&en))) return 1;
+    if (FAILED(CoCreateInstance(&CLIENT, NULL, CLSCTX_ALL, &POLICY, (void **)&policy))) return 2;
+    if (FAILED(IMMDeviceEnumerator_EnumAudioEndpoints(en, eRender, DEVICE_STATE_ACTIVE | DEVICE_STATE_DISABLED, &all))) return 3;
+    IMMDeviceCollection_GetCount(all, &n);
+    for (UINT i = 0; i < n; i++) {
+        IMMDevice *dev = NULL; LPWSTR id = NULL;
+        if (SUCCEEDED(IMMDeviceCollection_Item(all, i, &dev)) && SUCCEEDED(IMMDevice_GetId(dev, &id))) {
+            HRESULT hr = ((SetVisible)policy->vtbl[14])(policy, id, on);
+            printf("DEVICE %u %s %08lx\n", i, on ? "on" : "off", (unsigned long)hr);
+            done += SUCCEEDED(hr);
+        }
+    }
+    return done ? 0 : 4;
+}
+
 int main(int argc, char **argv) {
     int count = argc > 1 ? atoi(argv[1]) : 4;
     CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    if (argc > 1 && !strcmp(argv[1], "off")) return Devices(0);
+    if (argc > 1 && !strcmp(argv[1], "on")) return Devices(1);
     WNDCLASSW wc = { 0 }; wc.lpfnWndProc = Proc; wc.lpszClassName = L"VDFlash"; wc.hInstance = GetModuleHandleW(NULL); RegisterClassW(&wc);
     HWND h = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"VDFlash", L"", WS_POPUP, 0, 0, 320, 240, NULL, NULL, wc.hInstance, NULL);
     ShowWindow(h, SW_SHOWNOACTIVATE); Paint(h, RGB(0, 0, 0)); Pump(1500);

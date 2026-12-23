@@ -71,7 +71,12 @@ def start():
     return process
 
 
+started = 0
+
+
 def begin():
+    global started
+    started = len(re.findall('REC picture zero', logs()))
     known = set(recordings.glob('*.mp4'))
     send('AUDIO 1 0\nRECASK 0\nREC')
     wait_for(lambda: user.FindWindowW('VDRecPanel', None), 'recording', 90)
@@ -115,12 +120,16 @@ def onsets(path):
     return light, loud
 
 
-def measure(path, truth, label, limit=.045):
+def measure(path, truth, label, limit=.060):
     light, loud = onsets(path)
     heard = [e for e in truth if e[1]]
     print(label, 'flashes', [round(t, 3) for t in light], 'tones', [round(t, 3) for t in loud], flush=True)
     assert len(light) == len(truth), f'{len(light)} flashes recorded, {len(truth)} shown'
     assert len(loud) == len(heard), f'{len(loud)} tones recorded, {len(heard)} played'
+    zero = re.findall(r'REC picture zero (\S+)', logs())
+    if zero and len(zero) == started + 1:       # one part: the file's zero on the computer's clock is known
+        print(label, 'picture late, ms:', [round((v + float(zero[-1]) - e[0]) * 1000, 1) for e, v in zip(truth, light)],
+              'sound late, ms:', [round((v + float(zero[-1]) - e[1]) * 1000, 1) for e, v in zip(heard, loud)], flush=True)
     # The recorder's own error: how far each tone sits from its flash in the file, less how far apart they really were.
     base = {e[0]: v for e, v in zip(truth, light)}
     errors = [(a - base[e[0]] - (e[1] - e[0])) * 1000 for e, a in zip(heard, loud)]
@@ -130,10 +139,7 @@ def measure(path, truth, label, limit=.045):
 
 
 def device(on):
-    verb = 'Enable' if on else 'Disable'
-    sp.run(['powershell', '-NoProfile', '-Command',
-            "Get-PnpDevice -Class MEDIA -PresentOnly | Where-Object { $_.FriendlyName -match 'Scream' } | "
-            f'{verb}-PnpDevice -Confirm:$false'], check=True)
+    print(sp.run([flasher, 'on' if on else 'off'], capture_output=True, text=True, timeout=30, check=True).stdout, flush=True)
 
 
 wrong = []

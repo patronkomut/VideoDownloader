@@ -279,7 +279,7 @@ static DWORD WINAPI WriterThread(LPVOID p) {
     if (A.ready && WaitForSingleObject(A.ready, INFINITE) == WAIT_OBJECT_0 && A.vStart && *A.vStart > 0 && A.aStart > 0) {
         double off = *A.vStart - A.aStart;                 // >0: ses görüntüden önce başlamış
 #ifdef VD_TEST
-        { char m[96]; snprintf(m, sizeof(m), "REC sound starts %.1f ms before the picture", off * 1000); TestLog(m); }
+        { char m[128]; snprintf(m, sizeof(m), "REC picture zero %.4f sound starts %.1f ms earlier", *A.vStart, off * 1000); TestLog(m); }
 #endif
         if (off > -2 && off < 60) drop = (long long)(off * OUT_RATE + (off >= 0 ? 0.5 : -0.5));
     }
