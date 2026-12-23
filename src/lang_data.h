@@ -1,5 +1,5 @@
 // Bu dosya araclar/dil_uret.py ile üretilir; elle düzenleme.
-#define LD_N 998
+#define LD_N 999
 static const wchar_t *const LD_SRC[LD_N] = {
     L"Otomatik algıla",
     L"İnternete bağlanılamadı.",
@@ -999,6 +999,7 @@ static const wchar_t *const LD_SRC[LD_N] = {
     L"Güncellemeleri şimdi denetle  (kurulu sürüm: %s)",
     L"Bu dosya açılamadı. Silinmiş, taşınmış ya da bozulmuş olabilir.",
     L"Projede klip sınırına ulaşıldı.",
+    L"Yarım kalan ekran kaydı kurtarıldı: %s",
 };
 static const wchar_t *const LD_en[LD_N] = {
     L"Detect automatically",
@@ -1999,6 +2000,7 @@ static const wchar_t *const LD_en[LD_N] = {
     L"Check for updates now  (installed version: %s)",
     L"This file could not be opened. It may have been deleted, moved or damaged.",
     L"The project has reached its clip limit.",
+    L"An unfinished screen recording was recovered: %s",
 };
 static const wchar_t *const LD_de[LD_N] = {
     L"Automatisch erkennen",
@@ -2999,6 +3001,7 @@ static const wchar_t *const LD_de[LD_N] = {
     L"Jetzt nach Updates suchen  (installierte Version: %s)",
     L"Diese Datei konnte nicht geöffnet werden. Sie wurde vielleicht gelöscht, verschoben oder ist beschädigt.",
     L"Das Projekt hat die maximale Anzahl an Clips erreicht.",
+    L"Eine unterbrochene Bildschirmaufnahme wurde wiederhergestellt: %s",
 };
 static const wchar_t *const LD_fr[LD_N] = {
     L"Détection automatique",
@@ -3999,6 +4002,7 @@ static const wchar_t *const LD_fr[LD_N] = {
     L"Rechercher les mises à jour  (version installée : %s)",
     L"Impossible d’ouvrir ce fichier. Il a peut-être été supprimé, déplacé ou endommagé.",
     L"Le projet a atteint le nombre maximal de clips.",
+    L"Un enregistrement d’écran inachevé a été récupéré : %s",
 };
 static const wchar_t *const LD_es[LD_N] = {
     L"Detectar automáticamente",
@@ -4999,6 +5003,7 @@ static const wchar_t *const LD_es[LD_N] = {
     L"Buscar actualizaciones ahora  (versión instalada: %s)",
     L"No se pudo abrir este archivo. Puede que se haya borrado, movido o dañado.",
     L"El proyecto ha llegado al límite de clips.",
+    L"Se recuperó una grabación de pantalla sin terminar: %s",
 };
 static const wchar_t *const LD_pt[LD_N] = {
     L"Detectar automaticamente",
@@ -5999,6 +6004,7 @@ static const wchar_t *const LD_pt[LD_N] = {
     L"Verificar atualizações agora  (versão instalada: %s)",
     L"Não foi possível abrir este arquivo. Ele pode ter sido apagado, movido ou danificado.",
     L"O projeto atingiu o limite de clipes.",
+    L"Uma gravação de tela inacabada foi recuperada: %s",
 };
 static const wchar_t *const LD_it[LD_N] = {
     L"Rileva automaticamente",
@@ -6999,6 +7005,7 @@ static const wchar_t *const LD_it[LD_N] = {
     L"Cerca aggiornamenti ora  (versione installata: %s)",
     L"Impossibile aprire questo file. Potrebbe essere stato eliminato, spostato o danneggiato.",
     L"Il progetto ha raggiunto il limite di clip.",
+    L"È stata recuperata una registrazione dello schermo incompleta: %s",
 };
 static const wchar_t *const LD_nl[LD_N] = {
     L"Automatisch herkennen",
@@ -7999,6 +8006,7 @@ static const wchar_t *const LD_nl[LD_N] = {
     L"Nu naar updates zoeken  (geïnstalleerde versie: %s)",
     L"Dit bestand kon niet worden geopend. Misschien is het verwijderd, verplaatst of beschadigd.",
     L"Het project heeft de limiet voor clips bereikt.",
+    L"Een onvoltooide schermopname is hersteld: %s",
 };
 static const wchar_t *const LD_ru[LD_N] = {
     L"Определить автоматически",
@@ -8999,6 +9007,7 @@ static const wchar_t *const LD_ru[LD_N] = {
     L"Проверить обновления сейчас  (установлена версия: %s)",
     L"Не удалось открыть этот файл. Возможно, он удалён, перемещён или повреждён.",
     L"В проекте достигнут предел количества клипов.",
+    L"Восстановлена незавершённая запись экрана: %s",
 };
 static const wchar_t *const LD_ar[LD_N] = {
     L"اكتشاف تلقائي",
@@ -9999,6 +10008,7 @@ static const wchar_t *const LD_ar[LD_N] = {
     L"التحقق من التحديثات الآن  (الإصدار المثبت: %s)",
     L"تعذّر فتح هذا الملف. ربما حُذف أو نُقل أو تلف.",
     L"وصل المشروع إلى الحد الأقصى لعدد المقاطع.",
+    L"تم استرداد تسجيل شاشة غير مكتمل: %s",
 };
 static const wchar_t *const LD_hi[LD_N] = {
     L"अपने-आप पहचानें",
@@ -10999,6 +11009,7 @@ static const wchar_t *const LD_hi[LD_N] = {
     L"अभी अपडेट जाँचें  (इंस्टॉल संस्करण: %s)",
     L"यह फ़ाइल नहीं खुल सकी। शायद इसे हटाया या दूसरी जगह ले जाया गया है, या यह खराब है।",
     L"प्रोजेक्ट में क्लिप की सीमा पूरी हो गई है।",
+    L"अधूरी स्क्रीन रिकॉर्डिंग वापस मिल गई: %s",
 };
 static const wchar_t *const LD_zh[LD_N] = {
     L"自动检测",
@@ -11999,6 +12010,7 @@ static const wchar_t *const LD_zh[LD_N] = {
     L"立即检查更新  （已安装版本：%s）",
     L"无法打开此文件。它可能已被删除、移动或损坏。",
     L"项目中的片段数量已达上限。",
+    L"已恢复未完成的屏幕录制：%s",
 };
 static const wchar_t *const LD_ja[LD_N] = {
     L"自動検出",
@@ -12999,6 +13011,7 @@ static const wchar_t *const LD_ja[LD_N] = {
     L"今すぐ更新を確認  （インストール済みバージョン: %s）",
     L"このファイルを開けませんでした。削除、移動、または破損した可能性があります。",
     L"プロジェクトのクリップ数が上限に達しました。",
+    L"中断された画面録画を復元しました: %s",
 };
 static const wchar_t *const LD_ko[LD_N] = {
     L"자동 감지",
@@ -13999,5 +14012,6 @@ static const wchar_t *const LD_ko[LD_N] = {
     L"지금 업데이트 확인  (설치된 버전: %s)",
     L"이 파일을 열 수 없습니다. 삭제되었거나 이동했거나 손상되었을 수 있습니다.",
     L"프로젝트의 클립 수가 한도에 도달했습니다.",
+    L"중단된 화면 녹화를 복구했습니다: %s",
 };
 static const wchar_t *const *const LD_TAB[] = { 0, LD_en, LD_de, LD_fr, LD_es, LD_pt, LD_it, LD_nl, LD_ru, LD_ar, LD_hi, LD_zh, LD_ja, LD_ko };

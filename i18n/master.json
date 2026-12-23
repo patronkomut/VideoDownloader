@@ -4988,5 +4988,10 @@
   "id": "6600a06",
   "tr": "Projede klip sınırına ulaşıldı.",
   "at": "editor.c"
+ },
+ {
+  "id": "6610a01",
+  "tr": "Yarım kalan ekran kaydı kurtarıldı: %s",
+  "at": "recorder.c"
  }
 ]

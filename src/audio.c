@@ -18,7 +18,11 @@ typedef struct {
     int ch, rate, isFloat, bits;
     float *ring;            // stereo float, OUT_RATE
     int rlen;               // ringdeki kare sayısı
-    double rpos;            // yeniden örnekleme konumu
+    double rpos;            // yeniden örnekleme konumu (-1: önceki paketin son örneği)
+    double err;             // zaman damgasına göre ortalama sapma (kare)
+    BOOL slew;              // sapma, ses hızı fark edilmeyecek kadar değiştirilerek kapatılıyor
+    BOOL placed;            // en az bir paket yerleştirildi
+    BOOL loop;              // bilgisayar sesi (geri döngü)
     float lastL, lastR;
     wchar_t id[256];        // açılan aygıt
     BOOL dead;              // aygıt çıkarıldı ya da biçimi değişti
@@ -74,6 +78,7 @@ int AudListMics(wchar_t names[][128], wchar_t ids[][256], int max) {
 // ---------- kaynak aç ----------
 static BOOL OpenSrc(Src *s, BOOL loopback, const wchar_t *id) {
     memset(s, 0, sizeof(*s));
+    s->loop = loopback;
     IMMDeviceEnumerator *en = NULL;
     IMMDevice *dev = NULL;
     if (FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&en))) return FALSE;
@@ -112,10 +117,10 @@ static void CloseSrc(Src *s) {
     memset(s, 0, sizeof(*s));
 }
 // Kayıt sırasında kulaklık takılıp çıkarılınca Windows sesi başka aygıta geçirir: yeni aygıta bağlan.
-static BOOL DefaultMoved(const Src *s) {
+static BOOL DefaultMoved(const Src *s, EDataFlow flow) {
     IMMDeviceEnumerator *en = NULL; IMMDevice *dev = NULL; LPWSTR id = NULL; BOOL moved = FALSE;
     if (FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&en))) return FALSE;
-    if (SUCCEEDED(en->lpVtbl->GetDefaultAudioEndpoint(en, eRender, eConsole, &dev)) && dev) {
+    if (SUCCEEDED(en->lpVtbl->GetDefaultAudioEndpoint(en, flow, eConsole, &dev)) && dev) {
         if (SUCCEEDED(dev->lpVtbl->GetId(dev, &id)) && id) { moved = lstrcmpW(id, s->id) != 0; CoTaskMemFree(id); }
         dev->lpVtbl->Release(dev);
     }
@@ -136,8 +141,7 @@ static void Reopen(Src *s, BOOL loopback, const wchar_t *id) {
     CloseSrc(s);
     *s = n;
 }
-static float Sample(Src *s, const BYTE *data, UINT32 frame, int c) {
-    if (c >= s->ch) c = s->ch - 1;
+static float Raw(const Src *s, const BYTE *data, UINT32 frame, int c) {
     size_t index = (size_t)frame * s->ch + c;
     if (s->isFloat && s->bits == 32) { float v; memcpy(&v, data + index * 4, 4); return v; }
     if (s->bits == 16) { short v; memcpy(&v, data + index * 2, 2); return v / 32768.0f; }
@@ -150,52 +154,83 @@ static float Sample(Src *s, const BYTE *data, UINT32 frame, int c) {
     }
     return 0;
 }
-// ringe 48 kHz stereo olarak ekle (doğrusal yeniden örnekleme)
-static void Push(Src *s, const BYTE *data, UINT32 n, BOOL silent) {
-    double step = (double)s->rate / OUT_RATE;
+// Bir kareyi stereoya indir. Çok kanallı çıkışta (5.1, 7.1, sanal çevresel ses) konuşmalar orta kanaldadır:
+// yalnız ilk iki kanal alınırsa kayıtta duyulmaz.
+static void Frame(const Src *s, const BYTE *data, UINT32 i, float *l, float *r) {
+    *l = Raw(s, data, i, 0);
+    *r = s->ch > 1 ? Raw(s, data, i, 1) : *l;
+    if (!s->loop || s->ch < 4) return;
+    const float k = 0.7071f;
+    int side = 2;
+    if (s->ch >= 6) { float c = Raw(s, data, i, 2) * k; *l += c; *r += c; side = 4; }   // 3: bas kanalı, katılmaz
+    for (; side + 1 < s->ch && side < 8; side += 2) { *l += Raw(s, data, i, side) * k; *r += Raw(s, data, i, side + 1) * k; }
+}
+static void AddSilence(Src *s, long long n) {
+    if (n > RING_FRAMES - s->rlen) n = RING_FRAMES - s->rlen;
+    if (n <= 0) return;
+    memset(s->ring + (size_t)s->rlen * 2, 0, (size_t)n * 2 * sizeof(float));
+    s->rlen += (int)n;
+}
+// Paketi kayıttaki yerine koy. at: paketin ilk karesinin, kaydın henüz yazılmamış ilk karesine göre yeri (48 kHz kare).
+// Bilgisayarda bir şey çalmazken Windows paket göndermez, kulaklık takılıp çıkarılınca da arada boşluk olur: boşluk kadar
+// sessizlik konur. Ses kartının saati bilgisayarınkinden az farklı ilerler; birikmeden, hız en çok binde 2 değiştirilerek kapatılır.
+static void Push(Src *s, const BYTE *data, UINT32 n, BOOL silent, double at) {
+    const double hard = OUT_RATE * 0.04;
+    double base = (double)s->rate / OUT_RATE, e = at - s->rlen;
+    long long skip = 0;                     // bu kadar çıkış karesinin zamanı çoktan yazıldı: atla
+    if (!s->placed || e > hard || e < -hard) {
+        if (e >= 0) AddSilence(s, (long long)(e + 0.5));
+        else skip = (long long)(-e + 0.5);
+        s->placed = TRUE; s->rpos = 0; s->err = 0; s->slew = FALSE;
+    } else {
+        s->err += (e - s->err) * 0.05;
+        double a = fabs(s->err);
+        if (!s->slew && a > OUT_RATE * 0.005) s->slew = TRUE;
+        else if (s->slew && a < OUT_RATE * 0.001) { s->slew = FALSE; if (s->rate == OUT_RATE) s->rpos = floor(s->rpos + 0.5); }
+    }
+    double step = s->slew ? base * (s->err > 0 ? 0.998 : 1.002) : base;
     for (;;) {
-        int i0 = (int)s->rpos;
-        if (i0 >= (int)n) break;
+        int i0 = (int)floor(s->rpos);
         double f = s->rpos - i0;
-        float l0, r0, l1, r1;
-        if (silent) { l0 = r0 = l1 = r1 = 0; }
-        else {
-            l0 = (i0 == 0 && f < 0) ? s->lastL : Sample(s, data, i0, 0);
-            r0 = (s->ch == 1) ? l0 : Sample(s, data, i0, 1);
-            if (i0 + 1 < (int)n) { l1 = Sample(s, data, i0 + 1, 0); r1 = (s->ch == 1) ? l1 : Sample(s, data, i0 + 1, 1); }
-            else { l1 = l0; r1 = r0; }
-        }
-        if (s->rlen < RING_FRAMES) {
-            s->ring[s->rlen * 2] = (float)(l0 + (l1 - l0) * f);
-            s->ring[s->rlen * 2 + 1] = (float)(r0 + (r1 - r0) * f);
-            s->rlen++;
-        }
+        if (i0 + (f > 0) >= (int)n) break;
         s->rpos += step;
+        if (skip > 0) { skip--; continue; }
+        if (s->rlen >= RING_FRAMES) continue;
+        float l0 = 0, r0 = 0, l1 = 0, r1 = 0;
+        if (i0 < 0) { l0 = s->lastL; r0 = s->lastR; }
+        else if (!silent) Frame(s, data, i0, &l0, &r0);
+        if (f > 0 && !silent) Frame(s, data, i0 + 1, &l1, &r1);
+        s->ring[s->rlen * 2] = (float)(l0 + (l1 - l0) * f);
+        s->ring[s->rlen * 2 + 1] = (float)(r0 + (r1 - r0) * f);
+        s->rlen++;
     }
     s->rpos -= n;
-    if (!silent && n) { s->lastL = Sample(s, data, n - 1, 0); s->lastR = (s->ch == 1) ? s->lastL : Sample(s, data, n - 1, 1); }
+    s->lastL = s->lastR = 0;
+    if (!silent && n) Frame(s, data, n - 1, &s->lastL, &s->lastR);
 }
-static void Drain(Src *s) {
-    if (!s->cc || !s->ring) return;
+// Gelen paketleri kayıttaki yerlerine koyar. t0: kaydın sıfır anı (QPC), written: o andan beri yazılmış kare sayısı.
+static void Drain(Src *s, long long t0, long long fq, long long written) {
+    if (!s->cc || !s->ring || s->dead) return;
     UINT32 pk = 0;
     for (;;) {
-        BYTE *data; UINT32 n; DWORD flags;
+        BYTE *data; UINT32 n; DWORD flags; UINT64 when = 0;
         if (FAILED(s->cc->lpVtbl->GetNextPacketSize(s->cc, &pk))) { s->dead = TRUE; break; }
         if (!pk) break;
-        if (FAILED(s->cc->lpVtbl->GetBuffer(s->cc, &data, &n, &flags, NULL, NULL))) { s->dead = TRUE; break; }
-        Push(s, data, n, (flags & AUDCLNT_BUFFERFLAGS_SILENT) != 0);
+        if (FAILED(s->cc->lpVtbl->GetBuffer(s->cc, &data, &n, &flags, NULL, &when))) { s->dead = TRUE; break; }
+        LARGE_INTEGER now; QueryPerformanceCounter(&now);
+        double arrive = (double)(now.QuadPart - t0) / fq - (double)n / s->rate;     // yaklaşık: paket şimdi doldu
+        double stamp = (double)when / 1e7 - (double)t0 / fq;                        // Windows'un paketin ilk karesine verdiği an
+        // Bazı sanal ses aygıtları damga vermez ya da anlamsız verir
+        if (!when || (flags & AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR) || stamp < arrive - 1.0 || stamp > arrive + 0.2) stamp = arrive;
+        Push(s, data, n, (flags & AUDCLNT_BUFFERFLAGS_SILENT) != 0, stamp * OUT_RATE - written);
         s->cc->lpVtbl->ReleaseBuffer(s->cc, n);
     }
 }
-// Bilgisayarda hiçbir şey çalmazken Windows ses paketi göndermez. Sessizlikten sonra gelen ilk ses kaydın o anına
-// denk gelsin diye araya sessizlik konur. span: kaydın yazılmış yerinden şu ana kadar geçen kare sayısı.
-static void AlignGap(Src *s, long long span) {
-    long long gap = span - s->rlen;
-    if (gap > RING_FRAMES - s->rlen) gap = RING_FRAMES - s->rlen;
-    if (gap < OUT_RATE / 100) return;
-    memmove(s->ring + gap * 2, s->ring, (size_t)s->rlen * 2 * sizeof(float));
-    memset(s->ring, 0, (size_t)gap * 2 * sizeof(float));
-    s->rlen += (int)gap;
+static void Discard(Src *s) {
+    UINT32 n; BYTE *data; DWORD flags;
+    while (s->cc && SUCCEEDED(s->cc->lpVtbl->GetNextPacketSize(s->cc, &n)) && n &&
+           s->cc->lpVtbl->GetBuffer(s->cc, &data, &n, &flags, NULL, NULL) == S_OK) s->cc->lpVtbl->ReleaseBuffer(s->cc, n);
+    s->rlen = 0;
 }
 static void Take(Src *s, float *dst, int frames, float gain) {
     int have = s->rlen < frames ? s->rlen : frames;
@@ -235,9 +270,10 @@ static DWORD WINAPI WriterThread(LPVOID p) {
     DWORD wr;
     // ffmpeg ilk ekran karesinin saat zamanını bildirene kadar bekle; sesin baş kısmını o ana göre hizala
     long long drop = 0;
-    if (A.ready && WaitForSingleObject(A.ready, 5000) == WAIT_OBJECT_0 && A.vStart && *A.vStart > 0 && A.aStart > 0) {
+    // (AudStop da işaretler: kayıt hiç başlamazsa burada beklenmez)
+    if (A.ready && WaitForSingleObject(A.ready, INFINITE) == WAIT_OBJECT_0 && A.vStart && *A.vStart > 0 && A.aStart > 0) {
         double off = *A.vStart - A.aStart;                 // >0: ses görüntüden önce başlamış
-        if (off > -2 && off < 5) drop = (long long)(off * OUT_RATE + (off >= 0 ? 0.5 : -0.5));
+        if (off > -2 && off < 60) drop = (long long)(off * OUT_RATE + (off >= 0 ? 0.5 : -0.5));
     }
     F_go = TRUE;
     float *tmp = (float *)malloc(OUT_RATE * 2 * sizeof(float));
@@ -266,15 +302,12 @@ static DWORD WINAPI AudThread(LPVOID p) {
     memset(&sys, 0, sizeof(sys)); memset(&mic, 0, sizeof(mic));
     if (A.sys) Reopen(&sys, TRUE, NULL);
     if (A.mic) Reopen(&mic, FALSE, A.micId);
-    if (!sys.ring && !mic.ring) {
-        CloseSrc(&sys); CloseSrc(&mic); CoUninitialize();
-        A.stop = TRUE; SetEvent(A.started); return 1;
-    }
+    // Hiç ses aygıtı yoksa da kayıt sürer: ses izi sessiz başlar, aygıt takılınca aşağıdaki denetim ona bağlanır.
     if (!F_init) { InitializeCriticalSection(&F_cs); F_init = TRUE; }
     F_len = 0; F_go = FALSE;
     LARGE_INTEGER fq, t0, t; QueryPerformanceFrequency(&fq);
     long long written = 0;
-    ULONGLONG nextCheck = GetTickCount64() + 1000;
+    ULONGLONG nextCheck = GetTickCount64() + 250;
     const int LAT = OUT_RATE / 8;      // 125 ms gecikme tamponu: paketler düzensiz gelse de kesinti olmaz
     float *buf = (float *)malloc(sizeof(float) * OUT_RATE * 2);
     if (!buf) {
@@ -283,7 +316,7 @@ static DWORD WINAPI AudThread(LPVOID p) {
     }
     timeBeginPeriod(1);
     // kayıt başlangıcı: bu andan itibaren gelen ses tutulur, saat zamanı not edilir
-    Drain(&sys); Drain(&mic); sys.rlen = 0; mic.rlen = 0;
+    Discard(&sys); Discard(&mic);
     {
         FILETIME ft; GetSystemTimePreciseAsFileTime(&ft);
         ULONGLONG u = ((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
@@ -295,26 +328,17 @@ static DWORD WINAPI AudThread(LPVOID p) {
     SetEvent(A.started);
     while (!A.stop) {
         Sleep(10);
+        Drain(&sys, t0.QuadPart, fq.QuadPart, written); Drain(&mic, t0.QuadPart, fq.QuadPart, written);
         if (GetTickCount64() >= nextCheck) {
-            if (A.sys && (!sys.ring || sys.dead || DefaultMoved(&sys))) Reopen(&sys, TRUE, NULL);
-            if (A.mic && (!mic.ring || mic.dead)) Reopen(&mic, FALSE, A.micId);
-            nextCheck = GetTickCount64() + 1000;
+            if (A.sys && (!sys.ring || sys.dead || DefaultMoved(&sys, eRender))) Reopen(&sys, TRUE, NULL);
+            if (A.mic && (!mic.ring || mic.dead || (!A.micId[0] && DefaultMoved(&mic, eCapture)))) Reopen(&mic, FALSE, A.micId);
+            nextCheck = GetTickCount64() + 250;
         }
-        Src *ss[2] = { &sys, &mic };
-        int had[2] = { sys.rlen, mic.rlen };
-        Drain(&sys); Drain(&mic);
         QueryPerformanceCounter(&t);
         long long span = (long long)((double)(t.QuadPart - t0.QuadPart) / fq.QuadPart * OUT_RATE) - written;
-        for (int k = 0; k < 2; k++) if (!had[k] && ss[k]->rlen) AlignGap(ss[k], span);
         long long due = span - LAT;
         if (due <= 0) continue;
         if (due > OUT_RATE) due = OUT_RATE;
-        // aşırı birikme (saat kayması): 400 ms'yi geçerse eskiyi at
-        for (int k = 0; k < 2; k++) if (ss[k]->ring && ss[k]->rlen > due + OUT_RATE * 2 / 5) {
-            int drop = ss[k]->rlen - (int)due - LAT;
-            memmove(ss[k]->ring, ss[k]->ring + drop * 2, (ss[k]->rlen - drop) * 2 * sizeof(float));
-            ss[k]->rlen -= drop;
-        }
         memset(buf, 0, sizeof(float) * due * 2);
         if (sys.ring) Take(&sys, buf, (int)due, A.sysGain);
         if (mic.ring) Take(&mic, buf, (int)due, A.micGain);
@@ -342,7 +366,7 @@ BOOL AudStart(BOOL sys, BOOL mic, const wchar_t *micId, HANDLE pipe, HANDLE read
     A.sysGain = 1.0f; A.micGain = 1.0f;
     if (micId) lstrcpynW(A.micId, micId, 256);
     A.thread = CreateThread(NULL, 0, AudThread, NULL, 0, NULL);
-    if (A.thread && WaitForSingleObject(A.started, 3000) != WAIT_OBJECT_0) A.stop = TRUE;   // cihazlar açılıp yakalama başlayana kadar bekle
+    if (A.thread && WaitForSingleObject(A.started, 6000) != WAIT_OBJECT_0) A.stop = TRUE;   // cihazlar açılıp yakalama başlayana kadar bekle
     if (!A.thread || A.stop) {
         if (A.ready) SetEvent(A.ready);
         if (A.thread) { WaitForSingleObject(A.thread, INFINITE); CloseHandle(A.thread); A.thread = NULL; }
