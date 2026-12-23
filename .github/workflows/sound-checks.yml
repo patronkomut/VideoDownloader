@@ -10,15 +10,10 @@ jobs:
   sound:
     runs-on: windows-latest
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        build: [this, '6.6.0']
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          fetch-depth: 0
       # Scream, because Windows itself mixes its sound: what is played there can be recorded, as on a real card.
       # (VB-CABLE plays, but recording the computer's sound from it gives silence.)
       # The driver's signature is genuine but its certificate ended in July 2023, so the clock is set back for the install.
@@ -46,10 +41,9 @@ jobs:
           set -euo pipefail
           python -m pip install ziglang==0.17.1
           python -m ziglang cc -target x86_64-windows-gnu -O1 tests/ses/flas.c -o "$RUNNER_TEMP/flas.exe" -lole32 -luser32 -lgdi32 -ldwmapi -luuid
-          if [ "${{ matrix.build }}" != this ]; then git checkout -q 6b77896 -- src; fi
           sed 's/python3 -m ziglang/python -m ziglang/g' src/derle.sh > src/ci-build.sh
           bash src/ci-build.sh test
           cp src/app.exe "$RUNNER_TEMP/build.exe"
       - name: Record and measure
         shell: bash
-        run: python -u tests/windows_sound.py "$RUNNER_TEMP/build.exe" "$RUNNER_TEMP/flas.exe" ${{ matrix.build != 'this' && '--report' || '' }}
+        run: python -u tests/windows_sound.py "$RUNNER_TEMP/build.exe" "$RUNNER_TEMP/flas.exe"

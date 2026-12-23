@@ -1,6 +1,6 @@
 """Records real flashes and tones on a disposable GitHub Windows runner and measures sound against picture.
 
-windows_sound.py <test build> <flas.exe> [--report]     --report: print the numbers, do not judge them
+windows_sound.py <test build> <flas.exe>
 """
 import array
 import ctypes
@@ -19,7 +19,7 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'tools'))
 from release_inventory import payload
 
-build, flasher, report = Path(sys.argv[1]), sys.argv[2], '--report' in sys.argv
+build, flasher = Path(sys.argv[1]), sys.argv[2]
 work = Path(os.environ['RUNNER_TEMP']) / ('vd-sound-' + build.stem)
 work.mkdir()
 recordings = work / 'captures'
@@ -128,8 +128,11 @@ def measure(path, truth, label, limit=.060):
     assert len(loud) == len(heard), f'{len(loud)} tones recorded, {len(heard)} played'
     zero = re.findall(r'REC picture zero (\S+)', logs())
     if zero and len(zero) == started + 1:       # one part: the file's zero on the computer's clock is known
+        sound = [round((v + float(zero[-1]) - e[1]) * 1000, 1) for e, v in zip(heard, loud)]
         print(label, 'picture late, ms:', [round((v + float(zero[-1]) - e[0]) * 1000, 1) for e, v in zip(truth, light)],
-              'sound late, ms:', [round((v + float(zero[-1]) - e[1]) * 1000, 1) for e, v in zip(heard, loud)], flush=True)
+              'sound late, ms:', sound, flush=True)
+        if max(map(abs, sound)) > 10:
+            wrong.append(f'{label} sound {sound}')
     # The recorder's own error: how far each tone sits from its flash in the file, less how far apart they really were.
     base = {e[0]: v for e, v in zip(truth, light)}
     errors = [(a - base[e[0]] - (e[1] - e[0])) * 1000 for e, a in zip(heard, loud)]
@@ -150,57 +153,55 @@ try:
     measure(finish(known), truth, 'silence between tones:')
     ini = (profile / 'ayarlar.ini').read_text(encoding='utf-16', errors='replace')
     print('method', re.findall(r'Kayit(?:Yontem|Yakalama|Kodek)=\S+', ini))
-    if not report:
-        known = begin()                       # the playback device goes away during a recording and comes back
-        truth = flashes(2)
-        device(False)
-        time.sleep(1)
-        truth += flashes(1)
-        device(True)
-        time.sleep(3)
-        truth += flashes(3)
-        assert [bool(e[1]) for e in truth] == [True, True, False, True, True, True], truth
-        measure(finish(known), truth, 'device removed and returned:')
+    known = begin()                       # the playback device goes away during a recording and comes back
+    truth = flashes(2)
+    device(False)
+    time.sleep(1)
+    truth += flashes(1)
+    device(True)
+    time.sleep(3)
+    truth += flashes(3)
+    assert [bool(e[1]) for e in truth] == [True, True, False, True, True, True], truth
+    measure(finish(known), truth, 'device removed and returned:')
 
-        device(False)                         # the recording starts before any playback device exists
-        known = begin()
-        device(True)
-        time.sleep(3)
-        truth = flashes(2)
-        measure(finish(known), truth, 'device added later:')
+    device(False)                         # the recording starts before any playback device exists
+    known = begin()
+    device(True)
+    time.sleep(3)
+    truth = flashes(2)
+    measure(finish(known), truth, 'device added later:')
 
-        known = begin()                       # paused and resumed: two parts joined
-        truth = flashes(2)
-        send('PAUSE')
-        time.sleep(2)
-        send('PAUSE')
-        time.sleep(3)
-        truth += flashes(2)
-        measure(finish(known), truth, 'paused and resumed:')
+    known = begin()                       # paused and resumed: two parts joined
+    truth = flashes(2)
+    send('PAUSE')
+    time.sleep(2)
+    send('PAUSE')
+    time.sleep(3)
+    truth += flashes(2)
+    measure(finish(known), truth, 'paused and resumed:')
 
-        known = begin()                       # the program dies while recording
-        truth = flashes(2)
-        process.kill()
-        process.wait()
-        time.sleep(4)
-        process = start()
-        path = wait_for(lambda: next(iter(set(recordings.glob('*.mp4')) - known), None), 'unfinished recording recovered', 60)
-        wait_for(lambda: 'REC recovered' in logs(), 'user told about it', 20)
-        measure(path, truth, 'recovered:')
-        assert not list(Path(os.environ['TEMP']).glob('VideoDownloaderKayit*'))
+    known = begin()                       # the program dies while recording
+    truth = flashes(2)
+    process.kill()
+    process.wait()
+    time.sleep(4)
+    process = start()
+    path = wait_for(lambda: next(iter(set(recordings.glob('*.mp4')) - known), None), 'unfinished recording recovered', 60)
+    wait_for(lambda: 'REC recovered' in logs(), 'user told about it', 20)
+    measure(path, truth, 'recovered:')
+    assert not list(Path(os.environ['TEMP']).glob('VideoDownloaderKayit*'))
 
-        # The editor's Export button must reach the editor (it asks for a clip while the timeline is empty).
-        send('SEC 2')
-        user.GetDlgItem.restype = ctypes.c_void_p
-        window = ctypes.c_void_p(user.FindWindowW('VideoDownloaderWnd', None))
-        user.PostMessageW(ctypes.c_void_p(user.GetDlgItem(window, 713)), 0x00F5, 0, 0)
-        box = wait_for(lambda: user.FindWindowW('#32770', None), 'Export button opens the editor export')
-        user.PostMessageW(ctypes.c_void_p(box), 16, 0, 0)
+    # The editor's Export button must reach the editor (it asks for a clip while the timeline is empty).
+    send('SEC 2')
+    user.GetDlgItem.restype = ctypes.c_void_p
+    window = ctypes.c_void_p(user.FindWindowW('VideoDownloaderWnd', None))
+    user.PostMessageW(ctypes.c_void_p(user.GetDlgItem(window, 713)), 0x00F5, 0, 0)
+    box = wait_for(lambda: user.FindWindowW('#32770', None), 'Export button opens the editor export')
+    user.PostMessageW(ctypes.c_void_p(box), 16, 0, 0)
     send('QUIT')
     process.wait(timeout=30)
     print('\n'.join(line for line in logs().splitlines() if ' REC ' in line and 'CMD' not in line))
-    if not report:
-        assert not wrong, wrong
+    assert not wrong, wrong
 finally:
     if process.poll() is None:
         print(logs()[-2500:])
