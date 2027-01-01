@@ -405,8 +405,8 @@ try:
     sp.run([tools/'ffmpeg.exe','-v','error','-y','-display_rotation','90','-i',fixture,'-c','copy',upright],check=True,timeout=30)
     send(f'SEC 2\nEDCLEAR\nEDADD {upright}\nEDFX 0 3 100\nEDMLT {work/"upright.mlt"}')
     wait_for(lambda: (work/'upright.mlt').exists(), 'upright MLT project')
-    profile = ET.parse(work/'upright.mlt').getroot().find('profile')
-    assert int(profile.get('height')) > int(profile.get('width')), profile.attrib
+    shape = ET.parse(work/'upright.mlt').getroot().find('profile')
+    assert int(shape.get('height')) > int(shape.get('width')), shape.attrib
     send(f'EDEXP 0 360 0 {work/"grey.mp4"}','dışa aktarma bitti',90)
     rgb = sp.check_output([tools/'ffmpeg.exe','-v','error','-ss','1','-i',work/'grey.mp4','-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'],timeout=20)
     assert max(max(rgb[i:i+3])-min(rgb[i:i+3]) for i in range(0,len(rgb)-2,999)) < 24, 'black and white effect'
