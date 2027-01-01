@@ -609,6 +609,23 @@ static BOOL ExtIn(const wchar_t *n, const wchar_t *const *list) {
 }
 BOOL IsVideoExt(const wchar_t *n) { static const wchar_t *L[] = { L".mp4", L".mkv", L".webm", L".m4v", L".mov", L".avi", NULL }; return ExtIn(n, L); }
 BOOL IsAudioExt(const wchar_t *n) { static const wchar_t *L[] = { L".mp3", L".m4a", L".opus", L".ogg", L".wav", L".flac", NULL }; return ExtIn(n, L); }
+const wchar_t *MenuEsc(const wchar_t *s) {
+    static wchar_t out[MAX_PATH * 2 + 8]; int k = 0;
+    for (; *s && k < (int)ARRAYSIZE(out) - 2; s++) { if (*s == L'&') out[k++] = L'&'; out[k++] = *s; }
+    out[k] = 0; return out;
+}
+void MenuUnesc(wchar_t *s) {
+    wchar_t *d = s;
+    for (; *s; s++) { *d++ = *s; if (*s == L'&' && s[1] == L'&') s++; }
+    *d = 0;
+}
+// Telefonda dik çekilen videolar yatay saklanıp "90 derece döndür" diye işaretlenir; en ve boy buna göre yer değiştirir
+BOOL RotatedQuarter(const char *probe) {
+    const char *r = strstr(probe, "rotation=");
+    if (!r) return FALSE;
+    int a = abs(atoi(r + 9)) % 180;
+    return a > 45 && a < 135;
+}
 BOOL IsMediaExt(const wchar_t *n) { return IsVideoExt(n) || IsAudioExt(n); }
 
 void AddTip(HWND ctl, const wchar_t *text) {

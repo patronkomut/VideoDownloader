@@ -1,6 +1,6 @@
-surum 6.7.1
-app 3790848 0766258327e06eb4e7445ddeca1d7259d535bb4364557d792abc2441b35a6f18
+surum 6.7.2
+app 3794432 dbe928439c6d36ae9423a1650b66aaf8613723504fd41f7894442b9e924132cd
 paket 0
 tam 0 -
-not Oynatıcıda artık istediğin kadar sekme açabilirsin. + düğmesine her basışta yeni bir sekme gelir; sekmeler sığmayınca + yanındaki oklarla ya da fare tekerleğiyle kaydırılır.
-not-en Open as many tabs in the player as you want. Every click on + adds a tab; when they no longer fit, scroll them with the arrows next to + or the mouse wheel.
+not Bir oynatma listesinin içindeyken yapıştırdığın bağlantı doğrudan o listeye iner. Telefonda dik çekilen videolar editörde ve 4K yükseltmede dik kalır. Video klasörüne taşınan şarkılar kitaplıktan kaybolmaz. Kitaplık, editör ve anlık tekrarda başka hatalar da düzeltildi.
+not-en A link pasted inside a playlist downloads straight into that playlist. Upright phone videos stay upright in the editor and in 4K upscaling. Songs moved to the video folder no longer vanish from the library. Other bugs in the library, editor and instant replay are fixed.

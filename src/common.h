@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.7.1"
+#define APP_VERSION L"6.7.2"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -134,6 +134,9 @@ BOOL ChooseFolder(HWND owner, const wchar_t *title, wchar_t *out);
 void SetClipboardTextW(const wchar_t *t);
 BOOL IsVideoExt(const wchar_t *n);
 BOOL IsAudioExt(const wchar_t *n);
+const wchar_t *MenuEsc(const wchar_t *s);   // menüde "&" harfi görünsün (yalnızca arayüz iş parçacığı)
+void MenuUnesc(wchar_t *s);
+BOOL RotatedQuarter(const char *probe);     // ffprobe çıktısı: video 90/270 derece döndürülerek gösteriliyor mu
 BOOL IsMediaExt(const wchar_t *n);
 
 // ---------- meta veritabanı (meta.c) ----------
@@ -258,6 +261,8 @@ void DlLoadCookies(void);
 void DlForgetLogins(void);
 void DlPasteTo(const wchar_t *dir);
 void DlCheckDestination(void);
+void DlViewChanged(void);               // kitaplıkta bir listeye girilince ya da çıkılınca
+BOOL LibOpenPlaylist(wchar_t *out);     // ana pencerede şu an içi görüntülenen oynatma listesinin klasörü
 void DlPlaylistRenamed(const wchar_t *from, const wchar_t *to);
 int CatchWindow(const wchar_t *startUrl, wchar_t *media, int mediaCap, wchar_t *title, wchar_t *ua, wchar_t *page);
 
@@ -400,6 +405,7 @@ void ShrinkAdd(const wchar_t *path, int mode);   // mode: 0 elle, 1 indirme sonr
 BOOL ShrinkBusy(void);
 void ShrinkStopForExit(void);
 void ShrinkOnMsg(WPARAM w, LPARAM l);
+void ShrinkMoved(const wchar_t *from, const wchar_t *to);   // sıradaki dosya (ya da klasörü) taşındı
 void MetaReprobe(const wchar_t *path);
 // ---------- program içi giriş (login.c) ----------
 void SessionInit(void);

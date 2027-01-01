@@ -295,7 +295,7 @@ static BOOL CALLBACK EnumWin(HWND h, LPARAM l) {
     wchar_t t[256]; if (GetWindowTextW(h, t, 256) <= 0) return TRUE;
     if (!wcscmp(t, L"Program Manager")) return TRUE;
     wchar_t lbl[120]; lstrcpynW(lbl, t, 100); if (wcslen(t) > 99) wcscat(lbl, L"...");
-    AppendMenuW(e->m, MF_STRING, 300 + e->n, lbl);
+    AppendMenuW(e->m, MF_STRING, 300 + e->n, MenuEsc(lbl));
     e->w[e->n++] = h;
     return TRUE;
 }
@@ -344,7 +344,7 @@ static void MicMenu(void) {
     int n = AudListMics(names, ids, 16);
     HMENU m = CreatePopupMenu();
     AppendMenuW(m, MF_STRING | (R_micId[0] ? 0 : MF_CHECKED), 1, TR(L"Varsayılan mikrofon"));
-    for (int i = 0; i < n; i++) AppendMenuW(m, MF_STRING | (!lstrcmpW(ids[i], R_micId) ? MF_CHECKED : 0), 10 + i, names[i]);
+    for (int i = 0; i < n; i++) AppendMenuW(m, MF_STRING | (!lstrcmpW(ids[i], R_micId) ? MF_CHECKED : 0), 10 + i, MenuEsc(names[i]));
     if (!n) AppendMenuW(m, MF_STRING | MF_GRAYED, 0, TR(L"(mikrofon bulunamadı)"));
     RECT br; GetWindowRect(B_micdev, &br);
     int c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom + 2, 0, g_hwnd, NULL);
@@ -856,11 +856,18 @@ static void EnsureMethod(void) {
     }
     if (R_nvenc < 0 && R_method >= 3) WaitDrawing(CreateThread(NULL, 0, NvencTest, NULL, 0, NULL), 15000);
 }
+// Anlık tekrar yakalaması hemen kapanıyorsa 3 saniyede bir sonsuza dek yeniden başlatma: aralığı aç,
+// ikinci denemeden sonra (kayıttaki gibi) klasik yakalamaya geç
+static int R_bufFails = 0; static ULONGLONG R_bufNext = 0;
+static void BufFailed(void) {
+    if (R_bufFails < 6) R_bufFails++;
+    R_bufNext = GetTickCount64() + (3000ULL << R_bufFails);
+}
 static void BufStart(void) {
-    if (!R_bufOn || R_bufActive || R_state != 0 || !g_ready) return;
+    if (!R_bufOn || R_bufActive || R_state != 0 || !g_ready || GetTickCount64() < R_bufNext) return;
     if (R_srcType == 1 && (!R_winHwnd || !IsWindow(R_winHwnd))) return;
     EnsureMethod();
-    R_quickFails = 0; R_sessGdi = FALSE;
+    R_quickFails = 0; R_sessGdi = R_bufFails >= 2;
     GetTempPathW(MAX_PATH, R_bufDir); PathJoin(R_bufDir, R_bufDir, L"VideoDownloaderTekrar");
     SHCreateDirectoryExW(NULL, R_bufDir, NULL);
     for (int i = 0; i < BUF_WRAP + 5; i++) { wchar_t f[MAX_PATH], n[16]; wsprintfW(n, L"t%03d.ts", i); PathJoin(f, R_bufDir, n); DeleteFileW(f); }   // programın kendi geçici dosyaları
@@ -869,7 +876,8 @@ static void BufStart(void) {
     BOOL ok = StartSegment();
     R_bufMode = FALSE; R_gopSec = 10;
     R_bufActive = ok;
-    if (ok) InvalidateRect(g_hwnd, NULL, FALSE);
+    if (!ok) BufFailed();
+    else InvalidateRect(g_hwnd, NULL, FALSE);
 }
 static void BufStop(void) {
     if (!R_bufActive) return;
@@ -911,6 +919,7 @@ static DWORD WINAPI BufSaveThread(LPVOID p) {
 static void BufSave(void) {
     if (!R_bufActive) {
         if (!R_bufOn) Msg(NULL, TR(L"Anlık tekrar kapalı.\n\nAçmak için Ekran kaydı sekmesinde \"Anlık tekrar\"ı aç. Sonra oyunda F8'e basınca son 30 saniye kaydedilir."), MB_ICONINFORMATION);
+        else { SetStatusText(TR(L"Anlık tekrar kaydedilemedi.")); MessageBeep(MB_ICONHAND); }
         return;
     }
     if (R_bufSaving || GetTickCount64() - R_startTick < 3000) return;
@@ -933,7 +942,11 @@ void RecBufTick(void) {   // 3 sn'de bir: anlık tekrar açıksa sürsün, çök
         looked = TRUE;
         HANDLE t = CreateThread(NULL, 0, RecoverThread, NULL, 0, NULL); if (t) CloseHandle(t);
     }
-    if (R_bufActive && R_pi.hProcess && WaitForSingleObject(R_pi.hProcess, 0) == WAIT_OBJECT_0) { BufStop(); }
+    if (R_bufActive && R_pi.hProcess && WaitForSingleObject(R_pi.hProcess, 0) == WAIT_OBJECT_0) {
+        if (GetTickCount64() - R_startTick < 15000) BufFailed(); else R_bufFails = 0;
+        BufStop();
+    }
+    if (!R_bufOn) { R_bufFails = 0; R_bufNext = 0; }
     if (!R_bufActive && R_bufOn && R_state == 0) BufStart();
     else if (R_bufActive && !R_bufOn) BufStop();
 }
@@ -1204,7 +1217,7 @@ BOOL RecCommand(int id) {
     case ID_R_MIN: RecOptionSet(RO_MINIMIZE, !R_min); return TRUE;
     case ID_R_DIR: {
         m = CreatePopupMenu();
-        wchar_t cur[MAX_PATH + 16]; wsprintfW(cur, TR(L"Şu an: %s"), g_dirR);
+        wchar_t cur[MAX_PATH * 2 + 40]; wsprintfW(cur, TR(L"Şu an: %s"), MenuEsc(g_dirR));
         AppendMenuW(m, MF_STRING | MF_GRAYED, 9, cur);
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
         AppendMenuW(m, MF_STRING, 1, TR(L"Klasörü aç"));
@@ -1213,8 +1226,8 @@ BOOL RecCommand(int id) {
         GetWindowRect(B_dir, &br); c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom + 2, 0, g_hwnd, NULL); DestroyMenu(m);
         wchar_t d[MAX_PATH];
         if (c == 1) { SHCreateDirectoryExW(NULL, g_dirR, NULL); ShellExecuteW(g_hwnd, L"open", g_dirR, NULL, NULL, SW_SHOWNORMAL); }
-        else if (c == 2 && ChooseFolder(NULL, TR(L"Ekran kayıtlarının kaydedileceği klasörü seç:"), d)) { SaveSetting(L"KayitKlasoru", d); ApplySettings(); UpdateLabels(); }
-        else if (c == 3) { SaveSetting(L"KayitKlasoru", L""); ApplySettings(); UpdateLabels(); }
+        else if (c == 2 && ChooseFolder(NULL, TR(L"Ekran kayıtlarının kaydedileceği klasörü seç:"), d)) { SaveSetting(L"KayitKlasoru", d); ApplySettings(); LibWatchStart(); UpdateLabels(); }
+        else if (c == 3) { SaveSetting(L"KayitKlasoru", L""); ApplySettings(); LibWatchStart(); UpdateLabels(); }
         return TRUE;
     }
     case ID_R_SHOT: PictureMenu(B_shot); return TRUE;

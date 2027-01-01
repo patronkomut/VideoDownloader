@@ -316,7 +316,7 @@ static int Probe(const wchar_t *path) {
     int f = FindMedia(path); if (f >= 0) return f;
     if (nM >= MAXM) return -1;
     static wchar_t cmd[MAX_PATH * 3];
-    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -show_entries format=duration:stream=codec_type,width,height,avg_frame_rate -of compact=p=0 \"%s\"", g_tools, path);
+    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -show_entries format=duration:stream=codec_type,width,height,avg_frame_rate:stream_side_data=rotation -of compact=p=0 \"%s\"", g_tools, path);
     char *o = RunCapture(cmd, g_tools, 20000);
     int w = 0, h = 0, ha = 0; double fps = 0, dur = 0;
     if (o) {
@@ -328,6 +328,7 @@ static int Probe(const wchar_t *path) {
                 if ((p = strstr(line, "width="))) w = atoi(p + 6);
                 if ((p = strstr(line, "height="))) h = atoi(p + 7);
                 if ((p = strstr(line, "avg_frame_rate="))) { int a = 0, b = 1; sscanf(p + 15, "%d/%d", &a, &b); if (b) fps = (double)a / b; }
+                if (RotatedQuarter(line)) { int t = w; w = h; h = t; }
             } else if (strstr(line, "codec_type=audio")) ha = 1;
             if (!strncmp(line, "duration=", 9)) dur = atof(line + 9);
             if (!nl) break;
@@ -335,6 +336,7 @@ static int Probe(const wchar_t *path) {
         }
         free(o);
     }
+    if (IsAudioExt(path)) w = h = 0;   // şarkının kapak resmi görüntü sayılmasın
     int im = IsImageExt(path);
     if (im) { if (!w) return -1; dur = 3600; ha = 0; }
     else if (dur <= 0.05) return -1;
@@ -479,6 +481,18 @@ static int BuildVChain(int i, int W, int H, double tOff, double tDur, char *o, i
     if (c->sharp > 0) { SEP(); CA("unsharp=5:5:%.2f", c->sharp / 50.0); }
     if (c->blur > 0) { SEP(); CA("gblur=sigma=%.2f", c->blur / 8.0); }
     if (c->vign > 0) { SEP(); CA("vignette=angle=%.3f", 0.2 + c->vign / 100.0 * 0.9); }
+    // efekt tarayıcısından eklenenler (profesyonel motorda MltWrite aynı süzgeçleri kullanır)
+    BOOL fx = FALSE;
+    for (int q = 0; q < 4; q++) {
+        int id = c->fx[q]; if (id <= 0 || id >= NFX) continue;
+        const FxDef *d = &FX[id]; double x = d->a1 + d->b1 * c->fxa[q];
+        SEP(); CA("%s=%s=", d->filt, d->p1); if (d->int1) CA("%d", (int)floor(x + 0.5)); else CA("%.4f", x);
+        if (d->p2) { x = d->a2 + d->b2 * c->fxa[q]; CA(":%s=", d->p2); if (d->int2) CA("%d", (int)floor(x + 0.5)); else CA("%.4f", x); }
+        if (d->fk) CA(":%s=%s", d->fk, d->fv);
+        if (d->fk2) CA(":%s=%s", d->fk2, d->fv2);
+        fx = TRUE;
+    }
+    if (fx) CA(",format=yuv420p");
     return n;
 }
 static const char *DenoiseAF(void) { return "highpass=f=80,afftdn=nf=-25"; }
@@ -869,7 +883,7 @@ void EdAddFile(const wchar_t *path) {
     int mi = Probe(path);
     if (mi < 0) { wchar_t t[MAX_PATH + 64]; wsprintfW(t, TR(L"Bu dosya açılamadı:\n%s"), path); Msg(NULL, t, MB_ICONWARNING); return; }
     if (!M[mi].w) { Msg(NULL, TR(L"Bu dosyada görüntü yok. Ses dosyalarını \"Müzik\" ile ekleyebilirsin."), MB_ICONINFORMATION); return; }
-    if (T.nv >= MAXV) return;
+    if (T.nv >= MAXV) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
     PushUndo();
     BOOL first = (T.nv == 0);
     DefaultV(&T.v[T.nv], mi); T.nv++;
@@ -881,7 +895,7 @@ void EdAddFile(const wchar_t *path) {
 static void AddMusicFile(const wchar_t *path) {
     int mi = Probe(path);
     if (mi < 0 || !M[mi].hasAudio) { Msg(NULL, TR(L"Bu dosyada ses yok ya da açılamadı."), MB_ICONWARNING); return; }
-    if (T.na >= MAXA) return;
+    if (T.na >= MAXA) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
     PushUndo();
     AClip c = { mi, 0, M[mi].dur, playhead, 0.6, 1, 1 };
     double tot = TotalDur();
@@ -893,7 +907,7 @@ static void AddMusicFile(const wchar_t *path) {
 static void AddOverlayFile(const wchar_t *path) {
     int mi = Probe(path);
     if (mi < 0 || !M[mi].w) { Msg(NULL, TR(L"Bu dosya katman olarak eklenemedi (görüntü yok ya da açılamadı)."), MB_ICONWARNING); return; }
-    if (T.no >= MAXO) return;
+    if (T.no >= MAXO) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
     PushUndo();
     OClip c; memset(&c, 0, sizeof(c));
     c.m = mi; c.in = 0; c.out = M[mi].isImage ? 5 : M[mi].dur; c.start = playhead; c.vol = 0;
@@ -906,7 +920,7 @@ static void AddOverlayFile(const wchar_t *path) {
     Changed(); UpdateProps(); SeekTo(playhead);
 }
 static void AddText(void) {
-    if (T.nt >= MAXT) return;
+    if (T.nt >= MAXT) { SetStatusText(TR(L"Zaman çizelgesinde çok fazla klip var. Daha az klip ile tekrar dene.")); return; }
     PushUndo();
     TClip c; memset(&c, 0, sizeof(c));
     lstrcpyW(c.text, TR(L"Yazınızı buraya girin"));
@@ -1026,7 +1040,7 @@ static void Duplicate(void) {
     int keep = CB_type; VClip v = CB_v; AClip a = CB_a; TClip t = CB_t; OClip o = CB_o;
     CopySel();
     if (selType == 1) { PushUndo(); memmove(&T.v[selIdx + 2], &T.v[selIdx + 1], sizeof(VClip) * (T.nv - selIdx - 1)); T.v[selIdx + 1] = T.v[selIdx]; T.nv++; selIdx++; Changed(); UpdateProps(); }
-    else { double old = playhead; playhead = SpStart(selType, selIdx) + SpDur(selType, selIdx); Paste(); playhead = old; }
+    else { double old = playhead; playhead = SpStart(selType, selIdx) + SpDur(selType, selIdx); Paste(); SeekTo(old); }
     CB_type = keep; CB_v = v; CB_a = a; CB_t = t; CB_o = o;
 }
 static void ToggleMarker(void) {
@@ -1593,7 +1607,11 @@ static void KfToggle(int k) {
     PushUndo();
     int i = KfFind(kf, *n, k, lt);
     if (i >= 0) { double v = kf[i].v; KfDel(kf, n, i); if (!KfCount(kf, *n, k)) SetBase(k, v); }
-    else { double v = GetVal(k); KfSet(kf, n, k, lt, v); }
+    else {
+        double v = GetVal(k); KfSet(kf, n, k, lt, v);
+        static BOOL asked = FALSE;   // anahtar kareleri yalnızca profesyonel motor uygular
+        if (!E_eng && !asked) { asked = TRUE; ProInstallEngine(); }
+    }
 }
 static double GetBase(int k) {
     if (selType == 1 && selIdx >= 0 && selIdx < T.nv) { VClip *c = &T.v[selIdx];

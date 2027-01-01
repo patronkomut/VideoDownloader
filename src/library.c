@@ -164,16 +164,21 @@ static int CmpName(const void *a, const void *b) {
 
 static void UpdateHeaderCtls(void);
 static RECT L_searchBox; static int L_recX = 0, L_backW = 0;
+BOOL LibOpenPlaylist(wchar_t *out) {
+    if (L_embed || !L_inPl) return FALSE;
+    lstrcpynW(out, L_plPath, MAX_PATH);
+    return TRUE;
+}
 static void BuildRows(void) {
     nR = 0;
-    BOOL showJobs = !L_inPl && (L_tab == T_ALL || L_tab == T_VID || L_tab == T_AUD || L_tab == T_PL);
+    BOOL showJobs = L_inPl || (L_tab == T_ALL || L_tab == T_VID || L_tab == T_AUD || L_tab == T_PL);
     int need = nE + g_njobs + 1;
     if (need > capR) {
         Row *rows = realloc(R, sizeof(Row) * (need + 64));
         if (!rows) { L_totSize = 0; L_totDur = 0; return; }
         R = rows; capR = need + 64;
     }
-    if (showJobs) for (int i = 0; i < g_njobs; i++) { R[nR].type = 0; R[nR].idx = i; nR++; }
+    if (showJobs) for (int i = 0; i < g_njobs; i++) if (!L_inPl || !lstrcmpiW(g_jobs[i]->dest, L_plPath)) { R[nR].type = 0; R[nR].idx = i; nR++; }
     wchar_t q[256], nm[MAX_PATH];
     Lower(L_search, q, 256);
     L_totSize = 0; L_totDur = 0;
@@ -501,6 +506,7 @@ static BOOL LibMoveFile(const wchar_t *src, const wchar_t *dstDir) {
     PlayerRelease(src);
     if (!MoveMediaFiles(src, dst, MOVEFILE_COPY_ALLOWED)) return FALSE;
     MetaMoved(src, dst);
+    ShrinkMoved(src, dst);
     return TRUE;
 }
 static BOOL Recycle(const wchar_t **paths, int n) {
@@ -521,6 +527,16 @@ static void ShowInFolder(const wchar_t *path) {
     wsprintfW(args, L"/select,\"%s\"", path);
     ExplorerOpen(args);
 }
+// "Video (indirilenler)" klasörüne taşınan ses dosyası ses klasörüne gider; yoksa kitaplığın hiçbir sekmesinde görünmezdi
+static const wchar_t *MoveDir(const wchar_t *src, const wchar_t *target) {
+    if (!IsAudioExt(src) || lstrcmpiW(target, g_dirV)) return target;
+    SHCreateDirectoryExW(NULL, g_dirA, NULL);
+    return g_dirA;
+}
+static BOOL InDir(const wchar_t *file, const wchar_t *dir) {
+    const wchar_t *bs = wcsrchr(file, L'\\'); size_t L = wcslen(dir);
+    return bs && (size_t)(bs - file) == L && CompareStringOrdinal(file, (int)L, dir, (int)L, TRUE) == CSTR_EQUAL;
+}
 static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
     SHCreateDirectoryExW(NULL, target, NULL);
     // Taşıma sırasında iletiler işlenebilir ve kitaplık yenilenip E değişebilir: yollar baştan kopyalanır.
@@ -528,7 +544,7 @@ static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
     Item *items = calloc(n > 0 ? n : 1, sizeof(*items));
     if (!items) return;
     for (int i = 0; i < n; i++) { lstrcpynW(items[i].path, E[ents[i]].path, MAX_PATH); items[i].isPl = E[ents[i]].isPl; }
-    int moved = 0;
+    int moved = 0, same = 0;
     for (int i = 0; i < n; i++) {
         const Item *e = &items[i];
         if (e->isPl) {
@@ -542,7 +558,7 @@ static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
                 if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY || !IsMediaExt(fd.cFileName)) continue;
                 if (wcslen(e->path) + wcslen(fd.cFileName) + 2 > MAX_PATH) { complete = FALSE; continue; }
                 PathJoin(full, e->path, fd.cFileName);
-                if (LibMoveFile(full, target)) moved++; else complete = FALSE;
+                if (LibMoveFile(full, MoveDir(full, target))) moved++; else complete = FALSE;
             } while (FindNextFileW(h, &fd));
             if (GetLastError() != ERROR_NO_MORE_FILES) complete = FALSE;
             FindClose(h);
@@ -553,9 +569,14 @@ static void MoveEntsTo(int *ents, int n, const wchar_t *target) {
                 else { const wchar_t *paths[] = { cv }; Recycle(paths, 1); }
             }
             RemoveDirectoryW(e->path);
-        } else { if (LibMoveFile(e->path, target)) moved++; }
+        } else {
+            const wchar_t *to = MoveDir(e->path, target);
+            if (InDir(e->path, to)) same++;   // zaten orada: "ad (2)" diye yeniden adlandırma
+            else if (LibMoveFile(e->path, to)) moved++;
+        }
     }
     free(items);
+    if (same == n) return;
     wchar_t st[400]; const wchar_t *bs = wcsrchr(target, L'\\');
     wsprintfW(st, TR(L"%d video \"%.150s\" listesine taşındı."), moved, bs ? bs + 1 : target);
     SetStatusText(st);
@@ -624,6 +645,7 @@ static BOOL DoRenamePl(const Ent *op, const wchar_t *name) {
         FindClose(h);
     }
     OrdRename(old, dst);
+    ShrinkMoved(old, dst);
     DlPlaylistRenamed(old, dst);
     if (L_inPl && !lstrcmpiW(L_plPath, old)) { lstrcpynW(L_plPath, dst, MAX_PATH); lstrcpynW(L_plName, name, MAX_PATH); }
     SetStatusText(TR(L"Yeniden adlandırıldı."));
@@ -658,6 +680,7 @@ static BOOL DoRenameFile(const Ent *op, const wchar_t *name) {
     }
     MetaMoved(original.path, dst);
     OrdRename(original.path, dst);
+    ShrinkMoved(original.path, dst);
     SetStatusText(TR(L"Yeniden adlandırıldı."));
     LibRefresh();
     return TRUE;
@@ -806,7 +829,7 @@ static void AddTargets(HMENU sub, const wchar_t *skip) {
             if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || fd.cFileName[0] == L'.') continue;
             wchar_t full[MAX_PATH]; PathJoin(full, g_dirP, fd.cFileName);
             if (skip && !lstrcmpiW(skip, full)) continue;
-            if (n < 800) AppendMenuW(sub, MF_STRING, M_MOVE_BASE + n, fd.cFileName);
+            if (n < 800) AppendMenuW(sub, MF_STRING, M_MOVE_BASE + n, MenuEsc(fd.cFileName));
             n++;
         } while (FindNextFileW(h, &fd));
         FindClose(h);
@@ -817,8 +840,8 @@ static void AddTargets(HMENU sub, const wchar_t *skip) {
 static BOOL TargetFromCmd(HMENU sub, int cmd, wchar_t *out) {
     if (cmd > M_MOVE_BASE + 902) return FALSE;
     if (cmd >= M_MOVE_BASE + 900) { const wchar_t *d[3] = { g_dirV, g_dirR, g_dirE }; lstrcpynW(out, d[cmd - M_MOVE_BASE - 900], MAX_PATH); return TRUE; }
-    wchar_t nm[MAX_PATH];
-    if (GetMenuStringW(sub, cmd, nm, MAX_PATH, MF_BYCOMMAND) > 0 && wcslen(g_dirP) + wcslen(nm) + 2 <= MAX_PATH) { PathJoin(out, g_dirP, nm); return TRUE; }
+    wchar_t nm[MAX_PATH * 2];
+    if (GetMenuStringW(sub, cmd, nm, ARRAYSIZE(nm), MF_BYCOMMAND) > 0 && (MenuUnesc(nm), TRUE) && wcslen(g_dirP) + wcslen(nm) + 2 <= MAX_PATH) { PathJoin(out, g_dirP, nm); return TRUE; }
     return FALSE;
 }
 
@@ -941,9 +964,9 @@ static void ItemMenu(int row, POINT pt) {
         ShowSectionExt(2);
         return;
     }
-    case M_UPS_FAST: case M_UPS_BEST: UpsStart(x->path, cmd == M_UPS_BEST); return;
+    case M_UPS_FAST: case M_UPS_BEST: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); UpsStart(pth, cmd == M_UPS_BEST); return; }
     case M_UPS_STOP: UpsCancel(); return;
-    case M_PRO: if (n >= 1 && !E[ents[0]].isPl) ProOpen(E[ents[0]].path); return;
+    case M_PRO: if (n >= 1 && !E[ents[0]].isPl) { wchar_t pth[MAX_PATH]; lstrcpynW(pth, E[ents[0]].path, MAX_PATH); ProOpen(pth); } return;
     case M_SHARE: {
         int c = 0;
         for (int k = 0; k < n; k++) if (!E[ents[k]].isPl && IsVideoExt(E[ents[k]].path)) { ShrinkAdd(E[ents[k]].path, 3); c++; }
@@ -972,7 +995,7 @@ static void ItemMenu(int row, POINT pt) {
     case M_COVER_IMG: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); CoverFromImage(pth); return; }
     case M_COVER_RESET: CoverReset(x->path); return;
     case M_COVER_FROM: CoverFromVideo(L_plPath, x->path); return;
-    case M_DL_HERE: DlPasteTo(x->path); return;
+    case M_DL_HERE: { wchar_t pth[MAX_PATH]; lstrcpynW(pth, x->path, MAX_PATH); DlPasteTo(pth); return; }
     case M_DELETE: DeleteEnts(ents, n); return;
     case M_NEWLIST: { wchar_t d[MAX_PATH]; if (NewListDir(x->isPl ? x->name : TR(L"Yeni liste"), d) && revision == libraryRevision) MoveEntsTo(ents, n, d); return; }
     }
@@ -1322,6 +1345,7 @@ void LibCreate(HWND h) {
     (void)SearchProc; (void)L_oldSearch;
 }
 static void UpdateHeaderCtls(void) {
+    if (!L_embed) DlViewChanged();
     BOOL vis = IsWindowVisible(L_lb);
     int show = vis ? SW_SHOW : SW_HIDE;
     ShowWindow(L_back, L_inPl ? show : SW_HIDE);
@@ -1475,8 +1499,8 @@ BOOL LibCommand(int id, int code, HWND ctl) {
         RECT br; GetWindowRect(L_recDir, &br);
         int c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom, 0, g_hwnd, NULL);
         DestroyMenu(m);
-        if (c == 1 && ChooseFolder(NULL, TR(L"Ekran kayıtlarının kaydedileceği klasörü seç:"), d)) { SaveSetting(L"KayitKlasoru", d); ApplySettings(); LibRefresh(); SetStatusText(TR(L"Kayıt klasörü değiştirildi.")); }
-        else if (c == 2) { SaveSetting(L"KayitKlasoru", L""); ApplySettings(); LibRefresh(); SetStatusText(TR(L"Kayıt klasörü varsayılana döndü.")); }
+        if (c == 1 && ChooseFolder(NULL, TR(L"Ekran kayıtlarının kaydedileceği klasörü seç:"), d)) { SaveSetting(L"KayitKlasoru", d); ApplySettings(); LibWatchStart(); LibRefresh(); SetStatusText(TR(L"Kayıt klasörü değiştirildi.")); }
+        else if (c == 2) { SaveSetting(L"KayitKlasoru", L""); ApplySettings(); LibWatchStart(); LibRefresh(); SetStatusText(TR(L"Kayıt klasörü varsayılana döndü.")); }
         return TRUE;
     }
     case ID_OPENDIR: {
@@ -1545,6 +1569,7 @@ void LibTestMove(const wchar_t *path, int row) {
     int ents[1] = { e };
     TestLog(ReorderTo(ents, 1, row) ? "LIBMOVE ok" : "LIBMOVE fail");
 }
+void LibTestTo(const wchar_t *path, const wchar_t *dir) { int e = EntByPath(path); if (e >= 0) MoveEntsTo(&e, 1, dir); TestLog(e >= 0 ? "LIBTO ok" : "LIBTO yok"); }
 void LibTestEnter(const wchar_t *path) { int e = EntByPath(path); if (e >= 0 && E[e].isPl) EnterPl(e); TestLog(e >= 0 ? "LIBENTER ok" : "LIBENTER yok"); }
 void LibTestOpen(const wchar_t *path) {   // satıra çift tıklamak gibi
     int e = EntByPath(path), row = -1;
