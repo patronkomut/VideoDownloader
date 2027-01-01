@@ -25,7 +25,7 @@ static void TLog(const char *s) {
     wchar_t p[MAX_PATH]; PathJoin(p, g_dl, L"vd_test_log.txt");
     HANDLE f = CreateFileW(p, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_ALWAYS, 0, NULL);
     if (f == INVALID_HANDLE_VALUE) return;
-    char b[1200]; SYSTEMTIME st; GetLocalTime(&st);
+    char b[9000]; SYSTEMTIME st; GetLocalTime(&st);
     int n = snprintf(b, sizeof(b), "%02d:%02d:%02d %s\r\n", st.wHour, st.wMinute, st.wSecond, s);
     DWORD wr; WriteFile(f, b, n, &wr, NULL); CloseHandle(f);
 }

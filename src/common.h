@@ -17,7 +17,7 @@
 #include <math.h>
 #include "mpv/client.h"
 
-#define APP_VERSION L"6.7.0"
+#define APP_VERSION L"6.7.1"
 #define APP_NAME    L"VideoDownloader"
 
 // ---------- renkler ----------
@@ -202,8 +202,12 @@ BOOL LibMeasure(MEASUREITEMSTRUCT *m);
 void LibRefresh(void);
 void LibShow(BOOL show);
 HWND LibPageCreate(HWND parent);   // oynatıcı sürecinde: kitaplığı oynatıcının içine kur
-void LibPageOpen(void);            // sekme öne geldi: listeyi yenile ve odağı ver
-void LibPageReset(void);           // yeni sekme: süzgeçsiz, baştan başla
+typedef struct {                   // bir kitaplık sekmesinin görünümü (sıfırlanmış hali: baştan başla)
+    int tab, inPl, top;
+    wchar_t plPath[MAX_PATH], plName[MAX_PATH], search[256];
+} LibView;
+void LibPageSave(LibView *v);      // sekme arkaya gidiyor: görünümünü sakla
+void LibPageOpen(const LibView *v);   // sekme öne geldi: görünümünü kur, listeyi yenile ve odağı ver
 BOOL LibHandleKey(MSG *msg);
 void LibOnMeta(void);
 void LibInvalidate(void);

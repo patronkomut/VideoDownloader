@@ -12,6 +12,11 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.7.1
+
+- **Open as many tabs in the player as you want.** The limit of 10 is gone. When the tabs no longer fit, two arrows appear next to **+**, and the mouse wheel scrolls the tab bar.
+- **Every click on + now adds a tab.** If a library tab was already open, + only went back to that tab, so it looked as if no more than two tabs could be opened. Each library tab keeps its own search, filter and open playlist.
+
 ## 6.7.0
 
 This version makes the program simpler to look at and to use. No feature was removed.
@@ -100,7 +105,7 @@ This version makes the program simpler to look at and to use. No feature was rem
 
 ## 6.5.0
 
-- **Tabs in the player.** Play several videos or songs at the same time, such as music next to a lesson. In the library, right-click a video or playlist and choose **Play in new tab** (or middle-click, Ctrl+double-click or Ctrl+Enter). The **+** button in the player opens a file in a new tab. Up to 10 tabs.
+- **Tabs in the player.** Play several videos or songs at the same time, such as music next to a lesson. In the library, right-click a video or playlist and choose **Play in new tab** (or middle-click, Ctrl+double-click or Ctrl+Enter). The **+** button in the player opens your library in a new tab. There is no limit on the number of tabs.
 - Each tab keeps its own playlist, position, volume, speed, loop and subtitles. Tabs in the background keep playing. The icon on a tab mutes only that tab.
 - Shortcuts: **Ctrl+Tab** and **Ctrl+Shift+Tab** switch tabs, **Ctrl+1** to **Ctrl+9** go to a tab, **Ctrl+T** opens one and **Ctrl+W** or a middle-click closes it. They also work in full screen.
 - A plain double-click in the library still replaces the video in the current tab.

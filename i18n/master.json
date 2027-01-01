@@ -4695,11 +4695,6 @@
   "at": "player.c"
  },
  {
-  "id": "f63354a",
-  "tr": "En fazla %d sekme açılabilir. Önce bir sekmeyi kapat.",
-  "at": "player.c"
- },
- {
   "id": "dc6810c",
   "tr": "Sekmeler aynı anda çalar. Soldaki simge yalnızca o sekmenin sesini kapatır, + yeni sekme açar.",
   "at": "player.c"
