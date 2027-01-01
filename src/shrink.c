@@ -57,6 +57,19 @@ void ShrinkAdd(const wchar_t *path, int mode) {
     LeaveCriticalSection(&Qcs);
     SetEvent(Qev);
 }
+void ShrinkMoved(const wchar_t *from, const wchar_t *to) {
+    if (!Q) return;
+    int L = lstrlenW(from); BOOL changed = FALSE;
+    EnterCriticalSection(&Qcs);
+    for (int i = 0; i < Qn; i++) {
+        wchar_t *p = Q[i].path, rest[MAX_PATH]; int n = lstrlenW(p);
+        if (n < L || (n > L && p[L] != L'\\') || CompareStringOrdinal(p, L, from, L, TRUE) != CSTR_EQUAL) continue;
+        if (lstrlenW(to) + n - L >= MAX_PATH) continue;
+        lstrcpyW(rest, p + L); lstrcpyW(p, to); lstrcatW(p, rest); changed = TRUE;
+    }
+    if (changed) SaveQueue();
+    LeaveCriticalSection(&Qcs);
+}
 BOOL ShrinkBusy(void) { return Q_busy || Qn > 0; }
 void ShrinkStopForExit(void) { StopTask(&Q_job, &Q_exit, TRUE); SetEvent(Qev); }
 
@@ -75,6 +88,7 @@ static void ParseKV(char *o, SqInfo *in, BOOL audio) {
         else if (!strncmp(line, "avg_frame_rate=", 15)) { int a = 0, b = 1; sscanf(line + 15, "%d/%d", &a, &b); if (b > 0) in->fps = (double)a / b; }
         else if (!strncmp(line, "duration=", 9)) { double d = atof(line + 9); if (d > in->dur) in->dur = d; }
         else if (!strncmp(line, "bit_rate=", 9)) { double b = atof(line + 9); if (audio) { if (!in->abr) in->abr = b; } else if (!in->vbr) in->vbr = b; else in->totbr = b; }
+        else if (!audio && !strncmp(line, "rotation=", 9) && RotatedQuarter(line)) { int t = in->w; in->w = in->h; in->h = t; }
         if (!nl) break;
         line = nl + 1;
     }
@@ -83,7 +97,7 @@ static BOOL Inspect(const wchar_t *p, SqInfo *in) {
     wchar_t cmd[MAX_PATH * 3];
     memset(in, 0, sizeof(*in));
     // video: ek resim (kapak) olmayan ilk görüntü akışı
-    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams V:0 -show_entries stream=codec_name,width,height,pix_fmt,avg_frame_rate,bit_rate:format=duration,bit_rate -of default=nw=1 \"%s\"", g_tools, p);
+    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams V:0 -show_entries stream=codec_name,width,height,pix_fmt,avg_frame_rate,bit_rate:stream_side_data=rotation:format=duration,bit_rate -of default=nw=1 \"%s\"", g_tools, p);
     char *o = RunCapture(cmd, g_tools, 30000); if (!o) return FALSE;
     // stream bölümü önce gelir: ilk bit_rate akışın, ikincisi dosyanın
     ParseKV(o, in, FALSE); free(o);
@@ -252,7 +266,11 @@ static void DoOne(const wchar_t *src, int mode, int idx) {
     } else {
         if (!same && FileExists(dst)) { DeleteFileW(tmp); Q_fail++; return; }
         if (!ReplaceMedia(src, tmp, dst)) { if (FileExists(src)) DeleteFileW(tmp); Q_fail++; return; }
-        if (!same) MetaMoved(src, dst);
+        if (!same) {
+            MetaMoved(src, dst);
+            wchar_t (*mv)[MAX_PATH] = malloc(2 * sizeof(*mv));   // elle verilen sıra: kayıt yalnızca arayüz iş parçacığında değişir
+            if (mv) { lstrcpynW(mv[0], src, MAX_PATH); lstrcpynW(mv[1], dst, MAX_PATH); if (!PostMessageW(g_hwnd, WM_APP_SHRINK, 2, (LPARAM)mv)) free(mv); }
+        }
         MetaReprobe(dst);
     }
     Q_saved += (LONGLONG)(a - b); Q_done++;
@@ -310,6 +328,7 @@ void ShrinkInit(void) {
     if (Qn) SetEvent(Qev);
 }
 void ShrinkOnMsg(WPARAM w, LPARAM l) {
+    if (w == 2) { wchar_t (*mv)[MAX_PATH] = (void *)l; OrdRename(mv[0], mv[1]); free(mv); return; }
     if (w == 0) {
         if (RecBusy()) return;   // kayıt panelinin yazılarını ezme
         wchar_t t[512]; int pct = LOWORD(l), idx = HIWORD(l);

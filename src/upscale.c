@@ -121,13 +121,14 @@ static BOOL Install(void) {
 static int Probe(const wchar_t *p, int *w, int *h, double *fps, double *dur, int *audio) {
     static wchar_t cmd[MAX_PATH * 3];
     *w = *h = 0; *fps = 30; *dur = 0; *audio = 0;
-    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams V:0 -show_entries stream=width,height,avg_frame_rate:format=duration -of default=nw=1 \"%s\"", g_tools, p);
+    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams V:0 -show_entries stream=width,height,avg_frame_rate:stream_side_data=rotation:format=duration -of default=nw=1 \"%s\"", g_tools, p);
     char *o = RunCapture(cmd, g_tools, 30000); if (!o) return 0;
     char *s;
     if ((s = strstr(o, "width="))) *w = atoi(s + 6);
     if ((s = strstr(o, "height="))) *h = atoi(s + 7);
     if ((s = strstr(o, "avg_frame_rate="))) { int a = 0, b = 1; sscanf(s + 15, "%d/%d", &a, &b); if (a > 0 && b > 0) *fps = (double)a / b; }
     if ((s = strstr(o, "duration="))) *dur = atof(s + 9);
+    if (RotatedQuarter(o)) { int t = *w; *w = *h; *h = t; }
     free(o);
     wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 \"%s\"", g_tools, p);
     o = RunCapture(cmd, g_tools, 30000); if (o) { *audio = o[0] > ' '; free(o); }

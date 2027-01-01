@@ -31,8 +31,21 @@ jobs:
           $watch = [Diagnostics.Stopwatch]::StartNew(); $now = Get-Date
           Set-Date '2023-07-04 12:00' | Out-Null
           try {
-            $p = Start-Process "$install\helpers\devcon-x64.exe" -ArgumentList 'install','Scream.inf','*Scream' -WorkingDirectory "$install\driver\x64" -PassThru -NoNewWindow
-            if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'driver install is waiting' }
+            # Put the driver in Windows' own store first: pnputil never opens a window, so a refused signature is an
+            # error here and not a question nobody answers. devcon sometimes waits forever on a fresh runner; a second
+            # try, after removing the half-made device, goes through.
+            & pnputil.exe /add-driver "$install\driver\x64\Scream.inf"
+            $done = $false
+            foreach ($try in 1..3) {
+              $p = Start-Process "$install\helpers\devcon-x64.exe" -ArgumentList 'install','Scream.inf','*Scream' -WorkingDirectory "$install\driver\x64" -PassThru -NoNewWindow
+              if ($p.WaitForExit(30000)) { $done = $true; break }
+              Write-Host "driver install is waiting, try $try"
+              Get-Process | Where-Object { $_.MainWindowTitle -or $_.Name -match 'devcon|drvinst|rundll32' } | Format-Table Id, Name, MainWindowTitle | Out-Host
+              Get-Content C:\Windows\INF\setupapi.dev.log -Tail 30 | Out-Host
+              $p.Kill(); $p.WaitForExit()
+              & "$install\helpers\devcon-x64.exe" remove '*Scream' | Out-Host
+            }
+            if (-not $done) { throw 'driver install is waiting' }
           } finally { Set-Date ($now + $watch.Elapsed) | Out-Null }
           Get-PnpDevice -Class MEDIA | Format-Table Status, FriendlyName
       - name: Build

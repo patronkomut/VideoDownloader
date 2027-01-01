@@ -12,6 +12,27 @@ Available in 14 languages: English, Türkçe, Deutsch, Français, Español, Port
 
 ---
 
+## 6.7.2
+
+**Library**
+
+- **Paste a link inside a playlist to download into it.** While a playlist is open, **Paste link** (or Ctrl+V) saves the video in that playlist. The bar at the top names the playlist, and the download shows in its list. Another folder can still be chosen in the same menu.
+- A song moved to the video folder no longer disappears from the library.
+- Moving a file into the folder it is already in no longer renames it to "name (2)".
+- Names with **&** are shown correctly in menus.
+- A manual order is kept when a video is compressed into another format, and a file waiting to be compressed can be renamed or moved.
+
+**Editor and 4K upscaling**
+
+- Videos shot upright on a phone are treated as upright in the editor, in 4K upscaling and in copies for sharing.
+- Effects added from **Add effect** also work when the professional engine is not installed.
+- A song with cover art is no longer added to the timeline as a video.
+- The preview returns to the right place after duplicating music, text or a layer, and a message appears when no more clips fit.
+
+**Recording**
+
+- Instant replay no longer restarts every three seconds when capture keeps failing. It waits longer each time and switches to the classic capture method. F8 now says when nothing could be saved.
+
 ## 6.7.1
 
 - **Open as many tabs in the player as you want.** The limit of 10 is gone. When the tabs no longer fit, two arrows appear next to **+**, and the mouse wheel scrolls the tab bar.

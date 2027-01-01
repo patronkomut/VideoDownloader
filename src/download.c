@@ -26,11 +26,32 @@ static BOOL DestDir(wchar_t *out) {
     PathJoin(out, g_dirP, D_dest);
     return TRUE;
 }
+// Kitaplıkta bir oynatma listesinin içindeyken indirmeler o listeye gider. Kullanıcı içerideyken
+// "Kayıt yeri" menüsünden başka bir yer seçerse, listeden çıkana kadar o seçim geçerlidir.
+static wchar_t D_view[MAX_PATH]; static BOOL D_override = FALSE;
+static BOOL TargetDir(wchar_t *out) {
+    wchar_t open[MAX_PATH];
+    if (!D_override && LibOpenPlaylist(open) && DirExists(open)) { lstrcpynW(out, open, MAX_PATH); return TRUE; }
+    return DestDir(out);
+}
 static void SetDest(const wchar_t *name) { lstrcpynW(D_dest, name ? name : L"", MAX_PATH); SaveSetting(L"IndirmeListesi", D_dest); }
 static void UpdateLabels(void);
 void DlCheckDestination(void) {
     wchar_t dir[MAX_PATH];
     if (D_dest[0] && (!DestDir(dir) || !DirExists(dir))) { SetDest(NULL); UpdateLabels(); }
+}
+void DlViewChanged(void) {
+    wchar_t open[MAX_PATH];
+    if (!LibOpenPlaylist(open)) open[0] = 0;
+    if (!lstrcmpiW(open, D_view)) return;
+    lstrcpynW(D_view, open, MAX_PATH); D_override = FALSE;
+    if (D_dir) UpdateLabels();
+}
+// "Kayıt yeri" menüsündeki seçim
+static void PickDest(const wchar_t *name) {
+    wchar_t open[MAX_PATH], dir[MAX_PATH];
+    SetDest(name);
+    D_override = LibOpenPlaylist(open) && !(DestDir(dir) && !lstrcmpiW(dir, open));
 }
 // kitaplıkta bir liste yeniden adlandırılınca hedef de onu izlesin
 void DlPlaylistRenamed(const wchar_t *from, const wchar_t *to) {
@@ -104,7 +125,7 @@ static void UpdateLabels(void) {
     wsprintfW(t, TR(L"Altyazı:  %s  ▾"), SubName(D_subV)); SetWindowTextW(D_sub, t);
     wchar_t dd[MAX_PATH];
     if (D_dest[0] && (!DestDir(dd) || !DirExists(dd))) SetDest(NULL);
-    if (D_dest[0]) wsprintfW(t, TR(L"Listeye indir:  %.60s  ▾"), D_dest);
+    if (TargetDir(dd)) { const wchar_t *bs = wcsrchr(dd, L'\\'); wsprintfW(t, TR(L"Listeye indir:  %.60s  ▾"), bs ? bs + 1 : dd); }
     else { const wchar_t *bs = wcsrchr(g_dirV, L'\\'); wsprintfW(t, TR(L"Kayıt yeri:  %.60s  ▾"), bs ? bs + 1 : g_dirV); }
     SetWindowTextW(D_dir, t);
     if (g_hwnd) { RECT cr; GetClientRect(g_hwnd, &cr); if (cr.right) DlLayout(cr.right); }
@@ -181,15 +202,16 @@ void DlSiteLogin(void) {
     if (n > 0) { UseAppSession(); SetStatusText(TR(L"Giriş kaydedildi. Giriş isteyen videolar artık bu oturumla indirilecek.")); }
 }
 static void CatchFromPage(void) {
+    if (!g_ready) { Msg(NULL, TR(L"Program hâlâ hazırlanıyor, birkaç saniye bekle."), MB_ICONINFORMATION); return; }
+    if (g_njobs >= 64) { Msg(NULL, TR(L"Kuyrukta çok fazla indirme var. Biraz bekle."), MB_ICONINFORMATION); return; }
     wchar_t u[2048]; ClipboardUrl(u);
-    if (g_njobs >= 64) return;
     Job *j = (Job *)calloc(1, sizeof(Job));
     if (!j) return;
     lstrcpynW(j->url, UrlOk(u) ? u : L"https://www.google.com", 2048);
     j->audio = D_fmtV; j->quality = D_qV; j->subs = D_fmtV ? 0 : D_subV;
     j->id = D_nextId++; j->state = 3; j->errKind = 3;
     DlCheckDestination();
-    DestDir(j->dest);
+    TargetDir(j->dest);
     SHCreateDirectoryExW(NULL, g_dirV, NULL); SHCreateDirectoryExW(NULL, g_dirA, NULL);
     g_jobs[g_njobs++] = j;
     if (!CatchJob(j)) { RemoveJob(j); LibRefresh(); }
@@ -267,11 +289,12 @@ BOOL DlCommand(int id) {
         return TRUE;
     case ID_D_DIR: {
         m = CreatePopupMenu();
-        wchar_t cur[MAX_PATH + 32], dd[MAX_PATH];
-        wsprintfW(cur, TR(L"Şu an: %s"), DestDir(dd) ? dd : g_dirV);
+        wchar_t cur[MAX_PATH * 2 + 40], dd[MAX_PATH] = L"", listed[MAX_PATH];
+        BOOL toList = TargetDir(dd);
+        wsprintfW(cur, TR(L"Şu an: %s"), MenuEsc(toList ? dd : g_dirV));
         AppendMenuW(m, MF_STRING | MF_GRAYED, 9, cur);
         AppendMenuW(m, MF_SEPARATOR, 0, NULL);
-        AppendMenuW(m, MF_STRING | (D_dest[0] ? 0 : MF_CHECKED), 6, TR(L"İndirilenler klasörüne indir (listeye ekleme)"));
+        AppendMenuW(m, MF_STRING | (toList ? 0 : MF_CHECKED), 6, TR(L"İndirilenler klasörüne indir (listeye ekleme)"));
         HMENU pl = CreatePopupMenu();
         int npl = 0;
         {
@@ -280,7 +303,9 @@ BOOL DlCommand(int id) {
             if (h != INVALID_HANDLE_VALUE) {
                 do {
                     if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || fd.cFileName[0] == L'.' || npl >= 500) continue;
-                    AppendMenuW(pl, MF_STRING | (!lstrcmpiW(fd.cFileName, D_dest) ? MF_CHECKED : 0), 100 + npl, fd.cFileName);
+                    if (wcslen(g_dirP) + wcslen(fd.cFileName) + 2 > MAX_PATH) continue;
+                    PathJoin(listed, g_dirP, fd.cFileName);
+                    AppendMenuW(pl, MF_STRING | (toList && !lstrcmpiW(listed, dd) ? MF_CHECKED : 0), 100 + npl, MenuEsc(fd.cFileName));
                     npl++;
                 } while (FindNextFileW(h, &fd));
                 FindClose(h);
@@ -295,22 +320,22 @@ BOOL DlCommand(int id) {
         AppendMenuW(m, MF_STRING, 3, TR(L"Varsayılana dön (Videolar\\VideoDownloader)"));
         RECT br; GetWindowRect(D_dir, &br);
         c = TrackPopupMenu(m, TPM_RETURNCMD, br.left, br.bottom + 2, 0, g_hwnd, NULL);
-        wchar_t nm[MAX_PATH] = L"";
-        if (c >= 100) GetMenuStringW(pl, c, nm, MAX_PATH, MF_BYCOMMAND);
+        wchar_t nm[MAX_PATH * 2] = L"";
+        if (c >= 100) { GetMenuStringW(pl, c, nm, ARRAYSIZE(nm), MF_BYCOMMAND); MenuUnesc(nm); }
         DestroyMenu(m);
         wchar_t d[MAX_PATH];
-        if (c == 1) { const wchar_t *o = DestDir(d) ? d : g_dirV; SHCreateDirectoryExW(NULL, o, NULL); ShellExecuteW(g_hwnd, L"open", o, NULL, NULL, SW_SHOWNORMAL); }
-        else if (c == 2 && ChooseFolder(NULL, TR(L"Tek videoların ve seslerin indirileceği klasörü seç:"), d)) { SetDest(NULL); SaveSetting(L"IndirmeKlasoru", d); ApplySettings(); UpdateLabels(); LibRefresh(); }
-        else if (c == 3) { SetDest(NULL); SaveSetting(L"IndirmeKlasoru", L""); ApplySettings(); UpdateLabels(); LibRefresh(); }
-        else if (c == 6) { SetDest(NULL); UpdateLabels(); SetStatusText(TR(L"İndirmeler İndirilenler klasörüne gidecek.")); }
+        if (c == 1) { const wchar_t *o = TargetDir(d) ? d : g_dirV; SHCreateDirectoryExW(NULL, o, NULL); ShellExecuteW(g_hwnd, L"open", o, NULL, NULL, SW_SHOWNORMAL); }
+        else if (c == 2 && ChooseFolder(NULL, TR(L"Tek videoların ve seslerin indirileceği klasörü seç:"), d)) { PickDest(NULL); SaveSetting(L"IndirmeKlasoru", d); ApplySettings(); LibWatchStart(); UpdateLabels(); LibRefresh(); }
+        else if (c == 3) { PickDest(NULL); SaveSetting(L"IndirmeKlasoru", L""); ApplySettings(); LibWatchStart(); UpdateLabels(); LibRefresh(); }
+        else if (c == 6) { PickDest(NULL); UpdateLabels(); SetStatusText(TR(L"İndirmeler İndirilenler klasörüne gidecek.")); }
         else if (c == 7) {
             if (AskName(NULL, TR(L"Oynatma listesinin adı (var olan bir adsa ona eklenir):"), TR(L"Yeni liste"), nm) && wcslen(g_dirP) + wcslen(nm) + 2 <= MAX_PATH) {
                 PathJoin(d, g_dirP, nm); SHCreateDirectoryExW(NULL, d, NULL);
-                if (DirExists(d)) { SetDest(nm); UpdateLabels(); LibRefresh(); }
+                if (DirExists(d)) { PickDest(nm); UpdateLabels(); LibRefresh(); }
             }
         }
         else if (c >= 100 && nm[0]) {
-            SetDest(nm); UpdateLabels();
+            PickDest(nm); UpdateLabels();
             wchar_t st[400]; _snwprintf(st, 399, TR(L"Yeni indirmeler doğrudan \"%.200s\" listesine gidecek."), nm); st[399] = 0; SetStatusText(st);
         }
         return TRUE;
@@ -710,7 +735,7 @@ static void AddUrlTo(const wchar_t *url, const wchar_t *dir) {
     j->audio = D_fmtV; j->playlist = D_scopeV; j->quality = D_qV; j->subs = D_fmtV ? 0 : D_subV;
     j->id = D_nextId++; j->sb = D_sb && yt && !D_fmtV;
     if (dir) lstrcpynW(j->dest, dir, MAX_PATH);
-    else { DlCheckDestination(); DestDir(j->dest); }
+    else { DlCheckDestination(); TargetDir(j->dest); }
     g_jobs[g_njobs++] = j;
     SHCreateDirectoryExW(NULL, g_dirV, NULL); SHCreateDirectoryExW(NULL, g_dirA, NULL); SHCreateDirectoryExW(NULL, g_dirP, NULL);
     SetStatusText(TR(L"İndirme kuyruğa eklendi."));

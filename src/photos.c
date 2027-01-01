@@ -411,7 +411,7 @@ static void Menu(BOOL folder, POINT pt) {
         HMENU targets=CreatePopupMenu();
         int n=0;
         for (int i=0;i<albums.count;i++) if (i!=album && _wcsicmp(albums.v[i].path,shots)) {
-            AppendMenuW(targets,MF_STRING,100+i,AlbumLabel(albums.v[i].path)); n++;
+            AppendMenuW(targets,MF_STRING,100+i,MenuEsc(AlbumLabel(albums.v[i].path))); n++;
         }
         if (n) AppendMenuW(m,MF_POPUP,(UINT_PTR)targets,TR(L"Albüme kopyala")); else DestroyMenu(targets);
         AppendMenuW(m,MF_STRING,3,TR(L"Sil..."));

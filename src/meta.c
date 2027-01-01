@@ -138,11 +138,12 @@ void MetaSaveSoon(void) { InterlockedExchange(&g_dirty, 1); }
 // ---------- arka plan: bilgileri ve küçük resimleri üret ----------
 static void Probe(const wchar_t *path, int id, Meta *out) {
     static wchar_t cmd[MAX_PATH * 3];
-    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams v:0 -show_entries stream=codec_name,width,height,avg_frame_rate:format=duration -of default=nw=1 \"%s\"",
+    wsprintfW(cmd, L"\"%s\\ffprobe.exe\" -v error -select_streams v:0 -show_entries stream=codec_name,width,height,avg_frame_rate:stream_side_data=rotation:format=duration -of default=nw=1 \"%s\"",
               g_tools, path);
     char *o = RunCapture(cmd, g_tools, 20000);
     out->probed = -1;
     if (o) {
+        BOOL turned = RotatedQuarter(o);
         char *line = o;
         while (*line) {
             char *nl = strchr(line, '\n'); if (nl) *nl = 0;
@@ -156,6 +157,7 @@ static void Probe(const wchar_t *path, int id, Meta *out) {
             line = nl + 1;
         }
         free(o);
+        if (turned) { int t = out->w; out->w = out->h; out->h = t; }
     }
     if (out->w > 0 && !IsAudioExt(path)) {
         wchar_t bmp[MAX_PATH]; wchar_t nm[32]; wsprintfW(nm, L"%d.bmp", id);

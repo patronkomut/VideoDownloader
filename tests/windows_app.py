@@ -369,6 +369,48 @@ try:
     send('LIBDUMP', 'LIB sort=4 rows: [Gamma]')
     send('DLDEST', 'DLDEST ok')
     print('PASS download into playlist, cover and playlist rename')
+
+    # Pasting a link while looking at a playlist downloads into that playlist, without choosing it first.
+    renamed = vdroot/'Playlists'/'Renamed list'
+    toolbar = lambda: (user.GetDlgItemTextW(window(), 505, label, len(label)), label.value)[1]
+    (media/'third.mp4').write_bytes(fixture.read_bytes())
+    (media/'fourth.mp4').write_bytes(fixture.read_bytes())
+    send(f'LIBTAB 3\nLIBENTER {renamed}', 'LIBENTER ok')
+    assert 'Renamed list' in toolbar(), label.value
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(media))) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        send(f'PASTE http://127.0.0.1:{server.server_port}/third.mp4', 'PASTE ok')
+        wait_for(lambda: list(renamed.glob('*third*.mp4')), 'pasted link in the open playlist', 80)
+        send('LIBTAB 0', 'LIBTAB ok')
+        assert 'Renamed list' not in toolbar(), label.value
+        send(f'PASTE http://127.0.0.1:{server.server_port}/fourth.mp4', 'PASTE ok')
+        wait_for(lambda: list(incoming.glob('*fourth*.mp4')), 'pasted link outside a playlist', 80)
+        assert not list(renamed.glob('*fourth*.mp4'))
+        server.shutdown()
+    print('PASS pasted link goes to the open playlist')
+
+    # Moving: a song sent to the video folder must stay visible; a file already there keeps its name.
+    song = renamed/'Song.mp3'
+    sp.run([tools/'ffmpeg.exe','-v','error','-y','-i',fixture,'-vn',song],check=True,timeout=30)
+    send(f'LIBTAB 3\nLIBENTER {renamed}', 'LIBENTER ok')
+    send(f'LIBTO {song}|{incoming}', 'LIBTO ok')
+    assert not song.exists()
+    send('LIBTAB 2\nLIBDUMP', '[Song]')
+    send(f'LIBTAB 1\nLIBTO {incoming/"Gamma.mp4"}|{incoming}', 'LIBTO ok')
+    assert (incoming/'Gamma.mp4').exists() and not (incoming/'Gamma (2).mp4').exists()
+    print('PASS moving songs and files already in place')
+
+    # A phone video is stored sideways and turned by a flag; an effect must work without the professional engine.
+    upright = work/'upright.mp4'
+    sp.run([tools/'ffmpeg.exe','-v','error','-y','-display_rotation','90','-i',fixture,'-c','copy',upright],check=True,timeout=30)
+    send(f'SEC 2\nEDCLEAR\nEDADD {upright}\nEDFX 0 3 100\nEDMLT {work/"upright.mlt"}')
+    wait_for(lambda: (work/'upright.mlt').exists(), 'upright MLT project')
+    shape = ET.parse(work/'upright.mlt').getroot().find('profile')
+    assert int(shape.get('height')) > int(shape.get('width')), shape.attrib
+    send(f'EDEXP 0 360 0 {work/"grey.mp4"}','dışa aktarma bitti',90)
+    rgb = sp.check_output([tools/'ffmpeg.exe','-v','error','-ss','1','-i',work/'grey.mp4','-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'],timeout=20)
+    assert max(max(rgb[i:i+3])-min(rgb[i:i+3]) for i in range(0,len(rgb)-2,999)) < 24, 'black and white effect'
+    print('PASS upright phone video and effect in the basic engine')
     send(f'SEC 2\nEDCLEAR\nEDADD {downloaded}')
     time.sleep(2)
     dark_menu(713, 'editor export menu')   # its command number once collided with a recorder notification
