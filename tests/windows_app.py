@@ -241,11 +241,20 @@ try:
     send('PTABS', 'PLAYER TABS count=2 active=1')
     tabs = logs().rsplit('PLAYER TABS', 1)[1].splitlines()[0]
     assert tabs.count('chosen=1 lib=0') == 2 and tabs.endswith('visible=1]'), tabs
-    send(f'PRELEASE {last}', 'PRELEASE ok')
-    wait_for(lambda: not window('VDPlayerTest'), 'player closes after + test', 20)
+    # Every + adds a tab, also while another library tab is open, and there is no upper limit.
+    for _ in range(12): send('PPLUS')
+    time.sleep(2)
+    send('PTABS', 'PLAYER TABS count=14 active=13')
+    send('PLIB -1', 'PLIB ok')
+    time.sleep(3)
+    send('PTABS', 'PLAYER TABS count=14 active=13')
+    tabs = logs().rsplit('PLAYER TABS', 1)[1].splitlines()[0]
+    assert tabs.count('chosen=1 lib=0') == 3 and tabs.count('lib=1') == 11 and tabs.endswith('visible=1]'), tabs
+    assert user.PostMessageW(window('VDPlayerTest'), 16, 0, 0)
+    wait_for(lambda: not window('VDPlayerTest'), 'player with many tabs closes', 20)
     last.unlink()
     send('LIBSORT 0\nLIBDUMP', 'LIB sort=0 rows:')
-    print('PASS + button opens the library in a player tab and plays the choice there')
+    print('PASS + button opens the library in a player tab and plays the choice there, without a tab limit')
 
     # Test the real WIC and WebView2 paths in the Windows UI.
     images = Path(videos)/'VideoDownloader'/'Images'

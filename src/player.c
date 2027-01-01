@@ -44,7 +44,7 @@ static const wchar_t *SP_LABEL[7] = { L"0.25x", L"0.5x", L"1x", L"1.5x", L"2x", 
 
 // Her sekmenin kendi mpv örneği ve görüntü alanı vardır: arka plandaki sekme (ör. müzik) çalmaya devam eder.
 // Pencere, kontrol paneli ve liste ortaktır; hepsi etkin sekmeyi (T) gösterir.
-#define MAX_TABS 10
+// Sekme sayısında sınır yoktur; şeride sığmayanlar kaydırılır.
 typedef struct {
     int id;
     HWND video;
@@ -57,6 +57,7 @@ typedef struct {
     int start;                // seçilen dosya
 #endif
     BOOL lib;                 // kitaplık sekmesi: mpv yok, seçilen video bu sekmenin yerini alır
+    LibView view;             // arkadaki kitaplık sekmesinin kaldığı yer (kitaplık penceresi ortaktır)
     int ai;                   // bu sekmenin mpv'sine uygulanmış netleştirme durumu (P.ai ortak ayardır)
     PItem *items; int n;
     wchar_t title[MAX_PATH];
@@ -73,8 +74,9 @@ static struct {
     int showList, fs, dragSeek, dragVol;
     HWND lib;                 // oynatıcının içindeki kitaplık (ilk "+" ile kurulur)
     BOOL opening;             // video açılıyor: bu sırada gelen istek bekletilir
-    Tab *tabs[MAX_TABS + 1]; int nt, nextId; BOOL closing;
-    HWND strip; int hot, hotX;   // sekme şeridi; fare altındaki sekme (nt: "+" düğmesi, -1: yok)
+    Tab **tabs; int nt, capTabs, nextId; BOOL closing;
+    HWND strip; int hot, hotX;   // sekme şeridi; fare altındaki sekme (nt: "+" düğmesi, -1: yok, HIT_*: kaydırma okları)
+    int stripOff;             // sekmeler sığmayınca şeridin kaydırılma miktarı
     RECT seekR, volR;
     WINDOWPLACEMENT wp; LONG_PTR style;
     HWND bar;                 // alt kontrol paneli (ayrı pencere: tam ekranda videonun üstünde durur)
@@ -627,6 +629,7 @@ static void SubTestLog(void) {
 #endif
 static int TabIndex(const Tab *t) { for (int i = 0; i < P.nt; i++) if (P.tabs[i] == t) return i; return -1; }
 static void TabActivate(int i);
+static void StripReveal(void);
 static void TabClose(int i);
 static void TabPick(void);
 static void PlayerKey(WPARAM k) {
@@ -756,7 +759,7 @@ static void TabFillList(void) {
 static void TabRefreshUI(void) {
     PlayerTitle(); PlayGlyph(); MuteGlyph();
     UpdateSpeedEdit(); UpdateVolEdit();
-    PlayerLayout(); BtnLabels(); InvalBtns(); InvalStrip();
+    PlayerLayout(); BtnLabels(); InvalBtns(); StripReveal();
     InvalidateRect(P.lb, NULL, TRUE);
 }
 // Arka plan: ses sürer; görüntü alanı gizlenip küçültülür ve netleştirme kapatılır ki ekran kartı boşuna yorulmasın.
@@ -774,12 +777,13 @@ static void TabActivate(int i) {
     if (GetCapture() == P.bar) ReleaseCapture();
     P.dragSeek = P.dragVol = 0;
     if (T->video) TabBackground(T);
+    if (T->lib) LibPageSave(&T->view);
     T = P.tabs[i];
     if (P.fs && T->plpos >= 0 && T->plpos < T->n) Osd(T->items[T->plpos].name, 1500);   // tam ekranda şerit görünmez
     TabFillList();
     P.barHidden = 0; P.lastMove = GetTickCount();
     TabRefreshUI();
-    if (T->lib) { LibPageOpen(); return; }
+    if (T->lib) { LibPageOpen(&T->view); return; }
     if (GetFocus() != P.wnd) SetFocus(P.wnd);   // odak gizlenen kitaplıkta kalmasın
     ShowWindow(T->video, SW_SHOWNA);
     PostMessageW(P.wnd, WM_APP + 77, 0, 0);   // boyut değişikliği yerleştikten sonra netleştirmeyi uygula
@@ -795,6 +799,16 @@ static void MpvEnd(mpv_handle *h) {
         MSG m; PeekMessageW(&m, NULL, 0, 0, PM_NOREMOVE | PM_QS_SENDMESSAGE);
     }
     CloseHandle(t);
+}
+static BOOL TabAdd(Tab *t) {
+    if (P.nt == P.capTabs) {
+        int cap = P.capTabs ? P.capTabs * 2 : 16;
+        Tab **a = (Tab **)realloc(P.tabs, sizeof(Tab *) * cap);
+        if (!a) return FALSE;
+        P.tabs = a; P.capTabs = cap;
+    }
+    P.tabs[P.nt++] = t;
+    return TRUE;
 }
 static void TabDestroy(Tab *t) {
     if (t->mpv) MpvEnd(t->mpv);
@@ -858,16 +872,8 @@ static BOOL PickFile(HWND owner, const wchar_t *dir, PItem *it) {
     wchar_t *dot = wcsrchr(it->name, L'.'); if (dot && dot > it->name) *dot = 0;
     return TRUE;
 }
-static BOOL TabsFull(void) {
-    if (P.nt < MAX_TABS || T->lib) return FALSE;
-    wchar_t m[200]; _snwprintf(m, 199, TR(L"En fazla %d sekme açılabilir. Önce bir sekmeyi kapat."), MAX_TABS); m[199] = 0;
-    Osd(m, 3000);
-    return TRUE;
-}
 // "+" ve Ctrl+T: tarayıcıdaki yeni sekme gibi, oynatıcının içinde kitaplık açılır; seçilen bu sekmede oynar
 static void TabPick(void) {
-    for (int i = 0; i < P.nt; i++) if (P.tabs[i]->lib) { TabActivate(i); return; }
-    if (TabsFull()) return;
     if (P.fs) ToggleFs();
     // oynatıcı ana programın içinde çalışıyorsa (program dosyası taşınmış) kitaplık zaten oradadır: dosya seçtir
     if (g_playerProc && !P.lib) P.lib = LibPageCreate(P.wnd);
@@ -875,20 +881,61 @@ static void TabPick(void) {
     if (!t) { PlayerPickHere(); return; }
     t->id = ++P.nextId; t->plpos = -1; t->vol = 100; t->speed = 1; t->lib = TRUE;
     lstrcpynW(t->title, TR(L"Kitaplık"), MAX_PATH);
-    P.tabs[P.nt++] = t;
-    LibPageReset();
+    if (!TabAdd(t)) { free(t); return; }
     TabActivate(P.nt - 1);
 }
-// şerit ölçüleri: i == P.nt "+" düğmesidir
+// Şerit ölçüleri. Sekmeler önce daralır; daha da çoğalınca şerit kayar ve sağda iki ok çıkar.
+enum { HIT_LEFT = -2, HIT_RIGHT = -3 };
+#define ARROW_W S(28)
+typedef struct { int tw, view, max; } Strip;   // sekme eni, sekmelere kalan en, en çok kaydırma (0: hepsi sığıyor)
+static Strip StripGeom(void) {
+    RECT c; GetClientRect(P.strip, &c);
+    Strip g = { 0, c.right - S(8) - S(40), 0 };
+    if (P.nt) g.tw = g.view / P.nt;
+    if (g.tw > S(230)) g.tw = S(230);
+    if (P.nt && g.tw < S(110)) { g.tw = S(110); g.view -= 2 * ARROW_W; g.max = P.nt * g.tw - g.view; }
+    if (P.stripOff > g.max) P.stripOff = g.max;
+    if (P.stripOff < 0) P.stripOff = 0;
+    return g;
+}
+// i == P.nt "+" düğmesidir; şerit kayarken sağda sabit durur
 static RECT TabRect(int i) {
     RECT c; GetClientRect(P.strip, &c);
-    int plus = S(40), tw = P.nt ? (c.right - S(8) - plus) / P.nt : 0;
-    if (tw > S(230)) tw = S(230);
-    RECT r = { S(8) + i * tw, S(4), S(8) + (i + 1) * tw - S(4), c.bottom };
-    if (i == P.nt) r.right = r.left + plus - S(8);
+    Strip g = StripGeom();
+    int x = S(8) + i * g.tw - P.stripOff;
+    if (i < P.nt) { RECT r = { x, S(4), x + g.tw - S(4), c.bottom }; return r; }
+    if (g.max) x = S(8) + g.view + 2 * ARROW_W;
+    RECT r = { x, S(4), x + S(32), c.bottom };
     return r;
 }
-static int TabHit(int x) { for (int i = 0; i <= P.nt; i++) { RECT r = TabRect(i); if (x >= r.left && x < r.right) return i; } return -1; }
+static RECT ArrowRect(int hit) {
+    RECT c; GetClientRect(P.strip, &c);
+    int x = S(8) + StripGeom().view + (hit == HIT_RIGHT ? ARROW_W : 0);
+    RECT r = { x, S(4), x + ARROW_W, c.bottom };
+    return r;
+}
+static int TabHit(int x) {
+    Strip g = StripGeom();
+    int end = S(8) + g.view;
+    if (g.max && x >= end && x < end + 2 * ARROW_W) return x < end + ARROW_W ? HIT_LEFT : HIT_RIGHT;
+    for (int i = g.max && x >= end ? P.nt : 0; i <= P.nt; i++) { RECT r = TabRect(i); if (x >= r.left && x < r.right) return i; }
+    return -1;
+}
+static void StripScroll(int dx) {
+    P.stripOff += dx;
+    StripGeom();   // sınırlar
+    InvalStrip();
+}
+// etkin sekme görünür yerde olsun
+static void StripReveal(void) {
+    int i = TabIndex(T);
+    if (i >= 0 && P.strip) {
+        Strip g = StripGeom();
+        if (P.stripOff > i * g.tw) P.stripOff = i * g.tw;
+        if (P.stripOff < (i + 1) * g.tw - g.view) P.stripOff = (i + 1) * g.tw - g.view;
+    }
+    InvalStrip();
+}
 static BOOL OnMute(int i, int x) { return x < TabRect(i).left + S(32); }
 static BOOL OnClose(int i, int x) { return x >= TabRect(i).right - S(28); }
 static void StripPaint(void) {
@@ -898,6 +945,8 @@ static void StripPaint(void) {
     HGDIOBJ obm = SelectObject(dc, bm);
     FillRectC(dc, &c, C_HEAD);
     SetBkMode(dc, TRANSPARENT);
+    Strip g = StripGeom();
+    if (g.max) IntersectClipRect(dc, S(8), 0, S(8) + g.view, c.bottom);
     for (int i = 0; i < P.nt; i++) {
         const Tab *t = P.tabs[i]; RECT r = TabRect(i);
         BOOL cur = t == T, hot = P.hot == i;
@@ -913,6 +962,13 @@ static void StripPaint(void) {
         const wchar_t *nm = t->plpos >= 0 && t->plpos < t->n ? t->items[t->plpos].name : t->title;
         SelectObject(dc, g_fSmall); SetTextColor(dc, cur ? C_WHITE : C_GRAY);
         DrawTextW(dc, nm, -1, &tx, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+    }
+    SelectClipRgn(dc, NULL);
+    for (int a = HIT_RIGHT; g.max && a <= HIT_LEFT; a++) {
+        RECT r = ArrowRect(a);
+        BOOL can = a == HIT_LEFT ? P.stripOff > 0 : P.stripOff < g.max;
+        if (can && P.hot == a) FillRectC(dc, &r, C_HOVER);
+        DrawGlyph(dc, &r, a == HIT_LEFT ? 0xE76B : 0xE76C, !can ? C_SEP : P.hot == a ? C_WHITE : C_GRAY, NULL);
     }
     RECT p = TabRect(P.nt);
     if (P.hot == P.nt) FillRectC(dc, &p, C_HOVER);
@@ -935,11 +991,16 @@ static LRESULT CALLBACK StripProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_MOUSELEAVE: P.hot = -1; InvalStrip(); return 0;
     case WM_LBUTTONDOWN:
         i = TabHit(x);
+        if (i == HIT_LEFT || i == HIT_RIGHT) StripScroll(i == HIT_LEFT ? -S(330) : S(330));
         if (i < 0) return 0;
         if (i == P.nt) TabPick();
         else if (OnClose(i, x)) TabClose(i);
         else if (OnMute(i, x) && !P.tabs[i]->lib) MpvCmdH(P.tabs[i]->mpv, "cycle", "mute", NULL, NULL, NULL);
         else TabActivate(i);
+        return 0;
+    case WM_MOUSEWHEEL:
+        if (!StripGeom().max) break;   // pencereye gider: ses
+        StripScroll(GET_WHEEL_DELTA_WPARAM(w) > 0 ? -S(110) : S(110));
         return 0;
     case WM_MBUTTONUP: TabClose(TabHit(x)); return 0;   // "+" ve boşluk TabClose'ta elenir
     }
@@ -948,8 +1009,8 @@ static LRESULT CALLBACK StripProc(HWND h, UINT m, WPARAM w, LPARAM l) {
 #ifdef VD_TEST
 void LibTestRow(int row);
 static void TabTestLog(void) {
-    char b[700]; int k = snprintf(b, sizeof b, "PLAYER TABS count=%d active=%d", P.nt, TabIndex(T));
-    for (int i = 0; i < P.nt && k < 580; i++) {
+    char b[8000]; int k = snprintf(b, sizeof b, "PLAYER TABS count=%d active=%d", P.nt, TabIndex(T));
+    for (int i = 0; i < P.nt && k < 7800; i++) {
         const Tab *t = P.tabs[i];
         k += snprintf(b + k, sizeof b - k, " [%d pos=%.1f paused=%d muted=%d vol=%.0f chosen=%d lib=%d visible=%d]", t->id, t->pos, t->paused, t->muted, t->vol, t->plpos == t->start, t->lib, IsWindowVisible(t->lib ? P.lib : t->video) != 0);
     }
@@ -1135,7 +1196,13 @@ static LRESULT CALLBACK PlayerProc(HWND h, UINT m, WPARAM w, LPARAM l) {
             if (P.barHidden && T->paused) ShowBar(TRUE);
         }
         return 0;
-    case WM_MOUSEWHEEL: SetVol(T->vol + (GET_WHEEL_DELTA_WPARAM(w) > 0 ? 5 : -5)); return 0;
+    case WM_MOUSEWHEEL: {
+        RECT sr; GetWindowRect(P.strip, &sr);
+        POINT pt = { GET_X_LPARAM(l), GET_Y_LPARAM(l) };
+        if (!P.fs && PtInRect(&sr, pt) && StripGeom().max) return SendMessageW(P.strip, m, w, l);
+        SetVol(T->vol + (GET_WHEEL_DELTA_WPARAM(w) > 0 ? 5 : -5));
+        return 0;
+    }
     case WM_COMMAND: {
         int id = LOWORD(w);
         if (id == PB_EDIT) {
@@ -1215,10 +1282,11 @@ static BOOL TabCreate(void) {
     Tab *prev = T, *t = (Tab *)calloc(1, sizeof(Tab));
     if (!t) return FALSE;
     t->video = CreateWindowW(L"VDVideo", L"", WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 0, 0, 10, 10, P.wnd, NULL, NULL, NULL);
-    if (!t->video) { free(t); return FALSE; }
+    if (!t->video || !TabAdd(t)) { if (t->video) DestroyWindow(t->video); free(t); return FALSE; }
     t->id = ++P.nextId; t->plpos = -1; t->vol = 100; t->speed = 1;
-    if (P.nt) { LeaveEdits(); TabBackground(prev); }
-    P.tabs[P.nt++] = t; T = t;
+    if (P.nt > 1) { LeaveEdits(); if (prev->video) TabBackground(prev); }
+    if (prev->lib) LibPageSave(&prev->view);
+    T = t;
     PlayerLayout();
     // mpv'yi kendi penceremize göm
     T->mpv = p_mpv_create();
@@ -1316,10 +1384,10 @@ static void OpenPlayerNow(PItem *items, int n, int start, const wchar_t *title, 
         if (IsIconic(P.wnd)) ShowWindow(P.wnd, SW_RESTORE);
         SetForegroundWindow(P.wnd);
     }
-    if (newTab && TabsFull()) { free(copy); return; }
     int lib = T->lib ? TabIndex(T) : -1;   // kitaplık sekmesinden seçildi: video o sekmenin yerini alır
     if ((newTab || !P.nt || lib >= 0) && !TabCreate()) { free(copy); if (!P.nt && P.wnd) DestroyWindow(P.wnd); return; }
     if (lib >= 0) { Tab *old = P.tabs[lib]; P.tabs[lib] = T; P.nt--; TabDestroy(old); }
+    StripReveal();
     if (fresh) ShowWindow(P.wnd, SW_SHOW);
     free(T->items); T->items = copy; T->n = n;
     lstrcpynW(T->title, title ? title : L"", MAX_PATH);

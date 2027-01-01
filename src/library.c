@@ -1428,15 +1428,22 @@ HWND LibPageCreate(HWND parent) {
     SetTimer(h, 12, 2000, NULL);
     return h;
 }
-void LibPageReset(void) {
-    SetWindowTextW(L_searchEd, L"");
-    LibSelectTab(T_ALL);
-    SendMessageW(L_lb, LB_SETTOPINDEX, 0, 0);
+void LibPageSave(LibView *v) {
+    v->tab = L_tab; v->inPl = L_inPl;
+    v->top = (int)SendMessageW(L_lb, LB_GETTOPINDEX, 0, 0);
+    lstrcpynW(v->plPath, L_plPath, MAX_PATH); lstrcpynW(v->plName, L_plName, MAX_PATH);
+    lstrcpynW(v->search, L_search, 256);
 }
-void LibPageOpen(void) {
+void LibPageOpen(const LibView *v) {
     ApplySettings();   // klasörler ana programda değişmiş olabilir
+    SetWindowTextW(L_searchEd, v->search);
+    L_tab = v->tab; L_inPl = v->inPl;
+    lstrcpynW(L_plPath, v->plPath, MAX_PATH); lstrcpynW(L_plName, v->plName, MAX_PATH);
+    for (int i = 0; i < T_COUNT; i++) BtnOn(L_f[i], i == L_tab);
+    SendMessageW(L_lb, LB_SETSEL, FALSE, -1);
     LibShow(TRUE);
     LibRefresh();
+    SendMessageW(L_lb, LB_SETTOPINDEX, v->top, 0);
     SetFocus(L_lb);
 }
 static LRESULT CALLBACK SearchProc(HWND h, UINT m, WPARAM w, LPARAM l) { return CallWindowProcW(L_oldSearch, h, m, w, l); }
